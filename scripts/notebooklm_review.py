@@ -1,36 +1,23 @@
 """Kitap sunumları için yayımdan önce gözden geçirilen eşleşmeleri uygula."""
 
-import json
 from pathlib import Path
 
 from notebooklm_text import normalize_notebooklm_text
 
 
-def chapter_titles():
-    path = Path(__file__).with_name("data") / "airline-titles-tr.json"
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
 def localize_chapter_title(chapter, titles):
     decision = titles.get(chapter["id"])
-    if decision:
-        prefix, separator, source = chapter["title"].partition(" ")
-        if separator and source == decision["source"]:
-            chapter["title"] = f"{prefix} {decision['title']}"
-
-
-def review_decisions():
-    path = Path(__file__).with_name("data") / "airline-slide-review.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+    if not decision:
+        return
+    prefix, separator, source = chapter["title"].partition(" ")
+    if chapter["title"] == decision["source"]:
+        chapter["title"] = decision["title"]
+    elif separator and prefix.lower() == chapter["id"] and source == decision["source"]:
+        chapter["title"] = f"{prefix} {decision['title']}"
 
 
 def _slide_key(path):
-    name = Path(path).name
-    # Taslakta <özet>-<sayfa>.webp, yayımlanan pakette <özet>/<sayfa>.webp.
-    if "-" in name:
-        fingerprint, page = name.split("-", 1)
-        return f"{fingerprint}/{page}"
-    return "/".join(path.split("/")[-2:])
+    return "/".join(Path(path).parts[-2:])
 
 
 def apply_slide_review(chapter, decisions):

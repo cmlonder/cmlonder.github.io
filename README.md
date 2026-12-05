@@ -16,6 +16,11 @@ pnpm build    # dist/
 Mimari kararlar, frontmatter sözleşmesi ve ajan talimatları için
 [AGENTS.md](./AGENTS.md).
 
+## İnteraktif kitaplar
+
+NotebookLM’den yeni kitap hazırlamak ve yayıma almak için
+[İnteraktif Kitaplar rehberi](./docs/interactive-books.md).
+
 ## Makine tarafı
 
 | Yol | Ne |

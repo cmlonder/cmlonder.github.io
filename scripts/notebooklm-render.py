@@ -19,7 +19,9 @@ def render(record, pdf, destination, ocr):
     index = target / "index.json"
     if index.exists():
         saved = json.loads(index.read_text())
-        if saved["sha256"] == record["sha256"] and all((target / page["path"]).is_file() for page in saved["pages"]):
+        complete = saved["pages"] and all((target / page["path"]).is_file() for page in saved["pages"])
+        needs_ocr = ocr and not saved.get("ocr") and any(not page["text"] for page in saved["pages"])
+        if saved["sha256"] == record["sha256"] and complete and not needs_ocr:
             return False
     pages = []
     with tempfile.TemporaryDirectory(dir=target, prefix=".render-") as temporary, pymupdf.open(pdf) as document:
@@ -40,7 +42,7 @@ def render(record, pdf, destination, ocr):
         for page in pages:
             (scratch / page["path"]).replace(target / page["path"])
         temp_index = scratch / "index.json"
-        temp_index.write_text(json.dumps({"sha256": record["sha256"], "pages": pages}, ensure_ascii=False))
+        temp_index.write_text(json.dumps({"sha256": record["sha256"], "ocr": bool(ocr), "pages": pages}, ensure_ascii=False))
         temp_index.replace(index)
     return True
 

@@ -19,7 +19,9 @@
     "deck": "node scripts/ingest-deck.mjs",
     "og": "node scripts/make-og.mjs",
     "radar:seri": "node scripts/new-series.mjs",
-    "books:pilot": "node scripts/notebooklm-pilot.mjs"
+    "books:pilot": "node scripts/notebooklm-pilot.mjs",
+    "books:import": "python3 -B scripts/notebooklm-import.py import",
+    "books:stage": "python3 -B scripts/notebooklm-import.py stage"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.1",

@@ -306,6 +306,11 @@ bunu blok saymaz ve `<p>` içine sarar.
 Örnek: [`replicas.ts`](./src/scripts/explainers/replicas.ts) ve onu kullanan
 `src/content/essays/en/watch-replicas-stop-helping.md`.
 
+## İnteraktif kitaplar
+
+Bir NotebookLM defterini kitaplıkta yeni kitaba dönüştürmek için
+[İnteraktif Kitaplar rehberini](./docs/interactive-books.md) izle.
+
 ## Sunum slaytları
 
 NotebookLM gibi araçlardan çıkan sunumlar **ayrı bir sayfa değil**: slaytlar
