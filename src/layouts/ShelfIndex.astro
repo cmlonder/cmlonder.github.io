@@ -11,6 +11,7 @@
  * (Maggie'nin library / antilibrary ayrımı).
  */
 import Base from './Base.astro';
+import InteractiveBookNav from '../components/InteractiveBookNav.astro';
 import ShelfCard from '../components/ShelfCard.astro';
 import LangNote from '../components/LangNote.astro';
 import { SHELVES, UI, type ShelfName, type Locale } from '../config';
@@ -43,6 +44,7 @@ const kardes = mode === 'queued'
     <header class="head">
       <p class="count" aria-hidden="true">{gosterilen.length}</p>
       <h1>
+        {shelf === 'library' && lang === 'tr' ? baslik : <>
         {mode === 'queued'
           ? <a class="sibling" href={kardes.href}>{meta.name[lang]}</a>
           : <span class="current">{meta.name[lang]}</span>}
@@ -54,8 +56,10 @@ const kardes = mode === 'queued'
               : <a class="sibling" href={kardes.href}>{meta.queued[lang]}</a>}
           </>
         )}
+        </>}
       </h1>
       <p class="blurb">{aciklama}</p>
+      {shelf === 'library' && lang === 'tr' && <InteractiveBookNav active={mode === 'queued' ? 'queue' : 'library'} />}
     </header>
 
     <LangNote lang={lang} shown={shown} />

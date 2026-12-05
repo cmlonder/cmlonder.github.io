@@ -1,0 +1,28 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import InteractiveBookNav from '../../../../components/InteractiveBookNav.astro';
+import { books, bookHref } from '../../../../lib/interactive-books';
+---
+<Base title="İnteraktif Kitaplar — Cemal Önder" description="Bölüm bölüm okuyabileceğiniz ve alıştırmalarla çalışabileceğiniz kitaplar." lang="tr">
+  <div class="shelf">
+    <InteractiveBookNav active="interactive" />
+    <h1>İnteraktif Kitaplar</h1>
+    <ul>
+      {books.map(book => (
+        <li>
+          <h2><a href={bookHref(book.id)}>{book.title}</a></h2>
+          <p class="subtitle">{book.subtitle}</p>
+          <p>{book.description}</p>
+          <a href={bookHref(book.id)}>İçindekiler · {book.chapters.length} bölüm</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+<style>
+  .shelf { max-inline-size: var(--w-narrow); margin-inline: auto; }
+  ul { padding: 0; margin-block: var(--s-xl); list-style: none; }
+  li { border-block-start: 1px solid var(--c-border); padding-block: var(--s-m); }
+  h2 { font-family: var(--f-serif); font-size: var(--t-xl); margin-block: 0 var(--s-3xs); }
+  .subtitle { font-family: var(--f-serif); color: var(--c-muted); margin: 0; }
+</style>

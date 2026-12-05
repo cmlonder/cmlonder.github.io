@@ -18,7 +18,8 @@
     "measure": "node scripts/measure-legacy.mjs",
     "deck": "node scripts/ingest-deck.mjs",
     "og": "node scripts/make-og.mjs",
-    "radar:seri": "node scripts/new-series.mjs"
+    "radar:seri": "node scripts/new-series.mjs",
+    "books:pilot": "node scripts/notebooklm-pilot.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.1",

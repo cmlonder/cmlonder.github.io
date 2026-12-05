@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "status": "published",
+  "id": "airline-offers-orders",
+  "language": "tr",
+  "title": "Havayolu perakendeciliği",
+  "subtitle": "Tekliften siparişe",
+  "description": "Bir uçuş aramasının nasıl satın alınabilir bir teklife, ardından yönetilebilir bir siparişe dönüştüğünü aynı yolculuk üzerinden takip edin.",
+  "chapters": [
+    {
+      "id": "offer",
+      "title": "Uçuş aramasından teklife",
+      "summary": "Bir teklifin hangi parçaları bir araya getirdiğini ve ödeme öncesi neden yeniden doğrulandığını görün.",
+      "sections": [
+        {"id":"search","title":"Arama hangi soruyu sorar?","text":"Deniz, İstanbul’dan Berlin’e gitmek istiyor. Sabah varmayı, bir çanta götürmeyi ve gerekirse tarih değiştirebilmeyi önemsiyor. Arama önce olası uçuşları bulur. Teklif ise belirli bir uçuşu, yolcuya sunulan hizmetleri, bunların fiyatını ve geçerli koşulları bir araya getirir."},
+        {"id":"compare","title":"İki teklif neye göre karşılaştırılır?","text":"İlk seçenek 100 örnek birime satılıyor, bagaj ayrı ve değişiklik sınırlı. İkinci seçenek 130 birim, bir çanta içeriyor ve değişikliğe izin veriyor. Deniz çantayı kesin götürecekse karşılaştırma, ilk seçeneğin bagaj eklendikten sonraki toplamıyla yapılmalı. Esneklik de taşıyıcının değişiklik ve fiyat farkı kurallarıyla birlikte gösterilmeli."},
+        {"id":"confirm","title":"Ödeme öncesi yeniden doğrula","text":"Deniz karar verene kadar koltuk durumu veya fiyat değişebilir. Satın alma adımı, seçilen teklifin hâlâ geçerli olduğunu kontrol eder. Toplam yükselmişse yeni fiyatı ve koşulları gösterip yolcunun seçimini tekrar alır."}
+      ],
+      "slides": [
+        {"section":"search","label":"Ara","text":"Rota, tarih ve yolcu bilgisi → olası uçuşlar"},
+        {"section":"compare","label":"Karşılaştır","text":"Uçuş + hizmetler + toplam fiyat + koşullar → seçilebilir teklif"},
+        {"section":"confirm","label":"Doğrula","text":"Teklif geçerli mi? Fiyatı ve müsaitliği satın alma öncesi kontrol et."}
+      ],
+      "quiz": [
+        {"id":"total","prompt":"Deniz’in kesinlikle bagaja ihtiyacı var. İki teklifi hangi tutar üzerinden karşılaştırmalı?","choices":["Ekrandaki ilk uçuş fiyatı","Gerekli bagajı içeren toplam tutar","Yalnızca bagaj ücreti"],"answer":1,"explanation":"Satın alınacak hizmetlerin tamamını içeren fiyatı karşılaştırmak gerekir."},
+        {"id":"expiry","prompt":"Seçilen teklifin fiyatı ödeme öncesi değişirse doğru sonraki adım nedir?","choices":["Yeni toplamı gösterip tekrar seçim almak","Son görülen fiyatı kesin kabul etmek","Fiyat farkını yalnızca sipariş sonrasında göstermek"],"answer":0,"explanation":"Yolcu güncel fiyatı ve koşulları satın alma öncesinde görmelidir."}
+      ],
+      "cards": [
+        {"id":"offer","front":"Bir havayolu teklifi hangi bilgileri bir araya getirir?","back":"Seçilebilir uçuş veya hizmetler, toplam fiyat ve bunların geçerli olduğu koşullar."},
+        {"id":"validate","front":"Fiyatı ödeme öncesi neden yeniden doğrularız?","back":"Arama ve ödeme arasında fiyat, müsaitlik veya teklifin geçerliliği değişebilir."}
+      ],
+      "sources":[{"title":"IATA · Dynamic Offers","url":"https://www.iata.org/en/programs/airline-distribution/retailing/dynamic-offers/"}]
+    },
+    {
+      "id": "order",
+      "title": "Seçilen teklif siparişe dönüşür",
+      "summary": "Yolcunun ne aldığını, hangi hizmetin teslim edildiğini ve değişikliklerin nasıl izlendiğini ayırın.",
+      "sections": [
+        {"id":"commit","title":"Satın alma bir kayıt oluşturur","text":"Deniz sabah uçuşunu ve bir çantayı seçip ödemeyi tamamlıyor. Sipariş, kabul edilen hizmetleri ve işlemi takip etmeye yarayan bir kimlik taşır. Ödemenin sonucu ile hizmetin teslim durumu ayrı olaylardır. Bagaj satın alınır, sonra havalimanında teslim edilir."},
+        {"id":"service","title":"Değişiklik kapsamını belirle","text":"Deniz uçuşunu ertesi güne almak isterse önce değişiklik koşulları ve varsa fiyat farkı hesaplanır. Kabulden sonra uçuş değişikliği işlenir. Bagaj hakkının yeni uçuşa nasıl taşınacağı da kontrol edilir. Müşteriye son durumu gösterirken hem uçuş hem de bagaj satırı açıklanmalıdır."},
+        {"id":"reconcile","title":"Tek kimlikle işlem zincirini takip et","text":"Destek ekibi, ödeme ve operasyon farklı olaylar görür. Aynı sipariş kimliği olayları ilişkilendirmeyi kolaylaştırır. Bir değişiklik isteği iki kez ulaşırsa aynı müşteri talebini iki ayrı ücretlendirmeye dönüştürmemek için işlem düzeyinde tekrar kontrolü gerekir."}
+      ],
+      "slides": [
+        {"section":"commit","label":"Satın al","text":"Kabul edilen teklif → sipariş ve hizmet satırları"},
+        {"section":"service","label":"Değiştir","text":"Koşulları ve fiyat farkını kontrol et, etkilenen hizmetleri güncelle."},
+        {"section":"reconcile","label":"Takip et","text":"Ödeme, değişiklik ve teslimi sipariş kimliğiyle ilişkilendir."}
+      ],
+      "quiz": [
+        {"id":"delivery","prompt":"Deniz bagaj ücretini ödedi. Bagajın teslim durumu hakkında ne söylenebilir?","choices":["Bagaj kesin teslim edildi","Teslim durumu ayrıca izlenir","Bagaj siparişten çıkarılmalıdır"],"answer":1,"explanation":"Ücretlendirme ile hizmetin teslimi farklı aşamalarda gerçekleşir."},
+        {"id":"change","prompt":"Uçuş yeni güne taşınıyor. Hangi hizmet ayrıca kontrol edilmeli?","choices":["Yalnızca arama geçmişi","Bagaj hakkı","Yolcunun önceki arama filtresi"],"answer":1,"explanation":"Bagaj yeni uçuşa bağlı bir hizmettir. Yeni sipariş durumu bu hakkın durumunu da göstermelidir."}
+      ],
+      "cards": [
+        {"id":"order","front":"Sipariş kimliği nedir?","back":"Kabul edilen hizmetleri ve ilgili işlemleri bağlamaya yarayan kalıcı referans."},
+        {"id":"fulfilment","front":"Ödeme ve hizmet teslimi neden ayrı izlenir?","back":"Ödeme tamamlandığında uçuş, bagaj gibi hizmetler henüz sağlanmamış olabilir."}
+      ],
+      "sources":[{"title":"IATA · ONE Order","url":"https://www.iata.org/en/iata-repository/pressroom/fact-sheets/fact-sheet-one-order/"}]
+    },
+    {
+      "id": "distribution",
+      "title": "Aynı yolculuk acentede başlarsa",
+      "summary": "Satış kanalı değiştiğinde hangi verinin paylaşılması gerektiğini ve değişiklik talebinin kime gittiğini inceleyin.",
+      "sections": [
+        {"id":"channel","title":"Kanalın da fiyatı ve koşulları göstermesi gerekir","text":"Deniz aynı uçuşu bir seyahat acentesinden arıyor. Acentenin karşılaştırma yapabilmesi için uçuş saatine ek olarak bagaj, değişiklik koşulu ve toplam fiyat bilgisi gerekir. IATA’nın NDC standardı, havayolu ile satıcı arasında teklif ve sipariş verisini paylaşmak için bir mesajlaşma biçimi tanımlar."},
+        {"id":"handoff","title":"Satış sonrası sorumluluğu görünür kıl","text":"Bir iptalde yolcu talebi önce acenteye veya havayoluna iletebilir. Gerçek işlem yetkisi satış ve servis anlaşmasına bağlıdır. Kanal, hangi tarafın değişiklik yapabildiğini ve son durumun nasıl güncelleneceğini satın alma akışının bir parçası olarak ele almalıdır."},
+        {"id":"migration","title":"Bir satış kanalıyla başla","text":"Bir ekip önce tek rotada, az sayıda hizmetle uçtan uca akışı deneyebilir. Arama, fiyat doğrulama, ödeme, bagaj teslimi ve iade örneklerini birlikte test etmek, yalnız başarılı satın alma senaryosuna bakarken kaçan sorunları görünür kılar."}
+      ],
+      "slides": [],
+      "quiz": [
+        {"id":"ndc","prompt":"Bu örnekte NDC’nin görevi nedir?","choices":["Uçuş planını hazırlamak","Havayolu ile satıcı arasında teklif ve sipariş verisini paylaşmak","İptal yetkisini her zaman acenteye vermek"],"answer":1,"explanation":"NDC veri alışverişini standartlaştırır. Satış sonrası yetkiler ayrıca belirlenir."},
+        {"id":"pilot","prompt":"Yeni kanalı pilotlarken hangi kapsam daha çok sorun yakalar?","choices":["Yalnızca başarılı ödeme","Aramadan iadeye uzanan örnek yolculuk","Yalnızca fiyat listesinin açılması"],"answer":1,"explanation":"Değişiklik, teslim ve iade gibi olaylar farklı sistemleri ve yetkileri sınar."}
+      ],
+      "cards": [
+        {"id":"ndc","front":"NDC hangi iletişimi standartlaştırır?","back":"Havayolu ile satıcı arasındaki teklif ve sipariş mesajlarını."},
+        {"id":"service","front":"Acenteli satışta değişiklik yetkisini ne belirler?","back":"İlgili satış ve servis anlaşması ile işlemin koşulları."}
+      ],
+      "sources":[{"title":"IATA · Distribution with Offers & Orders","url":"https://www.iata.org/en/programs/airline-distribution/retailing/ndc/"}]
+    }
+  ]
+}

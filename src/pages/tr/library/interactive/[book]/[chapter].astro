@@ -1,0 +1,146 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import { books, bookHref, type InteractiveBook, type InteractiveChapter } from '../../../../../lib/interactive-books';
+
+export function getStaticPaths() {
+  return books.flatMap(book => book.chapters.map((chapter, index) => ({
+    params: { book: book.id, chapter: chapter.id },
+    props: { book, chapter, index },
+  })));
+}
+const { book, chapter, index } = Astro.props as {
+  book: InteractiveBook; chapter: InteractiveChapter; index: number;
+};
+const previous = book.chapters[index - 1];
+const next = book.chapters[index + 1];
+---
+<Base title={chapter.title + ' — ' + book.title} description={chapter.summary} lang="tr" ai="generated">
+  <article class="reader" data-study={book.id + '/' + chapter.id}>
+    <header>
+      <a href={bookHref(book.id)}>{book.title} · İçindekiler</a>
+      <h1>{chapter.title}</h1>
+      <p class="intro">{chapter.summary}</p>
+    </header>
+    <nav class="modes" aria-label="Bölüm modları">
+      <a href="#oku">Oku</a>
+      {chapter.slides.length > 0 && <a href="#sunum">Sunum</a>}
+      {(chapter.quiz.length > 0 || chapter.cards.length > 0) && <a href="#calis">Çalış</a>}
+    </nav>
+    <section id="oku" aria-labelledby="read-heading">
+      <h2 id="read-heading">Bölümü oku</h2>
+      {chapter.sections.map(section => (
+        <section id={section.id} class="reading-step">
+          <div>
+            <h3>{section.title}</h3>
+            <p>{section.text}</p>
+          </div>
+          {chapter.slides.filter(slide => slide.section === section.id).map(slide => (
+            <aside class="reading-note"><strong>{slide.label}</strong><p>{slide.text}</p></aside>
+          ))}
+        </section>
+      ))}
+    </section>
+    {chapter.slides.length > 0 && (
+      <section id="sunum" aria-labelledby="slides-heading">
+        <h2 id="slides-heading">Sunum</h2>
+        <ol class="slides" tabindex="0" aria-label="Slaytlar">
+          {chapter.slides.map((slide, i) => (
+            <li id={'slide-' + (i + 1)}>
+              <h3>{slide.label}</h3>
+              <p>{slide.text}</p>
+              <a href={'#' + slide.section}>Metindeki yeri</a>
+            </li>
+          ))}
+        </ol>
+        <nav class="slide-links" aria-label="Slayta git">
+          {chapter.slides.map((slide, i) => <a href={'#slide-' + (i + 1)} aria-label={slide.label}>{i + 1}</a>)}
+        </nav>
+      </section>
+    )}
+    {(chapter.quiz.length > 0 || chapter.cards.length > 0) && (
+      <section id="calis" aria-labelledby="study-heading">
+        <h2 id="study-heading">Çalış</h2>
+        {chapter.quiz.length > 0 && <h3>Kısa sınav</h3>}
+        {chapter.quiz.map(item => (
+          <div class="question">
+            <form hidden data-quiz={item.id} data-answer={item.answer} data-explanation={item.explanation}>
+              <fieldset>
+                <legend>{item.prompt}</legend>
+                {item.choices.map((choice, i) => (
+                  <label><input type="radio" name="answer" value={i} required /> {choice}</label>
+                ))}
+              </fieldset>
+              <button type="submit">Yanıtı kontrol et</button>
+              <p class="feedback" role="status"></p>
+            </form>
+            <div data-quiz-fallback>
+              <p>{item.prompt}</p>
+              <ul>{item.choices.map(choice => <li>{choice}</li>)}</ul>
+              <details><summary>Yanıtı göster</summary><p>{item.choices[item.answer]}. {item.explanation}</p></details>
+            </div>
+          </div>
+        ))}
+        {chapter.cards.length > 0 && <h3>Bilgi kartları</h3>}
+        {chapter.cards.map(card => (
+          <details class="card" data-card={card.id}>
+            <summary>{card.front}</summary>
+            <p>{card.back}</p>
+            <div data-review hidden aria-label="Kartı değerlendir">
+              <button type="button" data-grade="again">Bilmiyorum</button>
+              <button type="button" data-grade="hard">Zor</button>
+              <button type="button" data-grade="good">İyi</button>
+              <button type="button" data-grade="easy">Kolay</button>
+            </div>
+            <p class="feedback" role="status"></p>
+          </details>
+        ))}
+      </section>
+    )}
+    <section class="sources">
+      <h2>Kaynaklar</h2>
+      <ul>{chapter.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul>
+    </section>
+    <nav class="chapter-links" aria-label="Bölümler">
+      {previous && <a href={bookHref(book.id, previous.id)} rel="prev">Önceki · {previous.title}</a>}
+      {next && <a href={bookHref(book.id, next.id)} rel="next">Sonraki · {next.title}</a>}
+    </nav>
+  </article>
+</Base>
+
+<script>
+  import '../../../../../scripts/interactive-book';
+</script>
+
+<style>
+  .reader { max-inline-size: 62rem; margin-inline: auto; }
+  h1 { margin-block: var(--s-m) var(--s-xs); }
+  .intro { max-inline-size: 60ch; font: var(--t-lg)/1.4 var(--f-serif); }
+  .modes, .slide-links, .chapter-links { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-m); }
+  .modes { border-block: 1px solid var(--c-border); padding-block: var(--s-xs); margin-block: var(--s-l); }
+  #oku, #sunum, #calis, .sources { margin-block: var(--s-xl); scroll-margin-block-start: 6rem; }
+  h2 { font-family: var(--f-serif); font-size: var(--t-xl); }
+  h3 { margin-block: 0 var(--s-xs); }
+  .reading-step { display: grid; grid-template-columns: minmax(0, 65ch) minmax(12rem, 1fr); gap: var(--s-m); padding-block: var(--s-s); scroll-margin-block-start: 6rem; }
+  .reading-step p { margin: 0; }
+  .reading-note { align-self: start; border-block-start: 1px solid var(--c-mark-ink); padding-block: var(--s-xs); }
+  .reading-note strong { display: block; margin-block-end: var(--s-3xs); }
+  .reading-note p { color: var(--c-muted); }
+  .slides { display: flex; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0; }
+  .slides li { flex: 0 0 100%; min-inline-size: 0; padding: var(--s-l); scroll-snap-align: start; background: var(--c-surface); border: 1px solid var(--c-border); }
+  .slides p { font: var(--t-lg)/1.4 var(--f-serif); max-inline-size: 44ch; }
+  #calis, .sources { max-inline-size: 65ch; }
+  #calis h3 { margin-block-start: var(--s-l); }
+  .question, .card { padding-block: var(--s-s); border-block-end: 1px solid var(--c-border); }
+  fieldset { display: grid; gap: var(--s-2xs); padding: 0; border: 0; margin: 0 0 var(--s-xs); }
+  legend, summary { font-weight: 650; }
+  legend { margin-block-end: var(--s-2xs); }
+  summary { cursor: pointer; }
+  button { font: inherit; color: var(--c-text); background: var(--c-surface); border: 1px solid var(--c-border); padding: .3rem .65rem; margin-block-end: var(--s-3xs); cursor: pointer; }
+  button:hover { border-color: var(--c-mark-ink); }
+  .feedback { margin-block: var(--s-2xs) 0; color: var(--c-mark-ink); }
+  .feedback:empty { display: none; }
+  @media (max-width: 48rem) {
+    .reading-step { grid-template-columns: 1fr; gap: var(--s-xs); }
+    .slides li { padding: var(--s-m); }
+  }
+</style>
