@@ -73,8 +73,21 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
         {r.bitti.length === 0
           ? <p class="bos">Henüz boş. {r.meta.blurb[lang]}</p>
           : (
-            <ul class="izgara">
-              {r.bitti.map((e: any) => <li><ShelfCard entry={e} shelf={r.raf} lang={lang} href={r.yol(e)} level={3} /></li>)}
+            <ul class="raf-sirt" aria-label={`${BASLIK[r.raf]}: ${r.bitti.length}`}>
+              {r.bitti.map((e: any) => {
+                const ad = e.data.title as string;
+                const ton = [...ad].reduce((n, c) => n + c.charCodeAt(0), 0);
+                const boy = 70 + (ton % 30);              // %70-100 yükseklik
+                const en = 2.1 + (ad.length % 5) * 0.25;  // rem
+                return (
+                  <li class:list={[ton % 4 >= 2 && 'koyu']} style={`--boy:${boy}%;--en:${en}rem;--ton:${ton % 4}`}>
+                    <a href={r.yol(e)} title={`${ad}${e.data.author ? ' — ' + e.data.author : ''}`}>
+                      <span class="ad">{ad}</span>
+                      <span class="kim">{e.data.author ?? e.data.director ?? e.data.developer ?? ''}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           )}
       </section>
@@ -117,6 +130,26 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
   .sayilar b { color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
   .sayilar a { color: var(--c-accent); text-decoration: none; }
   .sayilar a b { color: inherit; }
+  /* Kitap sırtı rafı: sırtlar yan yana, üzerine gelince öne çıkıyor.
+     Ton başlıktan türüyor (dört ton, hepsi aksanın karışımı). */
+  .raf-sirt {
+    list-style: none; margin: 0; padding: 0 0 6px; display: flex; align-items: flex-end; gap: 4px;
+    block-size: 15rem; overflow-x: auto; border-block-end: 6px solid var(--c-border);
+  }
+  .raf-sirt li { flex: 0 0 var(--en); block-size: var(--boy); }
+  .raf-sirt a {
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    block-size: 100%; padding: .6rem 0; border-radius: 4px 4px 2px 2px; text-decoration: none;
+    writing-mode: vertical-rl; transform-origin: bottom center;
+    background: color-mix(in srgb, var(--c-accent) calc(14% + var(--ton) * 24%), var(--c-surface));
+    color: var(--c-text); border: 1px solid color-mix(in srgb, var(--c-accent) 25%, var(--c-border));
+    transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease;
+  }
+  .raf-sirt li.koyu a { color: var(--c-bg); }
+  .raf-sirt a:hover, .raf-sirt a:focus-visible { transform: translateY(-10px) rotate(-2deg); box-shadow: 0 10px 24px color-mix(in srgb, var(--c-text) 22%, transparent); }
+  .raf-sirt .ad { font-family: var(--f-serif); font-size: var(--t-sm); line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-block-size: 75%; }
+  .raf-sirt .kim { font-family: var(--f-sans); font-size: .62rem; opacity: .75; white-space: nowrap; overflow: hidden; max-block-size: 22%; }
+  @media (prefers-reduced-motion: reduce) { .raf-sirt a { transition: none; } .raf-sirt a:hover { transform: none; } }
   .izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--s-s); }
   .bos {
     padding: var(--s-l); border: 1px dashed var(--c-border); border-radius: 16px; text-align: center;
