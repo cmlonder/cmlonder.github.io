@@ -9,6 +9,7 @@
  */
 import { COLLECTION_LABELS, SHELVES, DOMAINS, RADAR, NAV, FOOTER_LINKS, type Locale } from '../config';
 import { navHref } from '../lib/content';
+import { getCollection } from 'astro:content';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = lang === 'tr'
@@ -17,6 +18,16 @@ const t = lang === 'tr'
 const bos = lang === 'tr' ? { sections: 'Bölümler', recent: 'Son aramalar' } : { sections: 'Sections', recent: 'Recent searches' };
 // Kutu boşken: bölüm kısayolları (Spotlight'ın "en üst isabetleri" gibi).
 const bolumler = [...NAV[lang], ...FOOTER_LINKS[lang]].map((n) => ({ l: n.label, h: navHref(lang, n) }));
+// Eylemler: sayfa değil, iş. Kutu boşken bölümlerin altında.
+const sonRadar = (await getCollection('radar')).filter((e: any) => !e.data.draft)
+  .sort((a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf())[0];
+const eylemBaslik = lang === 'tr' ? 'Eylemler' : 'Actions';
+const eylemler = [
+  ...(sonRadar ? [{ l: lang === 'tr' ? 'En son Radar bülteni' : 'Latest Radar issue', h: `/radar/${sonRadar.id}`, i: '↗' }] : []),
+  { l: lang === 'tr' ? 'Temayı değiştir' : 'Toggle theme', h: '#', e: 'tema', i: '☼' },
+  { l: lang === 'tr' ? 'Bu sayfanın bağlantısını kopyala' : 'Copy link to this page', h: '#', e: 'link', i: '⧉' },
+  { l: lang === 'tr' ? 'RSS adresini kopyala' : 'Copy RSS address', h: '#', e: 'rss', i: '⧉', u: lang === 'tr' ? '/tr/rss.xml' : '/rss.xml' },
+];
 // URL'nin ilk parçasından tür etiketi.
 const turler: Record<string, string> = {
   essays: COLLECTION_LABELS.essays[lang], notes: COLLECTION_LABELS.notes[lang],
@@ -49,6 +60,10 @@ const turler: Record<string, string> = {
       <li class="grup" aria-hidden="true">{bos.sections}</li>
       {bolumler.map((b) => (
         <li role="option" aria-selected="false" class="bolum"><a href={b.h}><span class="tur" aria-hidden="true">→</span><span class="ad">{b.l}</span></a></li>
+      ))}
+      <li class="grup" aria-hidden="true">{eylemBaslik}</li>
+      {eylemler.map((x) => (
+        <li role="option" aria-selected="false" class="bolum"><a href={x.h} data-eylem={x.e} data-url={x.u}><span class="tur" aria-hidden="true">{x.i}</span><span class="ad">{x.l}</span></a></li>
       ))}
     </ul>
     <p class="palet-ipucu">{t.hint}</p>
@@ -209,12 +224,26 @@ const turler: Record<string, string> = {
         if (!a) return;
         e.preventDefault();
         if (a.dataset.q) { giris!.value = a.dataset.q; ara(giris!.value); return; }
+        if (a.dataset.eylem) { eylem(a); return; }
         hatirla(giris!.value); location.href = a.href;
       }
     });
     liste.addEventListener('mousemove', (e) => {
       const li = (e.target as HTMLElement).closest('li[role="option"]');
       if (li) sec([...liste!.querySelectorAll('li[role="option"]')].indexOf(li));
+    });
+
+    function eylem(a: HTMLAnchorElement) {
+      const e = a.dataset.eylem;
+      const ad = a.querySelector('.ad');
+      const bildir = (t: string) => { if (ad) { const eski = ad.textContent; ad.textContent = t; setTimeout(() => { ad.textContent = eski; }, 1400); } };
+      if (e === 'tema') { dialog!.close(); document.getElementById('theme-toggle')?.click(); return; }
+      const metin = e === 'rss' ? new URL(a.dataset.url!, location.origin).href : location.href;
+      navigator.clipboard?.writeText(metin).then(() => bildir(document.documentElement.lang === 'tr' ? 'Kopyalandı' : 'Copied')).catch(() => {});
+    }
+    liste.addEventListener('click', (ev) => {
+      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[data-eylem]');
+      if (a) { ev.preventDefault(); eylem(a); }
     });
 
     async function goster() {
