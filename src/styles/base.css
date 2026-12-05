@@ -738,3 +738,18 @@ h2.section-title a,
   border: 1px dashed color-mix(in srgb, var(--c-mark-ink) 70%, transparent);
   color: var(--c-mark-ink); font-weight: 500; letter-spacing: .04em;
 }
+
+/*
+ * Sayfa geçişleri (5 Ara 2026). Tarayıcının yerleşik çapraz belge geçişi:
+ * JS yok, statik site kalıyor. Başlık çubuğu yerinde duruyor, içerik
+ * yumuşakça değişiyor. Desteklemeyen tarayıcı normal açar; hareket
+ * azaltma tercihinde kapalı.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: 160ms ease-out both gecis-cik; }
+  ::view-transition-new(root) { animation: 220ms cubic-bezier(.2, .8, .2, 1) both gecis-gir; }
+}
+@keyframes gecis-cik { to { opacity: 0; } }
+@keyframes gecis-gir { from { opacity: 0; transform: translateY(6px); } }

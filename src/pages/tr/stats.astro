@@ -1,0 +1,109 @@
+---
+/**
+ * Sayılarla site — her şey build sırasında içerikten sayılıyor.
+ * Elle yazılan tek veri ajan oturum sayıları (src/data/uses.ts).
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getAllEntries } from '../../lib/content';
+import { books } from '../../lib/interactive-books';
+import { KULLANIM } from '../../data/uses';
+
+const lang = 'tr' as const;
+const yazilar = await getAllEntries(lang);
+const radar = (await getCollection('radar')).filter((e) => !e.data.draft);
+const paylasim = (await getCollection('now')).filter((e) => e.id.startsWith('tr/') && !e.data.draft);
+const projeler = (await getCollection('projects')).filter((e) => e.id.startsWith('tr/'));
+const bolum = books.reduce((n, b) => n + b.chapters.length, 0);
+const soru = books.reduce((n, b) => n + b.chapters.reduce((m: number, c: any) => m + (c.quiz?.length ?? 0) + (c.writtenQuiz?.length ?? 0), 0), 0);
+const kart = books.reduce((n, b) => n + b.chapters.reduce((m: number, c: any) => m + (c.cards?.length ?? 0), 0), 0);
+const sayi = (n: number) => n.toLocaleString('tr-TR');
+
+const rakamlar = [
+  { n: radar.length, e: 'Radar bülteni', h: '/radar' },
+  { n: bolum, e: 'interaktif kitap bölümü', h: '/tr/library' },
+  { n: soru, e: 'quiz sorusu', h: '/tr/library' },
+  { n: kart, e: 'bilgi kartı', h: '/tr/library' },
+  { n: yazilar.length, e: 'yazı', h: '/workbench' },
+  { n: paylasim.length, e: 'kısa paylaşım', h: '/tr/now' },
+  { n: projeler.length, e: 'proje', h: '/tr/projects' },
+  { n: (KULLANIM.satirlar[0] as any).son30 ?? 0, e: 'Claude Code oturumu, son 30 gün', h: '/tr/uses' },
+];
+
+// Yayın takvimi: ay ay, türüne göre.
+type Tur = 'radar' | 'yazi' | 'paylasim';
+const aylar = new Map<string, Record<Tur, number>>();
+const ekle = (d: Date, t: Tur) => { const k = d.toISOString().slice(0, 7); const v = aylar.get(k) ?? { radar: 0, yazi: 0, paylasim: 0 }; v[t]++; aylar.set(k, v); };
+radar.forEach((e) => ekle(e.data.date, 'radar'));
+yazilar.forEach(({ entry }) => ekle((entry.data as any).pubDate, 'yazi'));
+paylasim.forEach((e) => ekle(e.data.date, 'paylasim'));
+const son12 = [...aylar.entries()].sort().slice(-12);
+const ayMax = Math.max(...son12.map(([, v]) => v.radar + v.yazi + v.paylasim));
+const ayAd = new Intl.DateTimeFormat('tr-TR', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+---
+
+<Base title="Sayılarla site — Cemal Önder" description="Sitede ne kadar şey var, ne zaman çıktı. Hepsi içerikten sayılıyor." lang={lang}>
+  <div class="wrap">
+    <h1>Sayılarla site</h1>
+    <p class="blurb">Sitede ne var, ne zaman çıktı. Bu sayfadaki her sayı site her derlendiğinde içerikten yeniden sayılıyor; ajan oturumları hariç, onları kendi makinemden aldım.</p>
+
+    <ul class="rakam">
+      {rakamlar.map((r) => (
+        <li><a href={r.h}><b>{sayi(r.n)}</b><span>{r.e}</span></a></li>
+      ))}
+    </ul>
+
+    <section class="takvim" aria-labelledby="tk">
+      <h2 id="tk">Ay ay ne çıktı</h2>
+      <p class="lejant"><span class="radar">Radar</span><span class="yazi">Yazı</span><span class="paylasim">Paylaşım</span></p>
+      <ol>
+        {son12.map(([k, v]) => {
+          const t = v.radar + v.yazi + v.paylasim;
+          return (
+            <li title={`${ayAd.format(new Date(k + '-01T00:00:00Z'))}: ${v.radar} Radar, ${v.yazi} yazı, ${v.paylasim} paylaşım`}>
+              <b>{t}</b>
+              <span class="yigin" style={`--h:${(t / ayMax * 100).toFixed(1)}%`}>
+                {v.paylasim > 0 && <i class="paylasim" style={`flex:${v.paylasim}`}></i>}
+                {v.yazi > 0 && <i class="yazi" style={`flex:${v.yazi}`}></i>}
+                {v.radar > 0 && <i class="radar" style={`flex:${v.radar}`}></i>}
+              </span>
+              <span class="ay">{ayAd.format(new Date(k + '-01T00:00:00Z'))}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="not">Yazıların ikisi 2022'den; aradaki aylar grafikte yok çünkü o aylarda bir şey çıkmadı.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .wrap { max-inline-size: var(--w-page); margin-inline: auto; }
+  h1 { font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-weight: 400; font-size: var(--t-3xl); line-height: var(--lh-tight); }
+  .blurb { margin-block-start: var(--s-xs); max-inline-size: 56ch; font-family: var(--f-serif); font-size: var(--t-md); color: var(--c-muted); line-height: 1.4; }
+  .rakam { list-style: none; margin: var(--s-xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-xs); }
+  .rakam a {
+    display: grid; gap: .3rem; padding: var(--s-s); border-radius: 18px; border: 1px solid var(--c-border);
+    background: var(--c-surface); text-decoration: none; color: inherit; block-size: 100%;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .rakam a:hover { border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-border)); transform: translateY(-2px); }
+  .rakam b { font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-weight: 400; font-size: var(--t-2xl); line-height: 1; font-variant-numeric: tabular-nums; color: var(--c-text); }
+  .rakam span { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .rakam li:first-child a { background: color-mix(in srgb, var(--c-accent) 7%, var(--c-surface)); }
+
+  .takvim { margin-block-start: var(--s-2xl); }
+  .takvim h2 { font-family: var(--f-serif); font-weight: 400; font-size: var(--t-xl); }
+  .lejant { display: flex; gap: 1.2em; margin-block: var(--s-2xs) var(--s-s); font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .lejant span::before { content: ''; display: inline-block; inline-size: .8em; block-size: .8em; border-radius: 3px; margin-inline-end: .4em; vertical-align: -1px; }
+  .radar { --r: var(--c-accent); } .yazi { --r: var(--c-mark-ink); } .paylasim { --r: var(--c-muted); }
+  .lejant span::before, .yigin i { background: var(--r); }
+  .takvim ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: var(--s-xs); block-size: 14rem; }
+  .takvim li { flex: 1; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; block-size: 100%; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .takvim li b { color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .yigin { align-self: end; display: flex; flex-direction: column; inline-size: 100%; max-inline-size: 4rem; block-size: var(--h); min-block-size: 4px; margin-block: .3em; border-radius: 6px 6px 2px 2px; overflow: hidden; gap: 2px; }
+  .yigin i { display: block; min-block-size: 3px; }
+  .not { margin-block-start: var(--s-s); font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  @media (max-width: 52rem) { .rakam { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .rakam a { transition: none; } .rakam a:hover { transform: none; } }
+</style>

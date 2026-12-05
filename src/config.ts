@@ -640,6 +640,7 @@ export const FOOTER_LINKS: Record<Locale, NavItem[]> = {
   tr: [
     { label: 'Şu Sıralar', href: '/now' },
     { label: 'Kullandıklarım', href: '/uses' },
+    { label: 'Sayılarla site', href: '/stats' },
     { label: 'Arşiv', href: '/archive' },
     { label: 'Abone ol', href: '/subscribe' },
     { label: 'Yapay zeka kullanımı', href: '/ai' },
