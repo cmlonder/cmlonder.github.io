@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import Kapak from '../../../components/Kapak.astro';
 import { PROJECTS, PROJECT_STATUS, PROJECT_UI, type Locale } from '../../../config';
 import { localePath, formatDate } from '../../../lib/content';
 
@@ -17,7 +18,7 @@ const d = entry.data;
 const { Content } = await render(entry);
 ---
 
-<Base title={`${d.title} — ${PROJECTS.name[lang]}`} description={d.summary} lang={lang}>
+<Base title={`${d.title} — ${PROJECTS.name[lang]}`} description={d.summary} lang={lang} ogImage={`/og/projeler/${entry.id.split('/').pop()}.png`}>
   <article class="proj">
     <p class="kicker"><a href={localePath(lang, PROJECTS.path)}>{PROJECTS.name[lang]}</a></p>
 
@@ -27,6 +28,7 @@ const { Content } = await render(entry);
       {d.event && <span class="ev">{t.badge}</span>}
     </div>
     <p class="summary">{d.summary}</p>
+    <div class="kapak-yer"><Kapak tohum={entry.id} etiket={d.event?.name ?? PROJECTS.name[lang]} alt={d.stack.slice(0, 3).join(' · ')} /></div>
 
     {d.metrics.length > 0 && (
       <dl class="m">
@@ -56,6 +58,7 @@ const { Content } = await render(entry);
 </Base>
 
 <style>
+  .kapak-yer { margin-block: var(--s-m) var(--s-s); }
   .proj { inline-size: min(100% - var(--s-l), var(--w-narrow)); margin-inline: auto; }
   .kicker { font-family: var(--f-sans); font-size: var(--t-xs);
             text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }

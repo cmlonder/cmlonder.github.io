@@ -1,0 +1,45 @@
+---
+/**
+ * Üretilmiş kapak — fotoğraf aramadan her sayfaya bir görsel.
+ *
+ * Başlıktan türeyen bir tohumla dört desenden biri çiziliyor (yay, sütun,
+ * nokta ızgarası, dalga); aynı başlık hep aynı kapağı veriyor. Renkler
+ * tokens.css'ten, tema değişince kapak da değişiyor. Üstte küçük etiket
+ * (seri adı, "Proje"), altta tarih ya da kısa not.
+ *
+ * Konuya uygun gerçek görsel geldiğinde (Radar görselleri işi) bu kapak
+ * yedek olarak kalıyor.
+ */
+import { desen } from '../lib/kapak';
+interface Props { tohum: string; etiket?: string; alt?: string; oran?: 'genis' | 'kart' }
+const { tohum, etiket, alt, oran = 'genis' } = Astro.props as Props;
+
+const W = 1200, H = oran === 'kart' ? 630 : 360;
+const sekiller = desen(tohum, W, H);
+---
+<figure class:list={['kapak', oran]} aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
+    <rect class="zemin" width={W} height={H} />
+    {sekiller.map((s) => s.t === 'c' ? <circle class={s.k} {...s.a} /> : s.t === 'r' ? <rect class={s.k} {...s.a} /> : <path class={s.k} {...s.a} />)}
+  </svg>
+  {(etiket || alt) && (
+    <figcaption>
+      {etiket && <span class="etiket">{etiket}</span>}
+      {alt && <span class="alt">{alt}</span>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .kapak { position: relative; margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--c-border); aspect-ratio: 1200 / 360; }
+  .kapak.kart { aspect-ratio: 1200 / 630; }
+  .kapak svg { display: block; inline-size: 100%; block-size: 100%; }
+  .zemin { fill: color-mix(in srgb, var(--c-accent) 7%, var(--c-surface)); }
+  .dolgu { fill: var(--c-accent); fill-opacity: .16; }
+  .vurgu { fill: var(--c-accent); fill-opacity: .75; }
+  .cizgi { fill: none; stroke: var(--c-accent); stroke-opacity: .28; stroke-width: 2; }
+  .vurgu-cizgi { fill: none; stroke: var(--c-accent); stroke-width: 4; }
+  figcaption { position: absolute; inset: auto var(--s-s) var(--s-s); display: flex; justify-content: space-between; gap: var(--s-s); font-family: var(--f-sans); font-size: var(--t-xs); }
+  .etiket { padding: .2em .7em; border-radius: 999px; background: var(--c-bg); color: var(--c-text); font-weight: 600; }
+  .alt { padding: .2em .7em; border-radius: 999px; background: color-mix(in srgb, var(--c-bg) 80%, transparent); color: var(--c-muted); }
+</style>
