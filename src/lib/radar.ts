@@ -53,3 +53,35 @@ export function dakika(e: Radar): number {
   const govde = (e.body ?? '').replace(/<[^>]+>/g, ' ').split(/^## Kaynaklar/m)[0];
   return Math.max(1, Math.round(govde.split(/\s+/).filter(Boolean).length / 200));
 }
+
+/** Tohumlu rastgele sayı üreteci; aynı bülten hep aynı görseli verir. */
+export function rastgele(tohum: string): () => number {
+  let h = 2166136261;
+  for (const ch of tohum) { h ^= ch.codePointAt(0)!; h = Math.imul(h, 16777619); }
+  let r = h >>> 0;
+  return () => ((r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 2 ** 32);
+}
+
+/**
+ * Gövdedeki ilk gelir rakamı ("**10 milyon dolar yıllık ...**" -> "10 milyon $", "ARR").
+ * Görselde manşet rakam olarak kullanılıyor; bulunamazsa null.
+ */
+export function gelir(e: Radar): { deger: string; etiket: string } | null {
+  // Kalın rakamın kendisi ve hemen ardından gelen ~40 karakter: "**34 milyon dolar** yatırım"
+  // gibi gelir olmayan rakamları ayırmak için bağlam şart. Gelir olduğu açık değilse görselde rakam yok.
+  for (const m of (e.body ?? '').matchAll(/\*\*([^*]{2,80})\*\*([^*\n]{0,40})/g)) {
+    const [ic, sonra] = [m[1], m[2]];
+    if (!/dolar|\$/.test(ic) || !/\d/.test(ic)) continue;
+    const baglam = ic + ' ' + sonra;
+    if (/yatırım|fon|değerleme|satın al|fiyat|paket|ücret/i.test(baglam)) continue;
+    const tur = /ARR|yıllık (tekrarlayan )?gelir/i.test(baglam) ? 'yıllık gelir'
+      : /MRR|aylık (tekrarlayan )?gelir/i.test(baglam) ? 'aylık gelir'
+      : /gelir|ciro/i.test(baglam) ? 'gelir' : null;
+    if (!tur) continue;
+    const s = ic.match(/([\d.,]+)\s*(milyar|milyon|bin)?/i);
+    const arti = /üzerinde|aşan|aştı/i.test(baglam) ? '+' : '';
+    const tahmin = /tahmin/i.test(baglam) ? 'tahmini ' : '';
+    if (s) return { deger: `${s[1]}${s[2] ? ' ' + s[2].toLowerCase() : ''} $${arti}`, etiket: tahmin + tur };
+  }
+  return null;
+}

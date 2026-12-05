@@ -1,0 +1,288 @@
+---
+/**
+ * Radar bülten görseli — her seriye kendi sahnesi, build sırasında SVG.
+ *
+ *   github-radar     koyu terminal + katkı ızgarası (repo adı, konular, sağlık puanı)
+ *   paper-to-prod    eğik makale sayfası + dikkat (attention) ısı haritası
+ *   indie-postmortem piksel ekran: tohumdan çizilen yaratık, dağlar, oyun adı
+ *   saas             cam panel: ürün, gövdedeki ilk gelir rakamı, yükselen eğri
+ *   solo-founder     üç ürünün uygulama ikonları
+ *
+ * Fotoğraf aramadan, içerikten türeyen ve aynı bülten için hep aynı çıkan
+ * bir görsel. Renkler tokens.css'ten (seri rengi --seri), tema değişince
+ * görsel de değişiyor; terminal ve piksel ekran iki temada da koyu.
+ * Görsel süs: aria-hidden, başlık ve özet zaten metin olarak yanında.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { konu, seriOf, rastgele, gelir } from '../lib/radar';
+
+interface Props { entry: CollectionEntry<'radar'>; etiket?: string; alt?: string }
+const { entry: e, etiket, alt } = Astro.props as Props;
+const seri = seriOf(e);
+const r = rastgele(e.id);
+const u = e.id.replace(/[^a-z0-9]/gi, '');
+const ad = konu(e) || e.data.title;
+const W = 1200, H = 630;
+const sabit = (n: number) => +n.toFixed(1);
+/** Metni genişliğe sığdır: karakter başına ~0.56em varsayımı. */
+const sigdir = (metin: string, genislik: number, enBuyuk: number) => Math.min(enBuyuk, Math.floor(genislik / (metin.length * 0.56)));
+const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+
+// Arka plan lekeleri.
+const lekeler = Array.from({ length: 3 }, (_, i) => ({
+  cx: sabit(W * (0.15 + r() * 0.7)), cy: sabit(H * (0.2 + r() * 0.6)), r: sabit(200 + r() * 160),
+  k: ['seri', 'ikinci', 'ucuncu'][i],
+}));
+
+// — GitHub —
+const izgara = seri === 'github-radar'
+  ? Array.from({ length: 16 * 7 }, (_, i) => ({ x: 640 + Math.floor(i / 7) * 32, y: 190 + (i % 7) * 32, v: r() }))
+  : [];
+const repo = e.data.repo ?? ad;
+const saglik = e.data.health_score;
+
+// — Makale —
+const FORMUL = [
+  'softmax(QKᵀ / √d) V', '∇θ J(θ) = E[∇ log π(a|s) A]', 'L = −Σ y log ŷ', 'h(t+1) = σ(W h(t) + U x)',
+  'KL(p ‖ q) = Σ p log p/q', 'y = W₀x + BAx', 'P(x) = Π p(xᵢ | x<ᵢ)',
+];
+const formul = FORMUL[Math.floor(r() * FORMUL.length)];
+const dikkat = seri === 'paper-to-prod'
+  ? Array.from({ length: 100 }, (_, i) => {
+      const a = Math.floor(i / 10), b = i % 10;
+      return { a, b, v: Math.min(1, Math.exp(-Math.abs(a - b) * (0.5 + r() * 0.6)) + (r() > 0.85 ? r() * 0.7 : r() * 0.15)) };
+    })
+  : [];
+const satirlar = Array.from({ length: 9 }, () => 0.55 + r() * 0.45);
+
+// — Indie: 7 sütun yarım + ayna = 13x12 yaratık —
+const yaratik: { x: number; y: number; k: string }[] = [];
+if (seri === 'indie-postmortem') {
+  const yari = 7, boy = 12;
+  for (let y = 0; y < boy; y++) for (let x = 0; x < yari; x++) {
+    const merkez = x === yari - 1;
+    const doluluk = 0.62 - Math.abs(y - boy / 2) / boy * 0.5 - (yari - 1 - x) * 0.04;
+    if (r() < doluluk || (merkez && y > 1 && y < boy - 2)) {
+      const k = y === 4 && x === yari - 3 ? 'goz' : r() > 0.82 ? 'golge' : 'govde';
+      yaratik.push({ x, y, k });
+      if (!merkez) yaratik.push({ x: (yari - 1) * 2 - x, y, k });
+    }
+  }
+}
+const yildizlar = Array.from({ length: 40 }, () => ({ x: Math.floor(r() * 75) * 16, y: Math.floor(r() * 26) * 16, b: r() > 0.85 ? 8 : 4 }));
+const dag = (taban: number, yuk: number, adim: number) => {
+  let y = taban - r() * yuk; let d = `M0,${H}L0,${y}`;
+  for (let x = 0; x <= W; x += adim) { y = Math.max(taban - yuk, Math.min(taban, y + (r() - 0.5) * yuk * 0.6)); y = Math.round(y / 16) * 16; d += `L${x},${y}L${x + adim},${y}`; }
+  return d + `L${W},${H}Z`;
+};
+const daglar = seri === 'indie-postmortem' ? [dag(470, 140, 48), dag(540, 100, 32)] : [];
+
+// — SaaS —
+const para = seri === 'saas' ? gelir(e) : null;
+const egri = (() => {
+  let y = 0.85; const p: [number, number][] = [];
+  for (let i = 0; i <= 12; i++) { p.push([i / 12, y]); y = Math.max(0.08, y - (0.02 + r() * 0.1) + (r() > 0.8 ? 0.08 : 0)); }
+  return p;
+})();
+const egriD = (x0: number, y0: number, w: number, h: number) =>
+  egri.map(([a, b], i) => `${i ? 'L' : 'M'}${sabit(x0 + a * w)},${sabit(y0 + b * h)}`).join('');
+
+// — Solo: üç ürün —
+const urunler = ad.split(/,\s*/).slice(0, 3);
+const ikonlar = urunler.map((n, i) => ({
+  ad: n, harf: (n.match(/\p{L}|\d/u)?.[0] ?? '?').toUpperCase(),
+  x: [170, 500, 830][i] + (urunler.length < 3 ? 165 * (3 - urunler.length) : 0),
+  aci: sabit((r() - 0.5) * 14), k: ['seri', 'ikinci', 'ucuncu'][i],
+}));
+const konular = e.data.topics.slice(0, 3);
+---
+
+<figure class:list={['rg', seri]} aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id={`b-${u}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70" /></filter>
+      <filter id={`g-${u}`}><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" /><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0" /></filter>
+      <filter id={`s-${u}`} x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".28" /></filter>
+      <linearGradient id={`a-${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="dur-seri" stop-opacity=".45" /><stop offset="1" class="dur-seri" stop-opacity="0" /></linearGradient>
+      {ikonlar.map((ic, i) => (
+        <linearGradient id={`i${i}-${u}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" class={`dur-${ic.k}`} /><stop offset="1" class={`dur-${ikonlar[(i + 1) % ikonlar.length].k}`} /></linearGradient>
+      ))}
+    </defs>
+
+    <rect class="zemin" width={W} height={H} />
+    <g filter={`url(#b-${u})`} class="lekeler">
+      {lekeler.map((l) => <circle cx={l.cx} cy={l.cy} r={l.r} class={`f-${l.k}`} />)}
+    </g>
+
+    {seri === 'github-radar' && (
+      <g>
+        {izgara.map((c) => <rect x={c.x} y={c.y} width="26" height="26" rx="5" class="hucre" style={`opacity:${c.v < 0.35 ? 0.12 : sabit(0.25 + c.v * 0.75)}`} />)}
+        <g filter={`url(#s-${u})`}>
+          <rect x="110" y="165" width="620" height="300" rx="18" class="koyu" />
+        </g>
+        <rect x="110" y="165" width="620" height="44" rx="18" class="koyu2" />
+        <rect x="110" y="190" width="620" height="19" class="koyu2" />
+        {['f-s5', 'f-s4', 'f-s3'].map((k, i) => <circle cx={140 + i * 26} cy="187" r="7" class={k} />)}
+        <text x="420" y="193" class="mono soluk" font-size="16" text-anchor="middle">~/radar — zsh</text>
+        <text x="140" y="258" class="mono acik" font-size={sigdir(`$ gh repo view ${repo}`, 560, 24)}><tspan class="t-seri">$</tspan> gh repo view {repo}</text>
+        <text x="140" y="302" class="mono soluk" font-size="20">{konular.map((t) => `#${t}`).join('  ')}</text>
+        {saglik != null && (
+          <g>
+            <text x="140" y="352" class="mono acik" font-size="20">sağlık</text>
+            {Array.from({ length: 10 }, (_, i) => <rect x={240 + i * 24} y="335" width="18" height="22" rx="3" class={i < Math.round(saglik) ? 'f-seri' : 'bos'} />)}
+            <text x="490" y="352" class="mono acik" font-size="20">{virgul(saglik)}/10</text>
+          </g>
+        )}
+        <text x="140" y="410" class="mono acik" font-size="22"><tspan class="t-seri">$</tspan> <tspan class="imlec">▋</tspan></text>
+      </g>
+    )}
+
+    {seri === 'paper-to-prod' && (
+      <g>
+        <g transform="rotate(-5 420 330)" filter={`url(#s-${u})`}>
+          <rect x="190" y="120" width="470" height="600" rx="6" class="kagit" />
+          <text x="225" y="175" class="mono t-seri" font-size="17">{e.data.arxiv ? `arXiv:${e.data.arxiv}` : 'arXiv'}</text>
+          <text x="225" y="232" class="serif koyu-metin" font-size={sigdir(ad, 400, 46)}>{ad}</text>
+          {[0, 1, 2].map((i) => <rect x={225 + i * 120} y="256" width={90 + (i % 2) * 20} height="8" rx="4" class="gri" />)}
+          {satirlar.slice(0, 5).map((w, i) => <rect x="225" y={292 + i * 20} width={sabit(400 * w)} height="7" rx="3.5" class="gri" />)}
+          <text x="425" y="428" class="serif koyu-metin" font-size="26" font-style="italic" text-anchor="middle">{formul}</text>
+          {satirlar.slice(5).map((w, i) => <rect x="225" y={466 + i * 20} width={sabit(400 * w)} height="7" rx="3.5" class="gri" />)}
+        </g>
+        <g filter={`url(#s-${u})`}>
+          <rect x="730" y="150" width="340" height="340" rx="22" class="cam" />
+        </g>
+        {dikkat.map((d) => <rect x={760 + d.b * 28} y={172 + d.a * 26} width="25" height="23" rx="4" class="f-seri" style={`opacity:${sabit(0.08 + d.v * 0.92)}`} />)}
+        <text x="762" y="466" class="mono soluk-metin" font-size="17">attention</text>
+        {e.data.readiness_score != null && (
+          <text x="1038" y="466" class="mono metin" font-size="17" text-anchor="end">hazırlık {virgul(e.data.readiness_score)}/10</text>
+        )}
+      </g>
+    )}
+
+    {seri === 'indie-postmortem' && (
+      <g>
+        <rect width={W} height={H} class="koyu" opacity=".86" />
+        {yildizlar.map((y) => <rect x={y.x} y={y.y} width={y.b} height={y.b} class="acik-dolgu" opacity=".7" />)}
+        <rect x="1030" y="96" width="112" height="112" class="f-ikinci" opacity=".9" />
+        <rect x="1014" y="112" width="144" height="80" class="f-ikinci" opacity=".9" />
+        {daglar.map((d, i) => <path d={d} class={i ? 'f-seri' : 'f-ucuncu'} opacity={i ? 0.95 : 0.5} />)}
+        <g transform="translate(700 150)">
+          {yaratik.map((p) => <rect x={p.x * 22} y={p.y * 22} width="22" height="22" class={p.k === 'goz' ? 'acik-dolgu' : p.k === 'golge' ? 'f-ikinci' : 'f-seri'} />)}
+        </g>
+        <text x="110" y="250" class="mono acik" font-weight="700" font-size={sigdir(ad.toUpperCase(), 520, 60)}>{ad.toUpperCase()}</text>
+        {e.data.game_genre && <text x="112" y="296" class="mono t-seri" font-size="22">{e.data.game_genre}</text>}
+        <g transform="translate(112 340)">
+          {[0, 1, 2].map((i) => <path d="M0,4h4v-4h8v4h4v-4h8v4h4v8h-4v4h-4v4h-4v4h-4v-4h-4v-4h-4v-4h-4z" transform={`translate(${i * 40} 0)`} class={i < 2 ? 'f-s5' : 'bos'} />)}
+        </g>
+        <text x="112" y="420" class="mono acik imlec" font-size="20">▶ BAŞLAT</text>
+      </g>
+    )}
+
+    {seri === 'saas' && (
+      <g>
+        <g filter={`url(#s-${u})`}>
+          <rect x="120" y="150" width="620" height="330" rx="26" class="cam" />
+        </g>
+        <rect x="156" y="186" width="56" height="56" rx="14" class="f-seri" />
+        <text x="184" y="225" class="serif acik" font-size="32" text-anchor="middle">{(ad.match(/\p{L}|\d/u)?.[0] ?? '·').toUpperCase()}</text>
+        {para && <text x="230" y="222" class="sans metin" font-size={sigdir(ad, 470, 30)} font-weight="600">{ad}</text>}
+        {para ? (
+          <g>
+            <text x="156" y="290" class="sans soluk-metin" font-size="18">{para.etiket}</text>
+            <text x="156" y="352" class="serif metin" font-size={sigdir(para.deger, 520, 64)}>{para.deger}</text>
+          </g>
+        ) : (
+          <g>
+            <text x="230" y="222" class="sans soluk-metin" font-size="20">günün vakası</text>
+            <text x="156" y="352" class="serif metin" font-size={sigdir(ad, 520, 64)}>{ad}</text>
+          </g>
+        )}
+        <path d={`${egriD(156, 380, 548, 80)}L704,470L156,470Z`} fill={`url(#a-${u})`} />
+        <path d={egriD(156, 380, 548, 80)} class="cizgi" />
+        <circle cx={sabit(156 + 548)} cy={sabit(380 + egri.at(-1)![1] * 80)} r="7" class="f-seri" />
+        {konular.map((t, i) => (
+          <g transform={`translate(${800 + (i % 2) * 70} ${200 + i * 86}) rotate(${sabit((r() - 0.5) * 10)})`} filter={`url(#s-${u})`}>
+            <rect width={t.length * 13 + 56} height="54" rx="27" class="cam" />
+            <circle cx="27" cy="27" r="8" class={['f-seri', 'f-ikinci', 'f-ucuncu'][i]} />
+            <text x="46" y="34" class="sans metin" font-size="20">{t}</text>
+          </g>
+        ))}
+      </g>
+    )}
+
+    {seri === 'solo-founder' && (
+      <g>
+        {ikonlar.map((ic, i) => (
+          <g transform={`rotate(${ic.aci} ${ic.x + 100} 290)`}>
+            <g filter={`url(#s-${u})`}><rect x={ic.x} y="180" width="200" height="200" rx="46" fill={`url(#i${i}-${u})`} /></g>
+            <rect x={ic.x} y="180" width="200" height="200" rx="46" class="parilti" />
+            <text x={ic.x + 100} y="318" class="serif acik" font-size="120" text-anchor="middle">{ic.harf}</text>
+            <text x={ic.x + 100} y="430" class="sans metin" font-size={sigdir(ic.ad, 260, 24)} font-weight="600" text-anchor="middle">{ic.ad}</text>
+          </g>
+        ))}
+      </g>
+    )}
+
+    <rect width={W} height={H} filter={`url(#g-${u})`} class="kum" />
+  </svg>
+  {(etiket || alt) && (
+    <figcaption>
+      {etiket && <span class="etiket">{etiket}</span>}
+      {alt && <span class="alt">{alt}</span>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .rg {
+    --ikinci: var(--c-s4); --ucuncu: var(--c-mark);
+    position: relative; margin: 0; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--c-border); aspect-ratio: 1200 / 420;
+  }
+  .rg.github-radar { --ikinci: var(--c-s1); --ucuncu: var(--c-s3); }
+  .rg.paper-to-prod { --ikinci: var(--c-s1); --ucuncu: var(--c-s4); }
+  .rg.indie-postmortem { --ikinci: var(--c-s4); --ucuncu: var(--c-s1); }
+  .rg.saas { --ikinci: var(--c-s5); --ucuncu: var(--c-s4); }
+  .rg.solo-founder { --ikinci: var(--c-s5); --ucuncu: var(--c-s3); }
+  .rg svg { display: block; inline-size: 100%; block-size: 100%; }
+
+  .zemin { fill: color-mix(in srgb, var(--seri) 12%, var(--c-bg)); }
+  .lekeler { opacity: .5; }
+  .kum { pointer-events: none; }
+  .f-seri { fill: var(--seri); }
+  .f-ikinci { fill: var(--ikinci); }
+  .f-ucuncu { fill: var(--ucuncu); }
+  .f-s3 { fill: var(--c-s3); } .f-s4 { fill: var(--c-s4); } .f-s5 { fill: var(--c-s5); }
+  .dur-seri { stop-color: var(--seri); }
+  .dur-ikinci { stop-color: var(--ikinci); }
+  .dur-ucuncu { stop-color: var(--ucuncu); }
+  .t-seri { fill: var(--seri); }
+
+  .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  .serif { font-family: var(--f-serif); }
+  .sans { font-family: var(--f-sans); }
+  .koyu { fill: var(--radar-koyu); }
+  .koyu2 { fill: var(--radar-koyu-2); }
+  .acik { fill: var(--radar-acik); }
+  .acik-dolgu { fill: var(--radar-acik); }
+  .soluk { fill: var(--radar-acik); opacity: .55; }
+  .bos { fill: var(--radar-acik); opacity: .14; }
+  .hucre { fill: var(--seri); }
+  .kagit { fill: var(--radar-acik); }
+  .koyu-metin { fill: var(--radar-koyu); }
+  .gri { fill: var(--radar-koyu); opacity: .14; }
+  .cam { fill: color-mix(in srgb, var(--c-surface) 78%, transparent); stroke: color-mix(in srgb, var(--c-text) 10%, transparent); }
+  .metin { fill: var(--c-text); }
+  .soluk-metin { fill: var(--c-muted); }
+  .cizgi { fill: none; stroke: var(--seri); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .parilti { fill: none; stroke: var(--radar-acik); stroke-opacity: .35; stroke-width: 2; }
+
+  .imlec { animation: yanip 1.1s steps(1) infinite; }
+  @keyframes yanip { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .imlec { animation: none; } }
+
+  figcaption { position: absolute; inset: auto var(--s-s) var(--s-s); display: flex; justify-content: space-between; gap: var(--s-s); font-family: var(--f-sans); font-size: var(--t-xs); }
+  .etiket { padding: .2em .7em; border-radius: 999px; background: var(--c-bg); color: var(--c-text); font-weight: 600; }
+  @media (max-width: 34rem) { figcaption { display: none; } }
+  .alt { padding: .2em .7em; border-radius: 999px; background: color-mix(in srgb, var(--c-bg) 80%, transparent); color: var(--c-muted); }
+</style>

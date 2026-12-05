@@ -4,7 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import AiMark from '../../../components/AiMark.astro';
 import { Image } from 'astro:assets';
 import RadarMeta from '../../../components/RadarMeta.astro';
-import Kapak from '../../../components/Kapak.astro';
+import RadarGorsel from '../../../components/RadarGorsel.astro';
 import AjanlaOku from '../../../components/AjanlaOku.astro';
 import Subscribe from '../../../components/Subscribe.astro';
 import { RADAR, RADAR_SERIES, RADAR_REVENUE_SOURCE, SITE, type Locale } from '../../../config';
@@ -71,7 +71,7 @@ const baslik = konu(entry) || entry.data.title;
       <Image class="cover" src={kapak} alt="" widths={[640, 960, 1280]}
              sizes="(max-width: 46rem) 100vw, 46rem" loading="eager" />
     ) : (
-      <div class="cover"><Kapak tohum={entry.id} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>
+      <div class="cover"><RadarGorsel entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>
     )}
 
     <div class="prose"><Content /></div>
@@ -117,7 +117,6 @@ const baslik = konu(entry) || entry.data.title;
 
 <style>
   .seri::before { content: ''; display: inline-block; inline-size: .6em; block-size: .6em; margin-inline-end: .4em; border-radius: 50%; background: var(--seri); }
-  .cover :global(.kapak) { --c-accent: var(--seri); }
   /* Bülten gövdesi essay'lerle aynı 736px sütunda ama 17px punto ile
      diziliyordu: satırda ~87 karakter. Okunur aralık 65-75.
      Sütun daralıyor, punto değil — bülten yoğun bir metin. */
