@@ -1,27 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
-import RadarStrip from '../../components/RadarStrip.astro';
 import EntryCard from '../../components/EntryCard.astro';
-import { HUB, COLLECTIONS, COLLECTION_LABELS, COLLECTION_BLURBS, UI, type Locale, PAGE } from '../../config';
-import { getAllEntries, getEntries, localePath, countLabel } from '../../lib/content';
+import { HUB, UI, type Locale, PAGE } from '../../config';
+import { getAllEntries, localePath } from '../../lib/content';
 
 /** Maggie'nin /garden'ının karşılığı: her şeyin tek akışta toplandığı sayfa. */
 const lang: Locale = 'tr';
 const other = 'en' as const;
 
 const all = await getAllEntries(lang);
-const byType = await Promise.all(
-  COLLECTIONS.map(async (c) => ({ c, entries: await getEntries(c, lang) }))
-);
-
-/*
- * Akış ile koleksiyon bölümleri aynı girdileri iki kez gösteriyordu:
- * on sekiz girdinin on ikisi sayfada çift görünüyordu ve okur hangi
- * bölümde yeni bir şey olduğunu ancak başlıkları karşılaştırarak
- * anlayabiliyordu. Akış kısaldı ve bölümler onu tekrarlamıyor.
- */
-const AKIS = 5;
-const gorulen = new Set(all.slice(0, AKIS).map(({ entry }) => entry.id));
 
 const recentLabel = PAGE[lang].recently;
 ---
@@ -30,18 +17,16 @@ const recentLabel = PAGE[lang].recently;
       altLocale={{ lang: other, href: localePath(other, 'workbench') }}>
   <div class="wrap">
     <header class="head">
-      <p class="kicker">
-        <span class="count">{all.length}</span>
-        <a href={localePath(lang, '')}>{UI[lang].home}</a>
-      </p>
       <h1>{HUB.name[lang]}</h1>
       <p class="blurb">{HUB.blurb[lang]}</p>
     </header>
 
+    {/* 2026-12-05: koleksiyon grupları kalktı; tür, her satırdaki etiket. */}
     <section class="recent">
       <h2 class="section-title">{recentLabel}</h2>
+      {all.length === 0 && <p class="group-blurb">{UI[lang].empty}</p>}
       <ul class="stream">
-        {all.slice(0, AKIS).map(({ collection, entry }) => (
+        {all.map(({ collection, entry }) => (
           <li>
             <EntryCard collection={collection} entry={entry} lang={lang}
                        variant="row" showCollection showDescription />
@@ -49,33 +34,11 @@ const recentLabel = PAGE[lang].recently;
         ))}
       </ul>
     </section>
-
-    {byType.filter((g) => g.entries.length > 0).map(({ c, entries }) => (
-      <section class="group">
-        <h2 class="section-title">
-          <a href={localePath(lang, c)}>{COLLECTION_LABELS[c][lang]} <span aria-hidden="true">&#8594;</span></a>
-        </h2>
-        <p class="group-blurb">{COLLECTION_BLURBS[c][lang]} <span class="n">{countLabel(entries.length, lang)}</span></p>
-        <ul class="stream">
-          {entries.filter((e) => !gorulen.has(e.id)).slice(0, 6).map((entry) => (
-            <li><EntryCard collection={c} entry={entry} lang={lang} variant="row" /></li>
-          ))}
-        </ul>
-      </section>
-    ))}
-    <RadarStrip lang={lang} />
   </div>
 </Base>
 
 <style>
   .head { margin-block-end: var(--s-2xl); }
-  .kicker {
-    display: flex; align-items: baseline; gap: var(--s-2xs);
-    font-family: var(--f-sans); font-size: var(--t-xs);
-    text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted);
-  }
-  .kicker .count { color: var(--c-mark-ink); font-variant-numeric: tabular-nums; }
-  .kicker a { text-decoration: none; }
   h1 {
     margin-block-start: var(--s-3xs);
     font-family: var(--f-serif); font-variation-settings: var(--axis-display);

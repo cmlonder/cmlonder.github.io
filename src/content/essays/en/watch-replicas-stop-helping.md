@@ -75,9 +75,6 @@ If you are looking at a saturating database, the order that has served me:
    are writing the same table, in that order.
 4. Sharding is last, and it is a project, not a change.
 
-The playbook version of this, with the tradeoffs written out, is in
-[Read replicas before sharding](/playbooks/read-replicas-before-sharding).
-
 > The simulation is deliberately crude: fixed service times, no network, no
 > replication lag, no connection pool. It is here to make one relationship
 > visible, not to predict your p99.

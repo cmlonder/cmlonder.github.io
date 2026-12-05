@@ -1,11 +1,12 @@
 ---
 import { localePath } from '../lib/content';
-import { SHELVES } from '../config';
+import { BOOKS } from '../config';
 const { active } = Astro.props as { active: 'library' | 'queue' | 'interactive' };
+// 2026-12-05: Kitaplar çatısı. "Okuduklarım" ve "Sırada" sekmeleri raf
+// boşken kalktı; raf dolarsa /tr/library sayfasında bölüm olarak görünüyor.
 const nav = [
-  { id: 'interactive', label: 'İnteraktif Kitaplar', href: localePath('tr', 'library', 'interactive') },
-  { id: 'library', label: 'Okuduklarım', href: localePath('tr', 'library') },
-  { id: 'queue', label: SHELVES.library.queued.tr, href: localePath('tr', 'library', 'queue') },
+  { id: 'library', label: 'Tüm kitaplar', href: localePath('tr', 'library') },
+  { id: 'interactive', label: BOOKS.interactive.tr, href: localePath('tr', 'library', 'interactive') },
 ];
 ---
 <nav class="book-nav" aria-label="Kitaplık">

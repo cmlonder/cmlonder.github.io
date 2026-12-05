@@ -344,3 +344,8 @@ export async function getLinkDegree(lang: Locale): Promise<Map<string, { in: num
   for (const id of ids) m.set(id, { in: gelen.get(id)?.length ?? 0, out: giden.get(id)?.length ?? 0 });
   return m;
 }
+
+/** Menü öğesinin adresi: `global` olanlar (Radar) dil öneki almaz. */
+export function navHref(lang: Locale, item: { href: string; global?: boolean }): string {
+  return item.global ? item.href : localePath(lang, item.href.replace(/^\//, ''));
+}

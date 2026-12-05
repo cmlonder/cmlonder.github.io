@@ -361,19 +361,24 @@ Yorum kutusu `commentable: true` olan girdilerde çıkar. Essay'lerde varsayıla
 açık, diğer koleksiyonlarda kapalı — boş bir yorum kutusu sayfayı fakir
 gösteriyor.
 
+## Gezinme (2026-12-05 sadeleştirmesi)
+
+Menü beş düz bağlantı, açılır menü yok: **Yazılar** (`/workbench`, dört
+koleksiyonun tek akışı; tür satırdaki etiket), **Kitaplar** (`/tr/library`:
+interaktif kitaplar + domain kitapları + okuma rafı, raf boşken görünmez),
+**Radar**, **Projeler**, **Hakkımda**. Liste `src/config.ts` → `NAV`;
+ikincil sayfalar `FOOTER_LINKS`. Yeni bölüm eklemek menüye öğe eklemek
+demek değil — önce bu beş kapıdan birinin altına sığıyor mu bak.
+
+Anasayfa boş bloğu basmaz: koleksiyon, kitap ya da proje yoksa o bölüm yok.
+
 ## Yer tutucu içerik
 
-Sitedeki yazıların çoğu şu an **yer tutucu** — tasarımı doldurmak için yazıldı,
-gerçek değil. Hepsinde frontmatter'da `placeholder: true` var.
-
-```bash
-grep -rl 'placeholder: true' src/content     # hepsini listele
-grep -rc 'placeholder: true' src/content -r  # sayısı
-```
-
-Gerçek yazı eklerken o dosyayı sil ya da içeriğini değiştirip `placeholder`
-satırını kaldır. **Yer tutucu bir yazıyı olduğu gibi bırakıp gerçek gibi
-sunma.** `signals` içindeki link ve kaynak bilgileri gerçek, yorum kısmı değil.
+2026-12-05'te AI'nin yazdığı 120 yer tutucu girdi (`placeholder: true`)
+ve onlara ait raf kapakları silindi. Kalan her içerik gerçek ya da makine
+üretimi olarak işaretli (Radar, NotebookLM kitapları). Yeni yer tutucu
+ekleme: boş bölüm, sahte dolu bölümden iyidir. Gerçek yazılar Cemal'in
+anlattığından, `cemal-writing-voice` ile yazılıyor.
 
 ## Kurallar
 

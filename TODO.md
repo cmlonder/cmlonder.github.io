@@ -11,33 +11,10 @@ kendi başına yapmamalı — hepsi kişisel tercih veya dış sistem erişimi g
 `HUB.name` karar: "Bahçe" / "The Garden" (digital garden göndermesi).
 19 Eyl 2026'da bağlandı; yer tutucu kalmadı.
 
-## 2. Yer tutucu içeriği onayla ya da değiştir
+## 2. Yer tutucu içerik — TAMAM ✅
 
-> Ne yazacağını [WRITING.md](./WRITING.md) anlatıyor — bölüm bölüm, örnekli.
-
-```bash
-grep -rl 'placeholder: true' src/content | wc -l      # 120
-```
-
-Metinlerin hepsi yazılı. `placeholder: true` "bu metin var" demiyor,
-**"bu benim onayladığım görüşüm değil"** diyor. Dağılım:
-
-| Koleksiyon | Adet | Sorulacak soru |
-|---|---|---|
-| `library` | 24 | Okudun mu, tek cümlelik not senin mi |
-| `films` | 22 | Aynı soru |
-| `games` | 22 | Aynı soru |
-| `notes` | 16 | Bu gerçekten senin düşüncen mi |
-| `essays` | 12 | Aynı soru, iddia taşıyor |
-| `playbooks` | 12 | Aynı soru, tavsiye veriyor |
-| `signals` | 12 | Link ve kaynak gerçek; yalnızca yorum yer tutucu |
-
-68'i raf girdisi (hızlı geçilir), 40'ı görüş metni (asıl iş).
-Bölümlerde yer tutucu kalmadı: e-ticaret domaini ve dummy bölümleri
-25 Eyl 2026'da silindi.
-
-Onaylıyorsan `placeholder` satırını sil. Onaylamıyorsan dosyayı sil ya da
-içeriğini değiştir. **Yer tutucuyu olduğu gibi bırakıp gerçek gibi sunma.**
+5 Ara 2026'da 120 yer tutucunun hepsi silindi (onaylanan tek görüş yoktu).
+Yerine her bölüme Cemal'in anlattığından en az bir gerçek yazı gelecek.
 
 ## 3. Sabit sayfaları gözden geçir
 

@@ -1,8 +1,6 @@
 ---
-import {
-  SITE, CONTACT, PAGE, COLLECTIONS, COLLECTION_LABELS, HUB, NAV, SHELVES, SHELF_NAMES, RADAR, DOMAINS, PROJECTS, type Locale,
-} from '../config';
-import { localePath } from '../lib/content';
+import { SITE, CONTACT, NAV, FOOTER_LINKS, type Locale } from '../config';
+import { localePath, navHref } from '../lib/content';
 import Subscribe from './Subscribe.astro';
 
 interface Props { lang: Locale }
@@ -12,18 +10,8 @@ const t = lang === 'tr'
   ? { cta: 'Güncellemelerden haberdar olun', rss: 'RSS ile takip et', map: 'Site haritası' }
   : { cta: 'Want to stay up to date?', rss: 'Subscribe via RSS', map: 'Sitemap' };
 
-const links = [
-  { label: HUB.name[lang], href: localePath(lang, HUB.path) },
-  ...COLLECTIONS.map((c) => ({ label: COLLECTION_LABELS[c][lang], href: localePath(lang, c) })),
-  { label: PROJECTS.name[lang], href: localePath(lang, PROJECTS.path) },
-  { label: DOMAINS.name[lang], href: localePath(lang, DOMAINS.path) },
-  ...SHELF_NAMES.map((s) => ({ label: SHELVES[s].name[lang], href: localePath(lang, SHELVES[s].path) })),
-  { label: RADAR.name[lang], href: '/radar' },
-  { label: PAGE[lang].archiveTitle, href: localePath(lang, 'archive') },
-  { label: PAGE[lang].subscribe, href: localePath(lang, 'subscribe') },
-  { label: lang === 'tr' ? 'Yapay zeka kullanımı' : 'AI usage', href: localePath(lang, 'ai') },
-  ...NAV[lang].map((n) => ({ label: n.label, href: localePath(lang, n.href.replace(/^\//, '')) })),
-];
+// 2026-12-05: 19 bağlantı yerine beş ana kapı + beş ikincil sayfa.
+const links = [...NAV[lang], ...FOOTER_LINKS[lang]].map((n) => ({ label: n.label, href: navHref(lang, n) }));
 
 // Bu path'ler DOLGU için çizilmiş — stroke ile çizilirse bozuk görünür.
 const social = [

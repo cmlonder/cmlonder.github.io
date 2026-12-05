@@ -1,13 +1,8 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import Search from './Search.astro';
-import {
-  SITE, LANG_SWITCH, COLLECTIONS, COLLECTION_LABELS, COLLECTION_BLURBS,
-  HUB, NAV, SHELVES, SHELF_NAMES, RADAR, DOMAINS, PROJECTS, type Locale,
-} from '../config';
-import NavIcon from './NavIcon.astro';
-import AiMark from './AiMark.astro';
-import { localePath } from '../lib/content';
+import { SITE, LANG_SWITCH, NAV, type Locale } from '../config';
+import { localePath, navHref } from '../lib/content';
 
 interface Props {
   lang: Locale;
@@ -15,6 +10,7 @@ interface Props {
 }
 const { lang, altLocale = null } = Astro.props;
 const menuLabel = lang === 'tr' ? 'Bölümler' : 'Sections';
+const current = Astro.url.pathname;
 ---
 
 <header class="site-header">
@@ -30,75 +26,12 @@ const menuLabel = lang === 'tr' ? 'Bölümler' : 'Sections';
     </a>
 
     <nav aria-label={menuLabel}>
-      {/* Maggie'nin "The Garden ⌄" megamenu kalıbı: tek dropdown, içinde
-          bölümler ve her birinin tek cümlelik tarifi. */}
-      <details class="hub">
-        <summary>
-          {HUB.name[lang]}
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"
-               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </summary>
-        <div class="menu">
-          <a class="item all" href={localePath(lang, HUB.path)}>
-            <NavIcon name="workbench" />
-            <span class="txt">
-              <strong>{HUB.name[lang]}</strong>
-              <span class="dek">{HUB.blurb[lang]}</span>
-            </span>
-          </a>
-
-          {COLLECTIONS.map((c) => (
-            <a class="item" href={localePath(lang, c)}>
-              <NavIcon name={c} />
-              <span class="txt">
-                <strong>{COLLECTION_LABELS[c][lang]}</strong>
-                <span class="dek">{COLLECTION_BLURBS[c][lang]}</span>
-              </span>
-            </a>
-          ))}
-
-          {SHELF_NAMES.map((s) => (
-            <a class="item" href={localePath(lang, SHELVES[s].path)}>
-              <NavIcon name={s} />
-              <span class="txt">
-                <strong>{SHELVES[s].name[lang]}</strong>
-                <span class="dek">{SHELVES[s].blurb[lang]}</span>
-              </span>
-            </a>
-          ))}
-
-          <a class="item" href={localePath(lang, PROJECTS.path)}>
-            <NavIcon name="projects" />
-            <span class="txt">
-              <strong>{PROJECTS.name[lang]}</strong>
-              <span class="dek">{PROJECTS.blurb[lang]}</span>
-            </span>
-          </a>
-
-          <a class="item" href={localePath(lang, DOMAINS.path)}>
-            <NavIcon name="domains" />
-            <span class="txt">
-              <strong>{DOMAINS.name[lang]}</strong>
-              <span class="dek">{DOMAINS.blurb[lang]}</span>
-            </span>
-          </a>
-
-          {/* Radar makine üretimi — menüde de ayrılıyor, dil bağımsız tek adres. */}
-          <a class="item machine" href="/radar">
-            <NavIcon name="radar" />
-            <span class="txt">
-              <strong>{RADAR.name[lang]} <AiMark level="generated" lang={lang} mini link={false} /></strong>
-              <span class="dek">{RADAR.blurb[lang]}</span>
-            </span>
-          </a>
-        </div>
-      </details>
-
-      {NAV[lang].map((item) => (
-        <a class="top" href={localePath(lang, item.href.replace(/^\//, ''))}>{item.label}</a>
-      ))}
+      {/* 2026-12-05: açılır "Bahçe" menüsü kalktı; beş düz bağlantı. */}
+      {NAV[lang].map((item) => {
+        const href = navHref(lang, item);
+        const here = current === href || (href !== '/' && current.startsWith(href.replace(/\/$/, '') + '/'));
+        return <a class="top" href={href} aria-current={here ? 'page' : undefined}>{item.label}</a>;
+      })}
     </nav>
 
     <div class="controls">
@@ -191,97 +124,10 @@ const menuLabel = lang === 'tr' ? 'Bölümler' : 'Sections';
   .lang:hover { color: var(--c-accent); border-color: var(--c-border); }
   .lang .kod { line-height: 1; }
   nav a.top { text-decoration: none; display: inline-flex; align-items: center; min-block-size: 24px; }
-  .hub summary { min-block-size: 24px; }
+  nav a.top { color: var(--c-text); }
+  nav a.top:hover, nav a.top[aria-current] { color: var(--c-accent); }
+  nav a.top[aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
 
-  /* — Megamenu — */
-  .hub { position: static; }
-  .hub summary {
-    display: inline-flex;
-    align-items: center;
-    gap: .35em;
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-  }
-  .hub summary::-webkit-details-marker { display: none; }
-  .hub summary:hover { color: var(--c-accent); }
-  .hub[open] summary svg { transform: rotate(180deg); }
-  .hub summary svg { transition: transform 150ms ease; }
-
-  /* — Menü ızgarası —
-     Eskiden dikey bir listeydi ve on bir öğeyle aşağı doğru uzayıp
-     gidiyordu. Izgara hem daha az yer kaplıyor hem de bölümleri yan yana
-     karşılaştırılabilir hale getiriyor. */
-  .menu {
-    position: absolute;
-    /* Şeridin altına, sağ kenar boşluğuyla hizalı. */
-    inset-block-start: calc(100% + var(--s-2xs));
-    inset-inline-end: clamp(var(--s-s), 3vw, var(--s-xl));
-    z-index: 40;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(15rem, 1fr));
-    gap: var(--s-3xs);
-    padding: var(--s-xs);
-    inline-size: max-content;
-    max-inline-size: min(38rem, calc(100vw - var(--s-m)));
-    background: var(--c-surface);
-    border: 1px solid var(--c-border);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--c-text) 55%, transparent);
-  }
-
-  .item {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--s-2xs);
-    align-items: start;
-    padding: var(--s-2xs);
-    border-radius: var(--radius);
-    text-decoration: none;
-    color: var(--c-text);
-    transition: background-color .14s ease, color .14s ease;
-  }
-  .item:hover, .item:focus-visible { background: var(--c-tinted); }
-  .item :global(svg) {
-    color: var(--c-muted);
-    margin-block-start: 1px;
-    transition: color .14s ease;
-  }
-  .item:hover :global(svg) { color: var(--c-accent); }
-
-  .txt { display: grid; gap: .1em; min-inline-size: 0; }
-  .item strong {
-    font-family: var(--f-sans);
-    font-size: var(--t-sm);
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: .5em;
-  }
-  .item .dek {
-    font-family: var(--f-sans);
-    font-size: var(--t-xs);
-    color: var(--c-muted);
-    line-height: 1.4;
-  }
-
-  /* Bahçe bütün akışı topluyor. Eskiden ızgarayı boydan boya
-     kaplıyordu ama bu ritmi bozuyordu — artık eşit hücre, farkı
-     zeminden anlaşılıyor. */
-  .item.all { background: var(--c-tinted); }
-  .item.all:hover { background: color-mix(in srgb, var(--c-accent) 9%, var(--c-tinted)); }
-
-  /* Radar makine üretimi; ayrımı yayılmayla değil kenar çizgisiyle. */
-  .item.machine { box-shadow: inset 2px 0 0 color-mix(in srgb, var(--c-accent) 45%, transparent); }
-  .item.machine :global(svg) { color: var(--c-accent); opacity: .75; }
-
-  @media (max-width: 52rem) {
-    .menu {
-      grid-template-columns: 1fr 1fr;
-      inline-size: calc(100vw - var(--s-m));
-      max-inline-size: none;
-    }
-  }
   @media (max-width: 40rem) {
     /* 390px'te sözcük markası + dört bağlantı + üç düğme tek satıra
        sığmıyordu; sayfa 402px'e taşıyordu. Gezinme ikinci satıra iniyor. */
@@ -289,21 +135,6 @@ const menuLabel = lang === 'tr' ? 'Bölümler' : 'Sections';
     .wordmark { margin-inline-end: auto; }
   }
   @media (max-width: 34rem) {
-    .menu { grid-template-columns: 1fr; }
-    .item .dek { display: none; }
-    .item { min-block-size: 44px; align-items: center; }
+    .bar > nav { gap: var(--s-xs) var(--s-s); flex-wrap: wrap; }
   }
 </style>
-
-<script>
-  // Dışarı tıklayınca veya Esc ile megamenu kapansın.
-  const hub = document.querySelector('details.hub') as HTMLDetailsElement | null;
-  if (hub) {
-    document.addEventListener('click', (e) => {
-      if (hub.open && !hub.contains(e.target as Node)) hub.open = false;
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && hub.open) hub.open = false;
-    });
-  }
-</script>

@@ -1,40 +1,45 @@
 ---
+/**
+ * Anasayfa — 2026-12-05 sadeleştirmesi.
+ *
+ * Eskiden dokuz bölüm üst üste diziliyordu (telefonda 8.046 px), AI yer
+ * tutucu uyarısıyla açılıyordu ve bölüm başına bir blok vardı. Yer
+ * tutucular silindi; anasayfa artık beş kapının vitrini: son yazılar,
+ * kitaplar, Radar, projeler. Boş blok basılmıyor.
+ */
 import Base from './Base.astro';
 import EntryCard from '../components/EntryCard.astro';
-import GardenState from '../components/GardenState.astro';
-import DomainStrip from '../components/DomainStrip.astro';
 import RadarStrip from '../components/RadarStrip.astro';
-import BookCard from '../components/BookCard.astro';
 import { getCollection } from 'astro:content';
 import {
-  SITE, COLLECTION_LABELS, COLLECTION_BLURBS,
-  HERO, HUB, LIBRARY, UI, type Locale, PAGE,} from '../config';
-import { getEntries, localePath, countLabel } from '../lib/content';
+  SITE, HERO, HUB, BOOKS, DOMAINS, DOMAIN_UI, PROJECTS, PROJECT_STATUS, type Locale,
+} from '../config';
+import { getAllEntries, getDomains, getChapters, localePath } from '../lib/content';
+import { books, bookHref } from '../lib/interactive-books';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const other: Locale = lang === 'en' ? 'tr' : 'en';
 const hero = HERO[lang];
+const t = lang === 'tr'
+  ? { about: 'Hakkımda', all: 'Tümü', chapters: 'bölüm, quiz ve bilgi kartlarıyla' }
+  : { about: 'About me', all: 'All', chapters: 'chapters, with quizzes and flashcards' };
 
-const [essays, notes, playbooks, signals] = await Promise.all([
-  getEntries('essays', lang),
-  getEntries('notes', lang),
-  getEntries('playbooks', lang),
-  getEntries('signals', lang),
-]);
+const yazilar = (await getAllEntries(lang)).slice(0, 5);
 
-// Essays'te öne çıkarılanlar başa.
-const featured = [...essays].sort(
-  (a, b) => Number((b.data as any).featured) - Number((a.data as any).featured)
-);
+// İnteraktif kitaplar yalnızca Türkçe; İngilizce anasayfa tek dil modunda ölü.
+const kitap = lang === 'tr' ? books[0] : undefined;
+const domains = await getDomains(lang);
+const chapters = await getChapters(lang);
+const alanlar = domains.map((d) => {
+  const slug = d.id.split('/').pop()!;
+  return { d, slug, yazilan: chapters.filter((c) => c.data.domain === slug).length };
+});
 
-const allBooks = await getCollection('library');
-const localBooks = allBooks.filter((b) => b.id.startsWith(`${lang}/`));
-const books = (localBooks.length ? localBooks : allBooks.filter((b) => b.id.startsWith('en/')))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 6);
-
-const more = lang === 'tr' ? 'Devamı' : 'Learn more';
+const projeler = (await getCollection('projects'))
+  .filter((e) => e.id.startsWith(`${lang}/`))
+  .sort((a, b) => (b.data.updated ?? b.data.started).valueOf() - (a.data.updated ?? a.data.started).valueOf())
+  .slice(0, 3);
 ---
 
 <Base title={`${SITE.author} — ${hero.role}`} description={hero.rest.trim()} lang={lang}
@@ -42,120 +47,65 @@ const more = lang === 'tr' ? 'Devamı' : 'Learn more';
 
   <section class="wrap hero">
     <h1><strong>{hero.name}</strong>{hero.rest}</h1>
-    <p class="sub">
-      <span>{hero.role}</span>
-      <span>{hero.now}</span>
-    </p>
+    <p class="sub">{hero.role}. <a href={localePath(lang, 'about')}>{t.about} <span aria-hidden="true">&#8594;</span></a></p>
   </section>
 
-  {/*
-    Taslak uyarısı. Hero'nun hemen altında, çünkü okuyucu bir yazıya
-    tıklamadan ÖNCE bilmeli: sayfaların çoğu şu an ajan çıktısı.
-    Sitenin geri kalanı bunu tek tek söylemiyor; burası söylüyor.
-  */}
-  <aside class="wrap taslak">
-    <p>
-      {PAGE[lang].draftNotice}
-      <a href="/radar">{PAGE[lang].draftNoticeLink}</a>{PAGE[lang].draftNoticeTail}
-    </p>
-  </aside>
-
-  <GardenState lang={lang} yazi={essays.length + notes.length + playbooks.length + signals.length} />
-
-  <DomainStrip lang={lang} />
-
-  <section class="wrap hub">
-    <h2>{HUB.name[lang]}</h2>
-    <p class="hub-blurb">
-      {HUB.blurb[lang]}{' '}
-      <a href={localePath(lang, HUB.path)}>{more} <span aria-hidden="true">→</span></a>
-    </p>
-  </section>
-
-  <div class="wrap columns">
-    <div class="col-main">
-      {essays.length > 0 && (
-        <section class="block">
-          <h2 class="section-title">
-            <a href={localePath(lang, 'essays')}>{COLLECTION_LABELS.essays[lang]} <span class="arrow" aria-hidden="true">&#8594;</span></a>
-          </h2>
-          <p class="blurb">{COLLECTION_BLURBS.essays[lang]}</p>
-          <div class="cards">
-            {featured.slice(0, 4).map((entry) => (
-              <EntryCard collection="essays" entry={entry} lang={lang} variant="card" />
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
-
-    <aside class="col-side">
-      {notes.length > 0 && (
-        <section class="block">
-          <h2 class="section-title">
-            <a href={localePath(lang, 'notes')}>{COLLECTION_LABELS.notes[lang]} <span class="arrow" aria-hidden="true">&#8594;</span></a>
-          </h2>
-          <p class="blurb">{COLLECTION_BLURBS.notes[lang]}</p>
-          <ul class="rows">
-            {notes.slice(0, 8).map((entry) => (
-              <li><EntryCard collection="notes" entry={entry} lang={lang} variant="row" /></li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </aside>
-  </div>
-
-  <div class="wrap columns second">
-    <div class="col-main">
-      {playbooks.length > 0 && (
-        <section class="block">
-          <h2 class="section-title">
-            <a href={localePath(lang, 'playbooks')}>{COLLECTION_LABELS.playbooks[lang]} <span class="arrow" aria-hidden="true">&#8594;</span></a>
-          </h2>
-          <p class="blurb">{COLLECTION_BLURBS.playbooks[lang]}</p>
-          <ul class="rows two-up">
-            {playbooks.slice(0, 8).map((entry) => (
-              <li><EntryCard collection="playbooks" entry={entry} lang={lang} variant="row" showDescription /></li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </div>
-
-    <aside class="col-side">
-      {signals.length > 0 && (
-        <section class="block">
-          <h2 class="section-title">
-            <a href={localePath(lang, 'signals')}>{COLLECTION_LABELS.signals[lang]} <span class="arrow" aria-hidden="true">&#8594;</span></a>
-          </h2>
-          <p class="blurb">{COLLECTION_BLURBS.signals[lang]}</p>
-          <ul class="rows">
-            {signals.slice(0, 8).map((entry) => (
-              <li><EntryCard collection="signals" entry={entry} lang={lang} variant="row" /></li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <p class="count meta">
-        {countLabel(essays.length + notes.length + playbooks.length + signals.length, lang)}
-        {' \u00B7 '}
-        <a href={localePath(lang, 'topics')}>{UI[lang].allTopics}</a>
-      </p>
-    </aside>
-  </div>
-
-  {books.length > 0 && (
-    <div class="wrap"><RadarStrip lang={lang} limit={2} /></div>
-
-    <section class="wrap block library">
+  {yazilar.length > 0 && (
+    <section class="wrap block">
       <h2 class="section-title">
-        <a href={localePath(lang, 'library')}>{LIBRARY.name[lang]} <span class="arrow" aria-hidden="true">&#8594;</span></a>
+        <a href={localePath(lang, HUB.path)}>{HUB.name[lang]}<span class="arrow" aria-hidden="true">&#8594;</span></a>
       </h2>
-      <p class="blurb">{LIBRARY.blurb[lang]}</p>
-      <ul class="books">
-        {books.map((entry) => <li><BookCard entry={entry} compact /></li>)}
+      <ul class="rows">
+        {yazilar.map(({ collection, entry }) => (
+          <li><EntryCard collection={collection} entry={entry} lang={lang} variant="row" showCollection /></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {(kitap || alanlar.length > 0) && (
+    <section class="wrap block">
+      <h2 class="section-title">
+        <a href={localePath(lang, 'library')}>{BOOKS.name[lang]}<span class="arrow" aria-hidden="true">&#8594;</span></a>
+      </h2>
+      {kitap && (
+        <div class="kitap">
+          {kitap.cover && (
+            <a class="cover" href={bookHref(kitap.id)} aria-label={kitap.title}>
+              <img src={kitap.cover} width="640" height="960" alt="" decoding="async" loading="lazy" />
+            </a>
+          )}
+          <div>
+            <h3><a href={bookHref(kitap.id)}>{kitap.title}</a></h3>
+            <p>{kitap.subtitle}. {kitap.chapters.length} {t.chapters}.</p>
+          </div>
+        </div>
+      )}
+      {alanlar.map(({ d, slug, yazilan }) => (
+        <p class="alan">
+          <a href={localePath(lang, DOMAINS.path, slug)}>{d.data.title}</a>
+          {' · '}{yazilan}/{d.data.outline.length} {DOMAIN_UI[lang].chapters}
+        </p>
+      ))}
+    </section>
+  )}
+
+  <div class="wrap"><RadarStrip lang={lang} limit={2} /></div>
+
+  {projeler.length > 0 && (
+    <section class="wrap block">
+      <h2 class="section-title">
+        <a href={localePath(lang, PROJECTS.path)}>{PROJECTS.name[lang]}<span class="arrow" aria-hidden="true">&#8594;</span></a>
+      </h2>
+      <ul class="rows">
+        {projeler.map((p) => (
+          <li class="proje">
+            <a href={localePath(lang, PROJECTS.path, p.id.split('/').pop()!)}>
+              <span><strong>{p.data.title}</strong><br />{p.data.summary}</span>
+              <span class="st">{PROJECT_STATUS[p.data.status][lang]}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
   )}
@@ -164,16 +114,11 @@ const more = lang === 'tr' ? 'Devamı' : 'Learn more';
 
 <style>
   .arrow { margin-inline-start: .4em; }
-  /* — Hero — */
-  /* Şerit kendi üst boşluğunu getiriyor; ikisi üst üste binince
-     hero ile ilk bilgi arasında boş bir bant kalıyordu. */
   .hero { padding-block: var(--s-l) var(--s-m); }
   h1 {
     font-family: var(--f-serif);
     font-variation-settings: var(--axis-display);
     font-weight: 400;
-    /* Önce --t-3xl'di; ekranı dolduruyor ve altındaki her şeyi
-       ezip geçiyordu. Bir kademe indi. */
     font-size: var(--t-2xl);
     line-height: var(--lh-tight);
     letter-spacing: -0.012em;
@@ -181,113 +126,35 @@ const more = lang === 'tr' ? 'Devamı' : 'Learn more';
     text-wrap: pretty;
   }
   h1 strong { font-weight: 700; }
-
   .sub {
-    display: grid;
-    gap: .15em;
-    margin-block-start: var(--s-m);
+    margin-block-start: var(--s-s);
     font-family: var(--f-sans);
     font-size: var(--t-md);
     line-height: 1.35;
     color: var(--c-muted);
   }
-
-  /* — Şemsiye bölüm — */
-  .hub { padding-block-end: var(--s-xl); }
-  .hub h2 {
-    font-family: var(--f-serif);
-    font-variation-settings: var(--axis-display);
-    font-weight: 400;
-    font-size: var(--t-xl);
-    line-height: var(--lh-snug);
-  }
-  /*
-   * Uyarı kutusu: dikkat çeksin ama bağırmasın. Kenar çizgisi aksan,
-   * zemin tonlu; site paletinin dışına çıkmıyor.
-   */
-  .taslak {
-    margin-block: var(--s-l);
-    padding: var(--s-s) var(--s-m);
-    border-inline-start: 2px solid var(--c-accent);
-    border-radius: var(--radius-sm);
-    background: var(--c-tinted);
-  }
-  .taslak p {
-    font-family: var(--f-sans); font-size: var(--t-sm);
-    color: var(--c-muted-on-tint); line-height: 1.55; text-wrap: pretty;
-  }
-  .taslak a {
-    color: var(--c-accent);
-    text-decoration-thickness: 1px; text-underline-offset: .2em;
-  }
-
-  .hub-blurb {
-    margin-block-start: var(--s-2xs);
-    max-inline-size: 62ch;
-    font-family: var(--f-sans);
-    font-size: var(--t-sm);
-    line-height: 1.5;
-  }
-  .hub-blurb a { color: var(--c-accent); text-decoration: none; white-space: nowrap; }
-
-  /* — İki kolon: Maggie'nin asimetrik ızgarası — */
-  .columns.second { margin-block-start: var(--s-2xl); }
-
-  .col-main .block + .block { margin-block-start: var(--s-2xl); }
-  .col-side .block + .block { margin-block-start: var(--s-l); }
-
-  /* Playbook listesi geniş kolonda iki sütuna yayılsın. */
-  .rows.two-up {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: 0 var(--s-l);
-  }
-  .rows.two-up > li + li { border-block-start: 1px solid var(--c-border); }
-
-  .columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-    gap: var(--s-xl);
-    align-items: start;
-  }
-
-  .col-main .block + .block { margin-block-start: var(--s-2xl); }
-  .col-side .block + .block { margin-block-start: var(--s-l); }
-  .blurb {
-    margin-block-start: var(--s-3xs);
-    max-inline-size: 46ch;
-    font-family: var(--f-sans);
-    font-size: var(--t-xs);
-    line-height: 1.5;
-    color: var(--c-muted);
-  }
-
-  .cards {
-    margin-block-start: var(--s-s);
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-    gap: var(--s-xs);
-  }
-
-  .rows { list-style: none; padding: 0; margin-block-start: var(--s-2xs); }
+  .sub a { color: var(--c-accent); }
+  .block { margin-block-start: var(--s-2xl); }
+  .section-title a { text-decoration: none; }
+  .section-title a:hover { color: var(--c-accent); }
+  .rows { list-style: none; padding: 0; margin-block-start: var(--s-s); }
   .rows > li { padding-block: var(--s-2xs); }
   .rows > li + li { border-block-start: 1px solid var(--c-border); }
-
-  .count { margin-block-start: var(--s-l); }
-
-  .library { margin-block-start: var(--s-2xl); }
-  .books {
-    list-style: none;
-    padding: 0;
-    margin-block-start: var(--s-s);
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(45%, 10rem), 1fr));
-    gap: var(--s-m) var(--s-s);
+  .kitap {
+    display: grid; grid-template-columns: minmax(5rem, 8rem) minmax(0, 1fr);
+    gap: var(--s-m); align-items: center; margin-block-start: var(--s-s);
   }
-  .count a { color: var(--c-accent); text-decoration: none; }
-
-  @media (max-width: 56rem) {
-    .columns { grid-template-columns: 1fr; gap: var(--s-2xl); }
-    h1 { max-inline-size: none; }
+  .kitap img { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--c-border); border-radius: .4rem; }
+  .kitap h3 { font-family: var(--f-serif); font-size: var(--t-xl); line-height: var(--lh-snug); margin: 0; }
+  .kitap h3 a { text-decoration: none; }
+  .kitap p { margin-block-start: var(--s-3xs); max-inline-size: 60ch; color: var(--c-muted); }
+  .alan { margin-block-start: var(--s-s); font-family: var(--f-sans); font-size: var(--t-sm); }
+  .proje a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-xs); text-decoration: none; align-items: baseline; }
+  .proje strong { font-family: var(--f-serif); font-size: var(--t-lg); font-weight: 600; color: var(--c-text); }
+  .proje span { color: var(--c-muted); font-family: var(--f-sans); font-size: var(--t-sm); }
+  .proje .st { font-size: var(--t-xs); white-space: nowrap; }
+  @media (max-width: 34rem) {
+    .kitap { grid-template-columns: minmax(0, 1fr); }
+    .kitap a.cover { inline-size: min(7rem, 40vw); }
   }
 </style>
