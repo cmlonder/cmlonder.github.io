@@ -1,0 +1,69 @@
+---
+/**
+ * "Ajanla oku" — okur yazıyı kendi yapay zekasına tek tıkla verebilsin.
+ *
+ * Seçenekler: düz metni (Markdown aynası) panoya kopyala, Claude'da ya da
+ * ChatGPT'de hazır bir komutla aç, ham Markdown'ı yeni sekmede aç. Menü
+ * <details> ile; JS yalnızca kopyalama için. Kopyalama aynayı fetch ediyor,
+ * ayna yoksa sayfanın metnini alıyor.
+ */
+import { SITE } from '../config';
+interface Props { href: string; mdHref?: string; baslik: string }
+const { href, mdHref, baslik } = Astro.props as Props;
+const tam = new URL(href, SITE.url).toString();
+const komut = `Şu yazıyı oku: ${tam}\n\n"${baslik}". Önce bana kısaca ne anlattığını söyle, sonra sorularımı bu yazıya dayanarak cevapla.`;
+const q = encodeURIComponent(komut);
+---
+<details class="ajan">
+  <summary>
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+    Ajanla oku
+  </summary>
+  <div class="menu">
+    <button type="button" data-kopyala-md={mdHref ?? ''}>Metni kopyala <small>ChatGPT ya da Claude'a yapıştırmak için</small></button>
+    <a href={`https://claude.ai/new?q=${q}`} rel="noopener" target="_blank">Claude'da aç <small>hazır komutla yeni sohbet</small></a>
+    <a href={`https://chatgpt.com/?q=${q}`} rel="noopener" target="_blank">ChatGPT'de aç <small>hazır komutla yeni sohbet</small></a>
+    {mdHref && <a href={mdHref}>Düz metin (Markdown) <small>ajanlar için ham hali</small></a>}
+  </div>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-kopyala-md]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      let metin = '';
+      try { if (b.dataset.kopyalaMd) metin = await (await fetch(b.dataset.kopyalaMd)).text(); } catch {}
+      if (!metin) metin = document.querySelector('article')?.innerText ?? '';
+      try { await navigator.clipboard.writeText(metin); } catch { return; }
+      const ilk = b.firstChild!; const eski = ilk.textContent;
+      ilk.textContent = 'Kopyalandı ';
+      setTimeout(() => { ilk.textContent = eski; }, 1600);
+    });
+  });
+</script>
+
+<style>
+  .ajan { position: relative; display: inline-block; margin-block-start: var(--s-s); }
+  .ajan summary {
+    display: inline-flex; align-items: center; gap: .45em; cursor: pointer; list-style: none;
+    font-family: var(--f-sans); font-size: var(--t-xs); font-weight: 600; color: var(--c-accent);
+    padding: .4em .9em; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c-accent) 40%, var(--c-border));
+    background: color-mix(in srgb, var(--c-accent) 6%, transparent);
+    transition: background-color .18s ease;
+  }
+  .ajan summary::-webkit-details-marker { display: none; }
+  .ajan summary:hover, .ajan[open] summary { background: color-mix(in srgb, var(--c-accent) 14%, transparent); }
+  .menu {
+    position: absolute; z-index: 5; inset-block-start: calc(100% + 6px); inset-inline-start: 0;
+    display: grid; min-inline-size: 17rem; padding: .35rem; border-radius: 14px;
+    border: 1px solid var(--c-border); background: var(--c-surface);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--c-text) 16%, transparent);
+  }
+  .menu a, .menu button {
+    display: grid; text-align: start; gap: .1em; padding: .55rem .7rem; border-radius: 10px;
+    font: inherit; font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-text);
+    background: none; border: 0; cursor: pointer; text-decoration: none;
+  }
+  .menu a:hover, .menu button:hover { background: color-mix(in srgb, var(--c-accent) 9%, transparent); }
+  .menu small { font-size: var(--t-xs); color: var(--c-muted); }
+  @media (prefers-reduced-motion: reduce) { .ajan summary { transition: none; } }
+</style>

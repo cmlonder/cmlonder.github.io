@@ -5,6 +5,7 @@ import AiMark from '../../../components/AiMark.astro';
 import { Image } from 'astro:assets';
 import RadarMeta from '../../../components/RadarMeta.astro';
 import Kapak from '../../../components/Kapak.astro';
+import AjanlaOku from '../../../components/AjanlaOku.astro';
 import Subscribe from '../../../components/Subscribe.astro';
 import { RADAR, RADAR_SERIES, RADAR_REVENUE_SOURCE, SITE, type Locale } from '../../../config';
 import { formatDate } from '../../../lib/content';
@@ -60,6 +61,7 @@ const { Content } = await render(entry);
       <h1>{entry.data.title}</h1>
       <p class="standfirst">{entry.data.summary}</p>
       <RadarMeta data={entry.data} />
+      <AjanlaOku href={`/radar/${entry.id}`} baslik={entry.data.title} />
     </header>
 
     {kapak ? (

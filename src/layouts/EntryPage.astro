@@ -14,6 +14,7 @@ import EntryCard from '../components/EntryCard.astro';
 import Comments from '../components/Comments.astro';
 import Toc from '../components/Toc.astro';
 import Neighbours from '../components/Neighbours.astro';
+import AjanlaOku from '../components/AjanlaOku.astro';
 import { formatDate, localePath, entryPath, getTranslations, parseId, getRelated, getNeighbours } from '../lib/content';
 import type { AnyEntry } from '../lib/content';
 
@@ -87,6 +88,7 @@ const t = {
       <p class="standfirst">{d.description}</p>
       <Audience text={d.audience} lang={lang} />
       {d.translation && !d.translation.reviewed && <p class="ceviri">{PAGE[lang].translated}</p>}
+      {lang === 'tr' && <AjanlaOku href={entryPath(lang, collection, slug)} mdHref={`${entryPath(lang, collection, slug).replace(/\/$/, '')}.md`} baslik={d.title} />}
 
       {collection === 'playbooks' && (
         <dl class="facts">
