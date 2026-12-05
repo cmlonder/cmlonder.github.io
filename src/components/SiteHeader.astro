@@ -135,6 +135,7 @@ const current = Astro.url.pathname;
     .wordmark { margin-inline-end: auto; }
   }
   @media (max-width: 34rem) {
-    .bar > nav { gap: var(--s-xs) var(--s-s); flex-wrap: wrap; }
+    /* Altı kapı 390px'te tek satıra sığsın: aralık daralıyor, satır iki yana yaslanıyor. */
+    .bar > nav { gap: var(--s-xs) .6rem; flex-wrap: wrap; justify-content: space-between; }
   }
 </style>

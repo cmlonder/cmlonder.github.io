@@ -363,3 +363,20 @@ Aranacaklar:
 - Somut sayı ve isim: "p99 400ms'ti" > "yavaştı"
 - Kendi hatan: en çok okunan yazılar genelde bunlar
 - İddianın sınırı: "bu şu ölçeğin altında doğru"
+
+## Claude dili yasak
+
+Site metninde (başlık, açıklama, blurb, yazı) şu kalıplar kullanılmaz. Tam liste ve
+kaynaklar Cemal'in ses klasöründe: `yasak-kaliplar.md`.
+
+- Kesik kesik kısa cümle dizisi. Düşünceler bağlaçla ve virgülle bağlanır, konuşur gibi akar.
+- İngilizceden çeviri kalıpları: "X değil, Y", "sadece X değil, aynı zamanda Y", "Kısaca:",
+  "Şöyle:", "Sonuç?", "Bu, ... anlamına geliyor", "sahip olmak", "değer katmak", "fark yaratmak".
+- Log tutar gibi meta not: "5 Aralık'ta sildim", "bu sayfa yeniden yazıldı". Değişiklik
+  kaydı commit mesajına gider.
+- Sohbette Cemal'in Claude'a söylediği gerekçe ya da tercih site metnine girmez.
+- Sayfanın nasıl okunacağını anlatan cümle ("Her satır bir seri, her kare bir gün") yok.
+- Önem şişirme ve süs kelimesi (kritik, kilit, derinlemesine, kapsamlı, kıymetli, eşsiz,
+  çarpıcı, yolculuk, ekosistem), üçleme, "Sonuç olarak" kapanışı, uzun tire, kalın etiketli madde.
+
+Son test: Cemal bunu bir arkadaşına anlatırken böyle der mi? Demezse baştan kur.

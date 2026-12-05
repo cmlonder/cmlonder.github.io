@@ -1,9 +1,7 @@
 ---
 title: Kullandıklarım
-description: Bugün her gün açtığım araçlar. Liste kısa, çünkü işin çoğu artık tek bir terminal penceresinde dönüyor.
+description: Her gün açtığım araçlar; işin çoğu artık terminalde döndüğü için liste kısa.
 updated: 2026-12-05
 ---
 
-Bu liste Mac'imde gerçekten kurulu olan ve her gün açtığım şeylerden çıktı. Denediğim ama bıraktıklarımı en alta koydum, onları da saklamanın anlamı yok.
-
-Kısaca şöyle: kod yazmıyorum demeyeyim ama artık yazdığım kodun çoğunu ajan yazıyor, ben okuyorum, yönlendiriyorum, doğruluyorum. O yüzden editör geriye düştü, terminal öne geçti. Aşağıdaki sayılar da bunu söylüyor.
+Kod yazmayı bıraktım demeyeyim ama artık kodun çoğunu ajan yazıyor, ben okuyup yönlendiriyorum ve doğruluyorum. Editör bu yüzden geriye düştü, terminal öne geçti. Kurulu olup pek açmadıklarım en altta duruyor.

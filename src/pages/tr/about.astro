@@ -1,7 +1,6 @@
 ---
 import WorkPage from '../../layouts/WorkPage.astro';
-import { KARIYER_BASLANGIC, type Locale } from '../../config';
-const yil = new Date().getFullYear() - KARIYER_BASLANGIC;
+import type { Locale } from '../../config';
 const lang: Locale = 'tr';
 ---
 
@@ -9,95 +8,22 @@ const lang: Locale = 'tr';
   lang={lang}
   altHref="/about"
   baslik="Hakkımda"
-  blurb={`Çözüm mimarıyım. ${yil} yıldır backend tarafında çalışıyorum; son yıllarda işim büyük sistemleri canlıya hazırlamak.`}
+  blurb="Turkish Technology'de çözüm mimarıyım, havayolunun offer ve order tarafında çalışıyorum."
   giris={[
-    'Çözüm mimarıyım. Şu an Turkish Technology’de havayolu perakende platformunda çalışıyorum. İşimin çoğu, yazılan bir sistemin canlıda gerçekten ayakta kalıp kalmayacağını ölçmek: performans, ölçeklenme, geri dönüş planı, kim sahip olacak.',
-    'İlk işime 2016’da Turkcell’de başladım. Grup mülakatında bir satış grafiğindeki tepe noktasını, bir yıl önce ABD’de gördüğüm iPhone kuyruğuyla ilişkilendirmiştim; o hikâyeyi Yazılar’da anlattım. O günden beri telekom, yazılım evleri, e-ticaret, çağrılı taşımacılık ve havacılıkta çalıştım.',
-    'İş dışında kendi projelerimi yapıyorum ve bunların çoğunu artık ajanlarla yapıyorum. Ajanlara neyi bırakıp neyi bırakmadığımı, nerede işe yarayıp nerede yaramadıklarını burada yazıyorum.',
-  ]}
-  rakamlar={[
-    { deger: String(yil), etiket: 'yıl yazılım' },
-    { deger: '100+', etiket: 'mikroservisin canlıya hazırlık kontrolü' },
-    { deger: '105x', etiket: 'kural motorunda P95 iyileşmesi' },
-  ]}
-  ilkeBaslik="Nasıl çalışıyorum"
-  ilkeler={[
-    { baslik: 'Önce ölç, sonra değiştir',
-      govde: 'Performans sorununda önce bugünkü durumu ölçüyorum, sonra tek bir şeyi değiştirip tekrar ölçüyorum. CPU ve bellek iyi görünüp cevaplar yavaşsa sebep çoğu zaman donanım değil, eşzamanlılık oluyor.' },
-    { baslik: 'Kararı yaz',
-      govde: 'Önemli bir tercih yaptığımızda alternatifleriyle birlikte bir ADR’a yazıyorum. Diyagramı sonra çiziyorum, mümkünse koddan üretiyorum ki kodla ayrışmasın.' },
-    { baslik: 'Sahibi olmayan kural, kural değil',
-      govde: 'Bir kalite beklentisinin hedefi, nasıl ölçüleceği ve sahibi yoksa o beklenti bir dilekten ibaret kalıyor. Bu yüzden beklentileri kontrol listesine, sonra da CI’da çalışan bir kapıya çeviriyorum.' },
-    { baslik: 'Teknik olarak iyi olması yetmiyor',
-      govde: 'Ortak bir kütüphane ya da platform servisi; dokümanı, desteği ve işletme rehberi olmadan tutmuyor. İç platformlara da kullanıcısı olan bir ürün gibi bakıyorum.' },
+    'Turkish Technology’de çözüm mimarıyım, havayolunun offer ve order tarafında çalışıyorum. 2016’dan beri backend tarafındayım; arada telekom, e-ticaret ve çağrılı taşımacılık şirketlerinde çalıştım.',
+    'Burada kendi projelerimi, okuduklarımı ve kafama takılanları yazıyorum. Yazıların çoğunu ben anlatıyorum ya da kabaca karalıyorum, AI onu toparlayıp yazıya çeviriyor. Bu sayfa da öyle yazıldı.',
   ]}
   rolBaslik="Nerede çalıştım"
   roller={[
-    { org: 'Turkish Technology', not: 'Turkish Airlines’ın teknoloji şirketi', unvan: 'Çözüm Mimarı',
-      donem: '07/2025 —', yer: 'İstanbul',
-      ozet: 'NDC tabanlı bir havayolu perakende platformu kuruluyor: teklif, fiyatlama, sepet, sipariş. Kural motoru ve kampanya tarafının mimarisi için katıldım. Şimdi platformun tamamında NFR mimarisi, canlıya hazırlık ve performanstan sorumluyum.',
-      maddeler: [
-        'ISO/IEC 25010’dan yola çıkarak şirket genelinde kullanılan bir NFR çerçevesi kurdum: 11 kategori, ~46 kontrol maddesi. Her maddenin hedefi, doğrulama yöntemi ve sahibi var.',
-        '15’ten fazla ekibin 100’ü aşkın mikroservisi için canlıya çıkış kontrol listesini ve puanlamasını tasarladım. Puanlamayı her repoda çalışan bir CI akışıyla otomatikleştirdim; sonuçlar tek bir platform karnesinde toplanıyor.',
-        'Kuralları (ağırlıklar, hangisi bloklar) rapor formatından ayırdım. Böylece kurum standardı onlarca PR yerine tek yerden değişiyor.',
-        'Kural değerlendirme gecikmesini P95’te 3,21 saniyeden 30,6 milisaniyeye indirdim. Donanım eklemedim; oturum havuzlamayı, bir JVM bellek sızıntısını ve yük altında biten thread’leri tek tek buldum.',
-        'Teklif, fiyatlama ve sepeti ayrı servislere böldüm. 30.000’den fazla kural taşıyan Drools motorunu Hazelcast üzerinde dağıtık çalışacak şekilde tasarladım.',
-        'Kod ve mimari inceleme süreçlerini kurdum; Kafka hata yönetimi, şema yönetişimi, alarmlar ve veritabanı geri alma için ADR’lar yazdım.',
-        'Mimari ekibin kullandığı ajan araçlarını yazdım: ADR, RFC ve iş maddesi üreten, mimari seviyede kod inceleyen skill’ler ve C4 modelini koddan yeniden üreten bir hat.',
-      ],
-      yigin: 'Java · Spring Boot · Drools · Hazelcast · Kafka · PostgreSQL/CNPG · Couchbase · Keycloak · OpenTelemetry · Grafana · Prometheus · K6 · Kubernetes/OpenShift · Terraform · ArgoCD · Backstage · APISIX' },
-
-    { org: 'Trendyol Group', unvan: 'Yazılım Geliştirme Mühendisi', donem: '08/2024 — 07/2025', yer: 'İstanbul',
-      ozet: 'Uluslararası arama ve içerik platformunun mimarisi için Trendyol’a geri döndüm.',
-      maddeler: [
-        'Kampanya zirvesinde dakikada 2 milyon istek alan servislerin sahibiydim. Durum değişikliğini ve olayını birlikte yayınlamak için Outbox kullandık; devre kesici, hız sınırlama ve retry ile verimi koruduk.',
-        '200 milyondan fazla dokümanın çok dilli çevirisinin mimarisini yürüttüm. Her dil için ayrı doküman tutmak yerine indeksleme anında gömdük; doküman sayısı %30 azaldı.',
-        'Ölçeklemeyi CPU eşiği yerine gerçek iş yükünü gösteren metriklere bağlayan ArgoCD metrikleri yazdım.',
-        'Servisleri alan sınırlarına göre ayırdık, çevrim süresi %25 düştü. DDD ve Event Storming atölyeleri verdim.',
-      ],
-      yigin: 'GoLang · Kafka · ElasticSearch · Couchbase · ArgoCD · Kubernetes' },
-
-    { org: 'Heetch', unvan: 'Yazılım Geliştirme Mühendisi', donem: '09/2022 — 08/2024', yer: 'Uzaktan / Paris',
-      ozet: 'Avrupa ve Afrika’da çalışan bir çağrılı taşımacılık şirketi. Yeni ülkelere açıldıkları dönemde sürücü tarafında çalıştım.',
-      maddeler: [
-        'Eski sürücü yönetimini birden fazla ülkeyi kaldıracak hale getirdim. Ülkeye özel kuralları çekirdek akıştan ayırdık; Afrika pazarlarına açılmak bununla mümkün oldu.',
-        'API-First yaklaşımını önce ekipte, sonra şirkette başlattım: OpenAPI şartnameleri ve sözleşme testleri.',
-        'Batı Afrika için Wave ödeme sağlayıcısını çok para birimli akışlarla entegre ettim.',
-        'Sürücü olayları için Avro şemaları tasarladım, Datadog’da SLO ve alarmları kurdum.',
-      ],
-      yigin: 'GoLang · gRPC · Avro · Protobuf · Kubernetes · AWS · Datadog' },
-
-    { org: 'Trendyol Group', unvan: 'Yazılım Geliştirme Mühendisi', donem: '01/2021 — 09/2022', yer: 'İstanbul',
-      maddeler: [
-        'Ürün tarafında milyonlarca ürünü yoğun okuma ve yazma altında taşıyan veri modelleri tasarladım.',
-        'Ürün aramasını besleyen Kafka akışlarını ve ElasticSearch kümelerini ölçekledim.',
-        'CI/CD hattını geliştirdim; QA ekibine mikroservis testleri ve sözleşme testi konusunda mentorluk yaptım.',
-      ],
-      yigin: 'Spring Boot · Kafka · RabbitMQ · ElasticSearch · Couchbase · SQL Server' },
-
-    { org: 'Easy Software', unvan: 'Yazılım Geliştirme Mühendisi', donem: '05/2019 — 01/2021', yer: 'İstanbul',
-      maddeler: [
-        'Ürün ekiplerinin ortak kullandığı mikroservisleri geliştirdim: ağ geçidi, yapılandırma sunucusu, kimlik doğrulama.',
-        'Kubernetes ortamını ve Jenkins hatlarını işletip organizasyona CI/CD sağladım.',
-        'Güvenlik, test, yeniden düzenleme ve temiz kod üzerine kurum içi web seminerleri verdim.',
-      ],
-      yigin: 'GoLang · Spring Cloud · Kubernetes · Jenkins · Keycloak · OAuth 2.0' },
-
-    { org: 'Adesso', unvan: 'Yazılım Geliştirme Mühendisi', donem: '07/2018 — 05/2019', yer: 'İstanbul',
-      maddeler: [
-        'Sıfırdan başlayan bir projenin mimarisine, güvenilirliğine ve ölçeklenmesine katkıda bulundum.',
-        'Tasarım dokümanları yazdım, kod incelemelerini yürüttüm, kaynak kontrolü ve sürüm yönetimini üstlendim.',
-      ],
-      yigin: 'Spring · Hibernate · ReactJS · MSSQL · Docker · Jenkins · Kubernetes' },
-
-    { org: 'Turkcell', unvan: 'Yazılım Geliştirme Mühendisi', donem: '07/2016 — 07/2018', yer: 'İstanbul',
-      maddeler: [
-        'Büyük ölçekli dağıtık mesajlaşma platformu BiP için API’lar geliştirdim.',
-        'Üçüncü taraf servis çağrılarını önceliklendirerek yönetilebilir mesaj trafiğini %10 artırdım.',
-      ],
-      yigin: 'Spring · Kafka · Redis · Coherence · PL/SQL · Angular · Grafana · Prometheus' },
+    { org: 'Turkish Technology', unvan: 'Çözüm Mimarı', donem: '07/2025 —', yer: 'İstanbul' },
+    { org: 'Trendyol Group', unvan: 'Yazılım Geliştirme Mühendisi', donem: '08/2024 — 07/2025', yer: 'İstanbul' },
+    { org: 'Heetch', unvan: 'Yazılım Geliştirme Mühendisi', donem: '09/2022 — 08/2024', yer: 'Uzaktan / Paris' },
+    { org: 'Trendyol Group', unvan: 'Yazılım Geliştirme Mühendisi', donem: '01/2021 — 09/2022', yer: 'İstanbul' },
+    { org: 'Easy Software', unvan: 'Yazılım Geliştirme Mühendisi', donem: '05/2019 — 01/2021', yer: 'İstanbul' },
+    { org: 'Adesso', unvan: 'Yazılım Geliştirme Mühendisi', donem: '07/2018 — 05/2019', yer: 'İstanbul' },
+    { org: 'Turkcell', unvan: 'Yazılım Geliştirme Mühendisi', donem: '07/2016 — 07/2018', yer: 'İstanbul' },
   ]}
-  bilgiBaslik="Neyi biliyorum"
+  bilgiBaslik="Üzerine çalıştıklarım"
   bilgi={[
     { grup: 'Mimari ve tasarım', oge: 'Dağıtık sistemler, yüksek hacimli işlemsel servisler, dağıtık tutarlılık ve idempotency, Domain-Driven Design, olay tabanlı mimari, mikroservis desenleri (Outbox, Saga, devre kesici, hız sınırlama), Strangler Fig modernizasyonu, C4 / ArchiMate / Structurizr modelleme, ADR ve RFC yönetişimi' },
     { grup: 'Üretime hazırlık', oge: 'ISO/IEC 25010 tabanlı NFR çerçeveleri, canlıya çıkış kontrol listeleri ve puanlama modelleri, CI içinde otomatik hazırlık kapıları, SLA/SLO tanımı, nöbet ve olay yönetimi pratiği, runbook, sürüm kapıları' },
@@ -108,7 +34,7 @@ const lang: Locale = 'tr';
     { grup: 'Bulut ve platform', oge: 'AWS, Kubernetes / OpenShift, Docker, Terraform, ArgoCD, GitHub Actions, GitLab CI, Jenkins, Backstage, Spring Cloud Gateway, APISIX, Keycloak, OAuth 2.0' },
     { grup: 'Gözlemlenebilirlik', oge: 'OpenTelemetry, Grafana, Prometheus, Datadog, K6, JVM performans analizi (thread dump, GC ayarı, bağlantı havuzu)' },
     { grup: 'Pratikler', oge: 'TDD, BDD, sözleşme testi, API-First, Spec-Driven Development, DORA metrikleri, Event Storming, kaos ve dayanıklılık testi' },
-    { grup: 'Alan', oge: 'IATA NDC 24.1, ONE Order, teklif ve sipariş yönetimi, havayolu perakende olgunluğu, PSS / GDS / ATPCO entegrasyonu' },
+    { grup: 'Alan', oge: 'IATA NDC 24.1, ONE Order, teklif ve sipariş yönetimi, PSS / GDS / ATPCO entegrasyonu' },
   ]}
   egitimBaslik="Eğitim"
   egitim={[
@@ -117,5 +43,5 @@ const lang: Locale = 'tr';
     { ad: 'TOGAF kurumsal mimari eğitimi', yer: 'Turkish Technology, kurum içi program', ne_zaman: '' },
   ]}
   iletisimBaslik="İletişim"
-  iletisim="En hızlı e-postayla ulaşırsınız. Hepsini okuyorum, yetişebildiğime cevap veriyorum. Mimari, canlıya hazırlık ya da ajanlarla geliştirme üzerine konuşmak isterseniz yazın."
+  iletisim="Bir şey sormak ya da konuşmak isterseniz en kolay e-postayla ulaşırsınız, yetişebildiğim kadarına cevap veriyorum."
 />

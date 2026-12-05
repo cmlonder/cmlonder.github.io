@@ -78,15 +78,15 @@ export const COLLECTION_BLURBS: Record<CollectionName, Dict> = {
   },
   notes: {
     en: "Thinking out loud. Unfinished, exploratory, often wrong.",
-    tr: 'Kısa notlar. Çoğu bitmemiş, bir kısmı yanlış çıkabilir.',
+    tr: 'Bitmemiş kısa notlar, bir kısmı ileride yanlış çıkabilir.',
   },
   playbooks: {
     en: 'Repeatable decisions. Problem, context, approach, tradeoffs.',
-    tr: 'Birden fazla kez karşıma çıkan bir problemi nasıl çözdüğüm: problem, bağlam, yaklaşım ve bedeli.',
+    tr: 'Birden fazla kez karşıma çıkan problemleri nasıl çözdüğümü ve bunun neye mal olduğunu anlattığım yazılar.',
   },
   signals: {
     en: 'A link and why it matters. Two sentences, no more.',
-    tr: 'Okuyup önemli bulduğum linkler. Her biri için neden önemli olduğunu iki cümleyle yazıyorum.',
+    tr: 'Okuyup önemli bulduğum linkler ve her birinin neden önemli olduğu, iki cümleyle.',
   },
 };
 
@@ -145,7 +145,7 @@ export const BOOKS = {
   name:  { en: 'Books', tr: 'Kitaplar' } as Record<Locale, string>,
   blurb: {
     en: 'Long-form bodies of work: interactive books with quizzes and cards, and domain books written chapter by chapter.',
-    tr: 'Bir alanı baştan sona çalışmak için hazırladığım kitaplar. Bölüm bölüm okunuyor, bazıları quiz ve kartlarla çalışılıyor.',
+    tr: 'Bir alanı baştan sona çalışmak için hazırladığım kitaplar, bazılarında bölüm sonunda quiz ve kartlar var.',
   } as Record<Locale, string>,
   interactive: { en: 'Interactive books', tr: 'İnteraktif kitaplar' } as Record<Locale, string>,
   domains: { en: 'Domain books', tr: 'Alan kitapları' } as Record<Locale, string>,
@@ -197,7 +197,7 @@ export const CONTACT = {
   } as Record<Locale, Record<string, string>>,
   blurb: {
     en: 'The fastest way to reach me is email. I read everything; I answer what I can.',
-    tr: 'Bana en hızlı e-postayla ulaşırsınız. Hepsini okuyorum, yetişebildiğime cevap veriyorum.',
+    tr: 'Bir şey sormak ya da konuşmak isterseniz en kolay e-postayla ulaşırsınız, yetişebildiğim kadarına cevap veriyorum.',
   } as Record<Locale, string>,
 };
 
@@ -206,7 +206,7 @@ export const PROJECTS = {
   name:  { en: 'Projects', tr: 'Projeler' } as Record<Locale, string>,
   blurb: {
     en: 'Things I built, with what they actually do and where they stand.',
-    tr: 'Yaptığım projeler: ne işe yarıyorlar, şu an ne durumdalar.',
+    tr: 'Yaptığım projeler, ne işe yaradıkları ve şu an ne durumda oldukları.',
   } as Record<Locale, string>,
 };
 
@@ -242,7 +242,7 @@ export const DOMAINS = {
   name:  { en: 'Domains', tr: 'Domain' } as Record<Locale, string>,
   blurb: {
     en: 'One domain at a time, written in chapters. The outline is public from day one — including what is not written yet.',
-    tr: 'Bir sektörü baştan sona, bölüm bölüm anlatan kitaplar. Henüz yazılmamış bölümler de içindekilerde duruyor.',
+    tr: 'Bir sektörü bölüm bölüm anlatan kitaplar; henüz yazılmamış bölümler de içindekilerde görünüyor.',
   } as Record<Locale, string>,
 };
 
@@ -274,7 +274,7 @@ export const DOMAIN_UI: Record<Locale, Record<string, string>> = {
     audience: 'Kime',
     written: 'bölüm yazıldı',
     contents: 'İçindekiler',
-    note: 'Haritanın tamamı burada: kitabın ayrıldığı parçalar ve içlerindeki bölümler. Henüz başlamadığım parçalar da listede duruyor; bölüm altındaki kısa not ise ele alınacak kapsamı özetliyor.',
+    note: 'Henüz başlamadığım parçalar da listede, bölüm altındaki kısa not o bölümün neyi anlatacağını söylüyor.',
     chapter: 'Bölüm',
     of: '/',
     nextUp: 'Sıradaki bölüm',
@@ -358,7 +358,7 @@ export const SHELVES = {
     name:  { en: 'Library', tr: 'Kitaplık' },
     blurb: {
       en: 'Books that changed how I think about systems, work, or myself.',
-      tr: 'Okuduğum kitaplar, her birine tek cümle not.',
+      tr: 'Okuduğum, okuyacağım ve şu an elimde olan kitaplar.',
     },
     creator: { en: 'Author', tr: 'Yazar' },
     done:    { en: 'Read', tr: 'Okuduklarım' },
@@ -375,7 +375,7 @@ export const SHELVES = {
     name:  { en: 'Films', tr: 'Filmler' },
     blurb: {
       en: 'Films about craft, obsession, and systems that outgrow their makers.',
-      tr: 'İzlediğim filmler, her birine tek cümle not.',
+      tr: 'İzlediğim ve izleyeceğim filmler.',
     },
     creator: { en: 'Director', tr: 'Yönetmen' },
     done:    { en: 'Watched', tr: 'İzlediklerim' },
@@ -392,7 +392,7 @@ export const SHELVES = {
     name:  { en: 'Games', tr: 'Oyunlar' },
     blurb: {
       en: 'Mostly built by one or two people. Systems you learn by playing.',
-      tr: 'Oynadığım oyunlar, her birine tek cümle not.',
+      tr: 'Oynadığım ve oynayacağım oyunlar.',
     },
     creator: { en: 'Studio', tr: 'Geliştirici' },
     done:    { en: 'Played', tr: 'Oynadıklarım' },
@@ -601,7 +601,7 @@ export const HERO: Record<Locale, { name: string; rest: string; role: string; no
   },
   tr: {
     name: 'Cemal Önder',
-    rest: '. Çözüm mimarıyım. İşte büyük sistemleri canlıya hazırlıyorum, kendi projelerimi de ajanlarla yapıyorum. Burada ikisinden öğrendiklerimi yazıyorum.',
+    rest: '. Kendi projelerimi, okuduklarımı ve kafama takılanları yazdığım yer.',
     role: 'Çözüm mimarı',
     now: 'Kendi projelerimi ajanlarla yapıyorum',
   },
@@ -624,6 +624,7 @@ export const NAV: Record<Locale, NavItem[]> = {
   tr: [
     { label: 'Yazılar', href: '/workbench' },
     { label: 'Kitaplar', href: '/library' },
+    { label: 'Raflar', href: '/shelves' },
     { label: 'Radar', href: '/radar', global: true },
     { label: 'Projeler', href: '/projects' },
     { label: 'Hakkımda', href: '/about' },
@@ -743,13 +744,13 @@ export const PAGE: Record<Locale, {
     topicsBlurb: 'Yazıların konuya göre gruplanmış hali.',
     topicBlurb: (t) => `${t} konusundaki yazılar.`,
     tagsTitle: 'Etiketler',
-    tagsBlurb: 'Ana temalardan bağımsız serbest etiketler; yazı boyutu kullanım sıklığını gösterir.',
+    tagsBlurb: 'Konuların dışında kalan serbest etiketler.',
     tagBlurb: (t) => `${t} etiketli tüm içerikler.`,
     archiveTitle: 'Arşiv',
     archiveBlurb: 'Yayınladığım her şey, tarih sırasıyla.',
     nowTitle: 'Şu Sıralar',
-    nowBlurb: 'Kısa notlar ve beğendiğim linkler. Tweet atar gibi, ama kendi sitemde.',
-    nowIntro: 'Kısa notlar, aklıma takılanlar, beğendiğim linkler. Tweet atar gibi yazıyorum ama burada duruyor, bir platformun algoritmasında kaybolmuyor.',
+    nowBlurb: 'Aklıma takılanlar ve beğendiğim linkler.',
+    nowIntro: 'Aklıma takılanlar ve beğendiğim linkler.',
     nowAll: 'Akışa dön',
     nowOlder: 'Önceki',
     nowNewer: 'Sonraki',
@@ -758,15 +759,15 @@ export const PAGE: Record<Locale, {
     audience: 'Hedef kitle',
     recently: 'Son eklenenler',
     findTitle: 'Hangi kılavuz?',
-    findBlurb: "Karşılaştığınız mimari ve sistemsel belirtileri seçerek en uygun çözüm rehberlerine ulaşın.",
+    findBlurb: 'Gördüğünüz belirtileri seçin, uyan kılavuzlar üste çıkar.',
     symptoms: 'Belirtiler',
     clear: 'Temizle',
     allPlaybooks: "Tüm kılavuzlar",
     problem: 'Problem',
     context: 'Bağlam',
     match: 'eşleşme',
-    noSelection: 'Herhangi bir belirti seçilmedi; tüm kılavuzlar en pratik çözümlerden başlayarak listeleniyor.',
-    noMatch: 'Seçilen belirtilere uygun bir kılavuz bulunamadı. Lütfen filtreleri gözden geçirin.',
+    noSelection: 'Belirti seçmediniz, bütün kılavuzlar en kolay çözümden başlayarak sıralı.',
+    noMatch: 'Bu belirtilere uyan kılavuz yok, birini kaldırıp tekrar deneyin.',
     findAction: 'Hangi kılavuz? Belirtiden bul',
     notFoundTitle: 'Sayfa bulunamadı',
     notFoundDek: 'Adres değişmiş ya da sayfayı kaldırmış olabilirim.',

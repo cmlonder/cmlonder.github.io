@@ -21,13 +21,15 @@ const ozet = (e: any) => (e.body ?? '').replace(/\s+/g, ' ').trim();
 const kisalt = (t: string, n: number) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
 const komsu = (e: any) => e ? { href: localePath(lang, 'now', e.id.split('/').pop()!), title: kisalt(ozet(e), 70) } : null;
 const baslik = entry.data.title ?? kisalt(ozet(entry), 60);
+const tarih = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'Europe/Istanbul' }).format(entry.data.date);
 ---
 
 <Base title={`${baslik} — Cemal Önder`} description={kisalt(ozet(entry), 160)} lang={lang}>
   <div class="tek">
     <p class="geri"><a href={localePath(lang, 'now')}>&#8592; {PAGE[lang].nowAll}</a></p>
     <h1 class="sr-only">{baslik}</h1>
-    <Paylasim entry={entry} href={localePath(lang, 'now', slug)} buyuk />
+    <p class="tarih"><time datetime={entry.data.date.toISOString()}>{tarih}</time></p>
+    <Paylasim entry={entry} href={localePath(lang, 'now', slug)} tek />
     <Neighbours ariaLabel={PAGE[lang].nowTitle} labels={{ prev: PAGE[lang].nowOlder, next: PAGE[lang].nowNewer }}
       prev={komsu(eski)} next={komsu(yeni)} />
   </div>
@@ -38,7 +40,8 @@ const baslik = entry.data.title ?? kisalt(ozet(entry), 60);
 </script>
 
 <style>
-  .tek { max-inline-size: 38rem; margin-inline: auto; }
-  .geri { padding-block-end: var(--s-xs); border-block-end: 1px solid var(--c-border); font-family: var(--f-sans); font-size: var(--t-sm); }
+  .tek { max-inline-size: var(--w-narrow); margin-inline: auto; padding-block: var(--s-xl) var(--s-2xl); }
+  .geri { font-family: var(--f-sans); font-size: var(--t-sm); }
+  .tarih { margin-block-start: var(--s-l); padding-block-end: var(--s-xs); border-block-end: 1px solid var(--c-text); font-family: var(--f-serif); font-size: var(--t-lg); }
   .geri a { color: var(--c-accent); text-decoration: none; }
 </style>

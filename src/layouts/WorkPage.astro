@@ -2,10 +2,8 @@
 /**
  * Mesleki geçmiş sayfası.
  *
- * Bilerek CV gibi durmuyor. Sıralama da CV'nin tersine: önce NASIL
- * çalıştığım, sonra kanıt olarak nerede çalıştığım. Bir işveren listesi
- * okunacak bir şey değil; bir yöntem okunabilir, roller o yöntemin kanıtı
- * olarak arkasından geliyor.
+ * Türkçe sayfa sade: kısa giriş, nerede ve ne zaman çalıştığı, üzerine
+ * çalıştıkları. Rakam, ilke ve rol maddeleri opsiyonel; verilmezse basılmaz.
  *
  * İçerik her iki dilde ayrı sayfa dosyasında duruyor; burası sadece düzen.
  */
@@ -20,7 +18,7 @@ export interface Rol {
   donem: string;
   yer: string;
   ozet?: string;
-  maddeler: string[];
+  maddeler?: string[];
   yigin?: string;
 }
 
@@ -30,9 +28,9 @@ interface Props {
   baslik: string;
   blurb: string;
   giris: string[];
-  rakamlar: { deger: string; etiket: string }[];
-  ilkeBaslik: string;
-  ilkeler: { baslik: string; govde: string }[];
+  rakamlar?: { deger: string; etiket: string }[];
+  ilkeBaslik?: string;
+  ilkeler?: { baslik: string; govde: string }[];
   rolBaslik: string;
   roller: Rol[];
   bilgiBaslik: string;
@@ -56,32 +54,36 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
       {p.giris.map((c) => <p class="lead">{c}</p>)}
     </header>
 
-    <ul class="figures" data-reveal>
-      {p.rakamlar.map((r) => (
-        <li><b>{r.deger}</b><span>{r.etiket}</span></li>
-      ))}
-    </ul>
-
-    <section class="block" data-reveal>
-      <h2>{p.ilkeBaslik}</h2>
-      <ol class="principles">
-        {p.ilkeler.map((i) => (
-          <li><h3>{i.baslik}</h3><p>{i.govde}</p></li>
+    {p.rakamlar?.length ? (
+      <ul class="figures" data-reveal>
+        {p.rakamlar.map((r) => (
+          <li><b>{r.deger}</b><span>{r.etiket}</span></li>
         ))}
-      </ol>
-    </section>
+      </ul>
+    ) : null}
+
+    {p.ilkeler?.length ? (
+      <section class="block" data-reveal>
+        <h2>{p.ilkeBaslik}</h2>
+        <ol class="principles">
+          {p.ilkeler.map((i) => (
+            <li><h3>{i.baslik}</h3><p>{i.govde}</p></li>
+          ))}
+        </ol>
+      </section>
+    ) : null}
 
     <section class="block">
       <h2>{p.rolBaslik}</h2>
       <ol class="roles">
         {p.roller.map((r, i) => (
-          <li data-reveal class:list={[i > 0 && 'kapali']}>
+          <li data-reveal class:list={[(i > 0 || !r.maddeler?.length) && 'kapali']}>
             <p class="when"><span class="dot" aria-hidden="true"></span>{r.donem}</p>
             <div class="what">
               <h3>{r.unvan}</h3>
               <p class="org">{r.org}{r.not && <span class="note"> — {r.not}</span>} · {r.yer}</p>
               {r.ozet && <p class="sum">{r.ozet}</p>}
-              {i === 0 ? (
+              {!r.maddeler?.length ? null : i === 0 ? (
                 <>
                   <ul class="pts">{r.maddeler.map((m) => <li>{m}</li>)}</ul>
                   {r.yigin && <p class="stack">{r.yigin.split(' · ').map((x) => <span>{x}</span>)}</p>}
@@ -101,15 +103,9 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
 
     <section class="block" data-reveal>
       <h2>{p.bilgiBaslik}</h2>
-      <details class="ac bilgi">
-        <summary>
-          <span class="gruplar">{p.bilgi.map((b) => <span>{b.grup}</span>)}</span>
-          <span class="ac-et">{p.lang === 'tr' ? 'Ayrıntıları aç' : 'Show details'}</span>
-        </summary>
-        <dl class="know">
-          {p.bilgi.map((b) => (<><dt>{b.grup}</dt><dd>{b.oge}</dd></>))}
-        </dl>
-      </details>
+      <dl class="know">
+        {p.bilgi.map((b) => (<><dt>{b.grup}</dt><dd>{b.oge}</dd></>))}
+      </dl>
     </section>
 
     <section class="block" data-reveal>

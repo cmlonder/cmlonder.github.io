@@ -46,11 +46,17 @@ const projeler = (await getCollection('projects'))
 <Base title={`${SITE.author} — ${hero.role}`} description={hero.rest.trim()} lang={lang}
       altLocale={{ lang: other, href: localePath(other, '') }}>
 
-  <section class="wrap hero">
-    <h1><strong>{hero.name}</strong>{hero.rest}</h1>
-    <p class="sub"><a href={localePath(lang, 'about')}>{t.about} <span aria-hidden="true">&#8594;</span></a></p>
-  </section>
-  {lang === 'tr' && <div class="wrap"><Masa /></div>}
+  {lang === 'tr' ? (
+    <>
+      <h1 class="sr-only">{hero.name}</h1>
+      <div class="wrap masa-ust"><Masa /></div>
+    </>
+  ) : (
+    <section class="wrap hero">
+      <h1><strong>{hero.name}</strong>{hero.rest}</h1>
+      <p class="sub"><a href={localePath(lang, 'about')}>{t.about} <span aria-hidden="true">&#8594;</span></a></p>
+    </section>
+  )}
 
   {yazilar.length > 0 && (
     <section class="wrap block">
@@ -117,6 +123,7 @@ const projeler = (await getCollection('projects'))
 <style>
   .arrow { margin-inline-start: .4em; }
   .hero { padding-block: var(--s-l) var(--s-m); }
+  .masa-ust { padding-block-start: var(--s-l); }
   h1 {
     font-family: var(--f-serif);
     font-variation-settings: var(--axis-display);

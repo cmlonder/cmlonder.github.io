@@ -4,20 +4,18 @@ description: 'Bu sitede "ai üretimi" etiketi ne demek, hangi içerikleri ajan y
 updated: 2026-12-05
 ---
 
-Kısaca: **etiketi olmayan yazıları ben yazıyorum. "ai üretimi" etiketi olanları bir ajan yazıyor.** Bu sitede ajanın yazdığı iki şey var: Radar bültenleri ve Kitaplar'daki havacılık kitapları.
+Etiketi olmayan yazılar benim, "ai üretimi" etiketi olanları bir ajan yazıyor. Ajanın yazdığı iki şey var: Radar bültenleri ve Kitaplar'daki havacılık kitabı.
 
 ## Benim yazdıklarım
 
-Etiket yoksa fikir ve cümle benim. Araştırırken, kod yazarken ya da metni gözden geçirirken model kullanıyorum, bunu saklamıyorum. Ama birinci tekil şahısla kurulan, bir görüşü savunan her cümleyi ben yazıyor ya da anlatıp kendi sesime çevirtiyorum, sonra okuyup düzeltiyorum. Sadece yazım ve dil bilgisi düzeltmesi için model kullandığım yazıya etiket koymuyorum. Bu çizgiyi [Simon Willison'ın yazısından](https://simonwillison.net/2026/Mar/1/ai-writing/) aldım.
-
-(Bir not: bu sitenin ilk halinde AI'nin yazdığı ama etiket taşımayan yer tutucu yazılar vardı. 5 Aralık 2026'da hepsini sildim.)
+Yazılarımın çoğunu ben anlatıyorum ya da kabaca karalıyorum, AI onu toparlayıp yazıya çeviriyor; sonra okuyup düzeltiyorum. Bu sayfa da öyle yazıldı. Fikir ve anlatılan şey benim olduğu için bu yazılara etiket koymuyorum. Çizgiyi nereye çektiğimi [Simon Willison'ın yazısından](https://simonwillison.net/2026/Mar/1/ai-writing/) aldım.
 
 ## Ajanın yazdıkları
 
 Radar bültenlerini her gün bir ajan yazıyor. Konuyu, kaynakları nereden seçeceğini ve formatı ben belirledim; cümleler onun. Burada iki kuralım var:
 
 - Her iddianın kaynağı metinde numaralı, linki sayfanın sonunda. Doğrulamayı okura bırakıyorum.
-- Ajanın "doğruladım" demesine güvenmiyorum. Bir keresinde açamadığı bir sayfanın adresini tahmin edip bir Google arama linkine sardı ve "profilden çekildi" yazdı. Bu talimatla düzelen bir şey değil, ajanın yapamadığı bir şey. O yüzden metinde "doğrulandı" gibi bir ifade yok; sadece iddia ve kaynağı var, kontrolü okur yapıyor.
+- Ajanın "doğruladım" demesine güvenmiyorum. Bir keresinde açamadığı bir sayfanın adresini tahmin edip bir Google arama linkine sardı ve "profilden çekildi" yazdı. Bunu talimatla düzeltemiyorum, ajan sayfayı açamıyorsa açamıyor. O yüzden metinde "doğrulandı" gibi bir ifade yok; sadece iddia ve kaynağı var, kontrolü okur yapıyor.
 
 ## Etiket nerede görünüyor
 

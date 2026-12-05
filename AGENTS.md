@@ -364,7 +364,7 @@ gösteriyor.
 
 ## Gezinme (2026-12-05 sadeleştirmesi)
 
-Menü beş düz bağlantı, açılır menü yok: **Yazılar** (`/workbench`, dört
+Menü altı düz bağlantı (Raflar 5 Ara'da eklendi), açılır menü yok: **Yazılar** (`/workbench`, dört
 koleksiyonun tek akışı; tür satırdaki etiket), **Kitaplar** (`/tr/library`:
 interaktif kitaplar + domain kitapları + okuma rafı, raf boşken görünmez),
 **Radar**, **Projeler**, **Hakkımda**. Liste `src/config.ts` → `NAV`;
@@ -378,6 +378,11 @@ her dosya bir paylaşım, `src/content/now/tr/<YYYY-MM-DD-SSDD>.md`. Frontmatter
 `date` (saatli, +03:00), link paylaşımında `url` + `linkTitle` + `linkNote`,
 isteğe bağlı `quote` ve `pinned`. Gövde paylaşımın metni, birkaç cümle.
 Kendi RSS'i `/tr/now/rss.xml`. Cemal "şunu paylaş" dediğinde buraya yazılır.
+
+**Raflar (`/tr/shelves`, menüde, 5 Ara 2026)**: kitap, film, oyun. Girdi
+`src/content/<library|films|games>/tr/<slug>.md`; not boş olabilir, `favorite`
+ve `categories` (Türkçe serbest etiket: "Teknik", "RPG") raf süzgecini besliyor.
+Cemal yeni bir şey söyledikçe yalnızca söylediğini girdi olarak ekle, detay uydurma.
 
 **Kullandıklarım (`/uses`)** veriden: `src/data/uses.ts` (Mac envanterinden,
 5 Ara 2026). **Raflar (`/tr/shelves`)**: kitap/film/oyun tek sayfa; durum

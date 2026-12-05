@@ -42,7 +42,7 @@ const kunye = [
 const inceleme = (entry.body ?? '').trim().length > 0;
 ---
 
-<Base title={`${d.title} — ${meta.name[lang]}`} description={d.note} lang={lang}>
+<Base title={`${d.title} — ${meta.name[lang]}`} description={d.note || `${d.title}${yapan ? ', ' + yapan : ''}`} lang={lang}>
   <article class="entry">
     <p class="kicker">
       <a href={localePath(lang, meta.path)}>{meta.name[lang]}</a>
@@ -58,7 +58,13 @@ const inceleme = (entry.body ?? '').trim().length > 0;
 
       <div class="info">
         <h1>{d.title}</h1>
-        <p class="note">{d.note}</p>
+        {d.note && <p class="note">{d.note}</p>}
+        {(d.favorite || d.categories?.length > 0) && (
+          <p class="etiketler">
+            {d.favorite && <span class="fav">★ {lang === 'tr' ? 'En sevdiklerimden' : 'A favourite'}</span>}
+            {d.categories.map((k: string) => <span>{k}</span>)}
+          </p>
+        )}
         {d.rating && <p class="rate"><Rating value={d.rating} /></p>}
 
         <dl class="kunye">
@@ -161,6 +167,9 @@ const inceleme = (entry.body ?? '').trim().length > 0;
     font-family: var(--f-serif); font-variation-settings: var(--axis-display);
     font-weight: 400; line-height: var(--lh-tight); margin: 0;
   }
+  .etiketler { display: flex; flex-wrap: wrap; gap: .35em; margin-block-end: var(--s-s); }
+  .etiketler span { font-family: var(--f-sans); font-size: var(--t-xs); padding: .15em .65em; border-radius: 999px; background: var(--c-tinted); color: var(--c-muted-on-tint); }
+  .etiketler .fav { background: color-mix(in srgb, var(--c-accent) 14%, transparent); color: var(--c-accent); }
   .note {
     margin-block-start: var(--s-2xs);
     font-family: var(--f-serif); font-size: var(--t-md);

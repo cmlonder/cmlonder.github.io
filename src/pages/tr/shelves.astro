@@ -26,17 +26,22 @@ const raflar = await Promise.all(SHELF_NAMES.map(async (raf) => {
     raf, meta, yol,
     simdi: hepsi.filter((e: any) => e.data.status === 'current'),
     bitti: hepsi.filter((e: any) => e.data.status === 'done'),
+    /** Rafta duranlar: şu an elimdekiler önde, sonra bitirdiklerim. */
+    rafta: hepsi.filter((e: any) => e.data.status !== 'queued')
+      .sort((a: any, b: any) => (a.data.status === 'current' ? 0 : 1) - (b.data.status === 'current' ? 0 : 1)),
+    kategoriler: [...new Set(hepsi.flatMap((e: any) => e.data.categories as string[]))].sort((a, b) => a.localeCompare(b, 'tr')),
+    favori: hepsi.filter((e: any) => e.data.favorite).length,
     sirada: hepsi.filter((e: any) => e.data.status === 'queued'),
   };
 }));
 const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
 ---
 
-<Base title="Raflar — Cemal Önder" description="Okuduğum, izlediğim ve oynadığım şeyler: bitirdiklerim, şu an elimde olanlar ve sırada bekleyenler." lang={lang} noindex={raflar.every((r) => r.bitti.length + r.simdi.length + r.sirada.length === 0)}>
+<Base title="Raflar — Cemal Önder" description="Okuduğum, izlediğim ve oynadığım şeyler; bitirdiklerim, şu an elimde olanlar ve sıradakiler." lang={lang} noindex={raflar.every((r) => r.bitti.length + r.simdi.length + r.sirada.length === 0)}>
   <div class="wrap">
     <header class="head">
       <h1>Raflar</h1>
-      <p class="blurb">Okuduğum, izlediğim, oynadığım şeyler. Bitirdiklerim, şu an elimde olanlar ve sırada bekleyenler.</p>
+      <p class="blurb">Okuduğum, izlediğim ve oynadığım şeyler; bitirdiklerim, şu an elimde olanlar ve sıradakiler.</p>
       <nav class="atla" aria-label="Raflar">
         {raflar.map((r) => (
           <a href={`#${r.raf}`}>{BASLIK[r.raf]} <span>{r.bitti.length + r.simdi.length}</span></a>
@@ -70,32 +75,83 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
               : <span><b>0</b> sırada</span>}
           </p>
         </header>
-        {r.bitti.length === 0
-          ? <p class="bos">Henüz boş. {r.meta.blurb[lang]}</p>
+        {r.rafta.length === 0
+          ? <p class="bos">{r.meta.blurb[lang]} Henüz boş.</p>
           : (
-            <ul class="raf-sirt" aria-label={`${BASLIK[r.raf]}: ${r.bitti.length}`}>
-              {r.bitti.map((e: any) => {
-                const ad = e.data.title as string;
-                const ton = [...ad].reduce((n, c) => n + c.charCodeAt(0), 0);
-                const boy = 70 + (ton % 30);              // %70-100 yükseklik
-                const en = 2.1 + (ad.length % 5) * 0.25;  // rem
-                return (
-                  <li class:list={[ton % 4 >= 2 && 'koyu']} style={`--boy:${boy}%;--en:${en}rem;--ton:${ton % 4}`}>
-                    <a href={r.yol(e)} title={`${ad}${e.data.author ? ' — ' + e.data.author : ''}`}>
-                      <span class="ad">{ad}</span>
-                      <span class="kim">{e.data.author ?? e.data.director ?? e.data.developer ?? ''}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+            <>
+              {(r.favori > 0 || r.kategoriler.length > 1) && (
+                <div class="suzgec" role="group" aria-label={`${BASLIK[r.raf]} süzgeci`} data-raf={r.raf} hidden>
+                  <button type="button" aria-pressed="true" data-k="*">Hepsi</button>
+                  {r.favori > 0 && <button type="button" aria-pressed="false" data-k="fav">★ En sevdiklerim</button>}
+                  {r.kategoriler.length > 1 && r.kategoriler.map((k) => (
+                    <button type="button" aria-pressed="false" data-k={k}>{k}</button>
+                  ))}
+                </div>
+              )}
+              <ul class="raf-sirt" id={`${r.raf}-sirt`} aria-label={`${BASLIK[r.raf]}: ${r.rafta.length}`}>
+                {r.rafta.map((e: any) => {
+                  const ad = e.data.title as string;
+                  const ton = [...ad].reduce((n, c) => n + c.charCodeAt(0), 0);
+                  const boy = 80 + (ton % 21);              // %80-100 yükseklik
+                  const en = 3.1 + (ad.length % 4) * 0.3;   // rem
+                  const kim = e.data.author ?? e.data.director ?? e.data.developer ?? '';
+                  const simdiMi = e.data.status === 'current';
+                  return (
+                    <li class:list={[ton % 4 >= 2 && 'koyu', simdiMi && 'simdi-sirt']}
+                        style={`--boy:${boy}%;--en:${en}rem;--ton:${ton % 4}`}
+                        data-fav={e.data.favorite ? '1' : '0'} data-kat={(e.data.categories as string[]).join('|')}>
+                      <a href={r.yol(e)} title={[ad, kim, simdiMi && r.meta.current[lang], e.data.favorite && 'en sevdiklerimden'].filter(Boolean).join(' · ')}>
+                        {e.data.favorite && <span class="yildiz" aria-label="en sevdiklerimden">★</span>}
+                        <span class="ad">{ad}</span>
+                        <span class="kim">{simdiMi ? r.meta.current[lang] : kim}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
           )}
       </section>
     ))}
   </div>
 </Base>
 
+<script>
+  // Süzgeç: JS yoksa düğmeler gizli kalıyor ve raf olduğu gibi görünüyor.
+  for (const grup of document.querySelectorAll<HTMLElement>('.suzgec')) {
+    grup.hidden = false;
+    const raf = document.getElementById(`${grup.dataset.raf}-sirt`);
+    grup.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest('button');
+      if (!b || !raf) return;
+      const k = b.dataset.k!;
+      for (const x of grup.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+      for (const li of raf.querySelectorAll<HTMLElement>('li')) {
+        const uy = k === '*' || (k === 'fav' ? li.dataset.fav === '1' : (li.dataset.kat ?? '').split('|').includes(k));
+        li.classList.toggle('sonuk', !uy);
+      }
+    });
+  }
+</script>
+
 <style>
+  .suzgec { display: flex; flex-wrap: wrap; gap: .4rem; margin-block-end: var(--s-m); }
+  .suzgec[hidden] { display: none; }
+  .suzgec button {
+    font: inherit; font-family: var(--f-sans); font-size: var(--t-xs); cursor: pointer;
+    padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--c-border);
+    background: transparent; color: var(--c-muted);
+    transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+  }
+  .suzgec button:hover { border-color: var(--c-accent); color: var(--c-accent); }
+  .suzgec button[aria-pressed='true'] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
+  .raf-sirt li { transition: opacity .25s ease, filter .25s ease; }
+  .raf-sirt li.sonuk { opacity: .18; filter: grayscale(1); }
+  .raf-sirt .yildiz { writing-mode: horizontal-tb; font-size: .8rem; line-height: 1; color: var(--c-accent); }
+  .raf-sirt li.koyu .yildiz { color: var(--c-bg); }
+  .raf-sirt li.simdi-sirt a { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .raf-sirt li, .suzgec button { transition: none; } }
+
   .wrap { max-inline-size: var(--w-page); margin-inline: auto; }
   .head { margin-block-end: var(--s-xl); }
   h1 { font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-weight: 400; font-size: var(--t-3xl); line-height: var(--lh-tight); }
@@ -133,8 +189,8 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
   /* Kitap sırtı rafı: sırtlar yan yana, üzerine gelince öne çıkıyor.
      Ton başlıktan türüyor (dört ton, hepsi aksanın karışımı). */
   .raf-sirt {
-    list-style: none; margin: 0; padding: 0 0 6px; display: flex; align-items: flex-end; gap: 4px;
-    block-size: 15rem; overflow-x: auto; border-block-end: 6px solid var(--c-border);
+    list-style: none; margin: 0; padding: 0 0 6px; display: flex; align-items: flex-end; gap: 6px;
+    block-size: 19rem; overflow-x: auto; border-block-end: 6px solid var(--c-border); padding-inline: 4px; padding-block-start: 14px;
   }
   .raf-sirt li { flex: 0 0 var(--en); block-size: var(--boy); }
   .raf-sirt a {
@@ -147,8 +203,8 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
   }
   .raf-sirt li.koyu a { color: var(--c-bg); }
   .raf-sirt a:hover, .raf-sirt a:focus-visible { transform: translateY(-10px) rotate(-2deg); box-shadow: 0 10px 24px color-mix(in srgb, var(--c-text) 22%, transparent); }
-  .raf-sirt .ad { font-family: var(--f-serif); font-size: var(--t-sm); line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-block-size: 75%; }
-  .raf-sirt .kim { font-family: var(--f-sans); font-size: .62rem; opacity: .75; white-space: nowrap; overflow: hidden; max-block-size: 22%; }
+  .raf-sirt .ad { font-family: var(--f-serif); font-size: var(--t-base); line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-block-size: 75%; }
+  .raf-sirt .kim { font-family: var(--f-sans); font-size: .7rem; opacity: .75; white-space: nowrap; overflow: hidden; max-block-size: 22%; }
   @media (prefers-reduced-motion: reduce) { .raf-sirt a { transition: none; } .raf-sirt a:hover { transform: none; } }
   .izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--s-s); }
   .bos {

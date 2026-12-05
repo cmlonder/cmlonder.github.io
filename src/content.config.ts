@@ -221,8 +221,12 @@ const rafBase = {
   status: z.enum(['done', 'current', 'queued']).default('done'),
   /** 1-5. Yoksa hiç gösterilmiyor — zorunlu değil. */
   rating: z.number().int().min(1).max(5).optional(),
-  /** Tek cümle: neden burada. Kartta görünen metin. */
-  note: z.string(),
+  /** Tek cümle: neden burada. Boş kalabilir; girdi önce adıyla rafa giriyor, not sonra. */
+  note: z.string().default(''),
+  /** En sevdiklerim. Rafta işaretli görünür, filtrede ayrı düğme. */
+  favorite: z.boolean().default(false),
+  /** Raf içi süzgeç: "Teknik", "Bilimkurgu", "RPG". Türkçe, serbest, konu ekseninden ayrı. */
+  categories: z.array(z.string()).default([]),
   url: z.string().url().optional(),
   /** Yazılarla AYNI eksen: raf girdileri de konu sayfalarında çıkıyor. */
   topics: z.array(z.string()).default([]),
