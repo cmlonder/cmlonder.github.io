@@ -14,7 +14,7 @@
  * Görsel süs: aria-hidden, başlık ve özet zaten metin olarak yanında.
  */
 import type { CollectionEntry } from 'astro:content';
-import { konu, seriOf, rastgele, gelir } from '../lib/radar';
+import { konu, seriOf, rastgele, gelir, yaratikCiz } from '../lib/radar';
 
 interface Props { entry: CollectionEntry<'radar'>; etiket?: string; alt?: string }
 const { entry: e, etiket, alt } = Astro.props as Props;
@@ -56,19 +56,7 @@ const dikkat = seri === 'paper-to-prod'
 const satirlar = Array.from({ length: 9 }, () => 0.55 + r() * 0.45);
 
 // — Indie: 7 sütun yarım + ayna = 13x12 yaratık —
-const yaratik: { x: number; y: number; k: string }[] = [];
-if (seri === 'indie-postmortem') {
-  const yari = 7, boy = 12;
-  for (let y = 0; y < boy; y++) for (let x = 0; x < yari; x++) {
-    const merkez = x === yari - 1;
-    const doluluk = 0.62 - Math.abs(y - boy / 2) / boy * 0.5 - (yari - 1 - x) * 0.04;
-    if (r() < doluluk || (merkez && y > 1 && y < boy - 2)) {
-      const k = y === 4 && x === yari - 3 ? 'goz' : r() > 0.82 ? 'golge' : 'govde';
-      yaratik.push({ x, y, k });
-      if (!merkez) yaratik.push({ x: (yari - 1) * 2 - x, y, k });
-    }
-  }
-}
+const yaratik = seri === 'indie-postmortem' ? yaratikCiz(e.id) : [];
 const yildizlar = Array.from({ length: 40 }, () => ({ x: Math.floor(r() * 75) * 16, y: Math.floor(r() * 26) * 16, b: r() > 0.85 ? 8 : 4 }));
 const dag = (taban: number, yuk: number, adim: number) => {
   let y = taban - r() * yuk; let d = `M0,${H}L0,${y}`;
@@ -116,7 +104,7 @@ const konular = e.data.topics.slice(0, 3);
 
     {seri === 'github-radar' && (
       <g>
-        {izgara.map((c) => <rect x={c.x} y={c.y} width="26" height="26" rx="5" class="hucre" style={`opacity:${c.v < 0.35 ? 0.12 : sabit(0.25 + c.v * 0.75)}`} />)}
+        {izgara.map((c) => <rect x={c.x} y={c.y} width="26" height="26" rx="5" class:list={['hucre', c.v > 0.82 && 'parla']} style={`opacity:${c.v < 0.35 ? 0.12 : sabit(0.25 + c.v * 0.75)};--d:${sabit(c.v * 4)}s`} />)}
         <g filter={`url(#s-${u})`}>
           <rect x="110" y="165" width="620" height="300" rx="18" class="koyu" />
         </g>
@@ -124,12 +112,12 @@ const konular = e.data.topics.slice(0, 3);
         <rect x="110" y="190" width="620" height="19" class="koyu2" />
         {['f-s5', 'f-s4', 'f-s3'].map((k, i) => <circle cx={140 + i * 26} cy="187" r="7" class={k} />)}
         <text x="420" y="193" class="mono soluk" font-size="16" text-anchor="middle">~/radar — zsh</text>
-        <text x="140" y="258" class="mono acik" font-size={sigdir(`$ gh repo view ${repo}`, 560, 24)}><tspan class="t-seri">$</tspan> gh repo view {repo}</text>
+        <text x="140" y="258" class="mono acik yaz" font-size={sigdir(`$ gh repo view ${repo}`, 560, 24)}><tspan class="t-seri">$</tspan> gh repo view {repo}</text>
         <text x="140" y="302" class="mono soluk" font-size="20">{konular.map((t) => `#${t}`).join('  ')}</text>
         {saglik != null && (
           <g>
             <text x="140" y="352" class="mono acik" font-size="20">sağlık</text>
-            {Array.from({ length: 10 }, (_, i) => <rect x={240 + i * 24} y="335" width="18" height="22" rx="3" class={i < Math.round(saglik) ? 'f-seri' : 'bos'} />)}
+            {Array.from({ length: 10 }, (_, i) => <rect x={240 + i * 24} y="335" width="18" height="22" rx="3" class={i < Math.round(saglik) ? 'f-seri dolan' : 'bos'} style={`--d:${1.2 + i * 0.08}s`} />)}
             <text x="490" y="352" class="mono acik" font-size="20">{virgul(saglik)}/10</text>
           </g>
         )}
@@ -139,7 +127,7 @@ const konular = e.data.topics.slice(0, 3);
 
     {seri === 'paper-to-prod' && (
       <g>
-        <g transform="rotate(-5 420 330)" filter={`url(#s-${u})`}>
+        <g class="kagit-g"><g transform="rotate(-5 420 330)" filter={`url(#s-${u})`}>
           <rect x="190" y="120" width="470" height="600" rx="6" class="kagit" />
           <text x="225" y="175" class="mono t-seri" font-size="17">{e.data.arxiv ? `arXiv:${e.data.arxiv}` : 'arXiv'}</text>
           <text x="225" y="232" class="serif koyu-metin" font-size={sigdir(ad, 400, 46)}>{ad}</text>
@@ -147,11 +135,11 @@ const konular = e.data.topics.slice(0, 3);
           {satirlar.slice(0, 5).map((w, i) => <rect x="225" y={292 + i * 20} width={sabit(400 * w)} height="7" rx="3.5" class="gri" />)}
           <text x="425" y="428" class="serif koyu-metin" font-size="26" font-style="italic" text-anchor="middle">{formul}</text>
           {satirlar.slice(5).map((w, i) => <rect x="225" y={466 + i * 20} width={sabit(400 * w)} height="7" rx="3.5" class="gri" />)}
-        </g>
+        </g></g>
         <g filter={`url(#s-${u})`}>
           <rect x="730" y="150" width="340" height="340" rx="22" class="cam" />
         </g>
-        {dikkat.map((d) => <rect x={760 + d.b * 28} y={172 + d.a * 26} width="25" height="23" rx="4" class="f-seri" style={`opacity:${sabit(0.08 + d.v * 0.92)}`} />)}
+        {dikkat.map((d) => <rect x={760 + d.b * 28} y={172 + d.a * 26} width="25" height="23" rx="4" class="f-seri dk" style={`opacity:${sabit(0.08 + d.v * 0.92)};--d:${sabit((d.a + d.b) * 0.09)}s`} />)}
         <text x="762" y="466" class="mono soluk-metin" font-size="17">attention</text>
         {e.data.readiness_score != null && (
           <text x="1038" y="466" class="mono metin" font-size="17" text-anchor="end">hazırlık {virgul(e.data.readiness_score)}/10</text>
@@ -174,7 +162,6 @@ const konular = e.data.topics.slice(0, 3);
         <g transform="translate(112 340)">
           {[0, 1, 2].map((i) => <path d="M0,4h4v-4h8v4h4v-4h8v4h4v8h-4v4h-4v4h-4v4h-4v-4h-4v-4h-4v-4h-4z" transform={`translate(${i * 40} 0)`} class={i < 2 ? 'f-s5' : 'bos'} />)}
         </g>
-        <text x="112" y="420" class="mono acik imlec" font-size="20">▶ BAŞLAT</text>
       </g>
     )}
 
@@ -197,14 +184,16 @@ const konular = e.data.topics.slice(0, 3);
             <text x="156" y="352" class="serif metin" font-size={sigdir(ad, 520, 64)}>{ad}</text>
           </g>
         )}
-        <path d={`${egriD(156, 380, 548, 80)}L704,470L156,470Z`} fill={`url(#a-${u})`} />
-        <path d={egriD(156, 380, 548, 80)} class="cizgi" />
-        <circle cx={sabit(156 + 548)} cy={sabit(380 + egri.at(-1)![1] * 80)} r="7" class="f-seri" />
+        <path d={`${egriD(156, 380, 548, 80)}L704,470L156,470Z`} fill={`url(#a-${u})`} class="alan" />
+        <path d={egriD(156, 380, 548, 80)} class="cizgi" pathLength="1" />
+        <circle cx={sabit(156 + 548)} cy={sabit(380 + egri.at(-1)![1] * 80)} r="7" class="f-seri uc" />
         {konular.map((t, i) => (
           <g transform={`translate(${800 + (i % 2) * 70} ${200 + i * 86}) rotate(${sabit((r() - 0.5) * 10)})`} filter={`url(#s-${u})`}>
-            <rect width={t.length * 13 + 56} height="54" rx="27" class="cam" />
-            <circle cx="27" cy="27" r="8" class={['f-seri', 'f-ikinci', 'f-ucuncu'][i]} />
-            <text x="46" y="34" class="sans metin" font-size="20">{t}</text>
+            <g class="yuz" style={`--d:${i * 0.7}s`}>
+              <rect width={t.length * 13 + 56} height="54" rx="27" class="cam" />
+              <circle cx="27" cy="27" r="8" class={['f-seri', 'f-ikinci', 'f-ucuncu'][i]} />
+              <text x="46" y="34" class="sans metin" font-size="20">{t}</text>
+            </g>
           </g>
         ))}
       </g>
@@ -213,12 +202,12 @@ const konular = e.data.topics.slice(0, 3);
     {seri === 'solo-founder' && (
       <g>
         {ikonlar.map((ic, i) => (
-          <g transform={`rotate(${ic.aci} ${ic.x + 100} 290)`}>
+          <g transform={`rotate(${ic.aci} ${ic.x + 100} 290)`}><g class="ikon" style={`--d:${i * 0.6}s`}>
             <g filter={`url(#s-${u})`}><rect x={ic.x} y="180" width="200" height="200" rx="46" fill={`url(#i${i}-${u})`} /></g>
             <rect x={ic.x} y="180" width="200" height="200" rx="46" class="parilti" />
             <text x={ic.x + 100} y="318" class="serif acik" font-size="120" text-anchor="middle">{ic.harf}</text>
             <text x={ic.x + 100} y="430" class="sans metin" font-size={sigdir(ic.ad, 260, 24)} font-weight="600" text-anchor="middle">{ic.ad}</text>
-          </g>
+          </g></g>
         ))}
       </g>
     )}
@@ -232,6 +221,15 @@ const konular = e.data.topics.slice(0, 3);
     </figcaption>
   )}
 </figure>
+
+<script>
+  // Hareketler görsel ekrana girince başlasın; yoksa SaaS eğrisi okur
+  // oraya varmadan çizilip bitiyor. JS yoksa animasyon yüklemede oynar.
+  const io = new IntersectionObserver((girdiler) => {
+    for (const g of girdiler) if (g.isIntersecting) { g.target.classList.remove('bekle'); io.unobserve(g.target); }
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.rg').forEach((el) => { el.classList.add('bekle'); io.observe(el); });
+</script>
 
 <style>
   .rg {
@@ -277,6 +275,36 @@ const konular = e.data.topics.slice(0, 3);
   .cizgi { fill: none; stroke: var(--seri); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
   .parilti { fill: none; stroke: var(--radar-acik); stroke-opacity: .35; stroke-width: 2; }
 
+
+  /* — Hareket (2026-12-06): görseller yaşasın, ama ucuz kalsın: yalnızca
+     opacity ve transform, bulanık lekeler sabit. Hareket azaltılınca hepsi durur. */
+  .rg :is(.ikon, .yuz, .kagit-g, .dk) { transform-box: fill-box; transform-origin: center; }
+  .rg.bekle * { animation-play-state: paused !important; }
+  .parla { animation: parla 4s ease-in-out var(--d) infinite; }
+  @keyframes parla { 50% { opacity: .2; } }
+  .yaz { clip-path: inset(0 100% 0 0); animation: yaz 1.4s steps(28) .3s forwards; }
+  @keyframes yaz { to { clip-path: inset(0 0 0 0); } }
+  .dolan { transform-box: fill-box; transform-origin: left; animation: dol .25s ease-out var(--d) backwards; }
+  @keyframes dol { from { transform: scaleX(0); } }
+  .dk { animation: tara 3.6s ease-in-out var(--d) infinite; }
+  @keyframes tara { 0%, 70%, 100% { filter: none; } 80% { filter: brightness(1.35); transform: scale(1.12); } }
+  .kagit-g { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .rg:hover .kagit-g { transform: rotate(4deg) translateY(-10px); }
+  .cizgi { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ciz 1.8s cubic-bezier(.4,0,.2,1) .2s forwards; }
+  @keyframes ciz { to { stroke-dashoffset: 0; } }
+  .alan { animation: belir 1.2s ease 1.2s backwards; }
+  @keyframes belir { from { opacity: 0; } }
+  .uc { transform-box: fill-box; transform-origin: center; animation: nabiz 2s ease-out 2s infinite; }
+  @keyframes nabiz { 0% { transform: scale(1); } 30% { transform: scale(1.6); } 60%, 100% { transform: scale(1); } }
+  .yuz { animation: suz 5s ease-in-out var(--d) infinite; }
+  .ikon { animation: suz 6s ease-in-out var(--d) infinite; transition: scale .3s; }
+  .rg:hover .ikon { scale: 1.04; }
+  @keyframes suz { 50% { transform: translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .rg * { animation: none !important; transition: none !important; }
+    .yaz { clip-path: none; }
+    .cizgi { stroke-dashoffset: 0; }
+  }
   .imlec { animation: yanip 1.1s steps(1) infinite; }
   @keyframes yanip { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .imlec { animation: none; } }

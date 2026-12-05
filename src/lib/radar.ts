@@ -85,3 +85,20 @@ export function gelir(e: Radar): { deger: string; etiket: string } | null {
   }
   return null;
 }
+
+/** Indie görselinin ve mini oyunun piksel yaratığı: 13x12, aynalı, bültene özgü. */
+export function yaratikCiz(tohum: string): { x: number; y: number; k: 'govde' | 'golge' | 'goz' }[] {
+  const r = rastgele(tohum + '#yaratik');
+  const out: { x: number; y: number; k: 'govde' | 'golge' | 'goz' }[] = [];
+  const yari = 7, boy = 12;
+  for (let y = 0; y < boy; y++) for (let x = 0; x < yari; x++) {
+    const merkez = x === yari - 1;
+    const doluluk = 0.62 - Math.abs(y - boy / 2) / boy * 0.5 - (yari - 1 - x) * 0.04;
+    if (r() < doluluk || (merkez && y > 1 && y < boy - 2) || (y === 4 && x === yari - 3)) {
+      const k = y === 4 && x === yari - 3 ? 'goz' : r() > 0.82 ? 'golge' : 'govde';
+      out.push({ x, y, k });
+      if (!merkez) out.push({ x: (yari - 1) * 2 - x, y, k });
+    }
+  }
+  return out;
+}

@@ -1,0 +1,56 @@
+---
+/**
+ * Indie Oyun Bülteni görseli + oynanabilir mini oyun.
+ * Önce sahne görseli (RadarGorsel) görünür; "Oyna" düğmesi canvas'ı açar.
+ * Oyun kodu: src/scripts/radar-oyun.ts. JS yoksa görsel olduğu gibi kalır.
+ */
+import type { CollectionEntry } from 'astro:content';
+import RadarGorsel from './RadarGorsel.astro';
+import { konu, yaratikCiz } from '../lib/radar';
+
+interface Props { entry: CollectionEntry<'radar'>; etiket?: string; alt?: string }
+const { entry, etiket, alt } = Astro.props as Props;
+const ad = konu(entry) || entry.data.title;
+---
+
+<radar-oyun class="ro" data-sprite={JSON.stringify(yaratikCiz(entry.id))} data-ad={ad}>
+  <RadarGorsel entry={entry} etiket={etiket} alt={alt} />
+  <canvas tabindex="0" aria-label={`${ad} mini oyunu: boşluk ya da dokunarak zıpla, wishlist kalplerini topla, bug'lardan kaç.`}></canvas>
+  <button class="oyna" type="button" hidden>▶ Oyna</button>
+  <button class="kapat" type="button" aria-label="Oyunu kapat">✕</button>
+</radar-oyun>
+
+<script>
+  import '../scripts/radar-oyun.ts';
+  // Düğme JS gelmeden işe yaramaz; görünür yapmak scriptin işi.
+  document.querySelectorAll<HTMLElement>('radar-oyun .oyna').forEach((b) => (b.hidden = false));
+  document.querySelectorAll<HTMLElement>('radar-oyun .kapat').forEach((b) =>
+    b.addEventListener('click', () => b.closest('radar-oyun')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))));
+</script>
+
+<style>
+  .ro { position: relative; z-index: 2; display: block; border-radius: 14px; }
+  .ro canvas {
+    display: none; position: absolute; inset: 0; inline-size: 100%; block-size: 100%;
+    border-radius: 14px; image-rendering: pixelated; cursor: pointer; touch-action: manipulation;
+  }
+  .ro canvas:focus-visible { outline: 3px solid var(--seri); outline-offset: 3px; }
+  .ro.acik canvas { display: block; }
+  .oyna {
+    position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%;
+    padding: .55em 1.3em; border: 0; border-radius: 999px; cursor: pointer;
+    font: 700 var(--t-sm) ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .06em;
+    background: var(--seri); color: var(--radar-koyu);
+    box-shadow: 0 0 0 0 var(--seri); animation: davet 2.2s ease-out infinite;
+  }
+  .oyna:hover { scale: 1.06; }
+  .ro.acik .oyna { display: none; }
+  .kapat {
+    display: none; position: absolute; inset-block-end: .5rem; inset-inline-end: .5rem; z-index: 1;
+    inline-size: 1.6rem; block-size: 1.6rem; border: 0; border-radius: 50%; cursor: pointer;
+    background: var(--radar-koyu-2); color: var(--radar-acik); font-size: .8rem;
+  }
+  .ro.acik .kapat { display: block; }
+  @keyframes davet { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--seri) 60%, transparent); } 100% { box-shadow: 0 0 0 18px transparent; } }
+  @media (prefers-reduced-motion: reduce) { .oyna { animation: none; } }
+</style>
