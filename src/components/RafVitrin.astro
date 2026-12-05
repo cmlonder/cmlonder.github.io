@@ -45,8 +45,13 @@ const liste = await Promise.all(ogeler.map(async (o) => ({
         <span class="sahne" aria-hidden="true">
           {tur === 'kitap' && (
             <span class="k3d">
-              <span class="yuz on">
-                {o.img ? <img src={o.img} alt="" loading="lazy" decoding="async" /> : <span class="tipo"><b>{o.ad}</b><i>{o.kim}</i></span>}
+              <span class="yuz ic"></span>
+              {[0, 1, 2, 3].map((n) => <span class="yuz yaprak" style={`--n:${n}`}></span>)}
+              <span class="kapak">
+                <span class="yuz on">
+                  {o.img ? <img src={o.img} alt="" loading="lazy" decoding="async" /> : <span class="tipo"><b>{o.ad}</b><i>{o.kim}</i></span>}
+                </span>
+                <span class="yuz ic-kapak"><span>{o.ad}</span></span>
               </span>
               <span class="yuz sirt"><span>{o.ad}</span></span>
               <span class="yuz sayfa"></span>
@@ -110,13 +115,35 @@ const liste = await Promise.all(ogeler.map(async (o) => ({
   /* ───────── Kitap: 3B ───────── */
   .v-kitap { --W: 8.6rem; --H: 12.8rem; --D: 1.9rem; padding-block-end: var(--s-xs); }
   .v-kitap .sahne { inline-size: var(--W); block-size: var(--H); perspective: 900px; }
-  .k3d { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-32deg) rotateX(4deg); transition: transform .6s cubic-bezier(.25, 1.2, .4, 1); }
-  .oge a:hover .k3d, .oge a:focus-visible .k3d { transform: rotateY(-6deg) translateY(-12px) translateZ(30px); }
+  .k3d { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-32deg) rotateX(4deg); transition: transform .7s cubic-bezier(.25, 1.1, .4, 1); }
+  .oge a:hover .k3d, .oge a:focus-visible .k3d { transform: rotateY(-4deg) rotateX(6deg) translateY(-14px) translateZ(26px) translateX(20%); }
   .yuz { position: absolute; backface-visibility: hidden; }
-  .on { inset: 0; transform: translateZ(calc(var(--D) / 2)); border-radius: 2px 6px 6px 2px; overflow: hidden;
+
+  /* Kapak: sırttan menteşeli, iki yüzlü (dış görsel, iç forza kâğıdı). */
+  .kapak { position: absolute; inset: 0; z-index: 3; transform-style: preserve-3d; transform-origin: left center;
+           transform: translateZ(calc(var(--D) / 2)); transition: transform .9s cubic-bezier(.3, 1.15, .4, 1) .05s; }
+  .oge a:hover .kapak, .oge a:focus-visible .kapak { transform: translateZ(calc(var(--D) / 2)) rotateY(-158deg); }
+  .on { inset: 0; border-radius: 2px 6px 6px 2px; overflow: hidden;
         box-shadow: inset 4px 0 6px -2px color-mix(in srgb, var(--c-text) 35%, transparent); }
-  .on::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--c-bg) 35%, transparent) 50%, transparent 60%); transform: translateX(-100%); transition: transform .8s ease; }
-  .oge a:hover .on::after { transform: translateX(100%); }
+  .ic-kapak { inset: 0; transform: rotateY(180deg); border-radius: 6px 2px 2px 6px; display: grid; place-items: center; padding: .8rem;
+    background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--renk) 22%, var(--c-surface)), color-mix(in srgb, var(--renk) 40%, var(--c-surface))); }
+  .ic-kapak span { font-family: var(--f-serif); font-style: italic; font-size: .8rem; text-align: center; color: color-mix(in srgb, var(--renk) 50%, var(--c-text)); transform: scaleX(-1); }
+
+  /* İçerideki sayfa bloğu ve çevrilen yapraklar. */
+  .ic { inset: 3px 4px 3px 0; transform: translateZ(calc(var(--D) / 2 - 2px)); border-radius: 0 4px 4px 0;
+    background: repeating-linear-gradient(180deg, transparent 0 9px, color-mix(in srgb, var(--c-text) 10%, transparent) 9px 10px) 14px 18px / calc(100% - 28px) calc(100% - 36px) no-repeat, var(--c-surface); }
+  .yaprak { inset: 3px 4px 3px 0; transform-origin: left center; backface-visibility: visible; border-radius: 0 4px 4px 0;
+    transform: translateZ(calc(var(--D) / 2 - 1px)) rotateY(0);
+    background: repeating-linear-gradient(180deg, transparent 0 9px, color-mix(in srgb, var(--c-text) 9%, transparent) 9px 10px) 14px 18px / calc(100% - 28px) calc(100% - 36px) no-repeat,
+      linear-gradient(90deg, color-mix(in srgb, var(--c-text) 10%, var(--c-surface)), var(--c-surface) 12%);
+    box-shadow: 1px 0 2px color-mix(in srgb, var(--c-text) 12%, transparent);
+    transition: transform .8s cubic-bezier(.35, 1.1, .45, 1) calc(.35s + var(--n) * .14s); }
+  .oge a:hover .yaprak, .oge a:focus-visible .yaprak { transform: translateZ(calc(var(--D) / 2 - 1px)) rotateY(calc(-150deg + var(--n) * 16deg)); }
+  /* Okuduğum kitap biraz aralık, bir yaprağı kendi kendine dönüyor. */
+  .simdi .kapak { transform: translateZ(calc(var(--D) / 2)) rotateY(-24deg); }
+  .simdi .yaprak:nth-child(2) { animation: yaprak 3.2s ease-in-out infinite; }
+  @keyframes yaprak { 0%, 15% { transform: translateZ(calc(var(--D) / 2 - 1px)) rotateY(0); } 55%, 70% { transform: translateZ(calc(var(--D) / 2 - 1px)) rotateY(-22deg); } 100% { transform: translateZ(calc(var(--D) / 2 - 1px)) rotateY(0); } }
+  .oge a:hover .simdi .yaprak, .simdi a:hover .yaprak { animation: none; }
   .arka { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--D) / 2)); background: color-mix(in srgb, var(--renk) 45%, var(--c-text)); border-radius: 6px 2px 2px 6px; }
   .sirt {
     inset-block: 0; inline-size: var(--D); inset-inline-start: calc(50% - var(--D) / 2);
@@ -205,7 +232,8 @@ const liste = await Promise.all(ogeler.map(async (o) => ({
   .v-film .alt { margin-inline-start: 3rem; }
 
   @media (prefers-reduced-motion: reduce) {
-    .k3d, .disk, .kutu, .makara, .afis, .on::after { transition: none !important; }
+    .k3d, .disk, .kutu, .makara, .afis, .kapak, .yaprak { transition: none !important; }
+    .simdi .yaprak { animation: none !important; }
     .v-oyun .simdi .disk, .su-an::before { animation: none; }
   }
   @media (max-width: 34rem) {
