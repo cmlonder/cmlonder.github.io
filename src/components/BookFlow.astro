@@ -32,29 +32,16 @@ const deckLabel = chapter.deckTitle ? 'NotebookLM · ' + chapter.deckTitle : 'Ö
     </div>
   )}
   <div class="narrative">
-    <div class="unmatched-slide" data-unmatched-slide hidden>
-      <p>Bu slaytın raporda ayrı bir karşılığı yok.</p>
-      <button type="button" data-open-report>Raporun tamamını aç</button>
-    </div>
     <p class="alignment-note" data-alignment-note hidden>Bu slayt için rapordaki en yakın pasaj gösteriliyor. Eşleşme taslak.</p>
-    {sections.map(section => (
-      <section id={section.id} class="reading-step" data-reading-step={section.id}>
-        <h2>{section.title}</h2>
-        <BookReportText text={section.text} />
-      </section>
-    ))}
-  </div>
-  {chapterHasSlides && (
-    <details class="complete-report" id="tam-rapor" data-complete-report hidden>
-      <summary>Raporun tamamını oku</summary>
+    <div data-reading-content>
       {sections.map(section => (
-        <section>
+        <section id={section.id} class="reading-step" data-reading-step={section.id}>
           <h2>{section.title}</h2>
           <BookReportText text={section.text} />
         </section>
       ))}
-    </details>
-  )}
+    </div>
+  </div>
 </section>
 
 <style>
@@ -75,15 +62,9 @@ const deckLabel = chapter.deckTitle ? 'NotebookLM · ' + chapter.deckTitle : 'Ö
   .stage button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--book-stage-rule); border-radius: .42rem; padding: .45rem .8rem; min-block-size: 2.6rem; cursor: pointer; }
   .stage button:disabled { opacity: .5; cursor: default; }
   progress { width: min(35%, 15rem); height: .4rem; accent-color: var(--book-stage-ink); }
-  .unmatched-slide { padding-block: var(--s-xs); border-block: 1px solid var(--c-border); }
-  .unmatched-slide p { margin-block-end: var(--s-3xs); }
-  .unmatched-slide button { background: transparent; border: 0; padding: .2rem 0; color: var(--c-mark-ink); font: inherit; text-decoration: underline; cursor: pointer; }
   .alignment-note { margin-block: 0 var(--s-xs); color: var(--c-muted); font-size: var(--t-xs); }
-  .pending, .complete-report { margin-inline: auto; max-inline-size: 66ch; }
+  .pending { margin-inline: auto; max-inline-size: 66ch; }
   .pending { padding: var(--s-xs); border-block: 1px solid var(--c-border); color: var(--c-muted); font-size: var(--t-sm); }
-  .complete-report { margin-block-start: var(--s-m); border-block-start: 1px solid var(--c-border); padding-block-start: var(--s-xs); }
-  .complete-report summary { cursor: pointer; font-size: var(--t-sm); }
-  .complete-report h2 { font: var(--t-md)/1.3 var(--f-serif); margin-block-start: var(--s-m); }
   .narrative { max-inline-size: 66ch; margin: clamp(1.8rem, 5vw, 4rem) auto 0; }
   .reading-step { overflow-wrap: anywhere; }
   .reading-step h2 { margin: 0 0 var(--s-xs); font: var(--t-xl)/1.18 var(--f-serif); }

@@ -32,7 +32,7 @@ python scripts/notebooklm-compile.py --archive /ozel/arsiv --preview-site /ozel/
 
 İndirme için mevcut NotebookLM Python 0.8.6 kurulumu, görsel dönüştürme için PyMuPDF ve Pillow, kitap derleme için pylatexenc 2.10 gerekir. macOS OCR, resim tabanlı sunumların metnini çıkarır. İndirme tamamlanmadan dönüştürmeye başlamak için `--watch` kullan. Kesinti sonrası aynı indirme komutunu yeniden çalıştır. Güncellenme zamanı bildirmeyen eski bir çıktıyı tekrar çekmek için `--refresh` kullan.
 
-Derleyici, kaynak kimliğini Studio çıktısının kimliğinden ayrı tutar. Ortak çıktı bir kez indirilir. Slayt ve rapor eşleştirmesinde OCR ve metin benzerliği kullanılır. Düşük kanıtlı eşleşmeler, indirilemeyen öğeler ve desteklenmeyen soru biçimleri `compile-report.json` dosyasına yazılır. Sunumsuz bölüm metinle açılır. Sunum varsa okuyucu raporun tamamına da erişebilir.
+Derleyici, kaynak kimliğini Studio çıktısının kimliğinden ayrı tutar. Ortak çıktı bir kez indirilir. Slayt ve rapor eşleştirmesinde OCR ve metin benzerliği kullanılır. Düşük kanıtlı eşleşmeler, indirilemeyen öğeler ve desteklenmeyen soru biçimleri `compile-report.json` dosyasına yazılır. Sunumsuz bölüm metinle açılır. Sunum varsa ilgili metin slaydın altında değişir, hiçbir slayta bağlanmayan kısımlar da açık görünür.
 
 Özel site kopyasında `BOOK_DRAFTS_LOCAL=1 pnpm build` çalıştır ve statik dosyaları yalnızca localhost üzerinde sun. Üretim GitHub Pages derlemesinde bu değişken tanımlanmaz. Ham dosyaları, özel kaynak eşleştirmelerini, taslak JSON'u ve taslak slayt dizinini blogun yayın deposuna kopyalama.
 
@@ -42,4 +42,4 @@ Kitaplık kapağı `public/book-covers/airline-offers-orders.webp` yolundadır. 
 
 Yayında sadece okuyucunun kullandığı metin, sorular, kartlar ve WebP slaytlar bulunur. PDF arşivi, oturum bilgileri ve NotebookLM bağlantıları yayın paketine alınmaz. Önceki örnek bölüm adresleri tam kitaba yönlendirilir.
 
-İncelenen slaytlar `scripts/data/airline-slide-review.json` dosyasında, bölüm ve slayt görselinin özetiyle saklanır. Karar eşleşirse sonraki derlemede yeniden uygulanır. Slaytın raporda ayrı bir karşılığı yoksa okuyucu raporun tamamını açabilir. Matematik biçimi derleme sırasında okunabilir metne dönüşür, para işareti korunur.
+İncelenen slaytlar `scripts/data/airline-slide-review.json` dosyasında, bölüm ve slayt görselinin özetiyle saklanır. Karar eşleşirse sonraki derlemede yeniden uygulanır. Slaytın raporda ayrı bir karşılığı yoksa rapor kaynak sırasıyla doğrudan görünür. Matematik biçimi derleme sırasında okunabilir metne dönüşür, para işareti korunur.
