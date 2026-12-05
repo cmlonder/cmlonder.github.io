@@ -1,12 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { PAGE, LOCALE_TAG, type Locale } from '../../../config';
-import { formatDate, localePath } from '../../../lib/content';
+import Paylasim from '../../../components/akis/Paylasim.astro';
 import Neighbours from '../../../components/Neighbours.astro';
+import { PAGE, type Locale } from '../../../config';
+import { localePath } from '../../../lib/content';
 
 export async function getStaticPaths() {
-  const all = (await getCollection('now')).filter((e) => e.id.startsWith('tr/'))
+  const all = (await getCollection('now')).filter((e) => e.id.startsWith('tr/') && !e.data.draft)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());   // yeniden eskiye
   return all.map((entry, i) => ({
     params: { slug: entry.id.split('/').pop()! },
@@ -16,33 +17,28 @@ export async function getStaticPaths() {
 const lang: Locale = 'tr';
 const { entry, yeni, eski } = Astro.props;
 const slug = entry.id.split('/').pop()!;
-const { Content } = await render(entry);
-const ay = (d: Date) => d.toLocaleDateString(LOCALE_TAG[lang], { month: 'long', year: 'numeric' });
-const ayAdi = ay(entry.data.date);
-const komsu = (e: any) => e ? { href: localePath(lang, 'now', e.id.split('/').pop()!), title: ay(e.data.date) } : null;
-const diger = (await getCollection('now')).some((e) => e.id === `en/${slug}`);
+const ozet = (e: any) => (e.body ?? '').replace(/\s+/g, ' ').trim();
+const kisalt = (t: string, n: number) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
+const komsu = (e: any) => e ? { href: localePath(lang, 'now', e.id.split('/').pop()!), title: kisalt(ozet(e), 70) } : null;
+const baslik = entry.data.title ?? kisalt(ozet(entry), 60);
 ---
 
-<Base title={`${ayAdi} — ${PAGE[lang].nowTitle}`} description={PAGE[lang].nowBlurb} lang={lang}
-      altLocale={diger ? { lang: 'en' as Locale, href: localePath('en', 'now', slug) } : null}>
-  <article class="narrow">
-    <p class="kicker"><a href={localePath(lang, 'now')}>{PAGE[lang].nowTitle}</a></p>
-    <h1>{ayAdi}</h1>
-    <p class="meta"><time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date, lang)}</time></p>
-    <div class="prose"><Content /></div>
+<Base title={`${baslik} — Cemal Önder`} description={kisalt(ozet(entry), 160)} lang={lang}>
+  <div class="tek">
+    <p class="geri"><a href={localePath(lang, 'now')}>&#8592; {PAGE[lang].nowAll}</a></p>
+    <h1 class="sr-only">{baslik}</h1>
+    <Paylasim entry={entry} href={localePath(lang, 'now', slug)} buyuk />
     <Neighbours ariaLabel={PAGE[lang].nowTitle} labels={{ prev: PAGE[lang].nowOlder, next: PAGE[lang].nowNewer }}
       prev={komsu(eski)} next={komsu(yeni)} />
-    <p class="hepsi"><a href={localePath(lang, 'now')}>&#8592; {PAGE[lang].nowAll}</a></p>
-  </article>
+  </div>
 </Base>
 
+<script>
+  import '../../../scripts/akis';
+</script>
+
 <style>
-  .kicker { font-family: var(--f-sans); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; }
-  .kicker a { color: var(--c-accent); text-decoration: none; }
-  h1 { margin-block-start: var(--s-2xs); font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-weight: 400; line-height: var(--lh-tight); }
-  .meta { margin-block: var(--s-3xs) var(--s-l); }
-  .prose { font-size: var(--t-base); }
-  .prose :global(h2) { margin-block: var(--s-xl) var(--s-xs); font-size: var(--t-md); }
-  .hepsi { margin-block-start: var(--s-m); font-family: var(--f-sans); font-size: var(--t-sm); }
-  .hepsi a { color: var(--c-accent); text-decoration: none; }
+  .tek { max-inline-size: 38rem; margin-inline: auto; }
+  .geri { padding-block-end: var(--s-xs); border-block-end: 1px solid var(--c-border); font-family: var(--f-sans); font-size: var(--t-sm); }
+  .geri a { color: var(--c-accent); text-decoration: none; }
 </style>

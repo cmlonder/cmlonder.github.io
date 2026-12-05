@@ -5,9 +5,7 @@ import { DOMAINS, DOMAIN_UI, type Locale } from '../../../config';
 import { localePath, getDomains, getChapters } from '../../../lib/content';
 
 const lang: Locale = 'tr';
-const domains = (await getCollection('domains'))
-  .filter((e) => e.id.startsWith(`${lang}/`) || !e.id.includes('/'))
-  .sort((a, b) => a.data.order - b.data.order);
+const domains = await getDomains(lang);
 const chapters = await getChapters('tr');
 
 const satirlar = domains.map((dm) => {

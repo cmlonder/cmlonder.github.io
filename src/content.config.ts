@@ -102,6 +102,11 @@ const domains = defineCollection({
     blurb: z.string(),
     order: z.number().default(0),
     /**
+     * Arşiv: sitede hiçbir yerde görünmez, sayfaları üretilmez; dosyalar
+     * repoda durur. Geri açmak için false yap.
+     */
+    archived: z.boolean().default(false),
+    /**
      * Kitabın parçaları — bölümlerden BAĞIMSIZ. Henüz tek bölümü
      * yazılmamış bir parça da burada duruyor: harita ilk günden tam,
      * "buraya ne gelecek" sorusunun cevabı yazılmayı beklemiyor.
@@ -122,16 +127,27 @@ const domains = defineCollection({
 });
 
 /**
- * Şu sıralar — her ay kendi girdisi, kendi adresi (/now/2026-09).
- * Tek dosyalık now.md'de ay başlığına tıklamak yalnızca odak
- * kaydırıyordu; Maggie'deki gibi her güncelleme ayrı sayfa olmalı.
+ * Şu Sıralar — kısa paylaşım akışı (tweet gibi). Her dosya bir paylaşım,
+ * kendi adresi var (/tr/now/<slug>). Gövde paylaşımın metni.
+ * `url` varsa bu bir link paylaşımı: altında bağlantı kartı çıkar.
+ * Slug: YYYY-MM-DD-SSDD (saat-dakika), aynı gün birden çok paylaşım için.
  */
 const now = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/now' }),
   schema: z.object({
-    /** Girdinin gerçek tarihi; slug ay (2026-09), tarih gün. */
+    /** Saatiyle birlikte: 2026-12-05T21:40:00+03:00 */
     date: z.coerce.date(),
     title: z.string().optional(),
+    /** Paylaşılan bağlantı. */
+    url: z.string().url().optional(),
+    /** Bağlantı kartının başlığı ve tek satırlık özeti. */
+    linkTitle: z.string().optional(),
+    linkNote: z.string().optional(),
+    /** Kaynaktan alıntı: kartın üstünde tırnak içinde. */
+    quote: z.string().optional(),
+    /** Akışın tepesinde sabit. */
+    pinned: z.boolean().default(false),
+    draft: z.boolean().default(false),
   }),
 });
 

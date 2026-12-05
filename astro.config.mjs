@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { readdirSync, existsSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import pagefind from 'astro-pagefind';
 import { satteri } from '@astrojs/markdown-satteri';
@@ -110,6 +111,26 @@ const domainYonlendirmeleri = Object.fromEntries(
   ])
 );
 
+/* 5 Ara 2026: eski (interaktif olmayan) havacılık kitabı arşivlendi —
+   domain dosyasında `archived: true`, sayfaları üretilmiyor. Yayındaki
+   domain ve bölüm adresleri kitaplar sayfasına düşer. */
+const ARCHIVED_DOMAINS = ['aviation'];
+/** @param {string} dil @param {string} dm */
+const bolumler = (dil, dm) => {
+  const yol = `./src/content/chapters/${dil}/${dm}`;
+  return existsSync(yol) ? readdirSync(yol).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)) : [];
+};
+const arsivYonlendirmeleri = Object.fromEntries(
+  [['', 'en'], ['/tr', 'tr']].flatMap(([on, dil]) => ARCHIVED_DOMAINS.flatMap((dm) => [
+    [`${on}/domains/${dm}`, `${on}/library`],
+    ...bolumler(dil, dm).map((b) => [`${on}/domains/${dm}/${b}`, `${on}/library`]),
+  ]))
+);
+for (const [k, v] of Object.entries(domainYonlendirmeleri)) {
+  const dm = ARCHIVED_DOMAINS.find((d) => v.endsWith(`/domains/${d}`));
+  if (dm) domainYonlendirmeleri[k] = v.replace(`/domains/${dm}`, '/library');
+}
+
 // https://astro.build/config
 export default defineConfig({
   // Sitenin GERÇEKTEN yayınlandığı adres. Canonical, sitemap, llms.txt ve
@@ -131,6 +152,7 @@ export default defineConfig({
     '/tr/library/interactive/airline-offers-orders-full': '/tr/library/interactive/airline-offers-orders/',
     '/tr/work': '/tr/about',
     ...domainYonlendirmeleri,
+    ...arsivYonlendirmeleri,
     ...(IS_CUTOVER
       ? Object.fromEntries(
           Object.entries(LEGACY_SLUGS).map(([from, to]) => [`/${from}`, `/essays/${to}`])

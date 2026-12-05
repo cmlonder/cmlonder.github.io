@@ -1,3 +1,4 @@
+import { getChapters } from '../lib/content';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { COLLECTIONS, COLLECTION_LABELS, SHELVES, type Locale } from '../config';
@@ -23,7 +24,7 @@ export const GET: APIRoute = async () => {
         { t: e.data.title, d: e.data.note, k: SHELVES[raf].name[lang] };
     }
   }
-  for (const e of (await getCollection('chapters')) as any[]) {
+  for (const e of [...await getChapters('en'), ...await getChapters('tr')] as any[]) {
     const [lang, domain, slug] = e.id.split('/') as [Locale, string, string];
     out[localePath(lang, 'domains', domain, slug).replace(/\/$/, '')] =
       { t: e.data.title, d: e.data.summary, k: domain };

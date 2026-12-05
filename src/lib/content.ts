@@ -221,7 +221,7 @@ export async function getBacklinks(lang: Locale): Promise<Map<string, Backlink[]
  */
 export async function getDomains(lang: Locale) {
   return (await getCollection('domains'))
-    .filter((d) => d.id.startsWith(`${lang}/`))
+    .filter((d) => d.id.startsWith(`${lang}/`) && !d.data.archived)
     .sort((a, b) => a.data.order - b.data.order);
 }
 
@@ -230,7 +230,9 @@ export function domainSlug(id: string): string {
 }
 
 export async function getChapters(lang: Locale, domain?: string) {
-  const all = (await getCollection('chapters')).filter((c) => c.id.startsWith(`${lang}/`));
+  // Arşivlenmiş domain'in bölümleri de yok sayılır.
+  const arsiv = new Set((await getCollection('domains')).filter((d) => d.data.archived).map((d) => d.id.split('/').pop()));
+  const all = (await getCollection('chapters')).filter((c) => c.id.startsWith(`${lang}/`) && !arsiv.has(c.data.domain));
   return domain ? all.filter((c) => c.data.domain === domain) : all;
 }
 

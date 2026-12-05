@@ -2,6 +2,7 @@
 title: "Havacılık"
 thesis: "Havacılık yazılımları, kırk yıllık köklü veri modelleri üzerine kurulu ve gerçek zamanlı uzlaşmaya dayanan devasa bir ekosistemdir."
 blurb: "Rezervasyon, envanter ve operasyon süreçlerinin perde arkası ile bu sistemlerin neden göründüğünden çok daha karmaşık olduğunun analizi."
+archived: true
 order: 1
 parts:
   - name: "Kökler"

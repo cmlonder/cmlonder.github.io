@@ -2,6 +2,7 @@
 title: "Aviation"
 thesis: "Airline software is a real-time negotiation system built on top of a forty-year-old data model."
 blurb: "Reservation, inventory, operations. Why none of them is as simple as it looks."
+archived: true
 order: 1
 parts:
   - name: "Origins"

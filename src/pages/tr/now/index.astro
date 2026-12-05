@@ -1,52 +1,95 @@
 ---
 /**
- * Şu sıralar — dikkat arşivi. Her ay kendi sayfası; burada hepsi
- * yeniden eskiye, ay başlığı o sayfaya bağlantı.
+ * Şu Sıralar — kısa paylaşım akışı. X/Twitter hissi: dar tek sütun,
+ * profil başlığı, sekmeler (hepsi / yazdıklarım / linkler), sabitlenen
+ * paylaşım tepede, sonra yeniden eskiye. Her paylaşımın kendi adresi var.
  */
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { PAGE, LOCALE_TAG, type Locale } from '../../../config';
-import { formatDate, localePath } from '../../../lib/content';
+import Paylasim from '../../../components/akis/Paylasim.astro';
+import { PAGE, CONTACT, type Locale } from '../../../config';
+import { localePath } from '../../../lib/content';
 
 const lang: Locale = 'tr';
-const girdiler = (await getCollection('now'))
-  .filter((e) => e.id.startsWith(`${lang}/`))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const cizgi = await Promise.all(girdiler.map(async (e) => ({
-  e, slug: e.id.split('/').pop()!, Content: (await render(e)).Content,
-})));
-const ayAdi = (d: Date) => d.toLocaleDateString(LOCALE_TAG[lang], { month: 'long', year: 'numeric' });
+const hepsi = (await getCollection('now'))
+  .filter((e) => e.id.startsWith(`${lang}/`) && !e.data.draft)
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.valueOf() - a.data.date.valueOf());
+const linkSayisi = hepsi.filter((e) => e.data.url).length;
+const slug = (e: (typeof hepsi)[number]) => e.id.split('/').pop()!;
 ---
 
-<Base title={`${PAGE[lang].nowTitle} — Cemal Önder`} description={PAGE[lang].nowBlurb} lang={lang}
-      altLocale={{ lang: 'en' as Locale, href: localePath('en', 'now') }}>
-  <article class="narrow">
-    <h1>{PAGE[lang].nowTitle}</h1>
-    <p class="intro">{PAGE[lang].nowIntro}</p>
+<Base title={`${PAGE[lang].nowTitle} — Cemal Önder`} description={PAGE[lang].nowBlurb} lang={lang}>
+  <div class="akis">
+    <header class="profil">
+      <div class="bant" aria-hidden="true"></div>
+      <span class="avatar" aria-hidden="true">CÖ</span>
+      <h1>{PAGE[lang].nowTitle}</h1>
+      <p class="kim">Cemal Önder <span>@cmlonder</span></p>
+      <p class="bio">{PAGE[lang].nowIntro}</p>
+      <p class="sayilar">
+        <span><b>{hepsi.length}</b> paylaşım</span>
+        <span><b>{linkSayisi}</b> link</span>
+        <a href="/tr/now/rss.xml">RSS</a>
+        <a href={CONTACT.github} rel="me noopener">GitHub</a>
+      </p>
+    </header>
 
-    <ol class="timeline">
-      {cizgi.map(({ e, slug, Content }) => (
-        <li>
-          <h2><a href={localePath(lang, 'now', slug)}>{ayAdi(e.data.date)}</a></h2>
-          <p class="meta"><time datetime={e.data.date.toISOString()}>{formatDate(e.data.date, lang)}</time></p>
-          <div class="prose"><Content /></div>
-        </li>
-      ))}
-    </ol>
-  </article>
+    <div class="sekmeler" role="group" aria-label="Süz">
+      <button type="button" data-suz="hepsi" aria-pressed="true">Hepsi</button>
+      <button type="button" data-suz="not" aria-pressed="false">Yazdıklarım</button>
+      <button type="button" data-suz="link" aria-pressed="false">Linkler</button>
+    </div>
+
+    {hepsi.length === 0
+      ? <p class="bos">Henüz paylaşım yok.</p>
+      : hepsi.map((e) => <Paylasim entry={e} href={localePath(lang, 'now', slug(e))} />)}
+  </div>
 </Base>
 
+<script>
+  import '../../../scripts/akis';
+</script>
+
 <style>
-  h1 { font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-weight: 400; line-height: var(--lh-tight); }
-  .intro { margin-block: var(--s-2xs) var(--s-2xl); font-family: var(--f-serif); font-size: var(--t-md); color: var(--c-muted); line-height: 1.4; text-wrap: pretty; }
-  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-  .timeline > li { position: relative; padding-inline-start: var(--s-l); padding-block-end: var(--s-2xl); border-inline-start: 1px solid var(--c-border); }
-  .timeline > li:last-child { border-inline-start-color: transparent; padding-block-end: 0; }
-  .timeline > li::before { content: ''; position: absolute; inset-inline-start: -5px; inset-block-start: .55em; inline-size: 9px; block-size: 9px; border-radius: 999px; background: var(--c-bg); border: 2px solid var(--c-accent); }
-  .timeline h2 { font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-weight: 400; font-size: var(--t-lg); line-height: var(--lh-tight); }
-  .timeline h2 a { color: inherit; text-decoration: none; background-image: linear-gradient(var(--c-accent), var(--c-accent)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1px; transition: background-size .28s cubic-bezier(.4, 0, .2, 1), color .18s ease; }
-  .timeline h2 a:hover { color: var(--c-accent); background-size: 100% 1px; }
-  .timeline .meta { margin-block: var(--s-3xs) var(--s-s); }
-  .timeline .prose :global(h2) { font-size: var(--t-base); }
-  @media (prefers-reduced-motion: reduce) { .timeline h2 a { transition: none; } }
+  .akis { max-inline-size: 38rem; margin-inline: auto; border-inline: 1px solid var(--c-border); min-block-size: 70vh; }
+  .profil { position: relative; padding: 0 var(--s-s) var(--s-s); border-block-end: 1px solid var(--c-border); }
+  .bant {
+    block-size: 7.5rem; margin-inline: calc(-1 * var(--s-s));
+    background:
+      radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--c-accent) 38%, transparent), transparent 60%),
+      radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--c-accent) 18%, transparent), transparent 55%),
+      var(--c-surface);
+  }
+  .profil .avatar {
+    display: grid; place-items: center; inline-size: 5.5rem; block-size: 5.5rem; margin-block-start: -2.75rem;
+    border-radius: 999px; border: 4px solid var(--c-bg);
+    background: color-mix(in srgb, var(--c-accent) 16%, var(--c-surface)); color: var(--c-accent);
+    font-family: var(--f-sans); font-weight: 600; font-size: var(--t-md); letter-spacing: .04em;
+  }
+  h1 { margin-block-start: var(--s-xs); font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-weight: 400; font-size: var(--t-xl); line-height: var(--lh-tight); }
+  .kim { font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-text); font-weight: 600; }
+  .kim span { font-weight: 400; color: var(--c-muted); margin-inline-start: .3em; }
+  .bio { margin-block-start: var(--s-2xs); font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.5; color: var(--c-text); text-wrap: pretty; }
+  .sayilar { display: flex; flex-wrap: wrap; gap: .4em 1.1em; margin-block-start: var(--s-2xs); font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted); }
+  .sayilar b { color: var(--c-text); font-weight: 600; }
+  .sayilar a { color: var(--c-accent); text-decoration: none; }
+  .sayilar a:hover { text-decoration: underline; }
+
+  .sekmeler {
+    position: sticky; inset-block-start: 0; z-index: 2;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-block-end: 1px solid var(--c-border);
+    background: color-mix(in srgb, var(--c-bg) 86%, transparent); backdrop-filter: blur(10px);
+  }
+  .sekmeler button {
+    position: relative; font: inherit; font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted);
+    background: none; border: 0; padding: .9rem .5rem; cursor: pointer; transition: color .18s ease, background-color .18s ease;
+  }
+  .sekmeler button:hover { background: var(--c-surface); color: var(--c-text); }
+  .sekmeler button[aria-pressed='true'] { color: var(--c-text); font-weight: 600; }
+  .sekmeler button[aria-pressed='true']::after {
+    content: ''; position: absolute; inset-inline: 30%; inset-block-end: 0; block-size: 3px; border-radius: 3px; background: var(--c-accent);
+  }
+  .bos { padding: var(--s-xl) var(--s-s); text-align: center; font-family: var(--f-sans); color: var(--c-muted); }
+  @media (max-width: 40rem) { .akis { border-inline: 0; } }
 </style>
