@@ -303,8 +303,9 @@ bunu blok saymaz ve `<p>` içine sarar.
 - `step(dt)` saf olmalı: aynı dt ile aynı sonucu vermeli, `Date.now()` çağırma.
 - Simülasyon bir iddiayı görünür kılmalı. Süs olacaksa koyma.
 
-Örnek: [`replicas.ts`](./src/scripts/explainers/replicas.ts) ve onu kullanan
-`src/content/essays/en/watch-replicas-stop-helping.md`.
+Örnek: [`replicas.ts`](./src/scripts/explainers/replicas.ts). Onu kullanan
+deneme 5 Ara 2026'da silindi (Cemal'in yazısı değildi); açıklayıcı kodu
+bir sonraki gerçek yazıda kullanılmak üzere duruyor.
 
 ## İnteraktif kitaplar
 

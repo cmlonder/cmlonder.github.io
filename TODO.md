@@ -59,9 +59,6 @@ Yeni sitemap'i bildir: `https://cmlonder.com/sitemap-index.xml`
 - **Playbook belirtileri** — `symptoms` alanları yer tutucu playbook'lardan
   türetildi. Gerçek playbook yazdıkça belirtileri de sen yaz;
   `/playbooks/find` sayfası kendiliğinden güncellenir.
-- **`watch-replicas-stop-helping`** — yazı gerçek, yer tutucu değil. Ama
-  simülasyonun servis süreleri (`SERVICE_READ` vb.) uydurma sabitler; kendi
-  ölçümlerinle değiştirmek istersen `src/scripts/explainers/replicas.ts`.
 
 ## 6. Yorumlar — TAMAM
 

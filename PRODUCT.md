@@ -83,7 +83,8 @@ cümle yok, eksik olanı saklama).
 Gerçek: radar boru hattı ve bültenleri, projeler (RewindBPF ve RIGGED
 hackathon işleri; cmlonder-com, radar-pipeline ve spark-prompt-contract
 sayfaları 21 Eyl 2026'da kaldırıldı), havacılık bölümü `mail-contracts-to-sabre` (NotebookLM
-brifinginden, künyeli), `/work` mesleki geçmiş, `watch-replicas-stop-helping`.
+brifinginden, künyeli), `/work` mesleki geçmiş. (`watch-replicas-stop-helping`
+5 Ara 2026'da silindi: Cemal'in yazısı değildi.)
 Yer tutucu: 128 girdi `placeholder: true` taşıyor (raf 68, görüş metni
 40, signal yorumu 12, dummy bölüm 8) — gerçek gibi sunulmaz. Anasayfada
 taslak uyarısı var. Referans, müşteri, ölçüm iddiası yok; uydurulmaz.
