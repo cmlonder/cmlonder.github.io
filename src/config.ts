@@ -145,7 +145,7 @@ export const BOOKS = {
   name:  { en: 'Books', tr: 'Kitaplar' } as Record<Locale, string>,
   blurb: {
     en: 'Long-form bodies of work: interactive books with quizzes and cards, and domain books written chapter by chapter.',
-    tr: 'Bir alanı baştan sona çalışmak için hazırladığım kitaplar. NotebookLM ile çıkarıp siteye taşıdım; bölüm bölüm okunuyor, bazıları quiz ve kartlarla çalışılıyor.',
+    tr: 'Bir alanı baştan sona çalışmak için hazırladığım kitaplar. Bölüm bölüm okunuyor, bazıları quiz ve kartlarla çalışılıyor.',
   } as Record<Locale, string>,
   interactive: { en: 'Interactive books', tr: 'İnteraktif kitaplar' } as Record<Locale, string>,
   domains: { en: 'Domain books', tr: 'Alan kitapları' } as Record<Locale, string>,

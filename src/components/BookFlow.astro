@@ -4,7 +4,7 @@ import type { InteractiveChapter } from '../lib/interactive-books';
 const { chapter } = Astro.props as { chapter: InteractiveChapter };
 const { sections, slides } = chapter;
 const chapterHasSlides = slides.length > 0;
-const deckLabel = chapter.deckTitle ? 'NotebookLM · ' + chapter.deckTitle : 'Örnek kavram özeti';
+const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
 ---
 <section id="oku" class="flow" data-book-flow aria-label="Bölüm anlatımı">
   {chapter.slidesPending && <p class="pending">Bu bölümün sunumu henüz hazır değil. Metin ve alıştırmalar aşağıda.</p>}
@@ -16,7 +16,7 @@ const deckLabel = chapter.deckTitle ? 'NotebookLM · ' + chapter.deckTitle : 'Ö
       </div>
       <div class="slide-stack">
         {slides.map((slide, index) => (
-          <figure class="frame" data-slide={index} data-section={slide.section ?? undefined} data-alignment-review={slide.needsAlignmentReview ? 'true' : undefined} data-deck={slide.deck ? 'NotebookLM · ' + slide.deck : deckLabel}>
+          <figure class="frame" data-slide={index} data-section={slide.section ?? undefined} data-alignment-review={slide.needsAlignmentReview ? 'true' : undefined} data-deck={slide.deck ?? deckLabel}>
             {slide.image
               ? <img src={slide.image} alt={slide.text} loading={index ? 'lazy' : 'eager'} />
               : <p class="slide-text">{slide.text}</p>}

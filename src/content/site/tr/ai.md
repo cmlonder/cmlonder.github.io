@@ -4,7 +4,7 @@ description: 'Bu sitede "ai üretimi" etiketi ne demek, hangi içerikleri ajan y
 updated: 2026-12-05
 ---
 
-Kısaca: **etiketi olmayan yazıları ben yazıyorum. "ai üretimi" etiketi olanları bir ajan yazıyor.** Bu sitede ajanın yazdığı iki şey var: Radar bültenleri ve NotebookLM'den çıkardığım kitaplar.
+Kısaca: **etiketi olmayan yazıları ben yazıyorum. "ai üretimi" etiketi olanları bir ajan yazıyor.** Bu sitede ajanın yazdığı iki şey var: Radar bültenleri ve Kitaplar'daki havacılık kitapları.
 
 ## Benim yazdıklarım
 
