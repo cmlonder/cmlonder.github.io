@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Kapak from '../../../components/Kapak.astro';
+import ProjeOyuncak from '../../../components/ProjeOyuncak.astro';
 import { PROJECTS, PROJECT_STATUS, PROJECT_UI, type Locale } from '../../../config';
 import { localePath, formatDate } from '../../../lib/content';
 
@@ -16,6 +17,8 @@ const { entry } = Astro.props;
 const t = PROJECT_UI[lang];
 const d = entry.data;
 const { Content } = await render(entry);
+const slug = entry.id.split('/').pop()!;
+const oyuncakVar = ['rigged', 'rewindbpf'].includes(slug);
 ---
 
 <Base title={`${d.title} — ${PROJECTS.name[lang]}`} description={d.summary} lang={lang} ogImage={`/og/projeler/${entry.id.split('/').pop()}.png`}>
@@ -28,7 +31,9 @@ const { Content } = await render(entry);
       {d.event && <span class="ev">{t.badge}</span>}
     </div>
     <p class="summary">{d.summary}</p>
-    <div class="kapak-yer"><Kapak tohum={entry.id} etiket={d.event?.name ?? PROJECTS.name[lang]} alt={d.stack.slice(0, 3).join(' · ')} /></div>
+    <div class="kapak-yer">{oyuncakVar
+      ? <ProjeOyuncak slug={slug} />
+      : <Kapak tohum={entry.id} etiket={d.event?.name ?? PROJECTS.name[lang]} alt={d.stack.slice(0, 3).join(' · ')} />}</div>
 
     {d.metrics.length > 0 && (
       <dl class="m">

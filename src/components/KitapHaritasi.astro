@@ -1,0 +1,245 @@
+---
+/**
+ * İnteraktif kitabın haritası: her kare bir bölüm, renk kısmı, koyuluk o
+ * bölümdeki alıştırma yoğunluğu. Kareler düz bağlantı; JS yoksa da açılıyor.
+ * JS ile: üstüne gelince (dokunmatikte ilk dokunuşta) bölüm sağdaki panelde
+ * açılıyor, kısım çipleri süzüyor, zar rastgele bir bölüm seçiyor, okunan
+ * bölümler localStorage'dan işaretleniyor (kayıt bölüm sayfasında,
+ * scripts/okuma-izi.ts).
+ */
+import type { InteractiveBook } from '../lib/interactive-books';
+import { bookHref } from '../lib/interactive-books';
+import { kitapHaritasi } from '../lib/kitap-harita';
+
+interface Props { book: InteractiveBook; baslik?: string }
+const { book, baslik = 'Kitabın haritası' } = Astro.props;
+const { kisimlar, bolumler } = kitapHaritasi(book);
+const enCok = Math.max(...bolumler.map((b) => b.q + b.c));
+const sutun = Math.ceil(Math.sqrt(bolumler.length));
+const oran = (k: number) => (kisimlar.length > 1 ? k / (kisimlar.length - 1) : 0);
+const veri = JSON.stringify({ kitap: book.id, kok: bookHref(book.id), kisimlar: kisimlar.map((k) => k.ad), bolumler });
+---
+<section class="harita" data-harita aria-labelledby={`h-${book.id}`}>
+  <div class="ust">
+    <h2 id={`h-${book.id}`} class="section-title">{baslik}</h2>
+    <p class="iz" data-iz hidden></p>
+    <button type="button" class="zar" data-zar>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><circle cx="8" cy="8" r="1.6" /><circle cx="16" cy="16" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="16" cy="8" r="1.6" /><circle cx="8" cy="16" r="1.6" /></svg>
+      Rastgele bölüm
+    </button>
+  </div>
+
+  <div class="govde">
+    <div class="izgara" style={`--sutun:${sutun}`} role="group" aria-label={`${book.title}, ${bolumler.length} bölüm`} data-izgara>
+      {bolumler.map((b) => (
+        <a href={bookHref(book.id, b.id)} data-i={b.i} data-k={b.k}
+           tabindex={b.i === 1 ? 0 : -1}
+           style={`--p:${(oran(b.k) * 100).toFixed(1)}%;--d:${(0.5 + 0.5 * ((b.q + b.c) / enCok)).toFixed(2)}`}
+           aria-label={`Bölüm ${b.i}: ${b.t}`}></a>
+      ))}
+    </div>
+
+    <aside class="panel" aria-live="polite" data-panel>
+      <p class="no"><span data-p-no>Bölüm 1</span><span class="kisim" data-p-kisim>{kisimlar[0].ad}</span></p>
+      <h3 data-p-baslik>{bolumler[0].t}</h3>
+      <p class="ozet" data-p-ozet>{bolumler[0].o}</p>
+      <dl class="sayilar">
+        <div><dt data-p-q>{bolumler[0].q}</dt><dd>soru</dd></div>
+        <div><dt data-p-c>{bolumler[0].c}</dt><dd>kart</dd></div>
+        <div><dt data-p-s>{bolumler[0].s}</dt><dd>slayt</dd></div>
+      </dl>
+      <a class="git" data-p-git href={bookHref(book.id, bolumler[0].id)}>Bölümü aç <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+
+  <ul class="kisimlar" aria-label="Kısımlar">
+    {kisimlar.map((k, i) => (
+      <li><button type="button" data-kisim={i} aria-pressed="false" style={`--p:${(oran(i) * 100).toFixed(1)}%`}>
+        <i aria-hidden="true"></i>{k.ad}<small>{k.bas}–{k.son}</small>
+      </button></li>
+    ))}
+  </ul>
+  <p class="lejant" aria-hidden="true"><span>az alıştırma</span><i style="--d:.5"></i><i style="--d:.67"></i><i style="--d:.84"></i><i style="--d:1"></i><span>çok</span></p>
+
+  <script type="application/json" data-veri set:html={veri} />
+</section>
+
+<script>
+  type B = { i: number; id: string; t: string; o: string; k: number; q: number; c: number; s: number };
+  for (const kok of document.querySelectorAll<HTMLElement>('[data-harita]')) {
+    const v = JSON.parse(kok.querySelector('[data-veri]')!.textContent!) as { kitap: string; kok: string; kisimlar: string[]; bolumler: B[] };
+    const izgara = kok.querySelector<HTMLElement>('[data-izgara]')!;
+    const kareler = [...izgara.querySelectorAll<HTMLAnchorElement>('a')];
+    const $ = (s: string) => kok.querySelector<HTMLElement>(`[data-p-${s}]`)!;
+    const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let secili = 1;
+
+    const okunan = (() => { try { return new Set<string>(JSON.parse(localStorage.getItem('interactive-books:visited-v1:' + v.kitap) || '[]')); } catch { return new Set<string>(); } })();
+    const son = (() => { try { return localStorage.getItem('interactive-books:last-v1:' + v.kitap); } catch { return null; } })();
+    for (const a of kareler) if (okunan.has(v.bolumler[+a.dataset.i! - 1].id)) a.classList.add('okundu');
+    if (okunan.size) {
+      const iz = kok.querySelector<HTMLElement>('[data-iz]')!;
+      iz.textContent = `${v.bolumler.length} bölümün ${okunan.size} tanesini açtın`;
+      iz.hidden = false;
+    }
+
+    const goster = (i: number, odak = false) => {
+      const b = v.bolumler[i - 1];
+      kareler[secili - 1]?.classList.remove('secili');
+      kareler[secili - 1]?.setAttribute('tabindex', '-1');
+      secili = i;
+      const a = kareler[i - 1];
+      a.classList.add('secili');
+      a.setAttribute('tabindex', '0');
+      if (odak) a.focus();
+      $('no').textContent = `Bölüm ${b.i}`;
+      $('kisim').textContent = v.kisimlar[b.k];
+      $('baslik').textContent = b.t;
+      $('ozet').textContent = b.o;
+      $('q').textContent = String(b.q);
+      $('c').textContent = String(b.c);
+      $('s').textContent = String(b.s);
+      ($('git') as HTMLAnchorElement).href = a.href;
+      kok.style.setProperty('--secili-p', a.style.getPropertyValue('--p'));
+    };
+    const ilk = son ? v.bolumler.findIndex((b) => b.id === son) + 1 : 0;
+    goster(ilk > 0 ? ilk : 1);
+    if (ilk > 0) $('git').innerHTML = 'Kaldığın yerden devam et <span aria-hidden="true">→</span>';
+    const gitMetni = () => { $('git').innerHTML = 'Bölümü aç <span aria-hidden="true">→</span>'; };
+
+    izgara.addEventListener('pointerover', (e) => {
+      const a = (e.target as HTMLElement).closest('a');
+      if (a && e.pointerType === 'mouse') { goster(+a.dataset.i!); gitMetni(); }
+    });
+    // Dokunmatikte ilk dokunuş önizler, ikincisi açar.
+    let sonDokunus = 0;
+    izgara.addEventListener('pointerdown', (e) => { sonDokunus = e.pointerType === 'mouse' ? 0 : +((e.target as HTMLElement).closest('a')?.dataset.i ?? 0); });
+    izgara.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest('a');
+      if (!a || !sonDokunus) return;
+      if (+a.dataset.i! !== secili || !a.classList.contains('dokundu')) {
+        e.preventDefault();
+        kareler.forEach((k) => k.classList.remove('dokundu'));
+        a.classList.add('dokundu');
+        goster(+a.dataset.i!); gitMetni();
+      }
+    });
+    izgara.addEventListener('keydown', (e) => {
+      const yon: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: +getComputedStyle(izgara).getPropertyValue('--sutun'), ArrowUp: -getComputedStyle(izgara).getPropertyValue('--sutun'), Home: -1e4, End: 1e4 };
+      if (!(e.key in yon)) return;
+      e.preventDefault();
+      goster(Math.min(v.bolumler.length, Math.max(1, secili + yon[e.key])), true); gitMetni();
+    });
+
+    // Kısım süzgeci
+    const cipler = [...kok.querySelectorAll<HTMLButtonElement>('[data-kisim]')];
+    for (const c of cipler) c.addEventListener('click', () => {
+      const acik = c.getAttribute('aria-pressed') !== 'true';
+      cipler.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      c.setAttribute('aria-pressed', String(acik));
+      izgara.dataset.suz = acik ? c.dataset.kisim : '';
+      if (acik) { const ilkK = kareler.find((a) => a.dataset.k === c.dataset.kisim); if (ilkK) { goster(+ilkK.dataset.i!); gitMetni(); } }
+    });
+
+    // Zar: birkaç kare yanıp söner, sonra birinde durur.
+    kok.querySelector('[data-zar]')!.addEventListener('click', () => {
+      const havuz = izgara.dataset.suz ? kareler.filter((a) => a.dataset.k === izgara.dataset.suz) : kareler;
+      const hedef = +havuz[Math.floor(Math.random() * havuz.length)].dataset.i!;
+      if (azHareket) { goster(hedef); gitMetni(); return; }
+      let n = 0;
+      const tik = () => {
+        if (n++ < 9) { goster(+havuz[Math.floor(Math.random() * havuz.length)].dataset.i!); setTimeout(tik, 45 + n * 12); }
+        else { goster(hedef); gitMetni(); kareler[hedef - 1].animate([{ transform: 'scale(1.9)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2,1.6,.4,1)' }); }
+      };
+      tik();
+    });
+  }
+</script>
+
+<style>
+  .izgara a, .kisimlar button { --renk: color-mix(in oklch, var(--c-mark) var(--p), var(--c-accent)); }
+  .ust { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2xs) var(--s-m); }
+  .ust h2 { margin: 0; }
+  .iz { margin: 0; font: var(--t-xs)/1.4 var(--f-sans); color: var(--c-mark-ink); }
+  .zar {
+    margin-inline-start: auto; display: inline-flex; align-items: center; gap: .45em;
+    font: 600 var(--t-xs)/1 var(--f-sans); color: var(--c-text);
+    padding: .6em .9em; min-block-size: 2.75rem; border-radius: 999px;
+    background: var(--c-surface); border: 1px solid var(--c-border); cursor: pointer;
+  }
+  .zar svg { inline-size: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .zar svg circle { fill: currentColor; stroke: none; }
+  .zar:hover svg { transform: rotate(-18deg); transition: transform .2s; }
+
+  .govde {
+    display: grid; grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
+    gap: clamp(1rem, 4vw, 3rem); align-items: start; margin-block-start: var(--s-s);
+  }
+  .izgara {
+    display: grid; grid-template-columns: repeat(var(--sutun), 1fr);
+    gap: clamp(2px, .5vw, 4px); aspect-ratio: 1; touch-action: manipulation;
+  }
+  .izgara a {
+    position: relative; border-radius: 22%;
+    background: color-mix(in oklch, var(--renk) calc(var(--d) * 100%), var(--c-bg));
+    transition: transform .18s cubic-bezier(.2,1.4,.4,1), opacity .25s;
+  }
+  .izgara a:hover, .izgara a:focus-visible { transform: scale(1.35); z-index: 2; }
+  .izgara a:focus-visible { outline: 2px solid var(--c-text); outline-offset: 2px; }
+  .izgara a.secili { transform: scale(1.5); z-index: 3; box-shadow: 0 0 0 2px var(--c-bg), 0 0 0 4px var(--c-text); }
+  .izgara a.okundu::after {
+    content: ''; position: absolute; inset: 32%; border-radius: 50%; background: var(--c-bg);
+  }
+  .izgara[data-suz]:not([data-suz='']) a { opacity: .14; }
+  .izgara[data-suz='0'] a[data-k='0'], .izgara[data-suz='1'] a[data-k='1'], .izgara[data-suz='2'] a[data-k='2'],
+  .izgara[data-suz='3'] a[data-k='3'], .izgara[data-suz='4'] a[data-k='4'], .izgara[data-suz='5'] a[data-k='5'],
+  .izgara[data-suz='6'] a[data-k='6'], .izgara[data-suz='7'] a[data-k='7'], .izgara[data-suz='8'] a[data-k='8'],
+  .izgara[data-suz='9'] a[data-k='9'], .izgara[data-suz='10'] a[data-k='10'], .izgara[data-suz='11'] a[data-k='11'],
+  .izgara[data-suz='12'] a[data-k='12'] { opacity: 1; }
+
+  .panel {
+    position: sticky; inset-block-start: var(--s-l);
+    padding: var(--s-m); border-radius: var(--radius-lg);
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-inline-start: 6px solid color-mix(in oklch, var(--c-mark) var(--secili-p, 0%), var(--c-accent));
+    min-block-size: 16rem; display: flex; flex-direction: column;
+  }
+  .no { display: flex; flex-wrap: wrap; gap: .3em .8em; margin: 0;
+        font: 600 var(--t-xs)/1.3 var(--f-sans); text-transform: uppercase; letter-spacing: .07em; }
+  .no .kisim { color: var(--c-muted); font-weight: 400; }
+  .panel h3 { margin: var(--s-2xs) 0 0; font: 400 var(--t-xl)/1.15 var(--f-serif);
+              font-variation-settings: var(--axis-display); text-wrap: balance; }
+  .ozet { margin: var(--s-2xs) 0 0; color: var(--c-muted); font-size: var(--t-sm); line-height: 1.5; }
+  .sayilar { display: flex; gap: var(--s-m); margin: var(--s-s) 0 0; }
+  .sayilar dt { font: 400 var(--t-lg)/1 var(--f-serif); font-variant-numeric: tabular-nums; }
+  .sayilar dd { margin: .2em 0 0; font: var(--t-xs)/1 var(--f-sans); color: var(--c-muted); }
+  .git { margin-block-start: auto; padding-block-start: var(--s-s); font: 600 var(--t-sm)/1.2 var(--f-sans);
+         text-decoration: none; color: var(--c-accent); min-block-size: 2.75rem; display: inline-flex; align-items: end; }
+  .git:hover span { margin-inline-start: .25em; }
+  .git span { transition: margin .15s; }
+
+  .kisimlar { list-style: none; padding: 0; margin: var(--s-m) 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .kisimlar button {
+    display: inline-flex; align-items: center; gap: .45em; min-block-size: 2.25rem;
+    font: var(--t-xs)/1.1 var(--f-sans); color: var(--c-text); cursor: pointer;
+    padding: .35em .75em .35em .5em; border-radius: 999px;
+    background: transparent; border: 1px solid var(--c-border);
+  }
+  .kisimlar i { inline-size: .85em; block-size: .85em; border-radius: 30%; background: var(--renk); }
+  .kisimlar small { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .kisimlar [aria-pressed='true'] { border-color: var(--renk); background: color-mix(in oklch, var(--renk) 14%, transparent); }
+
+  .lejant { display: flex; align-items: center; gap: .3em; margin: var(--s-xs) 0 0;
+            font: var(--t-xs)/1 var(--f-sans); color: var(--c-muted); }
+  .lejant i { inline-size: .9em; block-size: .9em; border-radius: 22%;
+              background: color-mix(in oklch, var(--c-mark-ink) calc(var(--d) * 100%), var(--c-bg)); }
+
+  @media (max-width: 52rem) {
+    .govde { grid-template-columns: minmax(0, 1fr); }
+    .panel { position: static; min-block-size: 0; }
+    .zar { margin-inline-start: 0; }
+    .kisimlar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--s-s) * -1); padding-inline: var(--s-s); }
+    .kisimlar button { white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { .izgara a { transition: none; } }
+</style>

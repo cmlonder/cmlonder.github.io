@@ -1,16 +1,34 @@
 ---
 import Base from '../../layouts/Base.astro';
-import EntryCard from '../../components/EntryCard.astro';
-import { HUB, UI, type Locale, PAGE } from '../../config';
-import { getAllEntries, localePath } from '../../lib/content';
+import YaziIzi from '../../components/YaziIzi.astro';
+import { HUB, UI, COLLECTION_LABELS, topicLabel, type Locale } from '../../config';
+import { getAllEntries, localePath, entryPath, parseId, readingMinutes } from '../../lib/content';
 
-/** Maggie'nin /garden'ının karşılığı: her şeyin tek akışta toplandığı sayfa. */
+/**
+ * Yazılar: dört koleksiyonun tek akışı. Her satırın solunda yazının
+ * kendi gövdesinden çizilen izi (YaziIzi) duruyor; kapak görseli yok.
+ */
 const lang: Locale = 'tr';
 const other = 'en' as const;
-
 const all = await getAllEntries(lang);
 
-const recentLabel = PAGE[lang].recently;
+const aylar = new Intl.DateTimeFormat('tr-TR', { month: 'long' });
+const satirlar = all.map(({ collection, entry }) => {
+  const d = entry.data as any;
+  const govde = entry.body ?? '';
+  return {
+    collection, entry, d, govde,
+    href: entryPath(lang, collection, parseId(entry.id).slug),
+    tur: COLLECTION_LABELS[collection][lang].replace(/lar$|ler$/, ''),
+    konu: topicLabel((d.topics as string[])[0] ?? '', lang),
+    dk: readingMinutes(entry),
+    kelime: govde.trim().split(/\s+/).filter(Boolean).length,
+    gorsel: (govde.match(/^!\[/gm) ?? []).length,
+    yil: d.pubDate.getFullYear(),
+    ay: aylar.format(d.pubDate),
+  };
+});
+const sayi = (n: number) => n.toLocaleString('tr-TR');
 ---
 
 <Base title={`${HUB.name[lang]} — Cemal Önder`} description={HUB.blurb[lang]} lang={lang}
@@ -21,46 +39,79 @@ const recentLabel = PAGE[lang].recently;
       <p class="blurb">{HUB.blurb[lang]}</p>
     </header>
 
-    {/* 2026-12-05: koleksiyon grupları kalktı; tür, her satırdaki etiket. */}
-    <section class="recent">
-      <h2 class="section-title">{recentLabel}</h2>
-      {all.length === 0 && <p class="group-blurb">{UI[lang].empty}</p>}
-      <ul class="stream">
-        {all.map(({ collection, entry }) => (
-          <li>
-            <EntryCard collection={collection} entry={entry} lang={lang}
-                       variant="row" showCollection showDescription />
-          </li>
-        ))}
-      </ul>
-    </section>
+    {satirlar.length === 0 && <p>{UI[lang].empty}</p>}
+    <ol class="akis">
+      {satirlar.map((s) => (
+        <li>
+          <a href={s.href} class="yazi">
+            <span class="poster"><YaziIzi body={s.govde} /></span>
+            <span class="metin">
+              <span class="ust"><b>{s.tur}</b><span>{s.konu}</span></span>
+              <h2>{s.d.title}</h2>
+              <span class="aciklama">{s.d.description}</span>
+              <span class="olcu">
+                <span>{s.dk} dk okuma</span>
+                <span>{sayi(s.kelime)} kelime</span>
+                {s.gorsel > 0 && <span>{s.gorsel} görsel</span>}
+              </span>
+            </span>
+            <time class="tarih" datetime={s.d.pubDate.toISOString()}><b>{s.yil}</b>{s.ay}</time>
+          </a>
+        </li>
+      ))}
+    </ol>
   </div>
 </Base>
 
 <style>
-  .head { margin-block-end: var(--s-2xl); }
+  .head { margin-block-end: var(--s-xl); }
   h1 {
-    margin-block-start: var(--s-3xs);
     font-family: var(--f-serif); font-variation-settings: var(--axis-display);
     font-weight: 400; font-size: var(--t-3xl);
     line-height: var(--lh-tight); letter-spacing: -0.02em;
   }
   .blurb {
-    margin-block-start: var(--s-2xs); max-inline-size: 38ch;
-    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-    font-size: var(--t-lg); line-height: 1.25; color: var(--c-muted);
+    margin-block-start: var(--s-2xs); max-inline-size: 46ch;
+    font-family: var(--f-serif); font-size: var(--t-lg); line-height: 1.3; color: var(--c-muted);
   }
-  .group, .recent { margin-block-start: var(--s-2xl); }
-  .group-blurb {
-    margin-block-start: var(--s-3xs);
-    font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted);
+  .akis { list-style: none; padding: 0; margin: 0; counter-reset: yazi; }
+  .akis > li { border-block-start: 1px solid var(--c-border); }
+  .akis > li:last-child { border-block-end: 1px solid var(--c-border); }
+  .yazi {
+    display: grid; grid-template-columns: clamp(6rem, 14vw, 9.5rem) minmax(0, 1fr) auto;
+    gap: clamp(1rem, 4vw, 3rem); align-items: start;
+    padding-block: var(--s-l); text-decoration: none; color: inherit;
   }
-  .group-blurb .n { color: var(--c-mark-ink); }
-  .stream {
-    list-style: none; padding: 0; margin-block-start: var(--s-s);
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: var(--s-m) var(--s-xl);
-    align-items: start;
+  .poster {
+    display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius);
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    box-shadow: 0 1px 0 var(--c-border), 0 12px 24px -18px color-mix(in srgb, var(--c-text) 40%, transparent);
+    transition: transform .35s cubic-bezier(.2,.9,.3,1);
   }
+  .yazi:hover .poster { transform: rotate(-2.5deg) translateY(-4px) scale(1.03); }
+  .metin { display: grid; gap: var(--s-2xs); }
+  .ust { display: flex; gap: .8em; font: var(--t-xs)/1 var(--f-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
+  .ust b { color: var(--c-accent); font-weight: 600; }
+  h2 {
+    margin: 0; font: 400 var(--t-2xl)/1.08 var(--f-serif); font-variation-settings: var(--axis-display);
+    letter-spacing: -.015em; text-wrap: balance;
+    background: linear-gradient(var(--c-accent), var(--c-accent)) no-repeat 0 100% / 0 2px;
+    transition: background-size .4s ease;
+    inline-size: fit-content;
+  }
+  .yazi:hover h2 { background-size: 100% 2px; }
+  .aciklama { max-inline-size: 56ch; font: var(--t-md)/1.4 var(--f-serif); color: var(--c-muted); text-wrap: pretty; }
+  .olcu { display: flex; flex-wrap: wrap; gap: .3em 1.2em; margin-block-start: var(--s-3xs);
+          font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .tarih { display: grid; text-align: end; font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); }
+  .tarih b { font: 400 var(--t-2xl)/1 var(--f-serif); font-variation-settings: var(--axis-display);
+             color: var(--c-text); font-variant-numeric: tabular-nums; }
+  @media (max-width: 40rem) {
+    .yazi { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .tarih { grid-column: 2; grid-row: 1; text-align: start; display: flex; gap: .5em; align-items: baseline; }
+    .tarih b { font-size: var(--t-lg); }
+    .metin { grid-column: 1 / -1; }
+    .poster { grid-row: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .poster, h2 { transition: none; } }
 </style>

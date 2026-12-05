@@ -1,14 +1,21 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import ProjeOyuncak from '../../../components/ProjeOyuncak.astro';
+import MetrikIz from '../../../components/MetrikIz.astro';
 import { PROJECTS, PROJECT_STATUS, PROJECT_UI, type Locale } from '../../../config';
 import { localePath, formatDate } from '../../../lib/content';
 
+/**
+ * Projeler: her proje bir sahne. Solda ne olduğu ve ölçüleri, sağda
+ * projenin fikrini elle denenebilir kılan oyuncak (ProjeOyuncak).
+ */
 const lang: Locale = 'tr';
 const all = await getCollection('projects');
 const kendi = all.filter((e) => e.id.startsWith(`${lang}/`));
 const items = (kendi.length ? kendi : all.filter((e) => e.id.startsWith('tr/')))
   .sort((a, b) => a.data.order - b.data.order);
+const gun = (a: Date, b?: Date) => (b ? Math.round((b.valueOf() - a.valueOf()) / 864e5) + 1 : null);
 ---
 
 <Base title={`${PROJECTS.name[lang]} — Cemal Önder`} description={PROJECTS.blurb[lang]} lang={lang}>
@@ -18,106 +25,92 @@ const items = (kendi.length ? kendi : all.filter((e) => e.id.startsWith('tr/')))
       <p class="blurb">{PROJECTS.blurb[lang]}</p>
     </header>
 
-    <ul class="list">
-      {items.map((e) => (
-        <li>
-          <a href={localePath(lang, PROJECTS.path, e.id.split('/').pop()!)}>
-            <p class="top">
-              <span class="tags">
+    <ol class="sahneler">
+      {items.map((e, n) => {
+        const slug = e.id.split('/').pop()!;
+        const href = localePath(lang, PROJECTS.path, slug);
+        const sure = gun(e.data.started, e.data.updated);
+        return (
+          <li class:list={['sahne', { ters: n % 2 === 1 }]}>
+            <div class="anlatim">
+              <p class="top">
                 <span class="st" data-s={e.data.status}>{PROJECT_STATUS[e.data.status][lang]}</span>
-                {e.data.event && <span class="ev">{PROJECT_UI[lang].badge}</span>}
-              </span>
-              <time datetime={e.data.started.toISOString()}>{formatDate(e.data.started, lang)}</time>
-            </p>
-            <h2>{e.data.title}</h2>
-            <p class="what">{e.data.what}</p>
+                {e.data.event && <span class="ev">{e.data.event.name}</span>}
+              </p>
+              <h2><a href={href}>{e.data.title}</a></h2>
+              <p class="summary">{e.data.summary}</p>
+              <p class="what">{e.data.what}</p>
 
-            {e.data.metrics.length > 0 && (
-              <dl class="m">
-                {e.data.metrics.map((m) => (<div><dt>{m.value}</dt><dd>{m.label}</dd></div>))}
-              </dl>
-            )}
+              <p class="zaman">
+                <time datetime={e.data.started.toISOString()}>{formatDate(e.data.started, lang)}</time>
+                {sure && <span class="cizgi" style={`--g:${Math.min(sure, 30)}`} aria-hidden="true"></span>}
+                {sure && <span>{sure} gün</span>}
+              </p>
 
-            {e.data.stack.length > 0 && (
-              <p class="stack">{e.data.stack.map((s) => <code>{s}</code>)}</p>
-            )}
-          </a>
-        </li>
-      ))}
-    </ul>
+              {e.data.metrics.length > 0 && (
+                <dl class="m">{e.data.metrics.map((m) => <MetrikIz value={m.value} label={m.label} />)}</dl>
+              )}
+
+              {e.data.stack.length > 0 && (
+                <p class="stack">{e.data.stack.map((s) => <code>{s}</code>)}</p>
+              )}
+              <p class="linkler">
+                <a class="detay" href={href}>Hikâyesi <span aria-hidden="true">→</span></a>
+                {e.data.url && <a href={e.data.url} rel="noopener">{PROJECT_UI[lang].live}</a>}
+                {e.data.repo && <a href={e.data.repo} rel="noopener">{PROJECT_UI[lang].source}</a>}
+              </p>
+            </div>
+            <div class="oyun"><ProjeOyuncak slug={slug} /></div>
+          </li>
+        );
+      })}
+    </ol>
   </div>
 </Base>
 
 <style>
-  .wrap { max-inline-size: var(--w-page); margin-inline: auto; }
-  .head { margin-block-end: var(--s-2xl); max-inline-size: 60ch; }
+  .head { margin-block-end: var(--s-xl); max-inline-size: 60ch; }
   h1 { font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-       font-weight: 400; line-height: var(--lh-tight); }
+       font-weight: 400; font-size: var(--t-3xl); line-height: var(--lh-tight); letter-spacing: -.02em; }
   .blurb { margin-block-start: var(--s-2xs); font-family: var(--f-serif);
-           font-size: var(--t-md); color: var(--c-muted); line-height: 1.35; }
+           font-size: var(--t-lg); color: var(--c-muted); line-height: 1.3; }
 
-  .list { list-style: none; padding: 0; display: grid; gap: var(--s-m);
-          grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
-  .list a {
-    display: block; block-size: 100%; text-decoration: none;
-    padding: var(--s-m);
-    border: 1px solid var(--c-border);
-    border-radius: var(--radius-lg);
-    background: var(--c-surface);
-    transition: border-color .15s ease, transform .15s ease;
+  .sahneler { list-style: none; padding: 0; margin: 0; }
+  .sahne {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(1.5rem, 5vw, 4rem); align-items: start;
+    padding-block: var(--s-xl); border-block-start: 1px solid var(--c-border);
   }
-  .list a:hover { border-color: color-mix(in srgb, var(--c-accent) 40%, var(--c-border));
-                  transform: translateY(-2px); }
-  @media (prefers-reduced-motion: reduce) { .list a, .list a:hover { transition: none; transform: none; } }
-
-  .top { display: flex; justify-content: space-between; align-items: baseline;
-         gap: var(--s-s); font-family: var(--f-sans); font-size: var(--t-xs); }
-  .tags { display: flex; align-items: baseline; gap: .4em; flex-wrap: wrap; }
-  /* Hackathon rozeti: kesik çerçeve, çünkü bu bir vitrin değil kayıt.
-     Renk tokens.css'ten; rozet durum pill'iyle aynı ölçüde ama sessiz. */
-  .ev {
-    font-family: var(--f-sans); font-size: var(--t-xs);
-    padding: .15em .6em; border-radius: 999px;
-    text-transform: uppercase; letter-spacing: .06em;
-    color: var(--c-muted); border: 1px dashed var(--c-border);
-  }
-
-  .st {
-    padding: .15em .6em; border-radius: 999px;
-    text-transform: uppercase; letter-spacing: .06em;
-  }
-  /* Durum bir vitrin değil; arşivlenmiş proje de gösterilir. */
+  .sahne.ters .anlatim { order: 2; }
+  .top { display: flex; flex-wrap: wrap; gap: .4em; font: var(--t-xs)/1 var(--f-sans); margin: 0; }
+  .st, .ev { padding: .35em .7em; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
   .st[data-s='live']     { color: var(--c-mark-ink); background: color-mix(in srgb, var(--c-mark) 13%, transparent); }
   .st[data-s='shipped']  { color: var(--c-accent);   background: color-mix(in srgb, var(--c-accent) 11%, transparent); }
   .st[data-s='building'] { color: var(--c-muted);    border: 1px solid var(--c-border); }
   .st[data-s='archived'] { color: var(--c-muted);    background: var(--c-tinted); }
-  .top time { color: var(--c-muted); }
+  .ev { color: var(--c-muted); border: 1px dashed var(--c-border); }
 
-  h2 { margin-block: var(--s-s) 0; font-family: var(--f-serif);
-       font-variation-settings: var(--axis-display); font-weight: 400;
-       font-size: var(--t-md); line-height: var(--lh-snug); }
-  .what { margin-block-start: var(--s-2xs); font-family: var(--f-sans);
-          font-size: var(--t-sm); color: var(--c-muted); line-height: 1.5; }
+  h2 { margin: var(--s-xs) 0 0; font: 400 clamp(2.4rem, 6vw, 4.2rem)/.95 var(--f-serif);
+       font-variation-settings: var(--axis-display); letter-spacing: -.03em; }
+  h2 a { text-decoration: none; }
+  .summary { margin: var(--s-s) 0 0; font: var(--t-md)/1.35 var(--f-serif); text-wrap: pretty; }
+  .what { margin: var(--s-2xs) 0 0; font: var(--t-sm)/1.5 var(--f-sans); color: var(--c-muted); }
 
-  /* Ölçülebilir sonuç — projeyi "yaptım" demekten ayıran şey. */
-  /* Her ölçüm kendi hücresinde; dt/dd sarmalanmazsa ızgara onları
-     ayrı hücrelere dağıtıyor ve değerler birbirine giriyor. */
-  .m > div { display: grid; gap: .2em; align-content: start; }
-  .m {
-    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
-    gap: var(--s-s); margin-block-start: var(--s-m);
-    padding-block-start: var(--s-s); border-block-start: 1px solid var(--c-border);
+  .zaman { display: flex; align-items: center; gap: .6em; margin: var(--s-s) 0 0;
+           font: var(--t-xs)/1 var(--f-sans); color: var(--c-muted); }
+  .cizgi { inline-size: calc(var(--g) * .55rem); block-size: 6px; border-radius: 3px; background: var(--c-mark); }
+
+  .m { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--s-s) var(--s-m);
+       margin: var(--s-m) 0 0; padding-block-start: var(--s-s); border-block-start: 1px solid var(--c-border); }
+  .stack { display: flex; flex-wrap: wrap; gap: .3em; margin: var(--s-s) 0 0; }
+  .stack code { font: var(--t-xs)/1.4 var(--f-mono); padding: .15em .5em; border-radius: var(--radius-sm);
+                background: var(--c-tinted); color: var(--c-muted); }
+  .linkler { display: flex; flex-wrap: wrap; gap: .2em 1.2em; margin: var(--s-s) 0 0; font: var(--t-sm)/1 var(--f-sans); }
+  .linkler a { min-block-size: 2.75rem; display: inline-flex; align-items: center; }
+  .detay { font-weight: 600; color: var(--c-accent); text-decoration: none; }
+
+  @media (max-width: 52rem) {
+    .sahne { grid-template-columns: minmax(0, 1fr); }
+    .sahne.ters .anlatim { order: 0; }
   }
-  .m dt { font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-          font-size: var(--t-md); line-height: 1; font-variant-numeric: tabular-nums; }
-  .m dd { margin: 0; font-family: var(--f-sans);
-          font-size: var(--t-xs); color: var(--c-muted); }
-
-  .stack { display: flex; flex-wrap: wrap; gap: .3em; margin-block-start: var(--s-s); }
-  .stack code {
-    font-family: var(--f-mono); font-size: var(--t-xs);
-    padding: .15em .5em; border-radius: var(--radius-sm);
-    background: var(--c-tinted); color: var(--c-muted);
-  }
-  @media (max-width: 34rem) { .m { grid-auto-flow: row; gap: var(--s-2xs); } }
 </style>
