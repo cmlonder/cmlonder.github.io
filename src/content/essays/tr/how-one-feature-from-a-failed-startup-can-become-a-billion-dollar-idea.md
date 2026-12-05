@@ -1,6 +1,6 @@
 ---
 title: 'Batan bir girişimin tek bir özelliği nasıl milyar dolarlık fikre dönüşür?'
-description: 'Başarısızlığa uğrayan ürünlerin içinde çoğu zaman, şirketin geri kalan tüm varlıklarından daha kıymetli tek bir çekirdek özellik gizlidir.'
+description: 'Batan ürünlerin içinde bazen, etrafındaki bütün şirketten daha değerli tek bir özellik oluyor.'
 pubDate: 2022-08-30
 topics: [solo-company, legacy, startup]
 featured: false
@@ -8,117 +8,106 @@ draft: false
 placeholder: false
 ---
 
-> İlk olarak 2022'de Hashnode üzerinde İngilizce olarak yayımlandı. Bu metin yazının güncellenmiş Türkçe versiyonudur.
+> İlk olarak 2022'de Hashnode'da İngilizce yayımlandı. Bu, aynı yazının Türkçesi.
 
-Teknoloji dünyasında herkesin bildiği çarpıcı bir girişimin serüvenini özetleyip bu serüvenden çıkardığım kişisel notları paylaşmak istiyorum.
+Bilinen bir girişimin hikâyesini özetleyip bu hikâyeden aldığım notları paylaşacağım.
 
-Bu yazıyı yumuşak bir caz melodisi eşliğinde okuyabilirsiniz:
+Bu yazıyı biraz yumuşak caz eşliğinde okuyabilirsiniz:
 
 [▶ Slack Huddle bekleme müziği — YouTube](https://www.youtube.com/watch?v=uLMD_u41GlA)
 
 ## İlk deneme: Game Neverending
-
 ![Game Neverending ekran görüntüsü](../../../assets/legacy/a761c859093d.jpg)
+2002'de, bir oyun şirketi olan [Ludicorp](https://web.archive.org/web/20040202160253/http://www.ludicorp.com/the_team.php?width=900)'un kurucularından Stewart Butterfield ekibiyle tarayıcıda oynanan, çok oyunculu bir online oyun geliştiriyor.
 
-[Ludicorp](https://web.archive.org/web/20040202160253/http://www.ludicorp.com/the_team.php?width=900) adlı oyun stüdyosunun kurucu ortağı Stewart Butterfield, 2002 yılında ekibiyle birlikte web tarayıcısı üzerinden oynanan çok oyunculu bir dünya tasarlıyordu.
+Oyunun o dönem için basit ama cesur bir fikri var:
+* Nesne üretmek
+* Nesnelerle eğlenmek için oynamak
+* Gömülü sohbetle diğerleriyle sosyalleşmek; mesaj, resim göndermek vs.
 
-Oyun dönemin şartlarına göre son derece özgün ve deneysel bir kurguya sahipti:
+Oyunda kazanmanın bir yolu yok, sadece başkalarıyla oynamanın tadını çıkarıyorsunuz: ["Game Neverending"](https://gamicus.fandom.com/wiki/Game_Neverending). Ama çok uzun dayanamıyor.
 
-* Sanal nesneler üret
-* Nesneleri diğer oyuncularla mizahi etkileşimlerle takas et
-* Oyun içi sohbet üzerinden sosyalleş, mesaj ve fotoğraflar paylaş
-
-Bu oyunda klasik anlamda kazanmak ya da kaybetmek yoktu, amaç sadece diğer insanlarla ortak bir dünyayı paylaşmanın keyfini çıkarmaktı: ["Game Neverending"](https://gamicus.fandom.com/wiki/Game_Neverending). Ne var ki bu deneysel konsept ticari olarak uzun süre ayakta kalamadı.
-
-## Kapanış: Game Neverending
-
-Oyun [2004 yılında](https://techcrunch.com/2008/04/02/game-neverending-rises-from-the-dead/) kapılarını kapattı. Fakat ekip pes etmek yerine, oyunun geliştirilme sürecinde kendi aralarında iletişim kurmak ve görsel paylaşmak için yazdıkları küçük bir aracı bağımsız bir ürüne dönüştürmeye karar verdi.
+## Son: Game Neverending
+Oyun [2004'te](https://techcrunch.com/2008/04/02/game-neverending-rises-from-the-dead/) kapanıyor. Ama ekip, oyunun içinde kullandıkları araçlardan birini elde tutuyor.
 
 ## İkinci deneme: Flickr
-
 ![Flickr arayüzü](../../../assets/legacy/6da087b3a3e8.jpg)
+Oyuncular Game Neverending'de resimlerini yükleyip birbirleriyle paylaşıyordu. Ekip bu aracı yeni bir servise dönüştürüyor: Flickr.
 
-Oyuncuların Game Neverending evreninde ekran görüntüleri yükleyip paylaştığı altyapı, yeni bir servisin tohumu oldu: Flickr.
+Flickr resim yükleyip etiketleyebildiğiniz, gruplayıp paylaşabildiğiniz bir resim barındırma servisi olarak çıkıyor. O dönem Google'ın Blogger'ı da popülerdi ama resim saklamaya izin vermiyordu. Bu da insanları blog yazılarında paylaşmak için resimlerini Flickr'a yüklemeye yönlendiriyordu.
 
-Flickr, kullanıcıların fotoğraflarını zahmetsizce yükleyip etiketleyebildiği, albümler oluşturup internette paylaşabildiği bir fotoğraf platformu olarak doğdu. O yıllarda Google'ın Blogger servisi hızla yayılıyordu fakat bünyesinde doğrudan görsel barındırmaya izin vermiyordu. Bu altyapı eksikliği, blog yazarlarının görsellerini Flickr'a yükleyip yazılarına gömmelerine yol açtı.
+Bu Flickr'ın büyümesini patlatıyor ve büyük şirketlerin dikkatini çekiyor.
 
-Bu organik akış Flickr'ın büyümesini katlayarak artırdı ve dev teknoloji şirketlerinin radarına girmesini sağladı.
-
-## Yahoo! satın alması: Flickr
-
+## Yahoo!'ya satış: Flickr
 ![Yahoo ve Flickr](../../../assets/legacy/8901988c2761.jpg)
+Yahoo 2005'te Flickr'ı Ludicorp ekibiyle birlikte [25 milyon dolara](https://www.theguardian.com/technology/2018/apr/23/flickr-bought-by-smugmug-yahoo-breakup) satın alıyor. (Bazı kaynaklar 35 milyon diyor, kesin rakamı doğrulayamadım.)
 
-Yahoo, 2005 yılında Flickr'ı ve Ludicorp ekibini [25 milyon dolara](https://www.theguardian.com/technology/2018/apr/23/flickr-bought-by-smugmug-yahoo-breakup) satın aldı.
-
-Ancak dev kurumsal bürokrasi Butterfield'ın girişimci vizyonuna dar geldi. Stewart 2008 yılında, sektöre damgasını vuran [şiirsel ve unutulmaz bir istifa mektubuyla](https://www.businessinsider.com/stewart-butterfield-epic-resignation-letter-2014-8) Yahoo'dan ayrıldı.
+Ama büyük şirket ortamı girişimci ruha iyi gelmiyor. Stewart 2008'de metaforlarla dolu [ilginç bir mektupla](https://www.businessinsider.com/stewart-butterfield-epic-resignation-letter-2014-8) Yahoo'dan ayrılıyor.
 
 ## Üçüncü deneme: Glitch
-
 ![Glitch oyunundan bir kare](../../../assets/legacy/49193ba36555.jpg)
+Stewart Butterfield kaldığı yerden devam etmek için Tiny Speck adında bir oyun şirketi kuruyor. Artık o ve ekibi yatırımcıların tanıdığı isimler olduğu için 2010'da 5 milyon, 2011'de 10 milyon dolar yatırımı kolayca alıyorlar.
 
-Stewart Butterfield yarım kalan oyun hayalini gerçekleştirmek için Tiny Speck adında yeni bir stüdyo kurdu. Artık kendisi ve ekibi Silikon Vadisi yatırımcıları tarafından yakından tanındığı için 2010 ve 2011 yıllarında toplamda 15 milyon doların üzerinde risk sermayesi toplamayı başardı.
+Oyun, [Glitch](https://www.glitchthegame.com/), Game Neverending'e çok benzeyen bir fikre sahip; [fantastik karakterler](https://www.youtube.com/watch?v=vuDYhczbqEQj) ve daha iyi bir kullanıcı deneyimiyle. Yine Adobe Flash Player üzerinde çalışan bir MMORPG (çok oyunculu online rol yapma oyunu).
 
-Ortaya çıkan [Glitch](https://www.glitchthegame.com/), Game Neverending ruhunu taşıyan fantastik karakterlerle bezeli zengin bir MMORPG idi. Oyun dönemin popüler teknolojisi Adobe Flash Player üzerinde koşuyordu.
+Ekip bir de kendi çalışma kültürü için gerekli olan bir iç iletişim aracı geliştiriyor. Geliştiriciler ülkenin farklı yerlerindeydi ve asenkron, etkili bir iletişim yoluna ihtiyaçları vardı. Ayrıca tüm iletişim ekipteki herkese görünür olmalıydı; böylece bir konunun çözümü klasik e-posta, cc, forward, reply döngüsünden daha hızlı bulunacaktı. Buna sonra döneceğiz.
 
-Ekip bu süreçte kendi çalışma kültürleri için özelleşmiş bir iç iletişim aracı daha geliştirdi. Geliştiriciler farklı şehirlere dağılmıştı ve e-postanın hantallığından uzak, asenkron ve şeffaf bir iletişim kanalına muhtaçtılar. Şirketteki tüm yazışmaların herkese açık akması, problemlerin klasik e-posta zincirlerinden katbekat hızlı çözülmesini sağlıyordu.
+## Son: Glitch
+Oyun yine [iş açısından iyi gitmiyor](https://www.failory.com/cemetery/glitch) ve 2012'de [kapanacağını duyuruyor](http://web.archive.org/web/20121119062458/http://www.glitch.com/closing/#3).
 
-## Kapanış: Glitch
+Stewart [röportajında](https://www.gamedeveloper.com/business/the-story-of-i-glitch-i-why-this-odd-mmo-is-shutting-down#.ULkcf4P-EsQ) başarısızlığın birkaç sebebini sayıyor:
 
-Glitch de selefi gibi [ticari başarıyı yakalayamadı](https://www.failory.com/cemetery/glitch) ve 2012 yılında fişinin çekileceği duyuruldu.
+- Yeni oyuncuların dikkatini çekmek zor
+- Mobil kullanım yayılıyor, bu da tarayıcı oyunları için zor zamanlar demek
+- Altyapıyı Flash'tan mobile taşımak için bütçe sınırlı
 
-Stewart verdiği röportajlarda başarısızlığın temel nedenlerini açık yüreklilikle sıralıyordu:
+Masaüstü ve mobil kullanımını 2012-2021 arası için [statcounter](https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/worldwide/#monthly-201201-202208)'dan da kontrol ettim. Glitch'in kapandığı yıl tarayıcı oyunlarının hâkimiyetinin son anıymış; sonra mobil kullanım dünya genelinde düzenli olarak artıyor.
 
-- Yeni oyuncu kazanım maliyetleri çok yüksekti
-- Mobil cihazlar hızla yayılıyordu ve tarayıcı tabanlı masaüstü oyunların altın çağı kapanıyordu
-- Projeyi Flash altyapısından mobile taşımak için gereken sermaye tükenmişti
-
-Glitch'in kapandığı 2012 yılı, tarayıcı tabanlı Flash oyunların dünyadaki hakimiyetinin son anıydı ve ardından mobil internet kullanımı dünyayı tamamen ele geçirdi.
-
-![Masaüstü ve mobil kullanım grafiği](../../../assets/legacy/cfe88b3f69f2.jpg)
+![Masaüstü ve mobil kullanım grafiği, 2012–2021](../../../assets/legacy/cfe88b3f69f2.jpg)
 
 ## Dördüncü deneme: Slack
-
 ![Slack arayüzü](../../../assets/legacy/8c3ae654fd2c.png)
 
-Tiny Speck ekibinin oyun geliştirirken kendi aralarında konuşmak için yazdığı o iç iletişim aracını hatırlıyor musunuz? O dönem piyasada IRC, e-posta, Yammer ve HipChat gibi pek çok alternatif vardı fakat hiçbirisi modern bir yazılım ekibinin ihtiyaç duyduğu entegrasyon gücünü sunamıyordu.
+Yukarıda bahsettiğim iç iletişim aracını hatırlıyor musunuz? Tiny Speck ekibinin kendi içinde senkron kalmak için bir iletişim aracına ihtiyacı vardı. O dönem IRC, e-posta, Yammer, Hipchat gibi alternatifler vardı ama [Stewart'a göre](https://techcrunch.com/2013/08/14/say-hello-to-slack-the-newest-enterprise-social-network-and-the-latest-effort-from-flickr-co-founder-stewart-butterfields-tiny-speck/?_ga=2.184302374.1813332669.1533647816-1960936357.1517502256#!) Slack ekiplerin verimli çalışmak için ihtiyaç duyduğu bir şey sunuyordu.
 
-Tiny Speck mühendisleri geliştirdikleri bu dahili panelle ne kadar verimli çalıştıklarını fark ettiklerinde, artık başka hiçbir araçla çalışmak istemediklerini anladılar:
+Tiny Speck ekibi kendi araçlarıyla ne kadar verimli çalıştıklarını fark ediyor ve nerede çalışırlarsa çalışsınlar bu şekilde devam etmek istiyor. Rakipleriyle karşılaştırınca:
+* IRC'de o dönem asenkron mesajlaşma (sonra dönüp mesajlarına bakmak, aramak) ya da arama yoktu.
+* E-posta hantal ve şeffaf değil.
+* Microsoft'un Yammer'ı Office 365 kullanmaya zorluyor.
+* Hiçbirinde işle ilgili belgeler, Docs, Excel, GitHub vs. ile entegre olabileceğin merkezi bir yönetim yok.
 
-* IRC o yıllarda asenkron geçmiş taramasına ve kalıcı arşive izin vermiyordu
-* E-posta iletişimi ekipleri birbirinden yalıtıyordu
-* Kurumsal rakipler modern geliştirici araçlarıyla entegre olamıyordu
+Böylece "linefeed"i geliştiriyorlar, 2013'te adını SLACK koyuyorlar: *Searchable Log of All Communication and Knowledge*
 
-Böylece bu dahili iletişim aracını bağımsız bir ürüne dönüştürdüler ve 2013 yılında ona SLACK adını verdiler: *Searchable Log of All Communication and Knowledge* (Tüm İletişim ve Bilginin Aranabilir Kaydı).
+[Stewart Butterfield ismi açıklıyor — tweet, Eylül 2016](https://twitter.com/stewart/status/780906639301812225)
 
-## Başarı: 27 milyar dolarlık devrim
+## Başarı: 27,7 milyar dolarlık şirket
+Bu uzun ve zor yolculuğun sonunda Tiny Speck (sonradan adı [Slack](https://nira.com/slack-history/) oldu) ekibi kendi iç aracıyla [başarıya ulaşıyor](https://www.singlegrain.com/casestudies/growth-study-slack-the-fastest-business-app-growth-in-history/).
 
-Bu uzun ve inişli çıkışlı yolculuğun sonunda Tiny Speck ekibi, ana ürünleri batarken yan ürün olarak geliştirdikleri araçla tarihin en hızlı büyüyen kurumsal yazılımına imza attı.
+Temmuz 2020 [verilerine](https://www.businessofapps.com/data/slack-statistics/) göre Slack'in 18 milyon aktif kullanıcısı ve 902 milyon dolar yıllık geliri var. Aynı yıl Slack, [Salesforce tarafından](https://slack.com/blog/news/salesforce-completes-acquisition-of-slack) **27,7 milyar dolara** satın alınıyor (işlem 2021'de tamamlanıp duyuruldu).
 
-Slack, 2020 yılına gelindiğinde on sekiz milyondan fazla günlük aktif kullanıcıya ve bir milyar dolara yaklaşan yıllık tekrarlayan gelire ulaştı. Aynı yıl Salesforce tarafından **27,7 milyar dolara** satın alındı.
+## Siyah Kuğu teorisi
+![Siyah bir kuğu](../../../assets/legacy/3a588430d47e.jpg)
+İki batan oyun girişimi ve onların iç iletişim aracının başarısı. Bu bana paylaşmak istediğim bir teoriyi hatırlattı.
 
-## Siyah Kuğu teorisi ve çekirdek yetkinlik
+**Siyah Kuğu teorisi**: Elimizdeki veriyi yorumlayarak tahmin edilemeyen ve şaşırtıcı bir etkisi olan olay. Bu terim çoğunlukla ekonomide, krizler ya da salgın gibi nadir görülen ama yıkıcı sonuçları olan küresel olaylar için kullanılıyor. Teorinin adı da doğada siyah kuğuların nadir görülmesinden geliyor.
 
-Ekonomide **Siyah Kuğu teorisi**, gerçekleşmesi son derece düşük ihtimal görülen fakat ortaya çıktığında devasa ve dönüştürücü etkiler yaratan olayları tanımlamak için kullanılır.
-
-Domain-Driven Design uzmanı Nick Tune, sistem mimarilerindeki çekirdek alan desenlerini açıklarken bu kavramı çok çarpıcı bir şekilde yorumlar:
+Nick Tune, Domain Driven Design eğitiminde ve [*Core Domain Patterns* yazısında](https://medium.com/nick-tune-tech-strategy-blog/core-domain-patterns-941f89446af5) Siyah Kuğu'yu ilginç bir şekilde kullanıyor:
 
 ![Core domain patterns diyagramı](../../../assets/legacy/eadd21d60e64.jpg)
 
-İlk etapta karmaşık görünmeyen ve ana işin sadece tali bir destek parçası gibi duran küçük bir özellik, doğru koşullar altında bir şirketin en değerli ve vazgeçilmez çekirdek yetkinliğine dönüşebilir.
+Çok karmaşıklık gerektirmeyen ve iş açısından belirgin bir fark yaratmayan bir özellik, işinizin çekirdek özelliğine dönüşebilir. Bu nadiren olur.
 
-## Çıkarımlar
+## Sonuç
+Slack'in hikâyesinde daha fazla detay var: pazar araştırması, geri bildirim ve iyileştirme döngüleri, iş yöntemleri. Bunu bir illüzyon gibi göstermek istemedim; popüler başarı hikâyelerinden çok daha fazla başarısızlık olduğunu da biliyorum. Ama motivasyona ihtiyacı olan ya da kendine ilham verecek bir örnek arayan insanlar var ve bu hikâyeler yardımcı olabilir. En azından bende işe yarıyor.
 
-Elbette Slack'in başarısının arkasında pazar zamanlamasından kusursuz ürün deneyimine kadar onlarca farklı dinamik yatıyor. Bunu sıradan bir mucize hikayesi gibi sunmak gerçekçi olmaz. Ancak kendi girişimini inşa eden herkes için bu yolculukta çok değerli dersler var:
+* Başarısız mı oldun? Neyi iyi yaptığının farkında ol (Game Neverending -> Flickr)
+* Başardın mı? Hayalin için yeni bir fırsat (Flickr -> Glitch)
+* Sıkıldın mı? Hayalin için işini bırak (Glitch -> Slack)
+* Rekabet mi? Hedef kitle (Slack -> milyar dolarlık şirket)
 
-* Projeniz başarısız mı oldu? Geliştirirken en iyi yaptığınız yan özelliğin ne olduğunu fark edin (Game Neverending -> Flickr)
-* Başarı mı elde ettiniz? Bu sermayeyi asıl hayalinizi gerçekleştirmek için kullanın (Flickr -> Glitch)
-* Yeni denemeniz de mi battı? Süreçte kendi ihtiyaçlarınız için geliştirdiğiniz araçlara dikkatle bakın (Glitch -> Slack)
-* Çetin bir rekabet mi var? Geliştiricilerin ve çalışanların gerçek sancılarına odaklanın
+> Zor seçimler kolay hayat, kolay seçimler zor hayat
 
-> Zor tercihler insanı kolay bir hayata, kolay tercihler ise zor bir hayata götürür.
+## Bonus
+Başta önerdiğim müziği dinlediniz mi? Bu, Slack'in yeni özelliği Huddle'ın (Slack içindeki hızlı toplantı odası) bekleme müziği. Ve müzik, batan (gerçekten mi?) oyunları Glitch'ten :)
 
-## Küçük bir detay
-
-Yazının başında paylaştığım müziğe kulak verdiniz mi? Slack Huddle özelliğinin meşhur bekleme müziği, kurucuların batan oyunu Glitch'in orijinal oyun içi müziklerinden başkası değil.
-
-
+[Stewart Butterfield Huddle müziği hakkında — tweet, Eylül 2021](https://twitter.com/stewart/status/1438895825413832714)

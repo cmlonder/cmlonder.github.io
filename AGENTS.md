@@ -373,6 +373,15 @@ demek değil — önce bu beş kapıdan birinin altına sığıyor mu bak.
 
 Anasayfa boş bloğu basmaz: koleksiyon, kitap ya da proje yoksa o bölüm yok.
 
+Şu Sıralar (`/now`), Kullandıklarım (`/uses`) ve Künye (`/colophon`) içerikleri
+AI yazısıydı, 5 Ara 2026'da silindi ve altbilgiden çıktı. Rotaların kodu
+duruyor; Cemal gerçek içerik verince içerik dosyası + `FOOTER_LINKS` satırı yeter.
+
+Site metinleri (Hakkımda, anasayfa, bölüm açıklamaları, projeler, `/ai`)
+Cemal'in sesiyle yeniden yazıldı. Ses kaynağı:
+`/mnt/project-files/ses-hafizasi/cemal-ses-profili.md`. Yeni metinde sıfat
+yığma, "derinlemesine/kapsamlı/kıymetli" gibi AI cilası kullanma.
+
 ## Yer tutucu içerik
 
 2026-12-05'te AI'nin yazdığı 120 yer tutucu girdi (`placeholder: true`)

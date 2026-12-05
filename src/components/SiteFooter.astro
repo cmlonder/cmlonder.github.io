@@ -7,7 +7,7 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 
 const t = lang === 'tr'
-  ? { cta: 'Güncellemelerden haberdar olun', rss: 'RSS ile takip et', map: 'Site haritası' }
+  ? { cta: 'Yeni yazıları takip edin', rss: 'RSS ile takip et', map: 'Site haritası' }
   : { cta: 'Want to stay up to date?', rss: 'Subscribe via RSS', map: 'Sitemap' };
 
 // 2026-12-05: 19 bağlantı yerine beş ana kapı + beş ikincil sayfa.

@@ -1,7 +1,7 @@
 ---
 title: "RewindBPF"
-summary: "Yapay zekâ ajanını tek kullanımlık bir dosya sistemi işlemi içinde çalıştırıp değişiklikleri kontrollü biçimde geri alma veya onaylama aracı."
-what: "Ajana serbestçe çalışabileceği güvenli bir çalışma alanı, geliştiriciye ise onaylayıp reddedebileceği net bir fark dökümü sunuyor."
+summary: "Ajanı tek kullanımlık bir dosya sistemi katmanında çalıştırıyor; iş bitince değişiklikleri ya çöpe atıyorsun ya da onaylıyorsun."
+what: "Ajan rahatça çalışıyor, sen sonunda neyi değiştirdiğini fark olarak görüp karar veriyorsun."
 status: "shipped"
 started: 2026-07-17
 updated: 2026-07-22
@@ -21,30 +21,30 @@ metrics:
 order: 4
 ---
 
-Altı gün, 213 commit ve yoğun bir hackathon maratonu. OpenAI Build Week için geliştirilen bu prototip ticari bir ürün değil, ancak ortaya koyduğu mimari fikir tek bir hafta sonundan çok daha uzun ömürlü oldu.
+OpenAI Build Week için altı günde yaptığım bir prototip. 213 commit. Ürün değil, ama fikri o haftadan uzun yaşadı.
 
-Dosya sistemine yazma yetkisi olan bir yapay zekâ ajanı, farkında olmadan kaynak kod klasörünü silebilir, kritik bir yapılandırmanın üzerine yazabilir veya hassas ortam değişkenlerini okuyabilir. Bu duruma karşı geliştirilen geleneksel yöntem genellikle yasaklı terminal komutlarından oluşan bir kara liste oluşturmaktır. Oysa bu listelerin etrafından dolaşmak son derece kolayken, her çalıştırma öncesinde tüm projeyi kopyalamak ise operasyonel olarak çok pahalıdır.
+## Problem
 
-RewindBPF güvenlik sınırının yerini değiştirir. Gerçek çalışma alanı değişmez bir alt katman olarak korunur. Ajan birleşik dosya görünümü üzerinden normal biçimde çalışır, ancak yaptığı tüm yazma ve silme işlemleri tek kullanımlık geçici bir üst katmana yönlendirilir. Süreç tamamlandığında iki temel seçenek kalır: **üst katmanı tamamen çöpe atmak ya da çakışma kontrollerinden geçirerek ana sisteme dahil etmek.** Okuma izinleri ise ayrı bir politikayla yönetilir. `.env` gibi kritik dosyaları tek tek engellemek yerine desen bazlı kurallarla hassas dosyalara erişim sınırlandırılır.
+Dosya sistemine yazabilen bir ajan, farkında olmadan kaynak klasörü silebilir, bir yapılandırmanın üzerine yazabilir ya da `.env` dosyasını okuyabilir. Genelde yapılan şey yasaklı komutlar listesi tutmak. Bu listenin etrafından dolaşmak kolay. Her çalıştırmadan önce bütün projeyi kopyalamak ise pahalı.
 
-Bu yapı Git'in yerine geçmediği gibi Git de bu yapının işlevini üstlenemez. Git, geliştiricinin bilinçli olarak kaydettiği commit'leri korur. Rewind ise henüz commit atılmamış dinamik çalışma anını güvenceye alır. Takip edilmeyen veya yok sayılan görseller, ikili dosyalar ve geçici varlıklar da dahil olmak üzere çalışma alanındaki her şey bu güvenlik çemberine dahildir.
+## Fikir
 
-## Neyi Geri Almıyor?
+RewindBPF sınırı başka bir yere koyuyor. Gerçek çalışma alanı değişmeyen alt katman olarak kalıyor. Ajan normal bir klasör görüyor ama yaptığı her yazma ve silme tek kullanımlık bir üst katmana gidiyor. İş bitince iki seçenek var: **üst katmanı çöpe atmak ya da çakışma kontrolünden geçirip ana klasöre almak.** Okuma tarafı ayrı bir politikayla yönetiliyor; `.env` gibi dosyalar tek tek değil, desenle engelleniyor.
 
-Sistemin güvenlik sınırı, koruma altındaki yerel çalışma alanının dosya yollarıyla sınırlıdır. Dolayısıyla veritabanı yazma işlemlerini, bulut API çağrılarını, harici ağ trafiğini, işletim sistemi çekirdeğindeki değişiklikleri ve çalışma alanı dışındaki dosyaları geriye alamaz.
+Bu Git'in yerine geçmiyor. Git senin bilerek attığın commit'i korur. Rewind henüz commit edilmemiş anı koruyor; takip edilmeyen dosyalar, ikili dosyalar ve geçici dosyalar dahil.
 
-Hackathon teslimlerinde genellikle göz ardı edilen kritik detay burasıdır. Ajan çalışma sırasında harici bir API'ye istek göndermişse, yerel üst katmanı silmek o isteğin dış dünyadaki etkisini geri döndürmez.
+## Neyi geri almıyor
 
-## Gerçek Anlamda Zorlanan Tek Platform
+Sadece korunan çalışma klasörünün içini geri alıyor. Veritabanına yazılanı, bulut API çağrısını, dışarı giden ağ isteğini ve klasör dışındaki dosyaları geri almıyor. Ajan dışarıya bir istek attıysa, üst katmanı silmek o isteği geri getirmiyor. Hackathon sunumlarında bu kısım genelde atlanıyor.
 
-Sistemin referans platformu Linux ortamıdır: OverlayFS ile yazma anında kopyalama (copy-on-write), Landlock ile okuma kısıtlamaları, eBPF ile dosya sistemi telemetrisi ve cgroup v2 ile süreç izolasyonu sağlanır. Yetki gerektiren tüm testler Ubuntu 24.04 sanal makinesinde koşturulur.
+## Neden "1 / 3 platform"
 
-macOS tarafında APFS anlık kopyalarına (clone) dayanan yerel bir yol bulunur. Bu yapı yerel denetleyiciyi, kontrol paneli arayüzünü, aşamalı fark dökümünü ve geri alma adımlarını çalıştırmaya yeterlidir. Ancak eBPF veya OverlayFS seviyesinde çekirdek zorlaması sunmaz. Windows ortamında ise yalnızca işlem güvenliği sağlayan temel bir sözleşme yer alır.
+Asıl platform Linux: yazma anında kopyalama için OverlayFS, okuma kısıtı için Landlock, dosya sistemi izleme için eBPF, süreç izolasyonu için cgroup v2. Yetki isteyen bütün testler Ubuntu 24.04 sanal makinesinde çalışıyor.
 
-Yukarıdaki metriklerde "çapraz platform" yerine 1/3 ifadesinin kullanılma sebebi tam olarak budur.
+macOS'ta APFS kopyalarıyla çalışan bir yol var. Denetleyici, panel, fark dökümü ve geri alma çalışıyor ama çekirdek seviyesinde zorlama yok. Windows'ta sadece temel bir sözleşme var. Metriklerde "çapraz platform" yerine 1 / 3 yazmamın sebebi bu.
 
-## Ajan Güvenliği Üzerine, Bir Ajanla Birlikte Geliştirildi
+## Ajanla yaptım
 
-Projeyi Codex ortamında, mimari ve kod gözden geçirme partneri olarak GPT modelinden yararlanarak geliştirdim. Altı günde 172 Go dosyası üretmek tek başına bir insanın yazma hızıyla açıklanamaz. Ajan güvenliğini ele alan bir çalışmada bunun aksini ima etmek samimiyetsiz bir başlangıç olurdu.
+Projeyi Codex'te yaptım, mimari ve kod incelemesi için GPT'yi kullandım. Altı günde 172 Go dosyasını tek başıma yazmadım; ajan güvenliği üzerine bir projede bunu saklamak tuhaf olurdu.
 
-Ajanlar için güvenlik bariyerleri kurarken asıl soru hangi komutların yasaklanacağı değildir. Asıl soru, **yazma işleminin tam olarak nereye yönlendirildiğidir.** Güvenli mimarinin tüm detayları bu temel sorunun cevabından doğar.
+Çıkardığım not şu: ajana sınır koyarken asıl soru hangi komutu yasaklayacağın değil, **yazmanın nereye gittiği.** Gerisi bu sorunun cevabından çıkıyor.

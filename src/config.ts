@@ -74,19 +74,19 @@ export const ENTRY_TYPE: Record<CollectionName, string> = {
 export const COLLECTION_BLURBS: Record<CollectionName, Dict> = {
   essays: {
     en: 'Finished arguments. Long, opinionated, meant to change your mind.',
-    tr: 'Farklı bakış açılarını tartışmaya açan, üzerine düşünülmüş ve derinlemesine ele alınmış kapsamlı yazılar.',
+    tr: 'Bir fikri sonuna kadar götürdüğüm uzun yazılar.',
   },
   notes: {
     en: "Thinking out loud. Unfinished, exploratory, often wrong.",
-    tr: 'Geliştirme sürecinde aldığım anlık notlar, keşifler ve zamanla olgunlaşacak ham düşünceler.',
+    tr: 'Kısa notlar. Çoğu bitmemiş, bir kısmı yanlış çıkabilir.',
   },
   playbooks: {
     en: 'Repeatable decisions. Problem, context, approach, tradeoffs.',
-    tr: 'Saha tecrübelerinden süzülen, tekrar eden mimari ve mühendislik kararları için adım adım çözüm rehberleri.',
+    tr: 'Birden fazla kez karşıma çıkan bir problemi nasıl çözdüğüm: problem, bağlam, yaklaşım ve bedeli.',
   },
   signals: {
     en: 'A link and why it matters. Two sentences, no more.',
-    tr: 'Teknoloji dünyasında dikkatimi çeken gelişmeler, ilham verici kaynaklar ve kısa değerlendirmeler.',
+    tr: 'Okuyup önemli bulduğum linkler. Her biri için neden önemli olduğunu iki cümleyle yazıyorum.',
   },
 };
 
@@ -145,7 +145,7 @@ export const BOOKS = {
   name:  { en: 'Books', tr: 'Kitaplar' } as Record<Locale, string>,
   blurb: {
     en: 'Long-form bodies of work: interactive books with quizzes and cards, and domain books written chapter by chapter.',
-    tr: 'Bölüm bölüm okunan uzun gövdeler: quiz ve kartlarla çalışılan interaktif kitaplar ve bir alanı baştan sona anlatan domain kitapları.',
+    tr: 'Bir alanı baştan sona çalışmak için hazırladığım kitaplar. NotebookLM ile çıkarıp siteye taşıdım; bölüm bölüm okunuyor, bazıları quiz ve kartlarla çalışılıyor.',
   } as Record<Locale, string>,
   interactive: { en: 'Interactive books', tr: 'İnteraktif kitaplar' } as Record<Locale, string>,
   domains: { en: 'Domain books', tr: 'Alan kitapları' } as Record<Locale, string>,
@@ -197,7 +197,7 @@ export const CONTACT = {
   } as Record<Locale, Record<string, string>>,
   blurb: {
     en: 'The fastest way to reach me is email. I read everything; I answer what I can.',
-    tr: 'Bana ulaşmanın en kolay yolu e-posta. Bütün iletileri okuyor, fırsat buldukça yanıtlıyorum.',
+    tr: 'Bana en hızlı e-postayla ulaşırsınız. Hepsini okuyorum, yetişebildiğime cevap veriyorum.',
   } as Record<Locale, string>,
 };
 
@@ -206,7 +206,7 @@ export const PROJECTS = {
   name:  { en: 'Projects', tr: 'Projeler' } as Record<Locale, string>,
   blurb: {
     en: 'Things I built, with what they actually do and where they stand.',
-    tr: 'Geliştirdiğim projeler, çözdükleri problemler ve güncel durumları.',
+    tr: 'Yaptığım projeler: ne işe yarıyorlar, şu an ne durumdalar.',
   } as Record<Locale, string>,
 };
 
@@ -242,7 +242,7 @@ export const DOMAINS = {
   name:  { en: 'Domains', tr: 'Domain' } as Record<Locale, string>,
   blurb: {
     en: 'One domain at a time, written in chapters. The outline is public from day one — including what is not written yet.',
-    tr: 'Karmaşık sektörleri ve iş modellerini adım adım, derinlemesine inceliyorum. Henüz yazılmamış bölümleri de içeren yol haritasını ilk günden şeffaf olarak paylaşıyorum.',
+    tr: 'Bir sektörü baştan sona, bölüm bölüm anlatan kitaplar. Henüz yazılmamış bölümler de içindekilerde duruyor.',
   } as Record<Locale, string>,
 };
 
@@ -358,7 +358,7 @@ export const SHELVES = {
     name:  { en: 'Library', tr: 'Kitaplık' },
     blurb: {
       en: 'Books that changed how I think about systems, work, or myself.',
-      tr: 'Yazılım mimarisine, iş dünyasına ve düşünce sistematiğine bakışımı zenginleştiren kitaplar.',
+      tr: 'Okuduğum kitaplar, her biri için tek cümlelik bir not.',
     },
     creator: { en: 'Author', tr: 'Yazar' },
     done:    { en: 'Read', tr: 'Okuduklarım' },
@@ -467,8 +467,8 @@ export const NEWSLETTER_UI: Record<Locale, Record<string, string>> = {
   en: { title: 'Subscribe', blurb: 'Pick what lands in your inbox. Each bulletin has its own feed; you can also read everything by RSS.',
         email: 'Email', go: 'Subscribe', note: 'Double opt-in, unsubscribe in every email, no tracking pixels.',
         rss: 'RSS', feeds: 'Feeds', compact: 'Get this series by email', all: 'All options', allRadar: 'All radar series' },
-  tr: { title: 'Abone ol', blurb: 'İlginizi çeken bültenleri seçerek e-posta kutunuza alabilir veya tüm akışı RSS üzerinden takip edebilirsiniz.',
-        email: 'E-posta', go: 'Abone ol', note: 'İki adımlı onay, her iletide çıkış bağlantısı ve takip pikselsiz temiz e-postalar.',
+  tr: { title: 'Abone ol', blurb: 'Yazılarımı ve Radar bültenlerini RSS ile takip edebilirsiniz.',
+        email: 'E-posta', go: 'Abone ol', note: 'Onay e-postası gelir, her iletide çıkış linki var, takip pikseli yok.',
         rss: 'RSS', feeds: 'Beslemeler', compact: 'Bu seriyi e-postayla al', all: 'Bütün seçenekler', allRadar: 'Bütün radar serileri' },
 };
 
@@ -578,7 +578,7 @@ export const HUB = {
   name:  { en: 'Writing', tr: 'Yazılar' } as Record<Locale, string>,
   blurb: {
     en: 'Essays, notes, playbooks and links, newest first, in one stream.',
-    tr: 'Denemeler, notlar, kılavuzlar ve linkler; en yeniden eskiye tek akışta.',
+    tr: 'Yazdığım her şey, en yenisi üstte. Uzun denemeler, kısa notlar ve linkler aynı listede.',
   } as Record<Locale, string>,
 };
 
@@ -598,9 +598,9 @@ export const HERO: Record<Locale, { name: string; rest: string; role: string; no
   },
   tr: {
     name: 'Cemal Önder',
-    rest: '. Yapay zekâ ajanlarıyla yazılım geliştiriyor, öğrendiklerimi ve mimari deneyimlerimi burada paylaşıyorum.',
-    role: 'Çözüm mimarı ve yazılım mühendisi',
-    now: 'Geliştirme süreçlerini uçtan uca ajanlarla yönetiyor ve kendi projelerim üzerinde çalışıyorum',
+    rest: '. Çözüm mimarıyım. İşte büyük sistemleri canlıya hazırlıyorum, kendi projelerimi de ajanlarla yapıyorum. Burada ikisinden öğrendiklerimi yazıyorum.',
+    role: 'Çözüm mimarı',
+    now: 'Kendi projelerimi ajanlarla yapıyorum',
   },
 };
 
@@ -630,15 +630,11 @@ export const NAV: Record<Locale, NavItem[]> = {
 /** Altbilgideki ikincil bağlantılar. */
 export const FOOTER_LINKS: Record<Locale, NavItem[]> = {
   en: [
-    { label: 'Now', href: '/now' },
-    { label: 'Uses', href: '/uses' },
     { label: 'Archive', href: '/archive' },
     { label: 'Subscribe', href: '/subscribe' },
     { label: 'AI usage', href: '/ai' },
   ],
   tr: [
-    { label: 'Şu Sıralar', href: '/now' },
-    { label: 'Kullandıklarım', href: '/uses' },
     { label: 'Arşiv', href: '/archive' },
     { label: 'Abone ol', href: '/subscribe' },
     { label: 'Yapay zeka kullanımı', href: '/ai' },
@@ -728,8 +724,8 @@ export const PAGE: Record<Locale, {
     findAction: 'Which playbook? Find it by symptom',
     notFoundTitle: 'Not found',
     notFoundDek: 'That page does not exist.',
-    notFoundHead: "This page isn't in the garden.",
-    notFoundAlt: 'Bu sayfa bahçede yok.',
+    notFoundHead: "This page isn't here.",
+    notFoundAlt: 'Bu sayfa burada yok.',
   },
   tr: {
     back: 'Ana sayfaya dön',
@@ -738,13 +734,13 @@ export const PAGE: Record<Locale, {
     tools: 'İzinli araçlar',
     repoPath: 'Repo yolu',
     showFile: 'Tam metni göster',
-    topicsBlurb: 'Sitedeki tüm çalışmalar altı ana tema etrafında şekillenir; her tema farklı içerik formatlarında karşınıza çıkabilir.',
-    topicBlurb: (t) => `${t} teması altındaki tüm yazılar, notlar, kılavuzlar ve sinyaller.`,
+    topicsBlurb: 'Yazıların konuya göre gruplanmış hali.',
+    topicBlurb: (t) => `${t} konusundaki yazılar.`,
     tagsTitle: 'Etiketler',
     tagsBlurb: 'Ana temalardan bağımsız serbest etiketler; yazı boyutu kullanım sıklığını gösterir.',
     tagBlurb: (t) => `${t} etiketli tüm içerikler.`,
     archiveTitle: 'Arşiv',
-    archiveBlurb: 'Sitede yayınlanan tüm içeriklerin kronolojik arşivi.',
+    archiveBlurb: 'Yayınladığım her şey, tarih sırasıyla.',
     nowTitle: 'Şu Sıralar',
     nowBlurb: 'Üzerinde çalıştığım projeler ve odaklandığım konuların aylık günlüğü.',
     nowIntro: 'Klasik now sayfalarının aksine, bu sayfada geçmiş güncellemeler silinmez; her ay kendi kalıcı bağlantısıyla zaman çizgisine eklenir.',
@@ -767,9 +763,9 @@ export const PAGE: Record<Locale, {
     noMatch: 'Seçilen belirtilere uygun bir kılavuz bulunamadı. Lütfen filtreleri gözden geçirin.',
     findAction: 'Hangi kılavuz? Belirtiden bul',
     notFoundTitle: 'Sayfa bulunamadı',
-    notFoundDek: 'Aradığınız sayfa burada değil.',
-    notFoundHead: 'Bu sayfa bahçede yok.',
-    notFoundAlt: "This page isn't in the garden.",
+    notFoundDek: 'Adres değişmiş ya da sayfayı kaldırmış olabilirim.',
+    notFoundHead: 'Bu sayfa burada yok.',
+    notFoundAlt: "This page isn't here.",
   },
 };
 

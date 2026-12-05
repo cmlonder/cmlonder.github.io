@@ -1,7 +1,7 @@
 ---
 title: "RIGGED"
-summary: "Reddit gönderisi içinde doğrudan çalışan ve topluluk tahminleriyle puanlanan günlük fizik tabanlı bulmaca oyunu."
-what: "Oyuncuların fizik düzenekleri kurduğu, diğer kullanıcıların ise sistem çalışmadan önce sonucunu tahmin ettiği etkileşimli bir oyun."
+summary: "Reddit gönderisinin içinde çalışan günlük bir fizik bulmacası. Puanı topluluğun tahmini belirliyor."
+what: "Bir oyuncu düzenek kuruyor, diğerleri düzenek çalışmadan önce çalışır mı çalışmaz mı diye tahmin ediyor."
 status: "shipped"
 started: 2026-07-04
 updated: 2026-07-19
@@ -20,24 +20,26 @@ metrics:
 order: 5
 ---
 
-Tek bir Reddit gönderisi içinde gömülü olarak çalışan günlük bir fizik bulmaca oyunu. Reddit'in "Games with a Hook" hackathon'u için geliştirildi. Her gün oyunculara engelleri ve hedef noktası önceden tanımlanmış yeni bir sahne sunulur. Oyuncu 11 farklı parçayı kullanarak bir düzenek tasarlar, simülasyonu çalıştırır ve sahneyi yayınlar. Diğer kullanıcılar ise bu düzeneği henüz harekete geçmemiş, **donmuş** haliyle görür ve kritik kararı verir: Bu sistem çalışır mı, yoksa çöker mi? Ardından simülasyon başlar ve sonuç ortaya çıkar.
+Reddit'in "Games with a Hook" hackathon'u için yaptığım, tek bir Reddit gönderisinin içinde çalışan günlük bir fizik bulmacası.
 
-Bu yapıyı klasik bulmacalardan ayırıp gerçek bir oyuna dönüştüren unsur puanlama sistemidir. Düzenek sahibi sahneyi temiz çözdüğü için değil, topluluğu ne kadar yanılttığı üzerinden puan kazanır. Yani imkânsız gibi duran ama tıkır tıkır çalışan bir düzenek, çalışacağı ilk bakışta belli olan garantili çözümlerden çok daha yüksek değer taşır.
+Her gün engelleri ve hedefi belli yeni bir sahne geliyor. Oyuncu 11 parçadan bir düzenek kuruyor, çalıştırıyor ve paylaşıyor. Diğerleri düzeneği **donmuş** halde görüyor ve karar veriyor: bu çalışır mı, çöker mi? Sonra simülasyon başlıyor.
 
-## Asıl Mücadele: Determinizm Problemi
+Bunu bulmacadan oyuna çeviren şey puanlama. Düzeneği kuran, sahneyi çözdüğü için değil, topluluğu ne kadar yanılttığı için puan alıyor. Çalışmayacak gibi duran ama çalışan bir düzenek, belli ki çalışacak olandan daha değerli.
 
-Her sahne açılışı önceden kaydedilmiş bir video akışı değil, kullanıcının kendi cihazında canlı olarak koşan bir simülasyondur. Bu nedenle aynı düzeneğin her tarayıcıda ve her donanımda istisnasız aynı sonucu üretmesi gerekir, aksi halde oyun mekaniği güvenilirliğini kaybeder.
+## Asıl zor kısım: herkeste aynı sonuç
 
-Fizik motorlarında "aynı" görünen iki simülasyon, nesnelerin sahneye eklenme sırası gibi önemsiz görünen ayrıntılarda dahi farklılaşabilir. Çözüm olarak tarayıcının kare döngüsüne (frame loop) bağımlı kalmak yerine, simülasyon dünyasını `1000 / 60` sabit adımlarla manuel olarak ilerleten bir yapı kuruldu. Ayrıca sunucu tarafında çalışan bir test aracı, bot düzeneklerini önceden simüle ederek her seviyenin gerçekten çözülebilir olduğunu doğruladı.
+Her sahne kayıtlı bir video değil, oyuncunun cihazında canlı çalışan bir simülasyon. Yani aynı düzenek her tarayıcıda ve her cihazda aynı sonucu vermeli; vermezse oyunun bir anlamı kalmıyor.
 
-Buna rağmen bazı uç senaryolarda bu tedbirler yetersiz kaldı. Çok hassas temas gerektiren üç seviye, 24 günlük rotasyondan çıkarıldı. Çünkü milimetrik sapmalar dahi çalışan bir sistemi başarısızlığa sürükleyebiliyordu. Sonuçlar konusunda ara sıra da olsa tutarsızlık yaşayan bir oyun sunmaktansa, riskli seviyeleri kapsam dışında bırakmayı tercih ettim.
+Fizik motorunda aynı görünen iki simülasyon, nesnelerin sahneye eklenme sırası gibi küçük bir farkla bile ayrışabiliyor. Simülasyonu tarayıcının kare döngüsüne bırakmadım, `1000 / 60` sabit adımlarla kendim ilerlettim. Sunucuda çalışan bir test aracı da bot düzeneklerini önceden çalıştırıp her seviyenin gerçekten çözülebildiğini kontrol etti.
 
-## Serbest Metin Kutusu Olmadan Kullanıcı İçeriği Yönetimi
+Yine de yetmedi. Çok hassas temas gerektiren üç seviyeyi 24 günlük rotasyondan çıkardım; milimetrik bir sapma çalışan düzeneği bozabiliyordu. Arada bir tutarsız sonuç veren bir oyun yerine o seviyeleri atmayı seçtim.
 
-Oyuncular kendi bölümlerini toplulukla paylaşabilir, ancak bu süreçte hiçbir serbest metin girişine izin verilmez. Tüm parametreler önceden belirlenmiş şablonlardan seçilir, sunucu her gönderimi bağımsız olarak simüle edip doğrular ve bir bölüm ancak üreticisi tarafından bizzat çözüldükten sonra yayına alınır. Böylece henüz ortaya çıkmamış bir moderasyon yükü, en düşük maliyetle kaynağından çözülmüş olur.
+## Serbest metin yok
 
-## Süreçten Çıkardığım Ders
+Oyuncular kendi seviyelerini paylaşabiliyor ama hiçbir yerde serbest metin yazamıyor. Her şey hazır şablonlardan seçiliyor, sunucu her gönderimi kendisi simüle edip kontrol ediyor ve seviye ancak sahibi çözdükten sonra yayına giriyor. Böylece moderasyon problemi daha ortaya çıkmadan çözülmüş oldu.
 
-İlk aşamada ekran tasarımlarını çalışan canlı prototip üzerinden değil, prototipin kod yapısından ve iş kurallarından yola çıkarak modelledim. Küçük bir ayrıntı gibi görünse de faturası ağır oldu: CSS animasyonları eksik aktarıldı, eleman konumları kaydı ve yalnızca sistem çalışırken görünür olan bazı ara akışlar tamamen gözden kaçtı.
+## Ne öğrendim
 
-Bu deneyim bana kıymetli bir gerçeği bir kez daha hatırlattı: **Bir sistemin kaynak kodunu okumak, o sistemin gerçek çalışma anını izlemekle aynı şey değildir.** Artık her ekran tasarımı statik dosyalarla değil, canlı ve çalışan prototiple doğrudan kıyaslanarak doğrulanıyor.
+Ekranları ilk başta çalışan prototipe bakarak değil, prototipin kodundan ve kurallarından yola çıkarak tasarladım. Bedeli oldu: CSS animasyonları eksik geldi, bazı elemanlar kaydı ve sadece oyun çalışırken görünen ara ekranlar tamamen atlandı.
+
+**Bir sistemin kodunu okumak, onu çalışırken izlemekle aynı şey değil.** Artık her ekranı çalışan prototiple yan yana koyup kontrol ediyorum.

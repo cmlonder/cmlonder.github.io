@@ -47,7 +47,7 @@ const projeler = (await getCollection('projects'))
 
   <section class="wrap hero">
     <h1><strong>{hero.name}</strong>{hero.rest}</h1>
-    <p class="sub">{hero.role}. <a href={localePath(lang, 'about')}>{t.about} <span aria-hidden="true">&#8594;</span></a></p>
+    <p class="sub"><a href={localePath(lang, 'about')}>{t.about} <span aria-hidden="true">&#8594;</span></a></p>
   </section>
 
   {yazilar.length > 0 && (
