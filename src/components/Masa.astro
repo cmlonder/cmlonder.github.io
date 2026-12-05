@@ -1,0 +1,102 @@
+---
+/**
+ * Anasayfa "şu an" masası — hero'nun altında küçük bir bento ızgara.
+ *
+ * Sitenin sürekli değişen parçalarını tek bakışta gösteriyor: akıştaki son
+ * paylaşım, raflarda şu an elde olanlar, Radar'ın son bülteni ve ajan
+ * kullanım sayacı. Kaynağı boş olan kutu basılmıyor; yazı az olduğunda bile
+ * anasayfa boş görünmesin diye var.
+ */
+import { getCollection } from 'astro:content';
+import { SHELVES, SHELF_NAMES, RADAR_SERIES } from '../config';
+import { KULLANIM } from '../data/uses';
+import { books, bookHref } from '../lib/interactive-books';
+
+const kisaltt = (t: string, n: number) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
+const tarih = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' });
+
+const paylasim = (await getCollection('now'))
+  .filter((e) => e.id.startsWith('tr/') && !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0];
+
+const elimde = (await Promise.all(SHELF_NAMES.map(async (raf) =>
+  (await getCollection(raf)).filter((e: any) => e.id.startsWith('tr/') && e.data.status === 'current')
+    .map((e: any) => ({ e, raf, etiket: SHELVES[raf].current.tr, href: `/tr/${SHELVES[raf].path}/${e.id.split('/').pop()}` })),
+))).flat().slice(0, 3);
+
+const radarHepsi = (await getCollection('radar')).filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const radar = radarHepsi[0];
+const cc = KULLANIM.satirlar[0];
+const kitap = books[0];
+---
+
+<section class="masa" aria-label="Şu an">
+  {paylasim && (
+    <a class="kutu paylasim" href={`/tr/now/${paylasim.id.split('/').pop()}`}>
+      <span class="ust">Son paylaşım · {tarih.format(paylasim.data.date)}</span>
+      <p>{kisaltt((paylasim.body ?? '').replace(/\s+/g, ' ').trim(), 180)}</p>
+      {paylasim.data.url && <span class="link">↗ {paylasim.data.linkTitle ?? new URL(paylasim.data.url).hostname}</span>}
+      <span class="git">Akışa git →</span>
+    </a>
+  )}
+
+  {radar && (
+    <a class="kutu radar" href={`/radar/${radar.id}`}>
+      <span class="ust">Radar · {RADAR_SERIES[radar.id.split('/')[0] as keyof typeof RADAR_SERIES]?.name ?? ''}</span>
+      <p>{kisaltt(radar.data.summary, 120)}</p>
+      <span class="git">{radarHepsi.length.toLocaleString('tr-TR')} bülten →</span>
+    </a>
+  )}
+
+  {elimde.map((x) => (
+    <a class="kutu raf" href={x.href}>
+      <span class="ust">{x.etiket}</span>
+      <p class="raf-ad">{x.e.data.title}</p>
+      <span class="git">{x.e.data.author ?? x.e.data.director ?? x.e.data.developer ?? ''}</span>
+    </a>
+  ))}
+
+  {kitap && elimde.length < 1 && (
+    <a class="kutu raf" href={bookHref(kitap.id)}>
+      <span class="ust">İnteraktif kitap</span>
+      <p class="raf-ad">{kitap.title}</p>
+      <span class="git">{kitap.chapters.length} bölüm, quiz ve kartlar →</span>
+    </a>
+  )}
+
+  <a class="kutu sayac" href="/tr/uses">
+    <span class="ust">Son 30 gün</span>
+    <p class="buyuk">{((cc as any).son30 ?? cc.toplam).toLocaleString('tr-TR')}</p>
+    <span class="git">{cc.name} oturumu →</span>
+  </a>
+</section>
+
+<style>
+  .masa {
+    display: grid; gap: var(--s-xs);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-block-start: var(--s-l);
+  }
+  .kutu {
+    display: flex; flex-direction: column; gap: .4rem;
+    padding: var(--s-s); border-radius: 18px; text-decoration: none; color: inherit;
+    border: 1px solid var(--c-border); background: var(--c-surface);
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .kutu:hover { border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-border)); transform: translateY(-2px); }
+  .paylasim { grid-column: span 2; grid-row: span 2; background: color-mix(in srgb, var(--c-accent) 6%, var(--c-surface)); }
+  .radar { grid-column: span 2; }
+  .ust { font-family: var(--f-sans); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--c-accent); }
+  .kutu p { margin: 0; font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.5; color: var(--c-text); text-wrap: pretty; }
+  .paylasim p { font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-size: var(--t-lg); line-height: 1.3; }
+  .raf-ad { font-family: var(--f-serif) !important; font-size: var(--t-md) !important; }
+  .buyuk { font-family: var(--f-serif) !important; font-variation-settings: var(--axis-display); font-size: var(--t-2xl) !important; line-height: 1 !important; font-variant-numeric: tabular-nums; }
+  .link { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .git { margin-block-start: auto; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  @media (max-width: 52rem) {
+    .masa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .paylasim, .radar { grid-column: span 2; grid-row: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kutu { transition: none; } .kutu:hover { transform: none; } }
+</style>

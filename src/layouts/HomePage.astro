@@ -10,6 +10,7 @@
 import Base from './Base.astro';
 import EntryCard from '../components/EntryCard.astro';
 import RadarStrip from '../components/RadarStrip.astro';
+import Masa from '../components/Masa.astro';
 import { getCollection } from 'astro:content';
 import {
   SITE, HERO, HUB, BOOKS, DOMAINS, DOMAIN_UI, PROJECTS, PROJECT_STATUS, type Locale,
@@ -49,6 +50,7 @@ const projeler = (await getCollection('projects'))
     <h1><strong>{hero.name}</strong>{hero.rest}</h1>
     <p class="sub"><a href={localePath(lang, 'about')}>{t.about} <span aria-hidden="true">&#8594;</span></a></p>
   </section>
+  {lang === 'tr' && <div class="wrap"><Masa /></div>}
 
   {yazilar.length > 0 && (
     <section class="wrap block">

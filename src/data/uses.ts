@@ -16,7 +16,7 @@ export interface Grup { id: string; label: string; items: Arac[] }
 export const KULLANIM = {
   tarih: '2026-12-05',
   satirlar: [
-    { name: 'Claude Code', toplam: 3060, not: 'son 30 günde 2.540' },
+    { name: 'Claude Code', toplam: 3060, son30: 2540, not: 'son 30 günde 2.540' },
     { name: 'Codex CLI', toplam: 9 },
     { name: 'Gemini CLI', toplam: 8 },
   ],
