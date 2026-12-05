@@ -144,3 +144,11 @@
   --book-quiz-wrong-ink: light-dark(#8a2c2a, #f5b7b5);
   --book-quiz-wrong-bg: light-dark(#fcebea, #452626);
 }
+
+
+/* Kitap okuyucusunda normal kesimli, uzun okumaya uygun serif. */
+body[data-book-type] {
+  --f-serif: var(--font-book-serif, Georgia, serif);
+  --axis-text: normal;
+  --axis-display: normal;
+}

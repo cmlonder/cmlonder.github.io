@@ -177,6 +177,15 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
+      name: 'PT Serif',
+      cssVariable: '--font-book-serif',
+      weights: [400, 700],
+      styles: ['normal', 'italic'],
+      subsets,
+      fallbacks: ['Georgia', 'serif'],
+    },
+    {
+      provider: fontProviders.google(),
       name: 'Lato',
       cssVariable: '--font-sans',
       weights: [400, 700],

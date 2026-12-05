@@ -40,6 +40,7 @@ const home = localePath(lang, '');
  */
 const yayinda = isLive(lang);
 const yerelKitapTaslagi = process.env.BOOK_DRAFTS_LOCAL === '1';
+const interaktifKitap = /^\/tr\/library\/interactive(?:\/|$)/.test(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -80,7 +81,9 @@ const yerelKitapTaslagi = process.env.BOOK_DRAFTS_LOCAL === '1';
           title={`${SITE.author} — RSS`} href={localePath(lang, 'rss.xml')} />
     <StructuredData lang={lang} entry={structured} />
 
-    <Font cssVariable="--font-serif" preload />
+    {interaktifKitap
+      ? <Font cssVariable="--font-book-serif" preload />
+      : <Font cssVariable="--font-serif" preload />}
     <Font cssVariable="--font-sans" />
     <Font cssVariable="--font-mono" />
 
@@ -114,7 +117,7 @@ const yerelKitapTaslagi = process.env.BOOK_DRAFTS_LOCAL === '1';
     </script>
   </head>
 
-  <body>
+  <body data-book-type={interaktifKitap ? true : undefined}>
     <a class="skip" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
 
     <SiteHeader lang={lang} altLocale={altLocale} />
