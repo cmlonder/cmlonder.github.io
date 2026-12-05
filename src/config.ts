@@ -57,7 +57,7 @@ export type Topic = (typeof TOPICS)[number];
 type Dict = Record<Locale, string>;
 
 export const COLLECTION_LABELS: Record<CollectionName, Dict> = {
-  essays:    { en: 'Essays',    tr: 'Yazılar' },
+  essays:    { en: 'Essays',    tr: 'Denemeler' },
   notes:     { en: 'Notes',     tr: 'Notlar' },
   playbooks: { en: 'Playbooks', tr: "Kılavuzlar" },
   signals:   { en: 'Signals',   tr: 'Bulduklarım' },
@@ -137,6 +137,20 @@ export const UI: Record<Locale, Record<string, string>> = {
  * anasayfadaki ikinci blok bunu kullanır.
  * İSİM GEÇİCİ: beğenilmezse sadece bu iki satır değişir.
  */
+/**
+ * Kitaplar çatısı (2026-12-05): interaktif kitaplar, domain kitapları ve
+ * okuma rafı tek sayfada, /tr/library. Raf boşken bölümü görünmüyor.
+ */
+export const BOOKS = {
+  name:  { en: 'Books', tr: 'Kitaplar' } as Record<Locale, string>,
+  blurb: {
+    en: 'Long-form bodies of work: interactive books with quizzes and cards, and domain books written chapter by chapter.',
+    tr: 'Bölüm bölüm okunan uzun gövdeler: quiz ve kartlarla çalışılan interaktif kitaplar ve bir alanı baştan sona anlatan domain kitapları.',
+  } as Record<Locale, string>,
+  interactive: { en: 'Interactive books', tr: 'İnteraktif kitaplar' } as Record<Locale, string>,
+  domains: { en: 'Domain books', tr: 'Alan kitapları' } as Record<Locale, string>,
+};
+
 /** Okuma listesi — koleksiyon makinesinin dışında, kendi sayfası var. */
 /**
  * Raflar — kitap, film, oyun.
@@ -559,10 +573,12 @@ export type RadarSeries = keyof typeof RADAR_SERIES;
 
 export const HUB = {
   path: 'workbench',
-  name:  { en: 'The Garden', tr: 'Bahçe' } as Record<Locale, string>,
+  /* 2026-12-05: menü beş kapıya indi. Dört koleksiyon okura ayrı bölüm
+     olarak değil, tek "Yazılar" akışı olarak görünüyor; tür bir etiket. */
+  name:  { en: 'Writing', tr: 'Yazılar' } as Record<Locale, string>,
   blurb: {
-    en: 'A workbench of half-built ideas, finished arguments, and notes to myself — kept in the open.',
-    tr: 'Olgunlaşmış argümanlardan henüz tamamlanmamış keşif notlarına kadar tüm düşünce sürecimi açık bir çalışma alanı gibi burada paylaşıyorum.',
+    en: 'Essays, notes, playbooks and links, newest first, in one stream.',
+    tr: 'Denemeler, notlar, kılavuzlar ve linkler; en yeniden eskiye tek akışta.',
   } as Record<Locale, string>,
 };
 
@@ -588,10 +604,45 @@ export const HERO: Record<Locale, { name: string; rest: string; role: string; no
   },
 };
 
-/** Üst navigasyon — Maggie gibi 3 öğe, biri dropdown. */
-export const NAV: Record<Locale, { label: string; href: string }[]> = {
-  en: [{ label: 'About', href: '/about' }, { label: 'Uses', href: '/uses' }, { label: 'Now', href: '/now' }],
-  tr: [{ label: 'Hakkında', href: '/about' }, { label: 'Kullandıklarım', href: '/uses' }, { label: 'Şu Sıralar', href: '/now' }],
+/**
+ * Üst navigasyon — beş kapı, açılır menü yok (2026-12-05 sadeleştirmesi).
+ * `global: true` dil önekini almayan adres demek (Radar dil bağımsız).
+ * Şu Sıralar, Kullandıklarım, Arşiv ve abonelik altbilgide: FOOTER_LINKS.
+ */
+export type NavItem = { label: string; href: string; global?: boolean };
+export const NAV: Record<Locale, NavItem[]> = {
+  en: [
+    { label: 'Writing', href: '/workbench' },
+    { label: 'Books', href: '/library' },
+    { label: 'Radar', href: '/radar', global: true },
+    { label: 'Projects', href: '/projects' },
+    { label: 'About', href: '/about' },
+  ],
+  tr: [
+    { label: 'Yazılar', href: '/workbench' },
+    { label: 'Kitaplar', href: '/library' },
+    { label: 'Radar', href: '/radar', global: true },
+    { label: 'Projeler', href: '/projects' },
+    { label: 'Hakkımda', href: '/about' },
+  ],
+};
+
+/** Altbilgideki ikincil bağlantılar. */
+export const FOOTER_LINKS: Record<Locale, NavItem[]> = {
+  en: [
+    { label: 'Now', href: '/now' },
+    { label: 'Uses', href: '/uses' },
+    { label: 'Archive', href: '/archive' },
+    { label: 'Subscribe', href: '/subscribe' },
+    { label: 'AI usage', href: '/ai' },
+  ],
+  tr: [
+    { label: 'Şu Sıralar', href: '/now' },
+    { label: 'Kullandıklarım', href: '/uses' },
+    { label: 'Arşiv', href: '/archive' },
+    { label: 'Abone ol', href: '/subscribe' },
+    { label: 'Yapay zeka kullanımı', href: '/ai' },
+  ],
 };
 
 /**
@@ -622,9 +673,6 @@ export const PAGE: Record<Locale, {
   subscribe: string;
   translated: string;
   audience: string;
-  draftNotice: string;
-  draftNoticeLink: string;
-  draftNoticeTail: string;
   recently: string;
   findTitle: string;
   findBlurb: string;
@@ -666,12 +714,6 @@ export const PAGE: Record<Locale, {
     subscribe: 'Subscribe',
     translated: 'Machine-translated from the Turkish original; not yet reviewed by me.',
     audience: 'Assumed audience',
-    draftNotice:
-      'Most of the content here is AI-generated. I am working on the design right now and ' +
-      'letting an agent fill the pages in the meantime. If you have landed here, the one ' +
-      'section worth reading as real content is ',
-    draftNoticeLink: 'the radar',
-    draftNoticeTail: '. That one comes out of a proper pipeline.',
     recently: 'Recently',
     findTitle: 'Which playbook?',
     findBlurb: 'Pick the symptoms you are seeing. Matching playbooks rise to the top.',
@@ -712,12 +754,6 @@ export const PAGE: Record<Locale, {
     subscribe: 'Abone ol',
     translated: 'İngilizce aslından makine çevirisi; henüz gözden geçirmedim.',
     audience: 'Hedef kitle',
-    draftNotice:
-      'Sitedeki içeriklerin bir kısmı, altyapı ve tasarım sürecinde yer tutucu olarak ' +
-      'yapay zekâ desteğiyle oluşturulmuştur. Düzenli veri akışlarıyla üretilen ve ' +
-      'doğrulanabilir içerikleri incelemek isterseniz ',
-    draftNoticeLink: 'radar',
-    draftNoticeTail: ' bölümüne göz atabilirsiniz.',
     recently: 'Son eklenenler',
     findTitle: 'Hangi kılavuz?',
     findBlurb: "Karşılaştığınız mimari ve sistemsel belirtileri seçerek en uygun çözüm rehberlerine ulaşın.",

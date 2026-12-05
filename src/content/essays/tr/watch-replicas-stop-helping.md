@@ -56,7 +56,4 @@ Yavaşlayan bir veritabanıyla karşılaştığınızda izlemeniz gereken öncel
 3. Sorun yazma kaynaklıysa sırasıyla toplu yazma optimizasyonlarına, gereksiz güncellemelerin budanmasına, indekslerin temizlenmesine ve iki bağımsız servisin aynı tabloya yazıp yazmadığına bakın.
 4. Fiziksel parçalama yani sharding ancak bu listenin en sonunda yer alır ve basit bir altyapı iyileştirmesi değil, aylarca sürecek çok riskli bir kurumsal projedir.
 
-Bu yaklaşımın tüm ödünleşimlerini ve adımlarını [Veritabanını parçalamadan önce okuma kopyaları](/tr/playbooks/read-replicas-before-sharding) kılavuzunda detaylarıyla bulabilirsiniz.
-
 > Buradaki simülasyon mantığı berraklaştırmak adına bilerek sadeleştirilmiştir: Sabit yanıt süreleri kullanılmış, ağ dalgalanmaları ve bağlantı havuzu sınırları kapsam dışı bırakılmıştır. Temel amaç p99 gecikmesini tahmin etmek değil, mimarideki temel ilişkiyi gözler önüne sermektir.
-

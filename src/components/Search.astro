@@ -7,25 +7,16 @@
  * Pagefind yalnızca dizin ve arama motoru olarak kullanılıyor; paket ilk
  * açılışta yükleniyor. Görünüm: yarı saydam, buğulu, ortalı.
  */
-import { COLLECTION_LABELS, SHELVES, DOMAINS, RADAR, HUB, NAV, type Locale } from '../config';
-import { localePath } from '../lib/content';
+import { COLLECTION_LABELS, SHELVES, DOMAINS, RADAR, NAV, FOOTER_LINKS, type Locale } from '../config';
+import { navHref } from '../lib/content';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = lang === 'tr'
-  ? { label: 'Ara', placeholder: 'Yazılarda, notlarda, raflarda ara…', empty: 'Sonuç yok', hint: '↑↓ gez · ↵ aç · esc kapat', loading: 'Dizin yükleniyor…' }
+  ? { label: 'Ara', placeholder: 'Yazılarda, kitaplarda, Radar’da ara…', empty: 'Sonuç yok', hint: '↑↓ gez · ↵ aç · esc kapat', loading: 'Dizin yükleniyor…' }
   : { label: 'Search', placeholder: 'Search essays, notes, shelves…', empty: 'No results', hint: '↑↓ move · ↵ open · esc close', loading: 'Loading index…' };
 const bos = lang === 'tr' ? { sections: 'Bölümler', recent: 'Son aramalar' } : { sections: 'Sections', recent: 'Recent searches' };
 // Kutu boşken: bölüm kısayolları (Spotlight'ın "en üst isabetleri" gibi).
-const bolumler = [
-  { l: HUB.name[lang], h: localePath(lang, HUB.path) },
-  { l: COLLECTION_LABELS.essays[lang], h: localePath(lang, 'essays') },
-  { l: COLLECTION_LABELS.notes[lang], h: localePath(lang, 'notes') },
-  { l: COLLECTION_LABELS.playbooks[lang], h: localePath(lang, 'playbooks') },
-  { l: DOMAINS.name[lang], h: localePath(lang, DOMAINS.path) },
-  { l: RADAR.name[lang], h: '/radar' },
-  { l: SHELVES.library.name[lang], h: localePath(lang, 'library') },
-  ...NAV[lang].map((n) => ({ l: n.label, h: localePath(lang, n.href.replace(/^\//, '')) })),
-];
+const bolumler = [...NAV[lang], ...FOOTER_LINKS[lang]].map((n) => ({ l: n.label, h: navHref(lang, n) }));
 // URL'nin ilk parçasından tür etiketi.
 const turler: Record<string, string> = {
   essays: COLLECTION_LABELS.essays[lang], notes: COLLECTION_LABELS.notes[lang],

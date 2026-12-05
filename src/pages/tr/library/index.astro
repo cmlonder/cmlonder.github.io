@@ -1,22 +1,128 @@
 ---
+/**
+ * Kitaplar çatısı (2026-12-05 sadeleştirmesi).
+ *
+ * Havacılık domain'i "Domain" menüsünde, interaktif kitap ise Kitaplık'ın
+ * bir sekmesindeydi; ikisi aynı alanı anlatıyordu ve ikisi de derindeydi.
+ * Artık tek sayfa: önce interaktif kitaplar, sonra alan kitapları, en
+ * sonda okuma rafı — raf yalnızca gerçek girdi varken görünüyor.
+ */
 import { getCollection } from 'astro:content';
-import ShelfIndex from '../../../layouts/ShelfIndex.astro';
-import { type Locale } from '../../../config';
-import { localePath } from '../../../lib/content';
+import Base from '../../../layouts/Base.astro';
+import InteractiveBookNav from '../../../components/InteractiveBookNav.astro';
+import BookCard from '../../../components/BookCard.astro';
+import { BOOKS, DOMAINS, DOMAIN_UI, SHELVES, type Locale } from '../../../config';
+import { localePath, getDomains, getChapters } from '../../../lib/content';
+import { books, bookHref } from '../../../lib/interactive-books';
 
 const lang: Locale = 'tr';
-const shelf = 'library' as const;
 
-// Raf içeriği dile bağlı değil: Türkçesi yoksa İngilizce liste gösterilir.
-const all = await getCollection(shelf);
-const kendi = all.filter((e) => e.id.startsWith(`${lang}/`));
-// Hangi dilden gösterdiğimizi ShelfIndex'e bildiriyoruz: sessiz geri
-// düşüş okuru şaşırtıyor.
-const yedek = all.filter((e) => e.id.startsWith('tr/')).length ? 'tr' : 'en';
-const shown: Locale = kendi.length ? lang : (yedek as Locale);
-const items = (kendi.length ? kendi : all.filter((e) => e.id.startsWith(yedek)))
+const domains = await getDomains(lang);
+const chapters = await getChapters(lang);
+const alanlar = domains.map((d) => {
+  const slug = d.id.split('/').pop()!;
+  return {
+    d, slug,
+    yazilan: chapters.filter((c) => c.data.domain === slug).length,
+    toplam: d.data.outline.length,
+  };
+});
+
+const raf = (await getCollection('library'))
+  .filter((e) => e.id.startsWith(`${lang}/`) && e.data.status !== 'queued')
   .sort((a, b) => a.data.order - b.data.order);
 ---
 
-<ShelfIndex shelf={shelf} lang={lang} shown={shown} items={items}
-            altHref={localePath('en', 'library')} />
+<Base title={`${BOOKS.name[lang]} — Cemal Önder`} description={BOOKS.blurb[lang]} lang={lang}
+      altLocale={{ lang: 'en', href: localePath('en', 'library') }}>
+  <div class="wrap">
+    <header class="head">
+      <h1>{BOOKS.name[lang]}</h1>
+      <p class="blurb">{BOOKS.blurb[lang]}</p>
+      <InteractiveBookNav active="library" />
+    </header>
+
+    {books.length > 0 && (
+      <section>
+        <h2 class="section-title">{BOOKS.interactive[lang]}</h2>
+        <ul class="list">
+          {books.map((book) => (
+            <li class:list={['kitap', { kapakli: !!book.cover }]}>
+              {book.cover && (
+                <a class="cover" href={bookHref(book.id)} aria-label={`${book.title} kitabını aç`}>
+                  <img src={book.cover} width="640" height="960" alt="" decoding="async" />
+                  <span aria-hidden="true">{book.title}</span>
+                </a>
+              )}
+              <div>
+                <h3><a href={bookHref(book.id)}>{book.title}</a></h3>
+                <p class="sub">{book.subtitle}</p>
+                <p>{book.description}</p>
+                <p class="meta">{book.chapters.length} bölüm · quiz ve bilgi kartlarıyla</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {alanlar.length > 0 && (
+      <section>
+        <h2 class="section-title">{BOOKS.domains[lang]}</h2>
+        <ul class="list">
+          {alanlar.map(({ d, slug, yazilan, toplam }) => (
+            <li>
+              <h3><a href={localePath(lang, DOMAINS.path, slug)}>{d.data.title}</a></h3>
+              <p class="sub">{d.data.thesis}</p>
+              <p class="meta">{yazilan}/{toplam} {DOMAIN_UI[lang].chapters}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {raf.length > 0 && (
+      <section>
+        <h2 class="section-title">{SHELVES.library.done[lang]}</h2>
+        <ul class="raf">
+          {raf.map((entry) => <li><BookCard entry={entry} compact /></li>)}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .head { margin-block-end: var(--s-l); }
+  h1 {
+    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
+    font-weight: 400; font-size: var(--t-3xl);
+    line-height: var(--lh-tight); letter-spacing: -0.02em;
+  }
+  .blurb {
+    margin-block-start: var(--s-2xs); max-inline-size: 52ch;
+    font-family: var(--f-serif); font-size: var(--t-lg); line-height: 1.3; color: var(--c-muted);
+  }
+  section { margin-block-start: var(--s-xl); }
+  .list { list-style: none; padding: 0; margin-block-start: var(--s-s); }
+  .list > li { border-block-start: 1px solid var(--c-border); padding-block: var(--s-m); }
+  .kitap.kapakli { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2.5rem); align-items: center; }
+  .cover { display: block; border: 1px solid var(--c-border); border-radius: .5rem; overflow: hidden; aspect-ratio: 2/3; }
+  .cover { position: relative; }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cover span { position: absolute; inset: 9% 9% auto; color: var(--book-stage-bg); font: 650 clamp(.78rem, 2.2vw, 1.2rem)/1.05 var(--f-serif); letter-spacing: -.02em; text-wrap: balance; }
+  h3 { font-family: var(--f-serif); font-size: var(--t-xl); line-height: var(--lh-snug); margin: 0 0 var(--s-3xs); }
+  h3 a { text-decoration: none; }
+  .sub { font-family: var(--f-serif); color: var(--c-muted); margin: 0 0 var(--s-2xs); max-inline-size: 60ch; }
+  .list p { max-inline-size: 60ch; }
+  .list .meta { margin-block-start: var(--s-2xs); }
+  .raf {
+    list-style: none; padding: 0; margin-block-start: var(--s-s);
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 10rem), 1fr));
+    gap: var(--s-m) var(--s-s);
+  }
+  @media (max-width: 36rem) {
+    .kitap.kapakli { grid-template-columns: minmax(0, 1fr); }
+    .cover { width: min(9rem, 50vw); }
+  }
+</style>
