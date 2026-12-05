@@ -2,13 +2,20 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { RADAR, RADAR_SERIES, type Locale } from '../../config';
-import { formatDate, localePath } from '../../lib/content';
+import { localePath } from '../../lib/content';
+import { seriRenk, uzun } from '../../lib/radar';
 import AiMark from '../../components/AiMark.astro';
 import RadarPano from '../../components/RadarPano.astro';
+import RadarKart from '../../components/RadarKart.astro';
 import Kivilcim from '../../components/Kivilcim.astro';
 
 /* Radar içeriğini Spark Türkçe üretiyor, o yüzden bu sayfa İngilizce kökte
-   dursa da Türkçe. Menüdeki tanıtım bunu İngilizce okura söylüyor. */
+   dursa da Türkçe. Menüdeki tanıtım bunu İngilizce okura söylüyor.
+
+   Düzen bir haber sitesinin ön sayfası gibi (2026-12-05): en yeni bülten
+   manşette, yanında diğer serilerin son sayıları, altta rakamlar ve her
+   seri için ayrı bir bölüm. Başlık olarak bültenin konusu kullanılıyor,
+   bkz. lib/radar.ts. */
 const lang: Locale = 'tr';
 
 const all = (await getCollection('radar'))
@@ -18,15 +25,84 @@ const all = (await getCollection('radar'))
 const series = Object.entries(RADAR_SERIES)
   .map(([id, meta]) => ({ id, meta, entries: all.filter((e) => e.id.startsWith(`${id}/`)) }))
   .filter((s) => s.entries.length > 0);
+
+const manset = all[0];
+const digerleri = series
+  .map((s) => s.entries[0])
+  .filter((e) => e && e.id !== manset?.id)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <Base title={`${RADAR.name[lang]} — Cemal Önder`} description={RADAR.blurb[lang]} lang={lang}
       ogImage="/og/radar.png">
   <div class="wrap">
-    <header class="head">
-      <p class="kicker"><span class="count">{all.length}</span><a href={localePath(lang, '')}>Ana sayfa</a></p>
-      <h1>{RADAR.name[lang]}</h1>
+    <header class="mast">
+      <div class="ad">
+        <p class="kicker"><a href={localePath(lang, '')}>Ana sayfa</a></p>
+        <h1>{RADAR.name[lang]}</h1>
+        {manset && (
+          <p class="dateline">
+            Son sayı <time datetime={manset.data.date.toISOString()}>{uzun(manset.data.date)}</time>{' '}
+            <span aria-hidden="true">·</span> {all.length} bülten <span aria-hidden="true">·</span> {series.length} seri
+          </p>
+        )}
+      </div>
       <p class="lead">
+        Kurduğum veri akışlarından yapay zekâ ajanlarının derlediği bültenler.
+        Hepsi <AiMark level="generated" lang={lang} /> etiketini taşır, nasıl
+        hazırlandıklarını <a href="#hakkinda">sayfanın sonunda</a> anlattım.
+      </p>
+    </header>
+
+    <nav class="seriler" aria-label="Seriler">
+      {series.map((s) => (
+        <a href={`#${s.id}`} style={`--seri:${seriRenk(s.id)}`}>
+          <span class="nokta" aria-hidden="true"></span>{s.meta.name}<span class="n">{s.entries.length}</span>
+        </a>
+      ))}
+    </nav>
+
+    {manset && (
+      <section class="on" aria-labelledby="on-baslik">
+        <div class="manset">
+          <h2 id="on-baslik" class="bolum-adi">En yeni sayı</h2>
+          <RadarKart entry={manset} boy="manset" />
+        </div>
+        {digerleri.length > 0 && (
+          <aside class="yan" aria-labelledby="yan-baslik">
+            <h2 id="yan-baslik" class="bolum-adi">Öteki serilerin son sayıları</h2>
+            {digerleri.map((e) => <RadarKart entry={e} />)}
+          </aside>
+        )}
+      </section>
+    )}
+
+    <RadarPano seriler={series.map((s) => ({ id: s.id, ad: s.meta.name, tarihler: s.entries.map((e) => e.data.date) }))} />
+
+    {series.map((s) => (
+      <section class="bolum" id={s.id} style={`--seri:${seriRenk(s.id)}`} aria-labelledby={`b-${s.id}`}>
+        <header class="bas">
+          <div>
+            <h2 id={`b-${s.id}`}><a href={`/radar/${s.id}`}>{s.meta.name}</a></h2>
+            <p class="sblurb">{s.meta.blurb}</p>
+          </div>
+          <p class="sayi">
+            <span class="kiv"><Kivilcim tarihler={s.entries.map((e) => e.data.date)} /></span>
+            <a href={`/radar/${s.id}`}>Tüm sayılar ({s.entries.length}) →</a>
+          </p>
+        </header>
+        <div class="icerik">
+          <RadarKart entry={s.entries[0]} boy="kart" seriGoster={false} />
+          <div class="liste">
+            {s.entries.slice(1, 5).map((e) => <RadarKart entry={e} seriGoster={false} />)}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="hakkinda" id="hakkinda" aria-labelledby="hakkinda-baslik">
+      <h2 id="hakkinda-baslik" class="bolum-adi">Bu bültenler nasıl hazırlanıyor</h2>
+      <p class="aciklama">
         Farklı sektör ve alanlardaki gelişmeleri, kurduğum veri akışları ve özel
         editoryal kurallarla düzenli bültenlere dönüştürüyorum. Bu sayfada yer alan
         tüm içerikler, çeşitli güvenilir kaynaklardan toplanarak yapay zekâ ajanları
@@ -35,98 +111,85 @@ const series = Object.entries(RADAR_SERIES)
         etiketini taşır. Bu çalışma yöntemini ve benimsediğim ilkeleri{' '}
         <a href={localePath(lang, 'ai')}>yapay zeka kullanımı</a> sayfasında detaylarıyla anlattım.
       </p>
-    </header>
-
-    <RadarPano entries={all} seriler={series.map((s) => ({ ad: s.meta.name, tarihler: s.entries.map((e) => e.data.date) }))} />
-
-    {series.map((s) => (
-      <section class="series">
-        <h2><a href={`/radar/${s.id}`}>{s.meta.name}</a></h2>
-        <p class="sblurb">{s.meta.blurb}</p>
-        <p class="stats meta">{s.entries.length} bülten <Kivilcim tarihler={s.entries.map((e) => e.data.date)} /></p>
-        <ul class="list">
-          {s.entries.slice(0, 5).map((e) => {
-            return (
-              <li>
-                <a href={`/radar/${e.id}`}>{formatDate(e.data.date, lang)}</a>
-                <span class="meta">{e.data.summary}</span>
-              </li>
-            );
-          })}
-        </ul>
-        {s.entries.length > 5 && (
-          <p class="more meta"><a href={`/radar/${s.id}`}>tümü ({s.entries.length}) →</a></p>
-        )}
-      </section>
-    ))}
+    </section>
   </div>
 </Base>
 
 <style>
-  .list .meta {
-    color: var(--c-muted);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  /* — Künye — */
+  .mast {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: var(--s-m) var(--s-xl);
+    align-items: end; padding-block-end: var(--s-s); border-block-end: 3px solid var(--c-text);
   }
-  @media (max-width: 34rem) {
-    .list li { grid-template-columns: 1fr; gap: var(--s-3xs); }
-  }
-
-  .head { margin-block-end: var(--s-2xl); }
-  .kicker {
-    display: flex; align-items: baseline; gap: var(--s-2xs);
-    font-family: var(--f-sans); font-size: var(--t-xs);
-    text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted);
-  }
-  .kicker .count { color: var(--c-mark-ink); font-variant-numeric: tabular-nums; }
+  .kicker { font-family: var(--f-sans); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
   .kicker a { text-decoration: none; }
   h1 {
     margin-block-start: var(--s-3xs);
     font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-    font-weight: 400; font-size: var(--t-3xl);
-    line-height: var(--lh-tight); letter-spacing: -0.02em;
+    font-weight: 400; font-size: clamp(3rem, 10vw, 6.5rem);
+    line-height: .9; letter-spacing: -0.04em;
   }
-  .blurb {
-    margin-block-start: var(--s-2xs); max-inline-size: 38ch;
-    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-    font-size: var(--t-lg); line-height: 1.25; color: var(--c-muted);
-  }
-  .lead {
-    margin-block-start: var(--s-s); max-inline-size: 62ch;
-    font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.55;
-  }
-  .lead a, .feed a, .more a { color: var(--c-accent); }
-  .feed { margin-block-start: var(--s-2xs); }
+  .dateline { margin-block-start: var(--s-xs); font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted); }
+  .dateline time { color: var(--c-text); font-weight: 600; }
+  .lead { max-inline-size: 40ch; font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.55; color: var(--c-muted); }
+  .lead a, .aciklama a { color: var(--c-accent); }
+  .hakkinda { margin-block: var(--s-3xl) var(--s-l); padding-block-start: var(--s-s); border-block-start: 3px solid var(--c-text); }
+  .aciklama { max-inline-size: 62ch; font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.6; }
 
-  .series { padding-block-start: var(--s-s); border-block-start: 1px solid var(--c-border); max-inline-size: 66ch; }
-  .series + .series { margin-block-start: var(--s-m); }
-  .series h2 {
-    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-    font-weight: 400; font-size: var(--t-md); line-height: var(--lh-snug);
+  /* — Seri gezinmesi — */
+  .seriler {
+    display: flex; gap: var(--s-2xs); overflow-x: auto; scrollbar-width: none;
+    padding-block: var(--s-xs); border-block-end: 1px solid var(--c-border);
+    font-family: var(--f-sans); font-size: var(--t-xs);
   }
-  .series h2 a { text-decoration: none; }
-  .series h2 a:hover { color: var(--c-accent); }
-  .sblurb {
-    margin-block-start: var(--s-3xs);
-    font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted);
+  .seriler a {
+    flex: none; display: inline-flex; align-items: center; gap: .45em;
+    padding: .35em .8em; border: 1px solid var(--c-border); border-radius: 999px;
+    background: var(--c-surface); color: var(--c-text); text-decoration: none; font-weight: 600;
   }
-  .stats { margin-block-start: var(--s-3xs); }
-  .stats .bad { color: var(--c-accent); }
+  .seriler a:hover { border-color: var(--seri); }
+  .seriler .n { color: var(--c-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .nokta { inline-size: .6em; block-size: .6em; border-radius: 50%; background: var(--seri); }
 
-  .list { list-style: none; padding: 0; margin-block-start: var(--s-2xs); display: grid; }
-  .list li {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: var(--s-xs);
-    align-items: baseline;
-    padding-block: var(--s-2xs);
-    border-block-start: 1px solid var(--c-border);
+  .bolum-adi {
+    margin: 0 0 var(--s-xs); font-family: var(--f-sans); font-size: var(--t-xs); font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--c-muted);
   }
-  .list li + li { border-block-start: 1px solid var(--c-border); }
-  .list a { text-decoration: none; }
-  .list [data-clean='false'] { color: var(--c-accent); }
-  .list [data-clean='true'] { color: var(--c-mark-ink); }
-  .more { margin-block-start: var(--s-2xs); }
+
+  /* — Ön sayfa: manşet + yan sütun — */
+  .on {
+    display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--s-xl);
+    padding-block: var(--s-l) var(--s-xl); border-block-end: 1px solid var(--c-border);
+  }
+  .yan { border-inline-start: 1px solid var(--c-border); padding-inline-start: var(--s-l); }
+  .yan :global(.satir:first-of-type) { border-block-start: 0; padding-block-start: 0; }
+  .yan :global(.satir) { grid-template-columns: 1fr; gap: var(--s-3xs); }
+  .yan :global(.satir .gun) { display: none; }
+
+  /* — Seri bölümleri — */
+  .bolum { margin-block-start: var(--s-2xl); }
+  .bas {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-2xs) var(--s-m);
+    padding-block: var(--s-xs) var(--s-s); border-block-start: 4px solid var(--seri);
+  }
+  .bas h2 {
+    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
+    font-weight: 400; font-size: var(--t-xl); line-height: var(--lh-snug);
+  }
+  .bas h2 a { text-decoration: none; }
+  .bas h2 a:hover { color: var(--c-accent); }
+  .sblurb { margin-block-start: var(--s-3xs); max-inline-size: 60ch; font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted); }
+  .sayi { display: flex; align-items: center; gap: var(--s-2xs); font-family: var(--f-sans); font-size: var(--t-xs); white-space: nowrap; }
+  .sayi a { color: var(--c-accent); text-decoration: none; font-weight: 600; }
+  .kiv { --c-accent: var(--seri); }
+  .icerik { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s-l); }
+  .liste :global(.satir:first-child) { border-block-start: 0; padding-block-start: 0; }
+
+  @media (max-width: 56rem) {
+    .mast { grid-template-columns: 1fr; }
+    .on { grid-template-columns: 1fr; gap: var(--s-l); }
+    .yan { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--c-border); padding-block-start: var(--s-s); }
+    .icerik { grid-template-columns: 1fr; }
+    .liste :global(.satir:first-child) { border-block-start: 1px solid var(--c-border); padding-block-start: var(--s-xs); }
+  }
 </style>

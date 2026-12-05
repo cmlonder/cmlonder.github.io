@@ -1,73 +1,122 @@
 ---
 /**
- * Radar panosu — 364 bültenin sürekliliğini tek bakışta göstermek için.
+ * Radar panosu — bültenlerin sürekliliğini tek bakışta göstermek için.
  *
- * Üç parça, hepsi build sırasında dosya tarihlerinden çiziliyor, JS yok:
- *   1. Rakam satırı: toplam, seri, ilk ve son bülten.
- *   3. Aylık sütunlar: ay ay kaç bülten.
- * Renk tokens.css'ten; ham hex yok.
+ * İki parça, ikisi de build sırasında dosya tarihlerinden çiziliyor, JS yok:
+ *   1. Rakam satırı: toplam, seri, ilk sayı, son sayı.
+ *   2. Aylık yığılmış sütunlar: her ay, her seriden kaç bülten çıktı.
+ * Seri renkleri tokens.css'teki --c-s1..5; ham hex yok. Renk tek başına
+ * kimlik taşımasın diye lejantta seri adı ve toplamı yazıyor, her parçanın
+ * üstüne gelince ay + seri + sayı çıkıyor, altta da aynı veri tablo olarak var.
  */
-interface Props { entries: { data: { date: Date } }[]; seriler: { ad: string; tarihler: Date[] }[] }
-const { entries, seriler } = Astro.props as Props;
-const seriSayisi = seriler.length;
+import { seriRenk } from '../lib/radar';
 
-const gun = (d: Date) => d.toISOString().slice(0, 10);
-const sayac = new Map<string, number>();
-for (const e of entries) sayac.set(gun(e.data.date), (sayac.get(gun(e.data.date)) ?? 0) + 1);
-const tarihler = entries.map((e) => e.data.date.valueOf());
-const ilk = new Date(Math.min(...tarihler));
-const son = new Date(Math.max(...tarihler));
+interface Seri { id: string; ad: string; tarihler: Date[] }
+interface Props { seriler: Seri[] }
+const { seriler } = Astro.props as Props;
 
-// Aylık sütunlar.
-const aylar = new Map<string, number>();
-for (const e of entries) { const k = e.data.date.toISOString().slice(0, 7); aylar.set(k, (aylar.get(k) ?? 0) + 1); }
-const ayListe = [...aylar.entries()].sort();
-const ayMax = Math.max(...ayListe.map(([, n]) => n));
+const tum = seriler.flatMap((s) => s.tarihler.map((d) => d.valueOf()));
+const ilk = new Date(Math.min(...tum));
+const son = new Date(Math.max(...tum));
+
+const ayAnahtar = (d: Date) => d.toISOString().slice(0, 7);
+const aylar = [...new Set(seriler.flatMap((s) => s.tarihler.map(ayAnahtar)))].sort();
+const tablo = aylar.map((ay) => ({
+  ay,
+  parca: seriler.map((s) => ({ id: s.id, ad: s.ad, n: s.tarihler.filter((d) => ayAnahtar(d) === ay).length })),
+}));
+const ayToplam = tablo.map((t) => t.parca.reduce((a, p) => a + p.n, 0));
+const ayMax = Math.max(...ayToplam);
+
 const uzunAy = new Intl.DateTimeFormat('tr-TR', { month: 'long', timeZone: 'UTC' });
+const kisaAy = new Intl.DateTimeFormat('tr-TR', { month: 'short', timeZone: 'UTC' });
 const kisa = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const toplam = entries.length.toLocaleString('tr-TR');
+const ayAdi = (k: string) => uzunAy.format(new Date(k + '-01T00:00:00Z'));
+const toplam = tum.length.toLocaleString('tr-TR');
 ---
 
-<section class="pano" aria-label="Radar sayıları">
+<section class="pano" aria-labelledby="pano-baslik">
+  <h2 id="pano-baslik" class="bolum-adi">Rakamlarla Radar</h2>
   <dl class="rakam">
     <div><dt>bülten</dt><dd>{toplam}</dd></div>
-    <div><dt>seri</dt><dd>{seriSayisi}</dd></div>
+    <div><dt>seri</dt><dd>{seriler.length}</dd></div>
     <div><dt>ilk sayı</dt><dd>{kisa.format(ilk)}</dd></div>
     <div><dt>son sayı</dt><dd>{kisa.format(son)}</dd></div>
   </dl>
 
   <figure class="aylik">
-    <figcaption>Ay ay bülten sayısı</figcaption>
-    <ol>
-      {ayListe.map(([k, n]) => (
-        <li style={`--h:${(n / ayMax * 100).toFixed(1)}%`}>
-          <b>{n}</b><span class="sutun" aria-hidden="true"></span><span>{uzunAy.format(new Date(k + '-01T00:00:00Z'))}</span>
+    <figcaption>Her ay hangi seriden kaç bülten çıktı</figcaption>
+    <ul class="lejant">
+      {seriler.map((s) => (
+        <li style={`--seri:${seriRenk(s.id)}`}><span class="kare" aria-hidden="true"></span>{s.ad} <b>{s.tarihler.length}</b></li>
+      ))}
+    </ul>
+    <ol class="sutunlar" aria-hidden="true">
+      {tablo.map((t, i) => (
+        <li>
+          <b>{ayToplam[i]}</b>
+          <span class="yigin" style={`--h:${(ayToplam[i] / ayMax * 100).toFixed(1)}%`}>
+            {t.parca.filter((p) => p.n > 0).map((p) => (
+              <span class="parca" style={`--seri:${seriRenk(p.id)};flex-grow:${p.n}`} title={`${ayAdi(t.ay)} · ${p.ad}: ${p.n}`}></span>
+            ))}
+          </span>
+          <span class="ay">{kisaAy.format(new Date(t.ay + '-01T00:00:00Z'))}</span>
         </li>
       ))}
     </ol>
+    <details class="tablo">
+      <summary>Tablo olarak gör</summary>
+      <table>
+        <thead><tr><th scope="col">Ay</th>{seriler.map((s) => <th scope="col">{s.ad}</th>)}<th scope="col">Toplam</th></tr></thead>
+        <tbody>
+          {tablo.map((t, i) => (
+            <tr><th scope="row">{ayAdi(t.ay)}</th>{t.parca.map((p) => <td>{p.n}</td>)}<td>{ayToplam[i]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
   </figure>
 </section>
 
 <style>
-  .pano { margin-block: var(--s-l) var(--s-2xl); }
-  .rakam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-block: 1px solid var(--c-border); }
+  .bolum-adi { margin: 0; font-family: var(--f-sans); font-size: var(--t-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--c-muted); }
+  .pano { margin-block: var(--s-2xl); display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--s-xs) var(--s-xl); align-items: start; }
+  .pano > h2 { grid-column: 1 / -1; }
+  .pano > .rakam { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pano > .rakam div:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; }
+  .pano > .rakam div:nth-child(n+3) { border-block-start: 1px solid var(--c-border); }
+  .pano > figure { margin: var(--s-xs) 0 0; }
+  .rakam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--s-xs) 0 0; border-block: 1px solid var(--c-border); }
   .rakam div { padding: var(--s-s) var(--s-s) var(--s-s) 0; }
   .rakam div + div { padding-inline-start: var(--s-s); border-inline-start: 1px solid var(--c-border); }
   .rakam dt { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); text-transform: uppercase; letter-spacing: .08em; }
   .rakam dd { margin: .15em 0 0; font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-size: var(--t-xl); line-height: 1; font-variant-numeric: tabular-nums; }
 
   figure { margin: var(--s-m) 0 0; }
-  figcaption { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); margin-block-end: var(--s-2xs); }
-  .aylik { max-inline-size: 30rem; }
-  .aylik ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: var(--s-xs); block-size: 9.5rem; }
-  .aylik li { flex: 1; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; block-size: 100%; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
-  .aylik b { color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .aylik .sutun { align-self: end; inline-size: 100%; block-size: var(--h); min-block-size: 3px; border-radius: 6px 6px 2px 2px; background: var(--c-accent); margin-block: .3em; }
-  .aylik li:last-child .sutun { opacity: .55; }
+  figcaption { font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-text); font-weight: 600; }
+  .lejant { list-style: none; margin: var(--s-2xs) 0 var(--s-s); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3xs) var(--s-s); font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .lejant li { display: inline-flex; align-items: center; gap: .45em; }
+  .lejant b { color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kare { inline-size: .75em; block-size: .75em; border-radius: 3px; background: var(--seri); }
+
+  .sutunlar { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: var(--s-xs); block-size: 12rem; max-inline-size: 40rem; }
+  .sutunlar li { flex: 1; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .sutunlar b { color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .yigin { align-self: end; inline-size: 100%; max-inline-size: 4.5rem; block-size: var(--h); min-block-size: 3px; display: flex; flex-direction: column-reverse; gap: 2px; margin-block: .35em; }
+  .parca { flex-basis: 0; min-block-size: 2px; background: var(--seri); }
+  .yigin .parca:last-child { border-radius: 4px 4px 0 0; }
+  .parca:hover { filter: brightness(1.1); outline: 2px solid var(--c-text); outline-offset: 1px; }
+  .ay { text-transform: capitalize; }
+
+  .tablo { margin-block-start: var(--s-s); font-family: var(--f-sans); font-size: var(--t-xs); }
+  .tablo summary { cursor: pointer; color: var(--c-muted); }
+  .tablo table { margin-block-start: var(--s-2xs); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .tablo :is(th, td) { padding: .3em .7em; border-block-end: 1px solid var(--c-border); text-align: end; }
+  .tablo th[scope='row'], .tablo thead th:first-child { text-align: start; text-transform: capitalize; }
+  .tablo thead th { font-weight: 600; }
 
   @media (max-width: 48rem) {
-    .rakam { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .rakam div:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--c-border); }
-    .rakam div:nth-child(4) { border-block-start: 1px solid var(--c-border); }
+    .pano { grid-template-columns: 1fr; }
+    .tablo { overflow-x: auto; }
   }
 </style>

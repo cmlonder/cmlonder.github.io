@@ -10,6 +10,7 @@
 import { getCollection } from 'astro:content';
 import { RADAR, RADAR_CATEGORY, type Locale } from '../config';
 import { formatDate } from '../lib/content';
+import { konu } from '../lib/radar';
 
 interface Props { lang: Locale; limit?: number }
 const { lang, limit = 3 } = Astro.props as Props;
@@ -36,7 +37,7 @@ const son = all.slice(0, limit);
         <li>
           <a href={`/radar/${e.id}`}>
             <time datetime={e.data.date.toISOString()}>{formatDate(e.data.date, lang)}</time>
-            <span class="sum">{e.data.summary}</span>
+            <span class="sum">{konu(e) && <b>{konu(e)}: </b>}{e.data.summary}</span>
           </a>
           {e.data.category && (
             <span class="chips">
