@@ -1,8 +1,9 @@
 ---
 import type { InteractiveChapter } from '../lib/interactive-books';
+import { orderQuizChoices } from '../lib/book-quiz';
 const { chapter } = Astro.props as { chapter: InteractiveChapter };
 const questions = [
-  ...chapter.quiz.map(item => ({ ...item, kind: 'choice' as const })),
+  ...chapter.quiz.map(item => ({ ...orderQuizChoices(chapter.id, item), kind: 'choice' as const })),
   ...chapter.writtenQuiz.map(item => ({ ...item, kind: 'written' as const })),
 ].sort((a, b) => a.id.startsWith('soru-') && b.id.startsWith('soru-')
   ? a.id.localeCompare(b.id, 'tr', { numeric: true }) : 0);
