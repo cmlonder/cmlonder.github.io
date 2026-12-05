@@ -1,0 +1,177 @@
+---
+/**
+ * Sayfa işareti: başlığın yanında duran, sayfanın konusunu oynayan küçük
+ * animasyonlu simge. Yüklenince bir kez oynuyor, üstündeki başlık ya da
+ * kutunun üzerine gelince tekrar tekrar oynuyor. Radar taraması hep dönüyor
+ * çünkü durunca radar olmuyor. Hareket azaltma açıksa hepsi sabit.
+ *
+ * Kural (DESIGN.md): her ana sayfanın başlığında konusuna bağlı bir işaret var.
+ */
+interface Props {
+  tur: 'radar' | 'kitap' | 'kalem' | 'proje' | 'konum' | 'saat' | 'disk' | 'sayac';
+  boy?: string;
+}
+const { tur, boy = '1em' } = Astro.props;
+---
+<span class={`isaret i-${tur}`} style={`--boy:${boy}`} aria-hidden="true">
+  {tur === 'radar' && (
+    <svg viewBox="0 0 48 48">
+      <circle class="halka" cx="24" cy="24" r="21" /><circle class="halka" cx="24" cy="24" r="13" /><circle class="halka" cx="24" cy="24" r="5" />
+      <path class="tarama" d="M24 24 L24 3 A21 21 0 0 1 42.2 13.5 Z" />
+      <circle class="blip b1" cx="33" cy="15" r="2.6" /><circle class="blip b2" cx="14" cy="31" r="2.6" /><circle class="blip b3" cx="30" cy="35" r="2.2" />
+    </svg>
+  )}
+  {tur === 'kitap' && (
+    <svg viewBox="0 0 48 48">
+      <path class="sayfa sol" d="M24 12 C18 8 10 8 5 10 V38 C10 36 18 36 24 40 Z" />
+      <path class="sayfa sag" d="M24 12 C30 8 38 8 43 10 V38 C38 36 30 36 24 40 Z" />
+      <path class="cevrilen" d="M24 12 C30 8 38 8 43 10 V38 C38 36 30 36 24 40 Z" />
+    </svg>
+  )}
+  {tur === 'kalem' && (
+    <svg viewBox="0 0 48 48">
+      <path class="yazi" pathLength="1" d="M4 36 C9 26 12 26 13 32 C14 38 18 36 20 30 C22 24 25 24 26 30 C27 36 31 36 34 30" />
+      <g class="uc"><path d="M33 31 L44 14 L48 17 L37 34 Z" /><path class="mur" d="M33 31 L35 34 L37 34 Z" /></g>
+    </svg>
+  )}
+  {tur === 'proje' && (
+    <svg viewBox="0 0 48 48">
+      <path class="rampa" d="M3 14 L30 24" /><path class="kap" d="M32 30 V42 H45 V30" />
+      <circle class="top" cx="8" cy="9" r="4" />
+    </svg>
+  )}
+  {tur === 'konum' && (
+    <svg viewBox="0 0 48 48">
+      <ellipse class="dalga" cx="24" cy="42" rx="12" ry="3.5" />
+      <g class="pin"><path d="M24 40 C24 40 11 27 11 18 A13 13 0 0 1 37 18 C37 27 24 40 24 40 Z" /><circle cx="24" cy="18" r="5" /></g>
+    </svg>
+  )}
+  {tur === 'saat' && (
+    <svg viewBox="0 0 48 48" data-saat>
+      <circle class="kadran" cx="24" cy="24" r="20" />
+      {Array.from({ length: 12 }, (_, i) => <line class="tik" x1="24" y1="6.5" x2="24" y2={i % 3 ? 8.5 : 10} transform={`rotate(${i * 30} 24 24)`} />)}
+      <line class="akrep" x1="24" y1="24" x2="24" y2="14" /><line class="yelkovan" x1="24" y1="24" x2="24" y2="9" />
+      <line class="saniye" x1="24" y1="28" x2="24" y2="7" /><circle class="mil" cx="24" cy="24" r="2" />
+    </svg>
+  )}
+  {tur === 'disk' && (
+    <svg viewBox="0 0 48 48">
+      <g class="plak"><circle cx="24" cy="24" r="21" /><circle class="oluk" cx="24" cy="24" r="16" /><circle class="oluk" cx="24" cy="24" r="12" /><circle class="etiket" cx="24" cy="24" r="7" /><circle class="delik" cx="24" cy="24" r="1.6" /><path class="parilti" d="M24 5 A19 19 0 0 1 41 15" /></g>
+    </svg>
+  )}
+  {tur === 'sayac' && (
+    <svg viewBox="0 0 48 48">
+      {[0, 1, 2, 3, 4].map((i) => <rect class="ses" style={`--i:${i}`} x={5 + i * 8.5} y="8" width="5.5" height="34" rx="2.5" />)}
+    </svg>
+  )}
+</span>
+
+<script>
+  // Saat gerçek saati gösteriyor; akrep ve yelkovan yüklenince oraya dönüyor.
+  for (const s of document.querySelectorAll<SVGElement>('[data-saat]')) {
+    const d = new Date();
+    const dk = d.getMinutes(), sa = d.getHours() % 12 + dk / 60;
+    s.style.setProperty('--akrep', `${sa * 30}deg`);
+    s.style.setProperty('--yelkovan', `${dk * 6}deg`);
+    s.style.setProperty('--saniye', `${d.getSeconds() * 6}deg`);
+  }
+</script>
+
+<style>
+  .isaret { margin-inline-end: .3em; display: inline-block; inline-size: var(--boy); block-size: var(--boy); vertical-align: -.12em; flex: none; }
+  .isaret svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+  .isaret * { transform-box: view-box; }
+
+  /* radar */
+  .halka { fill: none; stroke: var(--c-mark); stroke-width: 1.6; opacity: .55; }
+  .tarama { fill: var(--c-mark); opacity: .35; transform-origin: 24px 24px; }
+  .blip { fill: var(--c-accent); opacity: 0; }
+
+  /* kitap */
+  .sayfa { fill: var(--c-surface); stroke: var(--c-text); stroke-width: 2; stroke-linejoin: round; }
+  .cevrilen { fill: color-mix(in srgb, var(--c-accent) 18%, var(--c-surface)); stroke: var(--c-accent); stroke-width: 2; stroke-linejoin: round; transform-origin: 24px 24px; opacity: 0; }
+
+  /* kalem */
+  .yazi { fill: none; stroke: var(--c-accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+  .uc path { fill: var(--c-text); }
+  .uc .mur { fill: var(--c-accent); }
+
+  /* proje */
+  .rampa, .kap { fill: none; stroke: var(--c-text); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .kap { stroke: var(--c-mark); }
+  .top { fill: var(--c-accent); }
+
+  /* konum */
+  .pin path { fill: var(--c-accent); }
+  .pin circle { fill: var(--c-surface); }
+  .dalga { fill: none; stroke: var(--c-mark); stroke-width: 2; transform-origin: 24px 42px; opacity: 0; }
+
+  /* saat */
+  .kadran { fill: var(--c-surface); stroke: var(--c-text); stroke-width: 2.4; }
+  .tik { stroke: var(--c-muted); stroke-width: 1.6; }
+  .akrep, .yelkovan, .saniye { stroke-linecap: round; transform-origin: 24px 24px; }
+  .akrep { stroke: var(--c-text); stroke-width: 3.2; rotate: var(--akrep, 300deg); }
+  .yelkovan { stroke: var(--c-text); stroke-width: 2.2; rotate: var(--yelkovan, 60deg); }
+  .saniye { stroke: var(--c-accent); stroke-width: 1.3; rotate: var(--saniye, 0deg); }
+  .mil { fill: var(--c-accent); }
+
+  /* disk */
+  .plak > circle:first-child { fill: var(--c-text); }
+  .oluk { fill: none; stroke: var(--c-surface); stroke-opacity: .25; stroke-width: 1; }
+  .etiket { fill: var(--c-accent); }
+  .delik { fill: var(--c-surface); }
+  .parilti { fill: none; stroke: var(--c-surface); stroke-opacity: .5; stroke-width: 2; stroke-linecap: round; }
+  .plak { transform-origin: 24px 24px; }
+
+  /* sayac */
+  .ses { fill: var(--c-mark); transform-origin: 50% 42px; transform-box: fill-box; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tarama { animation: don 4s linear infinite; }
+    @keyframes don { to { rotate: 360deg; } }
+    .b1 { animation: blip 4s .6s infinite; } .b2 { animation: blip 4s 2.4s infinite; } .b3 { animation: blip 4s 3.1s infinite; }
+    @keyframes blip { 0% { opacity: 0; } 4% { opacity: 1; } 60% { opacity: 0; } }
+
+    .cevrilen { animation: cevir 1.6s .3s ease-in-out 1; }
+    @keyframes cevir { 0% { opacity: 1; scale: 1 1; } 50% { opacity: 1; scale: 0 1; } 51% { scale: 0 1; } 100% { opacity: 1; scale: -1 1; } }
+
+    .yazi { animation: yaz 1.8s .2s ease-in-out 1 both; }
+    @keyframes yaz { from { stroke-dashoffset: 1; } }
+    .uc { animation: kalem 1.8s .2s ease-in-out 1 both; }
+    @keyframes kalem { 0% { translate: -30px 6px; } 25% { translate: -21px 0; } 50% { translate: -13px 4px; } 75% { translate: -6px 0; } 100% { translate: 0 0; } }
+
+    .top { animation: yuvarlan 1.8s .2s cubic-bezier(.5,0,.6,1) 1 both; }
+    @keyframes yuvarlan {
+      0% { translate: 0 0; } 45% { translate: 20px 8px; } 60% { translate: 27px 14px; }
+      85% { translate: 30px 27px; } 92% { translate: 30px 24px; } 100% { translate: 30px 27px; }
+    }
+
+    .pin { animation: zipla 1.2s .2s cubic-bezier(.3,1.6,.5,1) 1 both; }
+    @keyframes zipla { from { translate: 0 -14px; opacity: 0; } }
+    .dalga { animation: dalga 1.2s .6s ease-out 1; }
+    @keyframes dalga { from { opacity: .9; scale: .3; } to { opacity: 0; scale: 1.4; } }
+
+    .akrep { animation: akrep 1.4s cubic-bezier(.2,.9,.3,1) 1 both; }
+    .yelkovan { animation: yelkovan 1.4s cubic-bezier(.2,.9,.3,1) 1 both; }
+    @keyframes akrep { from { rotate: 0deg; } }
+    @keyframes yelkovan { from { rotate: -360deg; } }
+    .saniye { animation: tik 60s steps(60) infinite; }
+    @keyframes tik { from { rotate: var(--saniye, 0deg); } to { rotate: calc(var(--saniye, 0deg) + 360deg); } }
+
+    .plak { animation: don 2.4s cubic-bezier(.3,0,.3,1) 1; }
+
+    .ses { animation: ses .9s ease-in-out 2 alternate; animation-delay: calc(var(--i) * 110ms); }
+    @keyframes ses { 0% { scale: 1 .25; } 50% { scale: 1 .9; } 100% { scale: 1 .5; } }
+
+    /* Üzerine gelince tekrar */
+    :global(:is(a, header, .head):hover) .cevrilen,
+    :global(:is(a, header, .head):hover) .yazi,
+    :global(:is(a, header, .head):hover) .uc,
+    :global(:is(a, header, .head):hover) .top,
+    :global(:is(a, header, .head):hover) .pin,
+    :global(:is(a, header, .head):hover) .dalga,
+    :global(:is(a, header, .head):hover) .ses { animation-iteration-count: infinite; }
+    :global(:is(a, header, .head):hover) .plak { animation: don 1.2s linear infinite; }
+    :global(:is(a, header, .head):hover) .tarama { animation-duration: 1.6s; }
+  }
+</style>

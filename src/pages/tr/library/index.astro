@@ -1,4 +1,5 @@
 ---
+import Isaret from '../../../components/Isaret.astro';
 /**
  * Kitaplar çatısı (2026-12-05 sadeleştirmesi).
  *
@@ -41,7 +42,7 @@ const raf = (await getCollection('library'))
       altLocale={{ lang: 'en', href: localePath('en', 'library') }}>
   <div class="wrap">
     <header class="head">
-      <h1>{BOOKS.name[lang]}</h1>
+      <h1><Isaret tur="kitap" boy=".8em" />{BOOKS.name[lang]}</h1>
       <p class="blurb">{BOOKS.blurb[lang]}</p>
     </header>
 

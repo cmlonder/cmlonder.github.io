@@ -1,4 +1,5 @@
 ---
+import Isaret from '../../components/Isaret.astro';
 /**
  * Raflar — kitap, film ve oyun tek sayfada.
  *
@@ -38,7 +39,7 @@ const raflar = await Promise.all(SHELF_NAMES.map(async (raf) => {
 <Base title="Raflar — Cemal Önder" description="Okuduğum, izlediğim ve oynadığım şeyler; bitirdiklerim, şu an elimde olanlar ve sıradakiler." lang={lang} noindex={raflar.every((r) => r.bitti.length + r.simdi.length + r.sirada.length === 0)}>
   <div class="wrap">
     <header class="head">
-      <h1>Raflar</h1>
+      <h1><Isaret tur="disk" boy=".8em" />Raflar</h1>
       <p class="blurb">Okuduğum, izlediğim ve oynadığım şeyler; bitirdiklerim, şu an elimde olanlar ve sıradakiler.</p>
       <nav class="atla" aria-label="Raflar">
         {raflar.map((r) => (

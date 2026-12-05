@@ -236,6 +236,13 @@ bölüme ait, başlık nasıl atılır, ne yazılmaz. Bir girdi eklerken oradaki
 tanımlara uy — özellikle `signals` iki cümle, `playbooks` son başlığı atlamaz,
 `notes` emin olmadığını söyler.
 
+## Tasarım kuralları
+
+Yeni sayfa, bölüm ya da bileşen yaparken **[DESIGN.md](./DESIGN.md)**'ye uy:
+görsel önce gelir, PowerPoint tarzı diyagram yok, her proje oynanabilir bir
+sahne, her ana sayfada konusuna bağlı küçük animasyon (`Isaret.astro`),
+ölçüler işaretle. Ölçü sayfaları Raflar ve Projeler.
+
 ## Sahibinin yapacakları
 
 Marka kararları, yer tutucu temizliği ve cutover adımları **[TODO.md](./TODO.md)**

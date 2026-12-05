@@ -8,6 +8,7 @@
  * anasayfa boş görünmesin diye var.
  */
 import { getCollection } from 'astro:content';
+import Isaret from './Isaret.astro';
 import { SHELVES, SHELF_NAMES, RADAR_SERIES } from '../config';
 import { KULLANIM } from '../data/uses';
 import { books, bookHref } from '../lib/interactive-books';
@@ -34,7 +35,7 @@ const kitap = books[0];
 <section class="masa" aria-label="Şu an">
   {paylasim && (
     <a class="kutu paylasim" href={`/tr/now/${paylasim.id.split('/').pop()}`}>
-      <span class="ust">Son paylaşım · {tarih.format(paylasim.data.date)}</span>
+      <span class="ust"><Isaret tur="saat" boy="1.15em" />Son paylaşım · {tarih.format(paylasim.data.date)}</span>
       <p>{kisaltt((paylasim.body ?? '').replace(/\s+/g, ' ').trim(), 180)}</p>
       {paylasim.data.url && <span class="link">↗ {paylasim.data.linkTitle ?? new URL(paylasim.data.url).hostname}</span>}
       <span class="git">Akışa git →</span>
@@ -43,7 +44,7 @@ const kitap = books[0];
 
   {radar && (
     <a class="kutu radar" href={`/radar/${radar.id}`}>
-      <span class="ust">Radar · {RADAR_SERIES[radar.id.split('/')[0] as keyof typeof RADAR_SERIES]?.name ?? ''}</span>
+      <span class="ust"><Isaret tur="radar" boy="1.15em" />Radar · {RADAR_SERIES[radar.id.split('/')[0] as keyof typeof RADAR_SERIES]?.name ?? ''}</span>
       <p>{kisaltt(radar.data.summary, 120)}</p>
       <span class="git">{radarHepsi.length.toLocaleString('tr-TR')} bülten →</span>
     </a>
@@ -51,7 +52,7 @@ const kitap = books[0];
 
   {elimde.map((x) => (
     <a class="kutu raf" href={x.href}>
-      <span class="ust">{x.etiket}</span>
+      <span class="ust"><Isaret tur={x.raf === 'library' ? 'kitap' : 'disk'} boy="1.15em" />{x.etiket}</span>
       <p class="raf-ad">{x.e.data.title}</p>
       <span class="git">{x.e.data.author ?? x.e.data.director ?? x.e.data.developer ?? ''}</span>
     </a>
@@ -59,14 +60,14 @@ const kitap = books[0];
 
   {kitap && elimde.length < 1 && (
     <a class="kutu raf" href={bookHref(kitap.id)}>
-      <span class="ust">İnteraktif kitap</span>
+      <span class="ust"><Isaret tur="kitap" boy="1.15em" />İnteraktif kitap</span>
       <p class="raf-ad">{kitap.title}</p>
       <span class="git">{kitap.chapters.length} bölüm, quiz ve kartlar →</span>
     </a>
   )}
 
   <a class="kutu sayac" href="/tr/uses">
-    <span class="ust">Son 30 gün</span>
+    <span class="ust"><Isaret tur="sayac" boy="1.15em" />Son 30 gün</span>
     <p class="buyuk">{((cc as any).son30 ?? cc.toplam).toLocaleString('tr-TR')}</p>
     <span class="git">{cc.name} oturumu →</span>
   </a>
