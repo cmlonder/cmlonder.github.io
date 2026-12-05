@@ -74,16 +74,24 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
     <section class="block">
       <h2>{p.rolBaslik}</h2>
       <ol class="roles">
-        {p.roller.map((r) => (
-          <li data-reveal>
+        {p.roller.map((r, i) => (
+          <li data-reveal class:list={[i > 0 && 'kapali']}>
             <p class="when"><span class="dot" aria-hidden="true"></span>{r.donem}</p>
             <div class="what">
               <h3>{r.unvan}</h3>
               <p class="org">{r.org}{r.not && <span class="note"> — {r.not}</span>} · {r.yer}</p>
               {r.ozet && <p class="sum">{r.ozet}</p>}
-              <ul class="pts">{r.maddeler.map((m) => <li>{m}</li>)}</ul>
-              {r.yigin && (
-                <p class="stack">{r.yigin.split(' · ').map((x) => <span>{x}</span>)}</p>
+              {i === 0 ? (
+                <>
+                  <ul class="pts">{r.maddeler.map((m) => <li>{m}</li>)}</ul>
+                  {r.yigin && <p class="stack">{r.yigin.split(' · ').map((x) => <span>{x}</span>)}</p>}
+                </>
+              ) : (
+                <details class="ac">
+                  <summary>{p.lang === 'tr' ? 'Ne yaptım' : 'What I did'} <span aria-hidden="true">({r.maddeler.length})</span></summary>
+                  <ul class="pts">{r.maddeler.map((m) => <li>{m}</li>)}</ul>
+                  {r.yigin && <p class="stack">{r.yigin.split(' · ').map((x) => <span>{x}</span>)}</p>}
+                </details>
               )}
             </div>
           </li>
@@ -93,9 +101,15 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
 
     <section class="block" data-reveal>
       <h2>{p.bilgiBaslik}</h2>
-      <dl class="know">
-        {p.bilgi.map((b) => (<><dt>{b.grup}</dt><dd>{b.oge}</dd></>))}
-      </dl>
+      <details class="ac bilgi">
+        <summary>
+          <span class="gruplar">{p.bilgi.map((b) => <span>{b.grup}</span>)}</span>
+          <span class="ac-et">{p.lang === 'tr' ? 'Ayrıntıları aç' : 'Show details'}</span>
+        </summary>
+        <dl class="know">
+          {p.bilgi.map((b) => (<><dt>{b.grup}</dt><dd>{b.oge}</dd></>))}
+        </dl>
+      </details>
     </section>
 
     <section class="block" data-reveal>
@@ -173,7 +187,7 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
    * Çizgi kariyerin sürekliliğini taşıyor; düz bir liste bunu
    * söylemiyordu. Dar ekranda çizgi sola yapışıyor, dönem üstte kalıyor.
    */
-  .roles { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2xl); }
+  .roles { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-xl); }
   .roles > li { position: relative; display: grid; gap: var(--s-2xs) var(--s-l); }
 
   .when {
@@ -216,6 +230,32 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
   }
   .stack span:hover { color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 12%, transparent); }
 
+  /*
+   * Katlanır roller (5 Ara 2026): güncel rol açık, eskiler başlık + özet,
+   * maddeler "Ne yaptım" kutusunda. Telefonda sayfa 9.300 px'ti.
+   */
+  .roles > li.kapali { gap: var(--s-3xs) var(--s-l); }
+  .ac summary {
+    display: inline-flex; align-items: center; gap: .4em; cursor: pointer; list-style: none;
+    font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-accent);
+    padding: .25em .7em; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c-accent) 35%, var(--c-border));
+    transition: background-color .18s ease;
+  }
+  .ac summary::-webkit-details-marker { display: none; }
+  .ac summary::before { content: '+'; font-family: var(--f-mono); }
+  .ac[open] summary::before { content: '−'; }
+  .ac summary:hover { background: color-mix(in srgb, var(--c-accent) 10%, transparent); }
+  .ac[open] summary { margin-block-end: var(--s-xs); }
+  .bilgi summary { display: flex; flex-wrap: wrap; border: 0; padding: 0; color: inherit; gap: .5em; }
+  .bilgi summary::before { display: none; }
+  .bilgi summary:hover { background: none; }
+  .gruplar { display: flex; flex-wrap: wrap; gap: .35em; }
+  .gruplar span { font-family: var(--f-sans); font-size: var(--t-xs); padding: .2em .65em; border-radius: 999px; background: var(--c-tinted); color: var(--c-muted-on-tint); }
+  .ac-et { flex-basis: 100%; margin-block-start: .5em; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-accent); }
+  .ac-et::before { content: '+ '; font-family: var(--f-mono); }
+  .bilgi[open] .ac-et::before { content: '− '; }
+  @media (prefers-reduced-motion: reduce) { .ac summary { transition: none; } }
+
   .know { display: grid; gap: var(--s-2xs) var(--s-l); margin: 0; max-inline-size: 52rem; }
   .know dt { font-size: var(--t-xs); font-weight: 600; }
   .know dd { margin: 0 0 var(--s-s); font-size: var(--t-xs); color: var(--c-muted); }
@@ -240,7 +280,7 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
     .roles > li::before {
       content: ''; position: absolute;
       inset-inline-start: calc(10.5rem + var(--s-l) / 2 - 1px);
-      inset-block: .9em calc(var(--s-2xl) * -1);
+      inset-block: .9em calc(var(--s-xl) * -1);
       inline-size: 1px; background: var(--c-border);
     }
     .roles > li:last-child::before { display: none; }
