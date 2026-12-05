@@ -8,6 +8,8 @@ import re
 import shutil
 import unicodedata
 
+from notebooklm_review import apply_slide_review, normalize_chapter, review_decisions
+
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -145,6 +147,7 @@ def compile_book(archive, output, allow_partial):
     data_root.mkdir(parents=True, exist_ok=True)
     chapters = []
     issues = []
+    decisions = review_decisions()
     coverage = Counter()
 
     def record(artifact_id, kind):
@@ -216,9 +219,6 @@ def compile_book(archive, output, allow_partial):
                                    ocr=ocr, deck=deck_title))
         if slides:
             matched, weak = align(sections, slides)
-            if weak:
-                issues.append({"chapter": chapter_id, "slides": len(weak), "slidePositions": weak,
-                               "issue": "weak_slide_text_match"})
             weak_positions = set(weak)
             for position, (slide, target) in enumerate(zip(slides, matched), 1):
                 del slide["ocr"]
@@ -233,6 +233,12 @@ def compile_book(archive, output, allow_partial):
         if source["slides"] == "pending":
             chapter["slidesPending"] = True
             coverage["pendingSlides"] += 1
+        coverage["reviewedSlides"] += apply_slide_review(chapter, decisions)
+        remaining = [i for i, slide in enumerate(slides, 1) if slide.get("needsAlignmentReview")]
+        if remaining:
+            issues.append({"chapter": chapter_id, "slides": len(remaining), "slidePositions": remaining,
+                           "issue": "weak_slide_text_match"})
+        normalize_chapter(chapter)
         chapters.append(chapter)
         coverage.update({"chapters": 1, "decks": len(deck_titles), "slides": len(slides),
                          "questions": len(quiz) + len(written), "cards": len(cards)})

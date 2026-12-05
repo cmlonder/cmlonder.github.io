@@ -30,7 +30,7 @@ python scripts/notebooklm-render.py --archive /ozel/arsiv --ocr /ozel/arsiv/slid
 python scripts/notebooklm-compile.py --archive /ozel/arsiv --preview-site /ozel/site-kopyasi
 ```
 
-İndirme için mevcut NotebookLM Python 0.8.6 kurulumu, görsel dönüştürme için PyMuPDF ve Pillow gerekir. macOS OCR, resim tabanlı sunumların metnini çıkarır. İndirme tamamlanmadan dönüştürmeye başlamak için `--watch` kullan. Kesinti sonrası aynı indirme komutunu yeniden çalıştır. Güncellenme zamanı bildirmeyen eski bir çıktıyı tekrar çekmek için `--refresh` kullan.
+İndirme için mevcut NotebookLM Python 0.8.6 kurulumu, görsel dönüştürme için PyMuPDF ve Pillow, kitap derleme için pylatexenc 2.10 gerekir. macOS OCR, resim tabanlı sunumların metnini çıkarır. İndirme tamamlanmadan dönüştürmeye başlamak için `--watch` kullan. Kesinti sonrası aynı indirme komutunu yeniden çalıştır. Güncellenme zamanı bildirmeyen eski bir çıktıyı tekrar çekmek için `--refresh` kullan.
 
 Derleyici, kaynak kimliğini Studio çıktısının kimliğinden ayrı tutar. Ortak çıktı bir kez indirilir. Slayt ve rapor eşleştirmesinde OCR ve metin benzerliği kullanılır. Düşük kanıtlı eşleşmeler, indirilemeyen öğeler ve desteklenmeyen soru biçimleri `compile-report.json` dosyasına yazılır. Sunumsuz bölüm metinle açılır. Sunum varsa okuyucu raporun tamamına da erişebilir.
 
@@ -41,3 +41,5 @@ Derleyici, kaynak kimliğini Studio çıktısının kimliğinden ayrı tutar. Or
 Kitaplık kapağı `public/book-covers/airline-offers-orders.webp` yolundadır. Özgün görsel, krem kâğıt üzerinde lacivert yolcu uçağı ve bakır rota çizgileriyle, yazısız 2:3 editoryal kapak olarak üretildi. Kitap adı sayfada metin olarak eklenir.
 
 Yayında sadece okuyucunun kullandığı metin, sorular, kartlar ve WebP slaytlar bulunur. PDF arşivi, oturum bilgileri ve NotebookLM bağlantıları yayın paketine alınmaz. Önceki örnek bölüm adresleri tam kitaba yönlendirilir.
+
+İncelenen slaytlar `scripts/data/airline-slide-review.json` dosyasında, bölüm ve slayt görselinin özetiyle saklanır. Karar eşleşirse sonraki derlemede yeniden uygulanır. Slaytın raporda ayrı bir karşılığı yoksa okuyucu raporun tamamını açabilir. Matematik biçimi derleme sırasında okunabilir metne dönüşür, para işareti korunur.

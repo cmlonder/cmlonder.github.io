@@ -1,0 +1,852 @@
+{
+  "c001": {
+    "bfc425f6ecba/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Strateji, Dönüşüm ve Bir Zeytinin Hikayesi",
+      "label": "Sunumun kapağı"
+    },
+    "bfc425f6ecba/02.webp": {
+      "section": null,
+      "label": "Sunuma giriş"
+    },
+    "bfc425f6ecba/08.webp": {
+      "section": "konu-6",
+      "title": "4. Ayrıştırma Stratejisinin Arkasındaki İktisat ve İnsan Davranışı"
+    }
+  },
+  "c002": {
+    "a5cd43fcc081/16.webp": {
+      "section": "konu-6",
+      "title": "Öne Çıkan Çıkarımlar"
+    }
+  },
+  "c004": {
+    "161f76492bfd/07.webp": {
+      "section": "konu-2",
+      "title": "2. \"Modern Perakendecilik\" Gerçekten Müşteri Odaklı mı?"
+    },
+    "161f76492bfd/09.webp": {
+      "section": "konu-4",
+      "title": "4. Çıkarılan Dersler ve Geleceğin Perakendecilik Stratejisi"
+    }
+  },
+  "c005": {
+    "333f5cbca779/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Tarihinde Bir Dönüm Noktası",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c010": {
+    "c7443a0b36cf/02.webp": {
+      "section": null
+    }
+  },
+  "c011": {
+    "85767a6bc054/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Perakendeciliğinde Değişen Müşteri Deneyimi",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c014": {
+    "c9130368da69/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Dünyasında Yeni Tüketici Koruma Dönemi"
+    }
+  },
+  "c015": {
+    "a4656ff5c21b/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Gökyüzünde Fiyat ve Hizmet Devrimi",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c016": {
+    "b959fd85c64e/01.webp": {
+      "section": "konu-9",
+      "title": "4. Vaka Analizi: Southwest Airlines’ın Radikal Stratejik Dönüşümü"
+    }
+  },
+  "c020": {
+    "cfb22b24dbbd/06.webp": {
+      "section": "konu-7",
+      "title": "4.2. Küresel Havayollarının \"Boş Koltuk / Komşu Koltuk Satış\" Programları"
+    }
+  },
+  "c023": {
+    "be1b136655fb/03.webp": {
+      "section": "konu-7",
+      "title": "4. Sektör İçgörüleri: Geleneksel Sigortadan Farkı ve Geleceği"
+    },
+    "be1b136655fb/04.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Endüstrisinde FinTech Devrimi"
+    }
+  },
+  "c026": {
+    "b3e34e871950/11.webp": {
+      "section": null
+    }
+  },
+  "c027": {
+    "696feb605d99/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Memnuniyetsiz Müşterileri Değere Dönüştürmek",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c029": {
+    "ea0a8e3b20de/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Yolculuklarında Değişen Dengeler",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c038": {
+    "7a62ebe1e2f4/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılıkta Devrim Yaratan Soru",
+      "label": "Sunumun kapağı"
+    },
+    "7a62ebe1e2f4/03.webp": {
+      "section": "konu-2",
+      "title": "2. Yolcu Profilleri ve İki Temel Risk: Sulandırma (Dilution) ve Boş Kalma (Spoilage)"
+    },
+    "7a62ebe1e2f4/07.webp": {
+      "section": "konu-5",
+      "title": "Ekonomik Mantık ve Formülasyon:"
+    },
+    "7a62ebe1e2f4/10.webp": {
+      "section": "konu-5",
+      "title": "Ekonomik Mantık ve Formülasyon:"
+    }
+  },
+  "c041": {
+    "d8f5df368f6b/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Koltuklarının Arkasındaki Gizli Bilim",
+      "label": "Sunumun kapağı"
+    },
+    "d8f5df368f6b/05.webp": {
+      "section": "konu-5",
+      "title": "3.3. Yapay Zekada Şeffaflık İhtiyacı: Açıklanabilir Yapay Zeka (XAI)"
+    }
+  },
+  "c042": {
+    "86dfe63b0505/07.webp": {
+      "section": "konu-5",
+      "title": "3.1. Deterministik ve Binom Modellerinin Tehlikeleri",
+      "label": "Deterministik modelin sınırı"
+    },
+    "86dfe63b0505/09.webp": {
+      "section": "konu-4",
+      "title": "3. Overbooking Tahmin Modelleri: Riskler ve Yaklaşımlar"
+    }
+  },
+  "c043": {
+    "d88a664feab0/07.webp": {
+      "section": "konu-4",
+      "title": "Sistemlerin Entegrasyonu: Gerçek Zamanlı CRS Güncellemeleri"
+    }
+  },
+  "c047": {
+    "fb372e55f0dd/04.webp": {
+      "section": null
+    }
+  },
+  "c048": {
+    "ce7e01ac8b0b/02.webp": {
+      "section": "konu-3",
+      "title": "2.2. Sayısal Kontrol ve Esneklik: Segment Limitleri"
+    },
+    "ce7e01ac8b0b/12.webp": {
+      "section": "konu-12",
+      "title": "2. Adım: Ek 4 Adet Coach (Y) Koltuğu Satışı (Tablo 4.7)"
+    },
+    "ce7e01ac8b0b/15.webp": {
+      "section": null
+    }
+  },
+  "c049": {
+    "9790585289b3/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayollarında Koltuk Yönetiminin Evrimi",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c050": {
+    "d161c8fab249/02.webp": {
+      "section": "konu-2",
+      "title": "2. Yolcu Değerlemesi (Passenger Valuation) ve Net Katkı Hesabı"
+    }
+  },
+  "c051": {
+    "b134570abd38/03.webp": {
+      "section": "konu-2",
+      "title": "2. Rakamlarla Gelir Yönetiminin Sağladığı Ek Gelirler"
+    }
+  },
+  "c053": {
+    "543e0c784c21/01.webp": {
+      "section": "konu-1",
+      "title": "Havayolu Gelir Yönetiminde Koltuk Optimizasyonu ve EMSR Modellerinin Gücü",
+      "label": "Sunumun kapağı"
+    },
+    "543e0c784c21/03.webp": {
+      "section": "konu-4",
+      "title": "3. Reddedilen Müşteriyi Kaybetmemek: Upsell ve Recapture Karar Mantığı",
+      "label": "İndirim tahsisi karar ağacı"
+    },
+    "543e0c784c21/11.webp": {
+      "section": "konu-10",
+      "title": "7. Sonuç ve Öne Çıkan Çıkarımlar"
+    }
+  },
+  "c054": {
+    "629a78b14084/03.webp": {
+      "section": "konu-3",
+      "title": "3. EMSRA Yöntemi: İkili Karşılaştırmalı Yaklaşım"
+    }
+  },
+  "c057": {
+    "1e09c52a0e3d/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Ağ Optimizasyonunda Yeni Dönem",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c059": {
+    "1418a8ad98a0/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Gökyüzünde Dengeler Nasıl Değişti?",
+      "label": "Sunumun kapağı"
+    },
+    "1418a8ad98a0/07.webp": {
+      "section": "konu-4",
+      "title": "LCC ve FSC Model Karşılaştırması"
+    }
+  },
+  "c060": {
+    "d2afb14e6714/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Bilet Fiyatlandırmasında Ezber Bozan Dönüşüm",
+      "label": "Sunumun kapağı"
+    },
+    "d2afb14e6714/06.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Bilet Fiyatlandırmasında Ezber Bozan Dönüşüm"
+    },
+    "d2afb14e6714/11.webp": {
+      "section": "konu-9",
+      "title": "Hibrit Tarife Yapısı"
+    }
+  },
+  "c064": {
+    "93bb9571d09d/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Gelir Yönetiminin Değişen Dinamikleri",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c065": {
+    "78dd1fd5bac7/08.webp": {
+      "section": "konu-4",
+      "title": "3. Yapay Zeka (AI) ile Desteklenen Havayolu Perakendeciliği"
+    }
+  },
+  "c066": {
+    "9de66ca9f075/07.webp": {
+      "section": "konu-2",
+      "title": "2. Koltuk Kontrolünden Teklif Yönetimine Evrimin Tarihsel Yolculuğu"
+    },
+    "9de66ca9f075/09.webp": {
+      "section": "konu-5",
+      "title": "Dinamik Fiyatlandırma (Dynamic Pricing)",
+      "label": "Dinamik fiyatlandırma"
+    }
+  },
+  "c072": {
+    "40c797ad5005/12.webp": {
+      "section": "konu-5",
+      "title": "5. Sonuç ve Önemli Çıkarımlar (Key Takeaways)"
+    }
+  },
+  "c075": {
+    "0f006f1e3444/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: İktisat Kurallarını Esneten Seyahat Dinamikleri",
+      "label": "Sunumun kapağı"
+    },
+    "0f006f1e3444/05.webp": {
+      "section": "konu-8",
+      "title": "3.4. Ürün İlişkileri Karşılaştırma Tablosu"
+    }
+  },
+  "c078": {
+    "8e650d4078d6/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılıkta Perakende Devrimi ve Doğru Fiyatın Önemi"
+    },
+    "8e650d4078d6/11.webp": {
+      "section": null
+    }
+  },
+  "c079": {
+    "d0ea280bdfc9/12.webp": {
+      "section": "konu-7",
+      "title": "5. Mikro-Segmentasyon: Beyan Edilmiş Verilerle Hassas Teklifler Sunma"
+    }
+  },
+  "c082": {
+    "227f0f7c074f/06.webp": {
+      "section": "konu-2",
+      "title": "2. İdeal Üçlü Teklif Yapısı: Ekran Alanını Optimize Etme"
+    }
+  },
+  "c083": {
+    "c3638462bcbe/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Bilet Fiyatlandırmasının Evrimi",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c085": {
+    "e1e2bf1d738c/06.webp": {
+      "section": "konu-2",
+      "title": "2. Thompson Örneklemesi (Thompson Sampling) ve Bayesçi Yaklaşım"
+    }
+  },
+  "c086": {
+    "06237b4b4116/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Önerilerinde Geçmiş Verilerin Ötesine Geçmek",
+      "label": "Sunumun kapağı"
+    },
+    "06237b4b4116/07.webp": {
+      "section": "konu-5",
+      "title": "Doğrudan Bağlantılar ve Türetilen Gerçekler (Inferred Facts)"
+    },
+    "06237b4b4116/08.webp": {
+      "section": "konu-3",
+      "title": "3. Bilgi Grafikleri (Knowledge Graphs) ve Mantık Yürütme Modelleri Nasıl Çalışır?"
+    }
+  },
+  "c091": {
+    "ca06a48c96b7/08.webp": {
+      "section": "konu-3",
+      "title": "3. Ek Hizmetlerin Değerini Ölçmek: Müşteri Tercih Araştırmaları ve Modelleme"
+    }
+  },
+  "c093": {
+    "35e8006aa958/03.webp": {
+      "section": "konu-2",
+      "title": "2. Seyahat Amacı Segmentasyonu: Sanat ile Analitiğin Dengesi"
+    },
+    "35e8006aa958/11.webp": {
+      "section": "konu-6",
+      "title": "5. Segmentlere Göre Kalkış Zamanı Tercihlerinin Kalibrasyonu"
+    }
+  },
+  "c094": {
+    "2426a19f8358/11.webp": {
+      "section": null
+    }
+  },
+  "c095": {
+    "e0c85dc1a9fe/02.webp": {
+      "section": "konu-4",
+      "title": "3. Yeni Çağ: IATA ONE Order Standardı ve Tekil Kayıt Yapısı"
+    }
+  },
+  "c097": {
+    "bec549c38fd8/02.webp": {
+      "section": "konu-2",
+      "title": "2. İlk Yerel Sipariş (Native Order) Deneyimleri ve Sektördeki Tartışmalar"
+    }
+  },
+  "c099": {
+    "c149669a49c6/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Dağıtımında Yeni Bir Dönem",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c100": {
+    "acad5fd12e95/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: 1960'ların Altyapısından Dijital Geleceğe",
+      "label": "Sunumun kapağı"
+    },
+    "acad5fd12e95/09.webp": {
+      "section": "konu-5",
+      "title": "Geleneksel Ağ Taşıyıcılarının Kırılganlığı ve LCC'lerin Finansal Avantajı"
+    }
+  },
+  "c102": {
+    "a8a1974ee502/08.webp": {
+      "section": "konu-6",
+      "title": "5. Perakendeci Olmanın Zorlukları ve Kritik Gereksinimler"
+    },
+    "a8a1974ee502/10.webp": {
+      "section": null
+    }
+  },
+  "c107": {
+    "ea541c662289/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Zamanda Bir Yolculuk ve Tarifelerden Dijital Ekranlara",
+      "label": "Sunumun kapağı"
+    },
+    "ea541c662289/06.webp": {
+      "section": "konu-4",
+      "title": "4. Görünmeyen Teknoloji Devrimi: ATPCO ve SITA Fiyat Yönetim Sistemleri",
+      "label": "Görünmeyen fiyatlandırma teknolojisi"
+    }
+  },
+  "c112": {
+    "4626dc6eb0c9/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Uçak Bileti Fiyatlarının Arkasındaki Karmaşık Dünya",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c113": {
+    "6d0372fa3e6d/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Uçak Bileti Fiyatlarının Arkasındaki Gizem",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c115": {
+    "cb701267fad1/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Bilet Fiyatlarının Arkasındaki Mantık",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c116": {
+    "fc2529ffda04/10.webp": {
+      "section": "konu-4",
+      "title": "2.2. Otomatikleşen Gönüllü Değişiklik ve İade Kuralları (Kategori 31 & 33)"
+    }
+  },
+  "c121": {
+    "f14b67f5ea7f/12.webp": {
+      "section": "konu-6",
+      "title": "Ücret Türleri Özeti Tablosu"
+    }
+  },
+  "c123": {
+    "2a05a122c589/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılıkta Ek Hizmetlerin Değişen Dünyası ve EMD Standartları",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c125": {
+    "ee914a3f1c22/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Bireysel Yolcular Neden Daha Fazla Ödüyor?",
+      "label": "Sunumun kapağı"
+    },
+    "ee914a3f1c22/08.webp": {
+      "section": null
+    },
+    "ee914a3f1c22/10.webp": {
+      "section": "konu-10",
+      "title": "5.1 Rezervasyon Sınıfı Yeniden Hizalaması (Booking Class Realignment)"
+    }
+  },
+  "c126": {
+    "b432aae4c529/11.webp": {
+      "section": "konu-10",
+      "title": "Dinamik Teklif Oluşturmanın Çalışma İlkeleri ve Bağlamsal Entegrasyon"
+    }
+  },
+  "c127": {
+    "1959ce2f5739/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Sektörünün Bitmeyen Kaosu ve Değişim Dalgası",
+      "label": "Sunumun kapağı"
+    },
+    "1959ce2f5739/08.webp": {
+      "section": "konu-5",
+      "title": "2.3. Kanal Karşılaştırma Tablosu",
+      "label": "Dağıtım kanalları matrisi"
+    }
+  },
+  "c129": {
+    "bfd0d328fe28/10.webp": {
+      "section": "konu-2",
+      "title": "2. Standartların Savaşı: Open Axis, OpenTravel ve IATA’nın Tercihi"
+    }
+  },
+  "c131": {
+    "725c078f7ac9/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Dağıtım Dünyasında Büyük Dönüşüm",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c137": {
+    "f88d39a21df7/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Seyahat Dağıtımında Kabuk Değişimi",
+      "label": "Sunumun kapağı"
+    },
+    "f88d39a21df7/06.webp": {
+      "section": "konu-5",
+      "title": "3.2. Gelecek Stratejisi: Ortaklık ve Satın Almalar"
+    },
+    "f88d39a21df7/07.webp": {
+      "section": "konu-4",
+      "title": "3.1. Uçuş Arama (Air Shopping) Maliyetleri ve Yetki Değişimi"
+    }
+  },
+  "c138": {
+    "fc844770f661/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Codeshare Nedir ve Nasıl Doğdu?",
+      "label": "Sunumun kapağı"
+    },
+    "fc844770f661/09.webp": {
+      "section": "konu-8",
+      "title": "5. Sonuç ve Önemli Çıkarımlar"
+    }
+  },
+  "c142": {
+    "95e9ec4a7c8b/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: GDS Dağıtım Kanalında Değişen Dengeler ve NDC Dönemi",
+      "label": "Sunumun kapağı"
+    },
+    "95e9ec4a7c8b/02.webp": {
+      "section": "konu-7",
+      "title": "3. Havayolu GDS ve NDC Uygulamaları Karşılaştırma Tablosu"
+    }
+  },
+  "c143": {
+    "c6677ed3e251/03.webp": {
+      "section": "konu-7",
+      "title": "3. Karşılaştırmalı Havayolu Sürjaj Özeti"
+    },
+    "c6677ed3e251/04.webp": {
+      "section": "konu-3",
+      "title": "2.2 International Airline Group (IAG - British Airways, Iberia)"
+    },
+    "c6677ed3e251/09.webp": {
+      "section": "konu-8",
+      "title": "4. Sonuç ve Ana Çıkarımlar"
+    }
+  },
+  "c145": {
+    "668e8f736b29/05.webp": {
+      "section": "konu-3",
+      "title": "3. Kurumsal Seyahat Neden Geride Kaldı? İçerik Bölünmesi, Servis Yönetimi ve \"Deduping\""
+    },
+    "668e8f736b29/08.webp": {
+      "section": null,
+      "label": "Dağıtım kanalları karşılaştırması"
+    }
+  },
+  "c148": {
+    "54abdc0baf11/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Seyahat Teknolojilerinde Dönüm Noktası",
+      "label": "Sunumun kapağı"
+    },
+    "54abdc0baf11/06.webp": {
+      "section": "konu-7",
+      "title": "NDC Modeli"
+    }
+  },
+  "c151": {
+    "61ba67cb3a82/10.webp": {
+      "section": "konu-13",
+      "title": "6. Sonuç ve Sektörel Çıkarımlar"
+    }
+  },
+  "c152": {
+    "c16cf993001b/07.webp": {
+      "section": "konu-3",
+      "title": "2.2. NDC ile Değişen Dengeler ve Fiyat Tarifelerinin Kontrolden Çıkma Riski"
+    }
+  },
+  "c153": {
+    "db1fa4cde487/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: İş Seyahati Dünyasında Dev Satın Alma ve Regülasyon Tartışması",
+      "label": "Sunumun kapağı"
+    },
+    "db1fa4cde487/06.webp": {
+      "section": null
+    }
+  },
+  "c156": {
+    "435c7487161a/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Dağıtımında Değişen Dengeler",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c157": {
+    "b22d7554c484/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: NDC Trendi ve Kurumsal Seyahatteki Gerçekler",
+      "label": "Sunumun kapağı"
+    },
+    "b22d7554c484/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: NDC Trendi ve Kurumsal Seyahatteki Gerçekler"
+    }
+  },
+  "c158": {
+    "d9cbf4bb2c86/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Dijital Çağın Kaosu ve İçerik Bölünmesi (Content Fragmentation)",
+      "label": "Sunumun kapağı"
+    },
+    "d9cbf4bb2c86/11.webp": {
+      "section": "konu-7",
+      "title": "5. Sonuç ve Önemli Çıkarımlar (Key Takeaways)"
+    }
+  },
+  "c160": {
+    "5d25d210276a/07.webp": {
+      "section": "konu-4",
+      "title": "3. Arka Plandaki Devler: Bed Bank (Yatak Bankaları) Mekanizması ve Avantajları"
+    }
+  },
+  "c161": {
+    "f66adfce285b/04.webp": {
+      "section": null
+    }
+  },
+  "c162": {
+    "7ec78ac5f584/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Otel Dağıtımında Yeni Dönem ve B2B Ürünleri",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c164": {
+    "b49cbd1d8571/13.webp": {
+      "section": "konu-12",
+      "title": "Otel Yöneticileri İçin 4 Temel Çıkarım:"
+    }
+  },
+  "c166": {
+    "39ca74c523d4/02.webp": {
+      "section": "konu-2",
+      "title": "2. Cornell Araştırmasının Arkasındaki Kusurlar ve Komisyon Gerçekleri"
+    }
+  },
+  "c167": {
+    "d9f26327b08f/11.webp": {
+      "section": null
+    }
+  },
+  "c168": {
+    "e503a5507636/07.webp": {
+      "section": null
+    }
+  },
+  "c170": {
+    "91a5198f4c5c/08.webp": {
+      "section": "konu-4",
+      "title": "4. Kod Paylaşımı (Codeshare) ve GDS'lerin Değişen Rolü"
+    }
+  },
+  "c172": {
+    "8ae7ab6f3133/08.webp": {
+      "section": "konu-3",
+      "title": "Tablo 999 (Table 999): İkincil Doğrulama ve İstisna Yönetimi"
+    }
+  },
+  "c173": {
+    "2ec16d3d1f40/05.webp": {
+      "section": null
+    }
+  },
+  "c174": {
+    "491cc1db6514/10.webp": {
+      "section": "konu-8",
+      "title": "6. Sonuç ve Önemli Çıkarımlar"
+    }
+  },
+  "c176": {
+    "713f0fb482e9/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Geleneksel Sınıflardan Sürekli Fiyatlandırmaya"
+    },
+    "713f0fb482e9/05.webp": {
+      "section": "konu-2",
+      "title": "2.1. Bid Price Hurdle ve İtiraz Eşiği"
+    }
+  },
+  "c181": {
+    "dc2b714e0176/06.webp": {
+      "section": "konu-4",
+      "title": "2.3. Senkronize Envanter Kontrolü ve Dahili Ücret Temeli (Fare Basis) Yapısı"
+    },
+    "dc2b714e0176/07.webp": {
+      "section": "konu-4",
+      "title": "2.3. Senkronize Envanter Kontrolü ve Dahili Ücret Temeli (Fare Basis) Yapısı"
+    },
+    "dc2b714e0176/12.webp": {
+      "section": "konu-9",
+      "title": "4.2. NDC Son Durumunda (End State) TTL Churn'ün Sonu"
+    }
+  },
+  "c183": {
+    "39e5a4149030/12.webp": {
+      "section": null
+    }
+  },
+  "c185": {
+    "28e9d3fc83ca/04.webp": {
+      "section": "konu-5",
+      "title": "3.2. Müşteri Kademeleri (Tiers) ve Harcama Eşikleri"
+    },
+    "28e9d3fc83ca/09.webp": {
+      "section": "konu-9",
+      "title": "5. Sonuç ve Kurumsal Seyahat Yöneticileri İçin Önemli Çıkarımlar"
+    }
+  },
+  "c186": {
+    "f1b1141e3283/02.webp": {
+      "section": null
+    },
+    "f1b1141e3283/06.webp": {
+      "section": "konu-2",
+      "title": "2. Agentic AI Nedir? Kurumsal Seyahati Değiştiren Temel Özellikler"
+    }
+  },
+  "c187": {
+    "32b22993b1dd/02.webp": {
+      "section": null
+    }
+  },
+  "c189": {
+    "af91ab41b907/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık ve Kurumsal Seyahat Dünyasında Yeni Bir Dönem",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c191": {
+    "876ee6859fb4/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Sektöründe Ödeme Çözümlerinin Dönüşümü",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c192": {
+    "7615ff09d14d/09.webp": {
+      "section": null
+    }
+  },
+  "c195": {
+    "ccc6d28f25f2/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Algoritmalar, Fiyatlar ve Yasal Mercek",
+      "label": "Sunumun kapağı"
+    },
+    "ccc6d28f25f2/03.webp": {
+      "section": "konu-5",
+      "title": "5. Gelir Yönetiminde Kritik Gerçekler ve Doğru Bilinen Yanlışlar"
+    },
+    "ccc6d28f25f2/08.webp": {
+      "section": "konu-3",
+      "title": "3. Fiyat Yönetimi vs. Gelir Yönetimi ve Veri Toplama Mekanizmaları"
+    },
+    "ccc6d28f25f2/14.webp": {
+      "section": "konu-6",
+      "title": "6. Sonuç ve Önemli Çıkarımlar (Key Takeaways)"
+    }
+  },
+  "c198": {
+    "070d5dd9c661/06.webp": {
+      "section": "konu-2",
+      "title": "2. Algoritmik Kollüzyon (Gizli Anlaşma) Nedir ve Nasıl Çalışır?"
+    }
+  },
+  "c199": {
+    "e6b510dcea52/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Algoritmalar Fiyatları Nasıl Belirliyor?",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c201": {
+    "4f8ba10c750d/08.webp": {
+      "section": "konu-8",
+      "title": "4. Üçüncü Dalga Teknolojileri ve Geleceğin Şirket Yapısı"
+    }
+  },
+  "c202": {
+    "592bc59360b9/03.webp": {
+      "section": "konu-2",
+      "title": "Sıfır Gecikmeli Karar Alma ve Operasyonel Verimlilik"
+    }
+  },
+  "c204": {
+    "a3c37280ee2f/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Biletlemesinden Modern Perakendeciliğe Geçiş"
+    },
+    "a3c37280ee2f/03.webp": {
+      "section": null,
+      "label": "Havayolu sisteminin üst düzey mimarisi"
+    }
+  },
+  "c205": {
+    "2ba679c0ddee/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Perakendeciliğinde Yeni Bir Çağ",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c206": {
+    "759dfe66a0c0/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Merchandising'den Perakendeciliğe Geçiş ve Kültürel Dönüşüm",
+      "label": "Sunumun kapağı"
+    },
+    "759dfe66a0c0/04.webp": {
+      "section": "konu-3",
+      "title": "3. Ticari, Pazarlama ve Müşteri Odaklı Birimler"
+    }
+  },
+  "c208": {
+    "064604fbf769/13.webp": {
+      "section": "konu-6",
+      "title": "6. Sonuç ve Temel Çıkarımlar"
+    }
+  },
+  "c211": {
+    "77263304047b/02.webp": {
+      "section": "konu-2",
+      "title": "2. Savaş Alanından Gökyüzüne: Yöneylem Araştırmasının (OR) Kökeni",
+      "label": "Yöneylem araştırmasının kökeni"
+    },
+    "77263304047b/04.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayollarının Perde Arkasındaki Görünmez Güç"
+    }
+  },
+  "c213": {
+    "417aa0ea81b0/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekanın Köklerine Yolculuk",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c214": {
+    "48af3bca2ec9/04.webp": {
+      "section": "konu-4",
+      "title": "4. Zamanı me Metni Anlamak: Tekrarlayan Yapay Sinir Ağları (RNN) ve LSTM"
+    }
+  }
+}

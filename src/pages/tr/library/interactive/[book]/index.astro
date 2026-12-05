@@ -58,7 +58,7 @@ const { book } = Astro.props as { book: InteractiveBook };
   }
 </script>
 <style>
-  .book { max-inline-size: var(--w-narrow); margin-inline: auto; }
+  .book { overflow-wrap: anywhere; max-inline-size: var(--w-narrow); margin-inline: auto; }
   h1 { margin-block: var(--s-m) 0; }
   .subtitle { font: var(--t-xl)/1.25 var(--f-serif); margin-block: var(--s-3xs) var(--s-s); }
   .note, li p { color: var(--c-muted); }

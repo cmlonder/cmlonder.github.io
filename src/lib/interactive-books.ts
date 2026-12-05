@@ -16,7 +16,7 @@ const chapter = z.object({
   deckTitle: text.optional(),
   slidesPending: z.boolean().optional(),
   sections: z.array(z.object({ id, title: text, text })).min(1),
-  slides: z.array(z.object({ section: id, label: text, text, deck: text.optional(), needsAlignmentReview: z.boolean().optional(), image: z.string().regex(/^(?:\/decks\/[a-z0-9/-]+\.webp|data:image\/webp;base64,[a-zA-Z0-9+/=]+)$/).optional() })),
+  slides: z.array(z.object({ section: id.nullable(), label: text, text, deck: text.optional(), needsAlignmentReview: z.boolean().optional(), image: z.string().regex(/^(?:\/decks\/[a-z0-9/-]+\.webp|data:image\/webp;base64,[a-zA-Z0-9+/=]+)$/).optional() })),
   quiz: z.array(quiz),
   writtenQuiz: z.array(z.object({ id, prompt: text, modelAnswer: text, explanation: text.optional() })).default([]),
   cards: z.array(z.object({ id, front: text, back: text })),
@@ -28,7 +28,7 @@ const chapter = z.object({
       ctx.addIssue({ code: 'custom', path: [key], message: 'Kimlik tekrar ediyor' });
     }
   }
-  if (item.slides.some(slide => !item.sections.some(section => section.id === slide.section))) {
+  if (item.slides.some(slide => slide.section !== null && !item.sections.some(section => section.id === slide.section))) {
     ctx.addIssue({ code: 'custom', path: ['slides'], message: 'Slaytın bağlı olduğu metin bulunamadı' });
   }
 });

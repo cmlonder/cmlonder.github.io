@@ -3,9 +3,9 @@ import { localePath } from '../lib/content';
 import { SHELVES } from '../config';
 const { active } = Astro.props as { active: 'library' | 'queue' | 'interactive' };
 const nav = [
-  { id: 'library', label: SHELVES.library.name.tr, href: localePath('tr', 'library') },
-  { id: 'queue', label: SHELVES.library.queued.tr, href: localePath('tr', 'library', 'queue') },
   { id: 'interactive', label: 'İnteraktif Kitaplar', href: localePath('tr', 'library', 'interactive') },
+  { id: 'library', label: 'Okuduklarım', href: localePath('tr', 'library') },
+  { id: 'queue', label: SHELVES.library.queued.tr, href: localePath('tr', 'library', 'queue') },
 ];
 ---
 <nav class="book-nav" aria-label="Kitaplık">
@@ -16,6 +16,6 @@ const nav = [
 
 <style>
   .book-nav { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-m); margin-block: var(--s-m); }
-  a { color: var(--c-text); padding-block: var(--s-3xs); text-underline-offset: .35em; }
+  a { color: var(--c-text); display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-block: var(--s-3xs); text-underline-offset: .35em; }
   [aria-current] { color: var(--c-mark-ink); font-weight: 650; }
 </style>

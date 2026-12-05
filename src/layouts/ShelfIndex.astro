@@ -31,7 +31,7 @@ const yol = (e: any) => localePath(lang, meta.path, e.id.split('/').pop()!);
 const bitmis = items.filter((e) => e.data.status !== 'queued');
 const sirada = items.filter((e) => e.data.status === 'queued');
 const gosterilen = mode === 'queued' ? sirada : bitmis;
-const baslik = mode === 'queued' ? meta.queued[lang] : meta.name[lang];
+const baslik = mode === 'queued' ? meta.queued[lang] : shelf === 'library' && lang === 'tr' ? 'Okuduklarım' : meta.name[lang];
 const aciklama = mode === 'queued' ? meta.queuedBlurb[lang] : meta.blurb[lang];
 const kardes = mode === 'queued'
   ? { href: localePath(lang, meta.path), label: meta.name[lang], n: bitmis.length }

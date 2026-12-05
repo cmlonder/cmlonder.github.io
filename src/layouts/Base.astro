@@ -142,6 +142,9 @@ const yerelKitapTaslagi = process.env.BOOK_DRAFTS_LOCAL === '1';
       .skip:focus { inset-block-start: var(--s-xs); }
 
       main { padding-block: var(--s-l) var(--s-3xl); }
+      @media (max-width: 48rem) {
+        main { padding-inline: clamp(1rem, 4.5vw, 1.5rem); }
+      }
 
     </style>
   </body>
