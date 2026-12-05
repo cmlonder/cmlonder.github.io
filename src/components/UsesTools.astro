@@ -10,13 +10,15 @@
  * geniş satır: sayfanın fikri o.
  */
 import * as si from 'simple-icons';
-import { USES } from '../data/uses';
+import { USES, KULLANIM, DENEMELER } from '../data/uses';
 import type { Locale } from '../config';
 interface Props { lang: Locale }
 const { lang } = Astro.props as Props;
 const t = lang === 'tr'
-  ? { h: 'Araç föyü', stack: 'Yığın', primary: 'Çalışma şeklimi değiştiren' }
-  : { h: 'The bench', stack: 'Stack', primary: 'The one that changed how I work' };
+  ? { h: 'Araç föyü', stack: 'Yığın', primary: 'Çalışma şeklimi değiştiren', sayi: 'Ajan oturumları', sayiNot: 'Bu Mac\'teki yerel oturum kayıtlarından sayıldı.', deneme: 'Kurulu ama asıl işi yapmayanlar' }
+  : { h: 'The bench', stack: 'Stack', primary: 'The one that changed how I work', sayi: 'Agent sessions', sayiNot: 'Counted from local session logs on this Mac.', deneme: 'Installed, not doing the real work' };
+const enCok = Math.max(...KULLANIM.satirlar.map((r) => r.toplam));
+const fmt = (n: number) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
 
 const yol = (icon?: string) => (icon && (si as any)[icon]?.path) || null;
 const mono = (name: string) => name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '·';
@@ -26,6 +28,20 @@ const kimlik = (name: string) => 'arac-' + name.toLowerCase().replace(/[^a-z0-9]
 
 <section class="foy" aria-labelledby="foy-h">
   <h2 id="foy-h" class="sr-only">{t.h}</h2>
+
+  <figure class="sayac" aria-labelledby="sayac-h">
+    <figcaption id="sayac-h">{t.sayi}</figcaption>
+    <ol>
+      {KULLANIM.satirlar.map((r, i) => (
+        <li class:list={[i === 0 && 'asil']}>
+          <span class="ad">{r.name}</span>
+          <span class="cubuk" aria-hidden="true"><i style={`--w:${Math.max(r.toplam / enCok * 100, 0.6)}%`}></i></span>
+          <span class="n">{fmt(r.toplam)}{r.not && <small>{r.not}</small>}</span>
+        </li>
+      ))}
+    </ol>
+    <p>{t.sayiNot}</p>
+  </figure>
 
   <nav class="yigin" aria-label={t.stack}>
     {hepsi.map((a) => (
@@ -40,7 +56,7 @@ const kimlik = (name: string) => 'arac-' + name.toLowerCase().replace(/[^a-z0-9]
 
   {USES.map((g) => (
     <section class="grup" id={`arac-${g.id}`} data-reveal>
-      <h3>{g.label[lang]}</h3>
+      <h3>{g.label}</h3>
       <ul>
         {g.items.map((a) => {
           const Etiket = a.url ? 'a' : 'div';
@@ -54,7 +70,7 @@ const kimlik = (name: string) => 'arac-' + name.toLowerCase().replace(/[^a-z0-9]
                 </span>
                 <span class="metin">
                   <b>{a.name}{a.primary && <em>{t.primary}</em>}</b>
-                  <p>{a.why[lang]}</p>
+                  <p>{a.why}</p>
                 </span>
                 {a.url && <span class="ok" aria-hidden="true">&#8599;</span>}
               </Etiket>
@@ -64,10 +80,30 @@ const kimlik = (name: string) => 'arac-' + name.toLowerCase().replace(/[^a-z0-9]
       </ul>
     </section>
   ))}
+
+  <p class="deneme"><span>{t.deneme}</span> {DENEMELER.join(', ')}.</p>
 </section>
 
 <style>
   .foy { margin-block-start: var(--s-xl); }
+
+  /* — Sayaç: oturum sayıları, doğrusal ölçek. 3.060'a karşı 9 —
+     küçük çubuğun neredeyse görünmemesi bilerek; nokta o. — */
+  .sayac { margin: 0 0 var(--s-l); padding: var(--s-m); border: 1px solid var(--c-border); border-radius: 16px; background: var(--c-surface); }
+  .sayac figcaption { font-family: var(--f-sans); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
+  .sayac ol { list-style: none; margin: var(--s-s) 0 0; padding: 0; display: grid; gap: .6rem; }
+  .sayac li { display: grid; grid-template-columns: 7.5rem 1fr auto; align-items: center; gap: var(--s-s); font-family: var(--f-sans); font-size: var(--t-sm); }
+  .sayac .ad { color: var(--c-text); }
+  .sayac .cubuk { block-size: .6rem; border-radius: 99px; background: color-mix(in srgb, var(--c-border) 55%, transparent); overflow: hidden; }
+  .sayac .cubuk i { display: block; block-size: 100%; inline-size: var(--w); min-inline-size: 3px; border-radius: inherit; background: var(--c-muted); }
+  .sayac li.asil .cubuk i { background: var(--c-accent); }
+  .sayac .n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--c-text); text-align: end; display: grid; justify-items: end; }
+  .sayac .n small { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .sayac p { margin-block-start: var(--s-s); font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  @media (max-width: 40rem) { .sayac li { grid-template-columns: 6rem 1fr auto; } }
+
+  .deneme { margin-block-start: var(--s-xl); padding-block-start: var(--s-m); border-block-start: 1px solid var(--c-border); font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted); }
+  .deneme span { display: block; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; margin-block-end: .3em; }
 
   /* — Yığın şeridi: markalar tek sırada, hover'da isim (title) — */
   .yigin {
