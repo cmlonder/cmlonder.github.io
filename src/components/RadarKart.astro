@@ -1,0 +1,116 @@
+---
+/**
+ * Radar haber kartı — üç boy:
+ *   manset: kapaklı, büyük başlık; sayfanın baş haberi.
+ *   kart:   kapaklı orta boy; seri bölümünün ilk haberi.
+ *   satir:  kapaksız; tarih solda, başlık ve özet sağda.
+ *
+ * Başlık "konu" (KubeVirt, Nybble, Inngest...), altında Spark'ın özeti.
+ * Bülten başlığı ("SaaS Bülteni — 5 Aralık 2026") gösterilmiyor: seri ve
+ * tarih zaten üst satırda.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Kapak from './Kapak.astro';
+import { RADAR_SERIES } from '../config';
+import { konu, seriOf, seriRenk, kisa, uzun, dakika } from '../lib/radar';
+
+interface Props {
+  entry: CollectionEntry<'radar'>;
+  boy?: 'manset' | 'kart' | 'satir';
+  seriGoster?: boolean;
+  seviye?: 2 | 3;
+}
+const { entry: e, boy = 'satir', seriGoster = true, seviye = 3 } = Astro.props as Props;
+const seri = seriOf(e);
+const ad = RADAR_SERIES[seri]?.name ?? seri;
+const baslik = konu(e) || ad;
+const H = seviye === 2 ? 'h2' : 'h3';
+const puan = e.data.health_score != null
+  ? { ad: 'proje sağlığı', v: e.data.health_score }
+  : e.data.readiness_score != null ? { ad: 'üretime hazırlık', v: e.data.readiness_score } : null;
+const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+---
+
+<article class:list={['rk', boy]} style={`--seri:${seriRenk(seri)}`}>
+  {boy !== 'satir' && (
+    <a class="gorsel" href={`/radar/${e.id}`} tabindex="-1" aria-hidden="true">
+      <Kapak tohum={e.id} etiket={boy === 'manset' ? ad : undefined} />
+    </a>
+  )}
+  {boy === 'satir' && !seriGoster && (
+    <time class="gun" datetime={e.data.date.toISOString()}>{kisa(e.data.date)}</time>
+  )}
+  <div class="metin">
+    {(boy !== 'satir' || seriGoster) && <p class="ust">
+      {seriGoster && <span class="seri"><span class="nokta" aria-hidden="true"></span>{ad}</span>}
+      <time datetime={e.data.date.toISOString()}>{boy === 'manset' ? uzun(e.data.date) : kisa(e.data.date)}</time>
+      <span>{dakika(e)} dk okuma</span>
+    </p>}
+    <H class="baslik"><a href={`/radar/${e.id}`}>{baslik}</a></H>
+    <p class="ozet">{e.data.summary}</p>
+    {puan && boy !== 'satir' && (
+      <p class="puan" title="Ajanın tahmini, 10 üzerinden">
+        <span>{puan.ad}</span>
+        <span class="cubuk" aria-hidden="true"><span style={`inline-size:${puan.v * 10}%`}></span></span>
+        <b>{virgul(puan.v)}/10</b>
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .rk { position: relative; }
+  .gorsel { display: block; }
+  .gorsel :global(.kapak) { --c-accent: var(--seri); border-radius: 12px; }
+  .metin { min-inline-size: 0; }
+  .ust {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .25em .9em;
+    margin: 0; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted);
+  }
+  .seri { display: inline-flex; align-items: center; gap: .4em; color: var(--c-text); font-weight: 600; }
+  .nokta { inline-size: .6em; block-size: .6em; border-radius: 50%; background: var(--seri); }
+  .baslik {
+    margin: var(--s-3xs) 0 0;
+    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
+    font-weight: 500; line-height: var(--lh-tight); letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .baslik a { text-decoration: none; color: var(--c-text); }
+  .baslik a::after { content: ''; position: absolute; inset: 0; }
+  .rk:hover .baslik a { color: var(--c-accent); }
+  .baslik a:focus-visible { outline: none; }
+  .rk:has(.baslik a:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: 4px; border-radius: 6px; }
+  .ozet {
+    margin: var(--s-3xs) 0 0; font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.5; color: var(--c-muted);
+    text-wrap: pretty;
+  }
+  .puan { margin: var(--s-2xs) 0 0; display: flex; align-items: center; gap: .6em; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .puan b { color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cubuk { inline-size: 5rem; block-size: 6px; border-radius: 3px; background: var(--c-tinted); overflow: hidden; }
+  .cubuk span { display: block; block-size: 100%; background: var(--seri); border-radius: 3px; }
+
+  /* — manşet — */
+  .manset { display: grid; gap: var(--s-s); }
+  .manset .baslik { font-size: var(--t-3xl); }
+  .manset .ozet { font-family: var(--f-serif); font-size: var(--t-lg); line-height: 1.4; color: var(--c-text); max-inline-size: 48ch; }
+
+  /* — kart — */
+  .kart { display: grid; gap: var(--s-xs); align-content: start; }
+  .kart .baslik { font-size: var(--t-xl); }
+  .kart .ozet { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* — satır — */
+  .satir {
+    display: grid; grid-template-columns: 1fr; gap: var(--s-xs);
+    padding-block: var(--s-xs); border-block-start: 1px solid var(--c-border);
+  }
+  .satir:has(.gun) { grid-template-columns: 4.2rem 1fr; }
+  .gun { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); font-variant-numeric: tabular-nums; padding-block-start: .3em; }
+  .satir .baslik { font-size: var(--t-md); }
+  .satir .ozet { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 34rem) {
+    .satir:has(.gun) { grid-template-columns: 1fr; gap: var(--s-3xs); }
+    .manset .baslik { font-size: var(--t-2xl); }
+    .manset .ozet { font-size: var(--t-md); }
+  }
+</style>

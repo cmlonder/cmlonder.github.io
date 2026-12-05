@@ -96,6 +96,16 @@
      Kart kapağı gibi tonlu zeminlerde ikincil metin bunu kullanıyor. */
   --c-muted-on-tint: #5f5c59;  /* tonlu zeminde 5.2:1 */
 
+  /* Radar seri renkleri — kategorik, sabit sıra (RADAR_SERIES sırası).
+     SADECE grafik işareti ve şerit; metin rengi olarak kullanma (bazıları
+     krem zeminde 3:1 altında, yanlarında hep seri adı yazıyor).
+     dataviz validate_palette: CVD ΔE ≥ 11.8, normal ≥ 20.5 (açık); ≥ 11.1 / 21.1 (koyu). */
+  --c-s1: #257de0;  /* mavi */
+  --c-s2: #f47230;  /* turuncu */
+  --c-s3: #00b894;  /* su yeşili */
+  --c-s4: #f2a600;  /* sarı */
+  --c-s5: #ee7fac;  /* pembe */
+
   color-scheme: light;
 }
 
@@ -112,6 +122,11 @@
   --c-mark:      #2bc4da;
   --c-mark-ink:  #45d3e6;  /* 9.6:1 */
   --c-muted-on-tint: #b6b2ad;  /* koyu tonlu zeminde okunur */
+  --c-s1: #338ced;
+  --c-s2: #e76624;
+  --c-s3: #00a888;
+  --c-s4: #d28e05;
+  --c-s5: #e24d8b;
 
   color-scheme: dark;
 }
@@ -130,6 +145,11 @@
     --c-mark:      #2bc4da;
   --c-mark-ink:  #45d3e6;  /* 9.6:1 */
   --c-muted-on-tint: #b6b2ad;  /* koyu tonlu zeminde okunur */
+  --c-s1: #338ced;
+  --c-s2: #e76624;
+  --c-s3: #00a888;
+  --c-s4: #d28e05;
+  --c-s5: #e24d8b;
 
     color-scheme: dark;
   }

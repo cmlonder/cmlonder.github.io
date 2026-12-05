@@ -2,8 +2,10 @@
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Subscribe from '../../../components/Subscribe.astro';
-import { RADAR, RADAR_SERIES, RADAR_CATEGORY, type Locale } from '../../../config';
-import { formatDate } from '../../../lib/content';
+import { RADAR, RADAR_SERIES, type Locale } from '../../../config';
+import RadarKart from '../../../components/RadarKart.astro';
+import Kivilcim from '../../../components/Kivilcim.astro';
+import { seriRenk } from '../../../lib/radar';
 
 export async function getStaticPaths() {
   return Object.keys(RADAR_SERIES).map((series) => ({ params: { series } }));
@@ -18,119 +20,68 @@ const entries = (await getCollection('radar'))
   .filter((e) => !e.data.draft || import.meta.env.DEV)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
+/* Bölüm sayfası (2026-12-05): en yeni sayı üstte büyük, gerisi ay ay. */
+const ayAdi = new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const aylar = new Map<string, typeof entries>();
+for (const e of entries.slice(1)) {
+  const k = ayAdi.format(e.data.date);
+  aylar.set(k, [...(aylar.get(k) ?? []), e]);
+}
 ---
-
 <Base title={`${meta.name} — ${RADAR.name.tr}`} description={meta.blurb} lang={lang}
       ogImage="/og/radar.png">
-  <div class="wrap">
+  <div class="wrap" style={`--seri:${seriRenk(series)}`}>
     <header class="head">
-      <p class="kicker">
-        <span class="count">{entries.length}</span>
-        <a href="/radar">{RADAR.name.tr}</a>
-      </p>
+      <p class="kicker"><a href="/radar">{RADAR.name.tr}</a></p>
       <h1>{meta.name}</h1>
       <p class="blurb">{meta.blurb}</p>
-      <p class="feed"><a href={`/radar/${series}/rss.xml`}>RSS</a></p>
+      <p class="sayi">
+        <b>{entries.length}</b> bülten
+        <span class="kiv"><Kivilcim tarihler={entries.map((e) => e.data.date)} /></span>
+        <a href={`/radar/${series}/rss.xml`}>RSS</a>
+      </p>
     </header>
+
+    {entries[0] && (
+      <section class="ilk" aria-labelledby="ilk-baslik">
+        <h2 id="ilk-baslik" class="bolum-adi">En yeni sayı</h2>
+        <RadarKart entry={entries[0]} boy="manset" seriGoster={false} />
+      </section>
+    )}
+
     <Subscribe lang={lang} variant="compact" preset={[series as any]} />
 
-    <ul class="list">
-      {entries.map((e) => {
-        return (
-          <li>
-            <a class="row" href={`/radar/${e.id}`}>
-              <h2><time datetime={e.data.date.toISOString()}>{formatDate(e.data.date, lang)}</time></h2>
-              <p class="dek">{e.data.summary}</p>
-              {e.data.category && (
-                <p class="chips">
-                  {e.data.category && <span class="chip">{RADAR_CATEGORY[e.data.category] ?? e.data.category}</span>}
-                                  </p>
-              )}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+    {[...aylar.entries()].map(([ay, liste]) => (
+      <section class="ay">
+        <h2 class="bolum-adi">{ay} <span>{liste.length}</span></h2>
+        <div class="satirlar">
+          {liste.map((e) => <RadarKart entry={e} seriGoster={false} />)}
+        </div>
+      </section>
+    ))}
   </div>
 </Base>
 
 <style>
-  .list a.row { display: block; text-decoration: none; padding-block: var(--s-s); }
-  .list a.row h2 { margin: 0 0 var(--s-3xs); }
-  .list a.row:hover h2 { color: var(--c-accent); }
-  .list a.row .dek { color: var(--c-muted); margin: 0; }
-  .chips {
-    margin-block-start: var(--s-2xs);
-    display: flex; flex-wrap: wrap; gap: var(--s-3xs);
-    font-family: var(--f-sans); font-size: var(--t-xs);
-  }
-  .chip {
-    padding: .12em .5em;
-    border: 1px solid var(--c-border);
-    border-radius: 99px;
-    color: var(--c-muted);
-  }
-
-  .list a.row {
-    display: block;
-    text-decoration: none;
-    padding-block: var(--s-s);
-  }
-  .list a.row h2 { margin: 0 0 var(--s-3xs); }
-  .list a.row:hover h2 { color: var(--c-accent); }
-  .list a.row .dek { color: var(--c-muted); margin: 0; }
-  .chips {
-    margin-block-start: var(--s-2xs);
-    display: flex; flex-wrap: wrap; gap: var(--s-3xs);
-    font-family: var(--f-sans); font-size: var(--t-xs);
-  }
-  .chip {
-    padding: .12em .5em;
-    border: 1px solid var(--c-border);
-    border-radius: 99px;
-    color: var(--c-muted);
-  }
-
-  .head { margin-block-end: var(--s-2xl); }
-  .kicker {
-    display: flex; align-items: baseline; gap: var(--s-2xs);
-    font-family: var(--f-sans); font-size: var(--t-xs);
-    text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted);
-  }
-  .kicker .count { color: var(--c-mark-ink); font-variant-numeric: tabular-nums; }
+  .head { padding-block: var(--s-s) var(--s-m); border-block-start: 6px solid var(--seri); }
+  .kicker { font-family: var(--f-sans); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
   .kicker a { text-decoration: none; }
   h1 {
     margin-block-start: var(--s-3xs);
     font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-    font-weight: 400; font-size: var(--t-3xl);
-    line-height: var(--lh-tight); letter-spacing: -0.02em;
+    font-weight: 400; font-size: var(--t-3xl); line-height: var(--lh-tight); letter-spacing: -0.02em;
   }
-  .feed { margin-block-start: var(--s-2xs); font-family: var(--f-sans); font-size: var(--t-xs); }
-  .feed a { color: var(--c-accent); text-decoration: none; }
-  .blurb {
-    margin-block-start: var(--s-2xs); max-inline-size: 38ch;
-    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-    font-size: var(--t-lg); line-height: 1.25; color: var(--c-muted);
+  .blurb { margin-block-start: var(--s-2xs); max-inline-size: 52ch; font-family: var(--f-sans); font-size: var(--t-md); line-height: 1.45; color: var(--c-muted); }
+  .sayi { margin-block-start: var(--s-xs); display: flex; align-items: center; gap: .5em; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .sayi b { color: var(--c-text); font-variant-numeric: tabular-nums; }
+  .sayi a { margin-inline-start: var(--s-xs); color: var(--c-accent); text-decoration: none; font-weight: 600; }
+  .kiv { --c-accent: var(--seri); }
+  .bolum-adi {
+    margin: 0 0 var(--s-xs); font-family: var(--f-sans); font-size: var(--t-xs); font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--c-muted);
   }
-  .lead {
-    margin-block-start: var(--s-s); max-inline-size: 62ch;
-    font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.55;
-  }
-  .lead a { color: var(--c-accent); }
-  .list { list-style: none; padding: 0; display: grid; gap: var(--s-m); max-inline-size: 66ch; }
-  .list li { padding-block-start: var(--s-s); border-block-start: 1px solid var(--c-border); }
-  .line { display: flex; flex-wrap: wrap; gap: .5em; }
-  .line [data-clean='false'] { color: var(--c-accent); }
-  .line [data-clean='true'] { color: var(--c-mark-ink); }
-  h2 {
-    margin-block-start: var(--s-3xs);
-    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-    font-weight: 400; font-size: var(--t-md); line-height: var(--lh-snug);
-  }
-  h2 a { text-decoration: none; }
-  h2 a:hover { color: var(--c-accent); }
-  .dek {
-    margin-block-start: var(--s-3xs);
-    font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.5; color: var(--c-muted);
-  }
+  .bolum-adi span { font-weight: 400; margin-inline-start: .4em; }
+  .ilk { padding-block: var(--s-m) var(--s-l); border-block: 1px solid var(--c-border); margin-block-end: var(--s-l); max-inline-size: 52rem; }
+  .ay { margin-block-start: var(--s-xl); max-inline-size: 52rem; }
+  .satirlar { display: grid; }
 </style>
