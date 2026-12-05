@@ -62,7 +62,7 @@ const kardes = mode === 'queued'
       {shelf === 'library' && lang === 'tr' && <InteractiveBookNav active={mode === 'queued' ? 'queue' : 'library'} />}
     </header>
 
-    <LangNote lang={lang} shown={shown} />
+    {items.length > 0 && <LangNote lang={lang} shown={shown} />}
 
     {gosterilen.length === 0 ? <p class="meta">{UI[lang].empty}</p> : (
       <ul class="grid">

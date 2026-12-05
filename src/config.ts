@@ -692,7 +692,7 @@ export const PAGE: Record<Locale, {
   notFoundAlt: string;
 }> = {
   en: {
-    back: 'Back to the workbench',
+    back: 'Back home',
     home: 'Home',
     updated: 'Updated',
     tools: 'Allowed tools',
@@ -732,7 +732,7 @@ export const PAGE: Record<Locale, {
     notFoundAlt: 'Bu sayfa bahçede yok.',
   },
   tr: {
-    back: 'Bahçeye dön',
+    back: 'Ana sayfaya dön',
     home: 'Ana sayfa',
     updated: 'Güncellendi',
     tools: 'İzinli araçlar',
