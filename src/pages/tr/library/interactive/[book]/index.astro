@@ -16,7 +16,7 @@ const { book } = Astro.props as { book: InteractiveBook };
     <p class="subtitle">{book.subtitle}</p>
     <p>{book.description}</p>
     {book.origin === 'example' && <p class="note">Giriş sürümü. Metinler ve alıştırmalar yapay zekâ ile hazırlanan örneklerdir.</p>}
-    <SavedStudy bookId={book.id} />
+    <SavedStudy bookId={book.id} chapterTitles={Object.fromEntries(book.chapters.map(chapter => [chapter.id, chapter.title]))} />
     <h2>İçindekiler</h2>
     {book.chapters.length > 15 && (
       <label class="chapter-search" hidden data-chapter-search>

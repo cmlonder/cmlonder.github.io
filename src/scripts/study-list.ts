@@ -41,6 +41,7 @@ for (const list of document.querySelectorAll<HTMLDetailsElement>('[data-saved-st
   if (!items || !empty || !count || !message) continue;
 
   const storageKey = 'interactive-books:saved-v1:' + list.dataset.savedStudy;
+  const chapterTitles = new Map(Object.entries(JSON.parse(list.dataset.chapterTitles ?? '{}') as Record<string, string>));
   const reader = document.querySelector<HTMLElement>('[data-study]');
   const buttons = [...(reader?.querySelectorAll<HTMLButtonElement>('[data-save-item]') ?? [])];
   const load = () => {
@@ -80,7 +81,8 @@ for (const list of document.querySelectorAll<HTMLDetailsElement>('[data-saved-st
     }
 
     for (const group of chapters.values()) {
-      items.append(element('p', group[0].chapterTitle, 'saved-chapter'));
+      const first = group[0];
+      items.append(element('p', chapterTitles.get(first.chapterId) ?? first.chapterTitle, 'saved-chapter'));
       for (const entry of group) {
         const key = entryKey(entry);
         const row = element('details', '', 'saved-row');

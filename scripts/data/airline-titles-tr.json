@@ -1,0 +1,1026 @@
+{
+  "c001": {
+    "source": "Origins",
+    "title": "Havayolu gelir yönetiminin ilk yılları"
+  },
+  "c002": {
+    "source": "What Is this Book About?",
+    "title": "Bu kitap neyi anlatıyor?"
+  },
+  "c003": {
+    "source": "The Transition from Merchandising to Retailing",
+    "title": "Ek hizmet satışından perakendeciliğe geçiş"
+  },
+  "c004": {
+    "source": "What Is “Modern Airline Retailing”?",
+    "title": "Modern havayolu perakendeciliği nedir?"
+  },
+  "c005": {
+    "source": "Origins of Airline Revenue Management",
+    "title": "Havayolu gelir yönetiminin kökenleri"
+  },
+  "c006": {
+    "source": "Origins of Airline Revenue Management",
+    "title": "Havayolu gelir yönetiminin kökenleri"
+  },
+  "c007": {
+    "source": "The Transition of Revenue Management to Offer Management",
+    "title": "Gelir yönetiminden teklif yönetimine geçiş"
+  },
+  "c008": {
+    "source": "The Confluence of Revenue Management and Customer Relationship Management",
+    "title": "Gelir yönetimi ile müşteri ilişkileri yönetiminin kesişimi"
+  },
+  "c009": {
+    "source": "The Endowment Effect",
+    "title": "Sahiplik etkisi"
+  },
+  "c010": {
+    "source": "The Endowment Effect",
+    "title": "Sahiplik etkisi"
+  },
+  "c011": {
+    "source": "The Significance of Customer Experience",
+    "title": "Müşteri deneyimi neden önemli?"
+  },
+  "c012": {
+    "source": "The Significance of Customer Experience",
+    "title": "Müşteri deneyimi neden önemli?"
+  },
+  "c013": {
+    "source": "Consumer Protection Measures from the Department of Transportation",
+    "title": "ABD Ulaştırma Bakanlığının tüketiciyi koruma önlemleri"
+  },
+  "c014": {
+    "source": "Consumer Protection Measures from the Department of Transportation",
+    "title": "ABD Ulaştırma Bakanlığının tüketiciyi koruma önlemleri"
+  },
+  "c015": {
+    "source": "The Montreal Convention",
+    "title": "Montreal Sözleşmesi"
+  },
+  "c016": {
+    "source": "Navigating the Future of Low-Cost Carriers",
+    "title": "Düşük maliyetli havayollarının geleceği"
+  },
+  "c017": {
+    "source": "The Value Proposition of Airline Retailing",
+    "title": "Havayolu perakendeciliğinin değer önerisi"
+  },
+  "c018": {
+    "source": "Overview",
+    "title": "Ek hizmetlere genel bakış"
+  },
+  "c019": {
+    "source": "Ancillary Categories",
+    "title": "Ek hizmet kategorileri"
+  },
+  "c020": {
+    "source": "Flight Ancillary Products and Services",
+    "title": "Uçuşa bağlı ek ürün ve hizmetler"
+  },
+  "c021": {
+    "source": "Flight Ancillary Products and Services",
+    "title": "Uçuşa bağlı ek ürün ve hizmetler"
+  },
+  "c022": {
+    "source": "Flight Ancillary Products and Services",
+    "title": "Uçuşa bağlı ek ürün ve hizmetler"
+  },
+  "c023": {
+    "source": "Flight Ancillary Products and Services",
+    "title": "Uçuşa bağlı ek ürün ve hizmetler"
+  },
+  "c024": {
+    "source": "Travel and Non-Travel Supplier Partnerships",
+    "title": "Seyahat içi ve seyahat dışı tedarikçi ortaklıkları"
+  },
+  "c025": {
+    "source": "Loyalty Financial Products",
+    "title": "Sadakat programlarına bağlı finansal ürünler"
+  },
+  "c026": {
+    "source": "Loyalty Financial Products",
+    "title": "Sadakat programlarına bağlı finansal ürünler"
+  },
+  "c027": {
+    "source": "The Endowment Effect, Customer Angst, and Supplier Trust",
+    "title": "Sahiplik etkisi, müşteri kaygısı ve tedarikçiye güven"
+  },
+  "c028": {
+    "source": "What Is the Endowment Effect?",
+    "title": "Sahiplik etkisi nedir?"
+  },
+  "c029": {
+    "source": "What Is the Endowment Effect?",
+    "title": "Sahiplik etkisi nedir?"
+  },
+  "c030": {
+    "source": "Airline Retailing and Customer Angst",
+    "title": "Havayolu perakendeciliği ve müşteri kaygısı"
+  },
+  "c031": {
+    "source": "Airline Retailing and Customer Angst",
+    "title": "Havayolu perakendeciliği ve müşteri kaygısı"
+  },
+  "c032": {
+    "source": "Greed Is Good? U.S. Lawmakers Grapple with Hidden Fees",
+    "title": "Açgözlülük iyi midir? ABD'de gizli ücretler tartışması"
+  },
+  "c033": {
+    "source": "The Significance of Supplier Trust in Airline Retailing",
+    "title": "Havayolu perakendeciliğinde tedarikçiye güven"
+  },
+  "c034": {
+    "source": "Revenue Management Definitions",
+    "title": "Gelir yönetiminin temel kavramları"
+  },
+  "c035": {
+    "source": "Core Airline Metrics",
+    "title": "Havayollarının temel performans göstergeleri"
+  },
+  "c036": {
+    "source": "Core Airline Metrics",
+    "title": "Havayollarının temel performans göstergeleri"
+  },
+  "c037": {
+    "source": "Origins",
+    "title": "Gelir yönetimi yöntemlerinin kökenleri"
+  },
+  "c038": {
+    "source": "Origins",
+    "title": "Gelir yönetimi yöntemlerinin kökenleri"
+  },
+  "c039": {
+    "source": "Optimal and Heuristic Approaches to Revenue Management Discount Controls",
+    "title": "Gelir yönetiminde indirim kontrolü: Optimizasyon ve sezgisel yöntemler"
+  },
+  "c040": {
+    "source": "Role of Revenue Management in a Customer’s Itinerary",
+    "title": "Yolculuk planında gelir yönetiminin rolü"
+  },
+  "c041": {
+    "source": "Role of Revenue Management in a Customer’s Itinerary",
+    "title": "Yolculuk planında gelir yönetiminin rolü"
+  },
+  "c042": {
+    "source": "Role of Revenue Management in a Customer’s Itinerary",
+    "title": "Yolculuk planında gelir yönetiminin rolü"
+  },
+  "c043": {
+    "source": "Role of Revenue Management in a Customer’s Itinerary",
+    "title": "Yolculuk planında gelir yönetiminin rolü"
+  },
+  "c044": {
+    "source": "Role of Revenue Management in a Customer’s Itinerary",
+    "title": "Yolculuk planında gelir yönetiminin rolü"
+  },
+  "c045": {
+    "source": "Role of Revenue Management in a Customer’s Itinerary",
+    "title": "Yolculuk planında gelir yönetiminin rolü"
+  },
+  "c046": {
+    "source": "Host CRS Inventory Controls",
+    "title": "Ana rezervasyon sisteminde (CRS) envanter kontrolü"
+  },
+  "c047": {
+    "source": "Host CRS Inventory Controls",
+    "title": "Ana rezervasyon sisteminde (CRS) envanter kontrolü"
+  },
+  "c048": {
+    "source": "Host CRS Inventory Controls",
+    "title": "Ana rezervasyon sisteminde (CRS) envanter kontrolü"
+  },
+  "c049": {
+    "source": "Host CRS Inventory Controls",
+    "title": "Ana rezervasyon sisteminde (CRS) envanter kontrolü"
+  },
+  "c050": {
+    "source": "Host CRS Inventory Controls",
+    "title": "Ana rezervasyon sisteminde (CRS) envanter kontrolü"
+  },
+  "c051": {
+    "source": "Host CRS Inventory Controls",
+    "title": "Ana rezervasyon sisteminde (CRS) envanter kontrolü"
+  },
+  "c052": {
+    "source": "Revenue Management with Independent Demand",
+    "title": "Bağımsız talepte gelir yönetimi"
+  },
+  "c053": {
+    "source": "Revenue Management with Independent Demand",
+    "title": "Bağımsız talepte gelir yönetimi"
+  },
+  "c054": {
+    "source": "Revenue Management with Independent Demand",
+    "title": "Bağımsız talepte gelir yönetimi"
+  },
+  "c055": {
+    "source": "Revenue Management with Independent Demand",
+    "title": "Bağımsız talepte gelir yönetimi"
+  },
+  "c056": {
+    "source": "Revenue Management with Independent Demand",
+    "title": "Bağımsız talepte gelir yönetimi"
+  },
+  "c057": {
+    "source": "Revenue Management with Independent Demand",
+    "title": "Bağımsız talepte gelir yönetimi"
+  },
+  "c058": {
+    "source": "Revenue Management with Independent Demand",
+    "title": "Bağımsız talepte gelir yönetimi"
+  },
+  "c059": {
+    "source": "Revenue Management with Dependent Demand",
+    "title": "Bağımlı talepte gelir yönetimi"
+  },
+  "c060": {
+    "source": "Revenue Management with Dependent Demand",
+    "title": "Bağımlı talepte gelir yönetimi"
+  },
+  "c061": {
+    "source": "Revenue Management with Dependent Demand",
+    "title": "Bağımlı talepte gelir yönetimi"
+  },
+  "c062": {
+    "source": "Impact of LCC Pricing on Revenue Management",
+    "title": "Düşük maliyetli havayollarının fiyatlandırması gelir yönetimini nasıl etkiler?"
+  },
+  "c063": {
+    "source": "Impact of LCC Pricing on Revenue Management",
+    "title": "Düşük maliyetli havayollarının fiyatlandırması gelir yönetimini nasıl etkiler?"
+  },
+  "c064": {
+    "source": "Impact of LCC Pricing on Revenue Management",
+    "title": "Düşük maliyetli havayollarının fiyatlandırması gelir yönetimini nasıl etkiler?"
+  },
+  "c065": {
+    "source": "Introduction",
+    "title": "Teklif yönetimine giriş"
+  },
+  "c066": {
+    "source": "The Transition from Revenue Management of the Base Fare to Offer Management",
+    "title": "Taban ücretin gelir yönetiminden teklif yönetimine geçiş"
+  },
+  "c067": {
+    "source": "Origins and Future of Fare Filings and Booking Classes in a Post-hybrid World",
+    "title": "Ücret bildirimleri ve rezervasyon sınıfları: Kökenler ve hibrit dönem sonrası"
+  },
+  "c068": {
+    "source": "Approaches to Offer Management and Emerging Technologies",
+    "title": "Teklif yönetimi yaklaşımları ve gelişen teknolojiler"
+  },
+  "c069": {
+    "source": "Scope of AI in Travel",
+    "title": "Seyahatte yapay zekânın kullanım alanları"
+  },
+  "c070": {
+    "source": "Scope of AI in Travel",
+    "title": "Seyahatte yapay zekânın kullanım alanları"
+  },
+  "c071": {
+    "source": "Role of AI in Capturing Consumer Intent",
+    "title": "Tüketici niyetini anlamada yapay zekânın rolü"
+  },
+  "c072": {
+    "source": "Introduction",
+    "title": "Fiyatlandırma ve müşteri tercihlerini anlamaya giriş"
+  },
+  "c073": {
+    "source": "Demand for Air Travel and Price Elasticity",
+    "title": "Hava yolculuğu talebi ve fiyat esnekliği"
+  },
+  "c074": {
+    "source": "Demand for Air Travel and Price Elasticity",
+    "title": "Hava yolculuğu talebi ve fiyat esnekliği"
+  },
+  "c075": {
+    "source": "Cross Price Elasticity",
+    "title": "Çapraz fiyat esnekliği"
+  },
+  "c076": {
+    "source": "Inferring Consumer Preferences with Stated Preferences and Revealed Preferences",
+    "title": "Beyan edilen ve gözlenen tercihlerden tüketici tercihlerini çıkarmak"
+  },
+  "c077": {
+    "source": "Market Basket Analysis",
+    "title": "Sepet analizi"
+  },
+  "c078": {
+    "source": "The Significance of Pricing It Right",
+    "title": "Doğru fiyatı belirlemek neden önemli?"
+  },
+  "c079": {
+    "source": "Context for Travel Based Customer Segmentation",
+    "title": "Seyahat bağlamına göre müşteri segmentasyonu"
+  },
+  "c080": {
+    "source": "Context for Travel Based Customer Segmentation",
+    "title": "Seyahat bağlamına göre müşteri segmentasyonu"
+  },
+  "c081": {
+    "source": "Offer Creation and Recommendation Engines",
+    "title": "Teklif oluşturma ve öneri motorları"
+  },
+  "c082": {
+    "source": "Decoy Pricing to Improve Conversion Rates",
+    "title": "Dönüşüm oranını artırmak için yem fiyatlandırması"
+  },
+  "c083": {
+    "source": "Decoy Pricing to Improve Conversion Rates",
+    "title": "Dönüşüm oranını artırmak için yem fiyatlandırması"
+  },
+  "c084": {
+    "source": "Multi Armed Bandit Model for Continuous Experimentation of Offers",
+    "title": "Teklifleri sürekli sınamak için çok kollu haydut modeli"
+  },
+  "c085": {
+    "source": "Multi Armed Bandit Model for Continuous Experimentation of Offers",
+    "title": "Teklifleri sürekli sınamak için çok kollu haydut modeli"
+  },
+  "c086": {
+    "source": "Knowledge Graphs and Reasoning Models for Offer Creation",
+    "title": "Teklif oluşturmada bilgi grafikleri ve akıl yürütme modelleri"
+  },
+  "c087": {
+    "source": "Knowledge Graphs and Reasoning Models for Offer Creation",
+    "title": "Teklif oluşturmada bilgi grafikleri ve akıl yürütme modelleri"
+  },
+  "c088": {
+    "source": "Corporate Travel Versus Leisure Travel",
+    "title": "İş seyahati ve tatil seyahati"
+  },
+  "c089": {
+    "source": "The Complexity of Designing the Agency Storefront",
+    "title": "Seyahat acentesinin satış arayüzünü tasarlamak neden zor?"
+  },
+  "c090": {
+    "source": "The Complexity of Designing the Agency Storefront",
+    "title": "Seyahat acentesinin satış arayüzünü tasarlamak neden zor?"
+  },
+  "c091": {
+    "source": "The Complexity of Designing the Agency Storefront",
+    "title": "Seyahat acentesinin satış arayüzünü tasarlamak neden zor?"
+  },
+  "c092": {
+    "source": "The Airline Retailing Catalog",
+    "title": "Havayolu perakendeciliğinde ürün kataloğu"
+  },
+  "c093": {
+    "source": "Why Airline Shopping Is an Integral Component of Offer Management",
+    "title": "Uçuş araması teklif yönetiminin neden ayrılmaz bir parçası?"
+  },
+  "c094": {
+    "source": "Why Airline Shopping Is an Integral Component of Offer Management",
+    "title": "Uçuş araması teklif yönetiminin neden ayrılmaz bir parçası?"
+  },
+  "c095": {
+    "source": "Order Management",
+    "title": "Sipariş yönetimi"
+  },
+  "c096": {
+    "source": "Order Management",
+    "title": "Sipariş yönetimi"
+  },
+  "c097": {
+    "source": "Order Management",
+    "title": "Sipariş yönetimi"
+  },
+  "c098": {
+    "source": "Is ONE Order a Comprehensive Vision",
+    "title": "ONE Order kapsamlı bir vizyon sunuyor mu?"
+  },
+  "c099": {
+    "source": "Is ONE Order a Comprehensive Vision",
+    "title": "ONE Order kapsamlı bir vizyon sunuyor mu?"
+  },
+  "c100": {
+    "source": "Airline Affordability of ONE Order",
+    "title": "Havayolları ONE Order'a geçişin maliyetini karşılayabilir mi?"
+  },
+  "c101": {
+    "source": "Delivery Management",
+    "title": "Hizmet teslimi yönetimi"
+  },
+  "c102": {
+    "source": "Overview",
+    "title": "Havayollarında uçuş dışı perakendeciliğe genel bakış"
+  },
+  "c103": {
+    "source": "Other Airline Investment in Hotels",
+    "title": "Havayollarının otelcilikteki diğer yatırımları"
+  },
+  "c104": {
+    "source": "Upsell and Cross-Sell",
+    "title": "Üst satış ve çapraz satış"
+  },
+  "c105": {
+    "source": "Virtual Interlining",
+    "title": "Sanal aktarma (Virtual Interlining)"
+  },
+  "c106": {
+    "source": "Overview",
+    "title": "Havayolu ücretlerine genel bakış"
+  },
+  "c107": {
+    "source": "Airline Fare Management Process",
+    "title": "Havayolu ücret yönetimi süreci"
+  },
+  "c108": {
+    "source": "Airline Fare Management Process",
+    "title": "Havayolu ücret yönetimi süreci"
+  },
+  "c109": {
+    "source": "The Mechanics of Airline Fares",
+    "title": "Havayolu ücretleri nasıl işler?"
+  },
+  "c110": {
+    "source": "Classification of Fare Products",
+    "title": "Ücret ürünlerinin sınıflandırılması"
+  },
+  "c111": {
+    "source": "Classification of Fare Products",
+    "title": "Ücret ürünlerinin sınıflandırılması"
+  },
+  "c112": {
+    "source": "Pricing Terminology",
+    "title": "Fiyatlandırma terimleri"
+  },
+  "c113": {
+    "source": "Pricing Terminology",
+    "title": "Fiyatlandırma terimleri"
+  },
+  "c114": {
+    "source": "Pricing Terminology",
+    "title": "Fiyatlandırma terimleri"
+  },
+  "c115": {
+    "source": "Fare Rule Categories (Part 1)",
+    "title": "Ücret kurallarının kategorileri (1. kısım)"
+  },
+  "c116": {
+    "source": "Fare Rule Categories (Part 2)",
+    "title": "Ücret kurallarının kategorileri (2. kısım)"
+  },
+  "c117": {
+    "source": "The Fare Records",
+    "title": "Ücret kayıtları"
+  },
+  "c118": {
+    "source": "Itinerary Pricing",
+    "title": "Seyahat güzergâhının fiyatlandırılması"
+  },
+  "c119": {
+    "source": "IATA Traffic Conference Areas",
+    "title": "IATA trafik konferansı bölgeleri"
+  },
+  "c120": {
+    "source": "Ancillary Products",
+    "title": "Ek ürünler"
+  },
+  "c121": {
+    "source": "Ancillary Products",
+    "title": "Ek ürünler"
+  },
+  "c122": {
+    "source": "Airline Amenities",
+    "title": "Havayollarının sunduğu konfor ve olanaklar"
+  },
+  "c123": {
+    "source": "Origins of Air Ancillaries, Pricing, and Agency Access",
+    "title": "Uçuşa bağlı ek hizmetlerin kökeni, fiyatlandırması ve acente erişimi"
+  },
+  "c124": {
+    "source": "The Psychology of Pricing",
+    "title": "Fiyatlandırma psikolojisi"
+  },
+  "c125": {
+    "source": "The Solo Traveler Penalty in U.S. Domestic Markets",
+    "title": "ABD iç hatlarında tek başına seyahat etmenin fiyatı"
+  },
+  "c126": {
+    "source": "Monitoring and Measuring Pricing Effectiveness",
+    "title": "Fiyatlandırma etkinliğini izleme ve ölçme"
+  },
+  "c127": {
+    "source": "GDS in Transition",
+    "title": "Dönüşüm sürecindeki küresel dağıtım sistemleri (GDS)"
+  },
+  "c128": {
+    "source": "Full Content and MFN Clauses in GDS Airline Contracts",
+    "title": "GDS ve havayolu sözleşmelerinde tam içerik ve en çok kayrılan taraf hükümleri"
+  },
+  "c129": {
+    "source": "Origins of XML Messaging and the New Distribution Ecosystem",
+    "title": "XML mesajlaşmasının kökenleri ve yeni dağıtım ekosistemi"
+  },
+  "c130": {
+    "source": "Standard GDS Transaction Processing (1976–2016)",
+    "title": "GDS'de standart işlem akışı (1976–2016)"
+  },
+  "c131": {
+    "source": "The Hybrid State with NDC",
+    "title": "NDC ile hibrit dönem"
+  },
+  "c132": {
+    "source": "The End State with NDC",
+    "title": "NDC'ye tam geçişte hedeflenen yapı"
+  },
+  "c133": {
+    "source": "ONE Order",
+    "title": "ONE Order standardı"
+  },
+  "c134": {
+    "source": "NDC Is a Catch-22 Situation",
+    "title": "NDC'nin açmazı"
+  },
+  "c135": {
+    "source": "The State of the Union with NDC Adoption",
+    "title": "NDC'nin benimsenmesinde son durum"
+  },
+  "c136": {
+    "source": "The State of the Union with NDC Adoption",
+    "title": "NDC'nin benimsenmesinde son durum"
+  },
+  "c137": {
+    "source": "GDS Investment in NDC and NDC Aggregators",
+    "title": "GDS'lerin NDC'ye ve NDC içerik toplayıcılarına yatırımları"
+  },
+  "c138": {
+    "source": "Future of Codeshare",
+    "title": "Kod paylaşımının geleceği"
+  },
+  "c139": {
+    "source": "Future of Codeshare",
+    "title": "Kod paylaşımının geleceği"
+  },
+  "c140": {
+    "source": "Traditional Interline",
+    "title": "Geleneksel havayolları arası biletleme (Interline)"
+  },
+  "c141": {
+    "source": "The Landscape for GDS Surcharges",
+    "title": "GDS ek ücretlerinde mevcut durum"
+  },
+  "c142": {
+    "source": "Codeshare and Interline with Offer and Order",
+    "title": "Teklif ve sipariş modelinde kod paylaşımı ve havayolları arası biletleme"
+  },
+  "c143": {
+    "source": "Codeshare and Interline with Offer and Order",
+    "title": "Teklif ve sipariş modelinde kod paylaşımı ve havayolları arası biletleme"
+  },
+  "c144": {
+    "source": "Codeshare and Interline with Offer and Order",
+    "title": "Teklif ve sipariş modelinde kod paylaşımı ve havayolları arası biletleme"
+  },
+  "c145": {
+    "source": "NDC Adoption, Default EDIFACT Bookings and Deduping",
+    "title": "NDC'nin benimsenmesi, varsayılan EDIFACT rezervasyonları ve yinelenen kayıtlar"
+  },
+  "c146": {
+    "source": "The Business Landscape Is Evolving with NDC",
+    "title": "NDC iş dünyasını nasıl değiştiriyor?"
+  },
+  "c147": {
+    "source": "The Business Landscape Is Evolving with NDC",
+    "title": "NDC iş dünyasını nasıl değiştiriyor?"
+  },
+  "c148": {
+    "source": "The Business Landscape Is Evolving with NDC",
+    "title": "NDC iş dünyasını nasıl değiştiriyor?"
+  },
+  "c149": {
+    "source": "The Business Landscape Is Evolving with NDC",
+    "title": "NDC iş dünyasını nasıl değiştiriyor?"
+  },
+  "c150": {
+    "source": "The Business Landscape Is Evolving with NDC",
+    "title": "NDC iş dünyasını nasıl değiştiriyor?"
+  },
+  "c151": {
+    "source": "The Business Landscape Is Evolving with NDC",
+    "title": "NDC iş dünyasını nasıl değiştiriyor?"
+  },
+  "c152": {
+    "source": "Is the FDR Era Anti-Price Bias Law Applicable to Airlines and GDSs in the NDC Era?",
+    "title": "Roosevelt döneminin fiyat ayrımcılığına ilişkin yasası NDC çağında havayolları ve GDS'lere uygulanabilir mi?"
+  },
+  "c153": {
+    "source": "Market Competition: Are Regulators out of Touch with the Travel Marketplace?",
+    "title": "Pazar rekabeti: Düzenleyiciler seyahat pazarının gerçeklerinden uzak mı?"
+  },
+  "c154": {
+    "source": "Market Competition: Are Regulators out of Touch with the Travel Marketplace?",
+    "title": "Pazar rekabeti: Düzenleyiciler seyahat pazarının gerçeklerinden uzak mı?"
+  },
+  "c155": {
+    "source": "The 2024 Business Travel News Survey",
+    "title": "Business Travel News'un 2024 anketi"
+  },
+  "c156": {
+    "source": "The 2024 Business Travel News Survey",
+    "title": "Business Travel News'un 2024 anketi"
+  },
+  "c157": {
+    "source": "Addressing NDC Deficiencies Supports Adoption",
+    "title": "NDC'nin eksiklerini gidermek benimsenmesini hızlandırır"
+  },
+  "c158": {
+    "source": "Impact of Content Fragmentation in the Digital Era",
+    "title": "Dijital çağda parçalı içeriğin etkisi"
+  },
+  "c159": {
+    "source": "Introduction",
+    "title": "Otel dağıtımına giriş"
+  },
+  "c160": {
+    "source": "Hotel Distribution Channels",
+    "title": "Otel dağıtım kanalları"
+  },
+  "c161": {
+    "source": "The OTA Merchant Model and the Agency Model",
+    "title": "Çevrimiçi seyahat acentelerinde satıcı ve acente modelleri"
+  },
+  "c162": {
+    "source": "B2B Products and Online Travel Agencies",
+    "title": "İşletmelere yönelik ürünler ve çevrimiçi seyahat acenteleri"
+  },
+  "c163": {
+    "source": "Should Hotels Invest in Branded Keywords?",
+    "title": "Oteller markalı anahtar kelimelere yatırım yapmalı mı?"
+  },
+  "c164": {
+    "source": "David versus Goliath and Countering the OTA Threat",
+    "title": "Davut ve Golyat: Oteller ve çevrimiçi seyahat acenteleri arasındaki rekabet"
+  },
+  "c165": {
+    "source": "David versus Goliath and Countering the OTA Threat",
+    "title": "Davut ve Golyat: Oteller ve çevrimiçi seyahat acenteleri arasındaki rekabet"
+  },
+  "c166": {
+    "source": "The Contrarian View on the Role of OTAs",
+    "title": "Çevrimiçi seyahat acentelerinin rolüne farklı bir bakış"
+  },
+  "c167": {
+    "source": "A Discrete Channel for Excess Inventory: Travel Agent Rebates",
+    "title": "Fazla envanter için ayrı bir kanal: Seyahat acentesi iadeleri"
+  },
+  "c168": {
+    "source": "AI Platforms, ARI Content and OTA Bypass",
+    "title": "Yapay zekâ platformları, müsaitlik ve fiyat verileri (ARI) ve acenteleri devre dışı bırakma"
+  },
+  "c169": {
+    "source": "What Is the Hype All About and Does It Really Matter?",
+    "title": "Bunca ilginin nedeni ne ve gerçekten önemli mi?"
+  },
+  "c170": {
+    "source": "The Hybrid State Is the New Reality",
+    "title": "Hibrit dönem artık yeni gerçeklik"
+  },
+  "c171": {
+    "source": "The Significance of RBDs in the Hybrid State",
+    "title": "Hibrit dönemde rezervasyon sınıfı kodlarının (RBD) önemi"
+  },
+  "c172": {
+    "source": "The Significance of RBDs in the Hybrid State",
+    "title": "Hibrit dönemde rezervasyon sınıfı kodlarının (RBD) önemi"
+  },
+  "c173": {
+    "source": "The Significance of RBDs in the Hybrid State",
+    "title": "Hibrit dönemde rezervasyon sınıfı kodlarının (RBD) önemi"
+  },
+  "c174": {
+    "source": "The Significance of RBDs in the Hybrid State",
+    "title": "Hibrit dönemde rezervasyon sınıfı kodlarının (RBD) önemi"
+  },
+  "c175": {
+    "source": "Dynamic Continuous Pricing",
+    "title": "Dinamik ve sürekli fiyatlandırma"
+  },
+  "c176": {
+    "source": "Dynamic Continuous Pricing",
+    "title": "Dinamik ve sürekli fiyatlandırma"
+  },
+  "c177": {
+    "source": "Dynamic Continuous Pricing",
+    "title": "Dinamik ve sürekli fiyatlandırma"
+  },
+  "c178": {
+    "source": "Dynamic Continuous Pricing",
+    "title": "Dinamik ve sürekli fiyatlandırma"
+  },
+  "c179": {
+    "source": "Dynamic Continuous Pricing",
+    "title": "Dinamik ve sürekli fiyatlandırma"
+  },
+  "c180": {
+    "source": "NDC Benefits for Pricing, Revenue Management and Inventory Control",
+    "title": "NDC'nin fiyatlandırma, gelir yönetimi ve envanter kontrolüne katkıları"
+  },
+  "c181": {
+    "source": "NDC Benefits for Pricing, Revenue Management and Inventory Control",
+    "title": "NDC'nin fiyatlandırma, gelir yönetimi ve envanter kontrolüne katkıları"
+  },
+  "c182": {
+    "source": "Corporate Travel Overview",
+    "title": "Kurumsal seyahate genel bakış"
+  },
+  "c183": {
+    "source": "The Time to Shakeup Corporate Travel is NOW",
+    "title": "Kurumsal seyahati dönüştürmenin zamanı geldi"
+  },
+  "c184": {
+    "source": "Stakeholders in the Corporate Travel Space",
+    "title": "Kurumsal seyahatin paydaşları"
+  },
+  "c185": {
+    "source": "Negotiating Contracts with Airlines",
+    "title": "Havayollarıyla sözleşme müzakereleri"
+  },
+  "c186": {
+    "source": "The Future of Online Booking Tools",
+    "title": "Çevrimiçi rezervasyon araçlarının geleceği"
+  },
+  "c187": {
+    "source": "Negotiating Discounts for Hotels and Car Rentals",
+    "title": "Otel ve araç kiralama indirimlerinin müzakeresi"
+  },
+  "c188": {
+    "source": "Corporate Travel and AI",
+    "title": "Kurumsal seyahat ve yapay zekâ"
+  },
+  "c189": {
+    "source": "Penalizing Solo Travelers: A New Twist in the U.S. Domestic Market with American’s “P2”",
+    "title": "ABD iç hatlarında tek başına seyahat etmenin bedeli: American Airlines'ın “P2” uygulaması"
+  },
+  "c190": {
+    "source": "Introduction",
+    "title": "Ödeme sistemlerine giriş"
+  },
+  "c191": {
+    "source": "IATA Financial Gateway",
+    "title": "IATA Finansal Ağ Geçidi"
+  },
+  "c192": {
+    "source": "Global eCommerce Payment Methods",
+    "title": "Küresel e-ticaret ödeme yöntemleri"
+  },
+  "c193": {
+    "source": "Payment Processing and NDC",
+    "title": "Ödeme işlemleri ve NDC"
+  },
+  "c194": {
+    "source": "The Future of ARC and BSP with NDC Adoption",
+    "title": "NDC yaygınlaşırken ARC ve BSP'nin geleceği"
+  },
+  "c195": {
+    "source": "Origins of Competitive Revenue Management in Travel",
+    "title": "Seyahat sektöründe rekabetçi gelir yönetiminin kökenleri"
+  },
+  "c196": {
+    "source": "What Is Algorithmic Collusion?",
+    "title": "Algoritmik gizli anlaşma nedir?"
+  },
+  "c197": {
+    "source": "Class Action Lawsuits in the Casino Industry",
+    "title": "Kumarhane sektöründeki toplu davalar"
+  },
+  "c198": {
+    "source": "Apartment Rentals and Algorithmic Collusion",
+    "title": "Konut kiraları ve algoritmik gizli anlaşmalar"
+  },
+  "c199": {
+    "source": "Apartment Rentals and Algorithmic Collusion",
+    "title": "Konut kiraları ve algoritmik gizli anlaşmalar"
+  },
+  "c200": {
+    "source": "U.S. Senate Introduces a New Bill in 2025",
+    "title": "ABD Senatosunun 2025'te sunduğu yasa teklifi"
+  },
+  "c201": {
+    "source": "Introduction",
+    "title": "Dijital havayoluna giriş"
+  },
+  "c202": {
+    "source": "The Digital Airline: The Third Wave",
+    "title": "Dijital havayolu: Üçüncü dalga"
+  },
+  "c203": {
+    "source": "The Digital Airline: The Third Wave",
+    "title": "Dijital havayolu: Üçüncü dalga"
+  },
+  "c204": {
+    "source": "The Core Building Blocks of Airline Retailing",
+    "title": "Havayolu perakendeciliğinin temel yapı taşları"
+  },
+  "c205": {
+    "source": "The Importance of Partnerships",
+    "title": "Ortaklıklar neden önemli?"
+  },
+  "c206": {
+    "source": "Organization",
+    "title": "Organizasyon yapısı"
+  },
+  "c207": {
+    "source": "Organization",
+    "title": "Organizasyon yapısı"
+  },
+  "c208": {
+    "source": "Monetizing Airline Data",
+    "title": "Havayolu verisinden gelir elde etmek"
+  },
+  "c209": {
+    "source": "Creating the Zero-Latency Organization for Decision Making with Offers and Orders",
+    "title": "Teklif ve siparişlerde gecikmesiz karar alabilen bir organizasyon kurmak"
+  },
+  "c210": {
+    "source": "Creating the Zero-Latency Organization for Decision Making with Offers and Orders",
+    "title": "Teklif ve siparişlerde gecikmesiz karar alabilen bir organizasyon kurmak"
+  },
+  "c211": {
+    "source": "Introduction",
+    "title": "Havacılıkta yapay zekâya giriş"
+  },
+  "c212": {
+    "source": "Origins of Artificial Intelligence",
+    "title": "Yapay zekânın kökenleri"
+  },
+  "c213": {
+    "source": "Origins of Artificial Intelligence",
+    "title": "Yapay zekânın kökenleri"
+  },
+  "c214": {
+    "source": "Origins of Artificial Intelligence",
+    "title": "Yapay zekânın kökenleri"
+  },
+  "c215": {
+    "source": "Origins of Artificial Intelligence",
+    "title": "Yapay zekânın kökenleri"
+  },
+  "c216": {
+    "source": "Origins of Artificial Intelligence",
+    "title": "Yapay zekânın kökenleri"
+  },
+  "c217": {
+    "source": "Origins of Artificial Intelligence",
+    "title": "Yapay zekânın kökenleri"
+  },
+  "c218": {
+    "source": "Origins of Artificial Intelligence",
+    "title": "Yapay zekânın kökenleri"
+  },
+  "c219": {
+    "source": "Origins of Artificial Intelligence",
+    "title": "Yapay zekânın kökenleri"
+  },
+  "c220": {
+    "source": "AI Search and the Future of Search Engine Optimization",
+    "title": "Yapay zekâ destekli arama ve arama motoru optimizasyonunun geleceği"
+  },
+  "c221": {
+    "source": "AI Search and the Future of Search Engine Optimization",
+    "title": "Yapay zekâ destekli arama ve arama motoru optimizasyonunun geleceği"
+  },
+  "c222": {
+    "source": "AI, OR and the Future of Problem Solving in the Airlines Industry",
+    "title": "Havacılıkta problem çözmenin geleceği: Yapay zekâ ve yöneylem araştırması"
+  },
+  "c223": {
+    "source": "AI, OR and the Future of Problem Solving in the Airlines Industry",
+    "title": "Havacılıkta problem çözmenin geleceği: Yapay zekâ ve yöneylem araştırması"
+  },
+  "c224": {
+    "source": "AI, OR and the Future of Problem Solving in the Airlines Industry",
+    "title": "Havacılıkta problem çözmenin geleceği: Yapay zekâ ve yöneylem araştırması"
+  },
+  "c225": {
+    "source": "AI Driven Personalization",
+    "title": "Yapay zekâ destekli kişiselleştirme"
+  },
+  "c226": {
+    "source": "What Is Agentic AI?",
+    "title": "Ajan tabanlı yapay zekâ nedir?"
+  },
+  "c227": {
+    "source": "Agentic AI Validation",
+    "title": "Ajan tabanlı yapay zekânın doğrulanması"
+  },
+  "c228": {
+    "source": "Agentic AI Validation",
+    "title": "Ajan tabanlı yapay zekânın doğrulanması"
+  },
+  "c229": {
+    "source": "Agentic AI Framework to Book Travel",
+    "title": "Seyahat rezervasyonu için ajan tabanlı yapay zekâ çerçevesi"
+  },
+  "c230": {
+    "source": "Agentic AI Framework to Book Travel",
+    "title": "Seyahat rezervasyonu için ajan tabanlı yapay zekâ çerçevesi"
+  },
+  "c231": {
+    "source": "The AI Distribution Channel for Discovering, Planning, and Booking Destinations",
+    "title": "Destinasyon keşfi, seyahat planı ve rezervasyon için yapay zekâ kanalı"
+  },
+  "c232": {
+    "source": "Potential Impact of AI Agents on the Travel Value Chain",
+    "title": "Yapay zekâ ajanları seyahat değer zincirini nasıl etkileyebilir?"
+  },
+  "c233": {
+    "source": "Potential Impact of AI Agents on the Travel Value Chain",
+    "title": "Yapay zekâ ajanları seyahat değer zincirini nasıl etkileyebilir?"
+  },
+  "c234": {
+    "source": "Current State Versus Future State in Evolution of Agentic AI",
+    "title": "Ajan tabanlı yapay zekâ bugün nerede, gelecekte nereye gidiyor?"
+  },
+  "c235": {
+    "source": "Current State Versus Future State in Evolution of Agentic AI",
+    "title": "Ajan tabanlı yapay zekâ bugün nerede, gelecekte nereye gidiyor?"
+  },
+  "c236": {
+    "source": "Agentic AI Frameworks for Automating Travel Agency Workflows",
+    "title": "Seyahat acentesi iş akışlarını otomatikleştiren yapay zekâ çerçeveleri"
+  },
+  "c237": {
+    "source": "Will Agentic AI and AI Assistants Make Supplier Websites and Mobile Apps Obsolete?",
+    "title": "Yapay zekâ ajanları ve asistanları tedarikçi sitelerini ve mobil uygulamaları gereksiz kılacak mı?"
+  },
+  "c238": {
+    "source": "Amazon V. Perplexity Lawsuit and the Future of Autonomous Agents",
+    "title": "Amazon ile Perplexity arasındaki dava ve otonom ajanların geleceği"
+  },
+  "c239": {
+    "source": "Overview",
+    "title": "Yapay zekâ çağında havayolu perakendeciliğine genel bakış"
+  },
+  "c240": {
+    "source": "Airline Marketing Planning Process Will Evolve in an AI-Enabled Landscape",
+    "title": "Yapay zekâ havayollarının pazarlama planlamasını nasıl değiştirecek?"
+  },
+  "c241": {
+    "source": "Airline Marketing Planning Process Will Evolve in an AI-Enabled Landscape",
+    "title": "Yapay zekâ havayollarının pazarlama planlamasını nasıl değiştirecek?"
+  },
+  "c242": {
+    "source": "Airline Marketing Planning Process Will Evolve in an AI-Enabled Landscape",
+    "title": "Yapay zekâ havayollarının pazarlama planlamasını nasıl değiştirecek?"
+  },
+  "c243": {
+    "source": "Horizontal Enablers for the Marketing Planning Process",
+    "title": "Pazarlama planlamasını tüm birimlerde destekleyen unsurlar"
+  },
+  "c244": {
+    "source": "The Future of User Experience Belongs to AI Assistants",
+    "title": "Kullanıcı deneyiminin geleceğinde yapay zekâ asistanları"
+  },
+  "c245": {
+    "source": "Beyond Apps, Seamless Access to Offers Regardless of Channel",
+    "title": "Uygulamaların ötesinde: Her kanaldan tekliflere kesintisiz erişim"
+  },
+  "c246": {
+    "source": "Airline Websites Must Evolve to Be Business Centric and Leisure Centric",
+    "title": "Havayolu siteleri iş ve tatil yolcularına nasıl uyum sağlamalı?"
+  },
+  "c247": {
+    "source": "AI-Based Reasoning Models for the Future of Airline Retailing",
+    "title": "Havayolu perakendeciliğinin geleceği için yapay zekâ ile akıl yürütme"
+  },
+  "c248": {
+    "source": "Agentic AI and Impact on Travel",
+    "title": "Ajan tabanlı yapay zekânın seyahate etkisi"
+  },
+  "c249": {
+    "source": "Future of Competitive Revenue Management",
+    "title": "Rekabetçi gelir yönetiminin geleceği"
+  },
+  "c250": {
+    "source": "Future Outlook on Personalization",
+    "title": "Kişiselleştirmenin geleceği"
+  },
+  "c251": {
+    "source": "Future Outlook on Personalization",
+    "title": "Kişiselleştirmenin geleceği"
+  },
+  "c252": {
+    "source": "Quantum Computing is the Future",
+    "title": "Kuantum bilişimin geleceği"
+  },
+  "c253": {
+    "source": "Buyer Expectations from the TMC of the Future",
+    "title": "Seyahat alıcıları geleceğin kurumsal seyahat yönetim şirketinden ne bekliyor?"
+  },
+  "c254": {
+    "source": "The Future of Blockchain in Travel for Offer Management",
+    "title": "Seyahatte teklif yönetimi için blokzincirinin geleceği"
+  },
+  "c255": {
+    "source": "The Future of Blockchain in Travel for Offer Management",
+    "title": "Seyahatte teklif yönetimi için blokzincirinin geleceği"
+  },
+  "c256": {
+    "source": "The Road Forward: Strategic Agility for Competitive Advantage",
+    "title": "Bundan sonrası: Rekabet avantajı için stratejik çeviklik"
+  }
+}

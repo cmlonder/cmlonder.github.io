@@ -8,7 +8,7 @@ import re
 import shutil
 import unicodedata
 
-from notebooklm_review import apply_slide_review, normalize_chapter, review_decisions
+from notebooklm_review import apply_slide_review, chapter_titles, localize_chapter_title, normalize_chapter, review_decisions
 
 
 def read_json(path):
@@ -148,6 +148,7 @@ def compile_book(archive, output, allow_partial):
     chapters = []
     issues = []
     decisions = review_decisions()
+    titles = chapter_titles()
     coverage = Counter()
 
     def record(artifact_id, kind):
@@ -239,6 +240,7 @@ def compile_book(archive, output, allow_partial):
             issues.append({"chapter": chapter_id, "slides": len(remaining), "slidePositions": remaining,
                            "issue": "weak_slide_text_match"})
         normalize_chapter(chapter)
+        localize_chapter_title(chapter, titles)
         chapters.append(chapter)
         coverage.update({"chapters": 1, "decks": len(deck_titles), "slides": len(slides),
                          "questions": len(quiz) + len(written), "cards": len(cards)})

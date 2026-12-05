@@ -25,7 +25,7 @@ const next = book.chapters[index + 1];
       <h1>{chapter.title}</h1>
       <p class="intro">{chapter.summary}</p>
     </header>
-    <SavedStudy bookId={book.id} />
+    <SavedStudy bookId={book.id} chapterTitles={{ [chapter.id]: chapter.title }} />
     <BookFlow chapter={chapter} />
     {(chapter.quiz.length > 0 || chapter.writtenQuiz.length > 0 || chapter.cards.length > 0) && (
       <BookStudy chapter={chapter} />

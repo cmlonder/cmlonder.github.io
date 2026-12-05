@@ -6,6 +6,19 @@ from pathlib import Path
 from notebooklm_text import normalize_notebooklm_text
 
 
+def chapter_titles():
+    path = Path(__file__).with_name("data") / "airline-titles-tr.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def localize_chapter_title(chapter, titles):
+    decision = titles.get(chapter["id"])
+    if decision:
+        prefix, separator, source = chapter["title"].partition(" ")
+        if separator and source == decision["source"]:
+            chapter["title"] = f"{prefix} {decision['title']}"
+
+
 def review_decisions():
     path = Path(__file__).with_name("data") / "airline-slide-review.json"
     return json.loads(path.read_text(encoding="utf-8"))
