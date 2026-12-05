@@ -6,6 +6,13 @@ bir soruyu hızlıca cevaplamak: *elimdeki şey hangi bölüme ait?*
 Teknik sözleşme (frontmatter alanları, zorunlu başlıklar) [AGENTS.md](./AGENTS.md)'de.
 Burada olan şey editoryal: **ne yazılır, ne yazılmaz.**
 
+> **5 Ara 2026 güncellemesi.** Okur artık dört bölüm görmüyor: dört koleksiyon
+> tek bir **Yazılar** akışında, tür satırdaki küçük etiket. Ayrım yazar için
+> duruyor. Kısa bir link ya da tek cümlelik bir düşünce için önce
+> **Şu Sıralar** akışını düşün (`src/content/now/tr/`, tweet gibi, AGENTS.md →
+> Gezinme). Sinyal, link hakkında gerçekten iki cümlelik bir yorum varsa.
+> Kitap, film ve oyun rafları `done | current | queued` durumunu taşıyor.
+
 ---
 
 ## Önce: hangi bölüm?

@@ -2,7 +2,7 @@
 title: 'Batan bir girişimin tek bir özelliği nasıl milyar dolarlık fikre dönüşür?'
 description: 'Batan ürünlerin içinde bazen, etrafındaki bütün şirketten daha değerli tek bir özellik oluyor.'
 pubDate: 2022-08-30
-topics: [solo-company, legacy, startup]
+topics: [startup]
 featured: false
 draft: false
 placeholder: false

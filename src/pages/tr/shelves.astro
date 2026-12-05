@@ -32,7 +32,7 @@ const raflar = await Promise.all(SHELF_NAMES.map(async (raf) => {
 const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
 ---
 
-<Base title="Raflar — Cemal Önder" description="Okuduğum, izlediğim ve oynadığım şeyler: bitirdiklerim, şu an elimde olanlar ve sırada bekleyenler." lang={lang}>
+<Base title="Raflar — Cemal Önder" description="Okuduğum, izlediğim ve oynadığım şeyler: bitirdiklerim, şu an elimde olanlar ve sırada bekleyenler." lang={lang} noindex={raflar.every((r) => r.bitti.length + r.simdi.length + r.sirada.length === 0)}>
   <div class="wrap">
     <header class="head">
       <h1>Raflar</h1>

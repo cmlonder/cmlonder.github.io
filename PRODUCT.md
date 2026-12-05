@@ -74,8 +74,9 @@ cümle yok, eksik olanı saklama).
 ## Brand Commitments
 
 - Ad: Cemal Önder. Alan: cmlonder.com.
-- Hub adı bağlayıcı: "Bahçe" (tr) / "The Garden" (en) — digital garden
-  göndermesi (görüşme, 19 Eyl 2026).
+- Menü (5 Ara 2026): Yazılar, Kitaplar, Radar, Projeler, Hakkımda. "Bahçe"
+  adı kaldırıldı; yazılar hub'ı artık "Yazılar". Kısa paylaşımlar Şu Sıralar
+  akışında, raflar /tr/shelves altında.
 - Ses: kendi sesi; ajan çıktısı sahibin sesi gibi sunulmaz.
 
 ## Evidence on Hand

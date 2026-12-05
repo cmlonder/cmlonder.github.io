@@ -38,7 +38,7 @@ const kardes = mode === 'queued'
   : { href: localePath(lang, meta.path, 'queue'), label: meta.queued[lang], n: sirada.length };
 ---
 
-<Base title={`${baslik} — Cemal Önder`} description={aciklama}
+<Base title={`${baslik} — Cemal Önder`} description={aciklama} noindex={gosterilen.length === 0}
       lang={lang} altLocale={{ lang: other as Locale, href: altHref }}>
   <div class="wrap">
     <header class="head">

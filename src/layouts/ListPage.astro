@@ -25,7 +25,7 @@ const t = lang === 'tr'
   : { rows: 'Show as rows', grid: 'Show as grid' };
 ---
 
-<Base title={`${title} — Cemal Önder`} description={blurb} lang={lang} altLocale={altLocale}>
+<Base title={`${title} — Cemal Önder`} description={blurb} lang={lang} altLocale={altLocale} noindex={items.length === 0}>
   <div class="wrap">
     <header class="head">
       <p class="kicker">

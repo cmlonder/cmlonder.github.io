@@ -2,7 +2,7 @@
 title: 'Bir iPhone satın almak ilk yazılımcılık işime girmemi nasıl sağladı?'
 description: 'Hayır, iOS uygulaması yazarak değil. Bir grup mülakatında masadaki kimsenin fark etmediği bir şeyi fark etmek üzerine.'
 pubDate: 2022-08-28
-topics: [solo-company, legacy, career]
+topics: [career]
 featured: false
 draft: false
 placeholder: false

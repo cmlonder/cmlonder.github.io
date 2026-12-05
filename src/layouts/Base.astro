@@ -20,9 +20,11 @@ interface Props {
   ogImage?: string;
   /** AI kökeni — görünmez meta etiketi (ai-disclosure önerisi). */
   ai?: 'generated' | 'assisted';
+  /** Boş liste sayfaları: arama motoruna gösterme (5 Ara 2026). */
+  noindex?: boolean;
 }
 
-const { title, description, lang, altLocale = null, structured, ogImage, ai } = Astro.props;
+const { title, description, lang, altLocale = null, structured, ogImage, ai, noindex = false } = Astro.props;
 
 // Paylaşım görseli: sayfa > koleksiyon > varsayılan
 const ogCandidates = ['essays', 'notes', 'playbooks', 'signals', 'library'];
@@ -56,7 +58,7 @@ const interaktifKitap = /^\/tr\/library\/interactive(?:\/|$)/.test(Astro.url.pat
     {LANG_SWITCH && altLocale && (
       <link rel="alternate" hreflang={altLocale.lang} href={new URL(altLocale.href, SITE.url).href} />
     )}
-    {(!yayinda || yerelKitapTaslagi) && <meta name="robots" content="noindex, follow" />}
+    {(!yayinda || yerelKitapTaslagi || noindex) && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content={structured ? 'article' : 'website'} />
     <meta property="og:site_name" content={SITE.author} />
