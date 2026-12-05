@@ -1,6 +1,7 @@
 ---
+import Isaret from '../../components/Isaret.astro';
 import Base from '../../layouts/Base.astro';
-import YaziIzi from '../../components/YaziIzi.astro';
+import YaziGorsel from '../../components/YaziGorsel.astro';
 import { HUB, UI, COLLECTION_LABELS, topicLabel, type Locale } from '../../config';
 import { getAllEntries, localePath, entryPath, parseId, readingMinutes } from '../../lib/content';
 
@@ -35,7 +36,7 @@ const sayi = (n: number) => n.toLocaleString('tr-TR');
       altLocale={{ lang: other, href: localePath(other, 'workbench') }}>
   <div class="wrap">
     <header class="head">
-      <h1>{HUB.name[lang]}</h1>
+      <h1><Isaret tur="kalem" boy=".8em" />{HUB.name[lang]}</h1>
       <p class="blurb">{HUB.blurb[lang]}</p>
     </header>
 
@@ -44,7 +45,7 @@ const sayi = (n: number) => n.toLocaleString('tr-TR');
       {satirlar.map((s) => (
         <li>
           <a href={s.href} class="yazi">
-            <span class="poster"><YaziIzi body={s.govde} /></span>
+            <span class="poster"><YaziGorsel slug={parseId(s.entry.id).slug} body={s.govde} /></span>
             <span class="metin">
               <span class="ust"><b>{s.tur}</b><span>{s.konu}</span></span>
               <h2>{s.d.title}</h2>
@@ -78,17 +79,17 @@ const sayi = (n: number) => n.toLocaleString('tr-TR');
   .akis > li { border-block-start: 1px solid var(--c-border); }
   .akis > li:last-child { border-block-end: 1px solid var(--c-border); }
   .yazi {
-    display: grid; grid-template-columns: clamp(6rem, 14vw, 9.5rem) minmax(0, 1fr) auto;
-    gap: clamp(1rem, 4vw, 3rem); align-items: start;
+    display: grid; grid-template-columns: clamp(10rem, 28vw, 20rem) minmax(0, 1fr) auto;
+    gap: clamp(1rem, 4vw, 3rem); align-items: center;
     padding-block: var(--s-l); text-decoration: none; color: inherit;
   }
   .poster {
-    display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius);
+    display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius);
     background: var(--c-surface); border: 1px solid var(--c-border);
     box-shadow: 0 1px 0 var(--c-border), 0 12px 24px -18px color-mix(in srgb, var(--c-text) 40%, transparent);
     transition: transform .35s cubic-bezier(.2,.9,.3,1);
   }
-  .yazi:hover .poster { transform: rotate(-2.5deg) translateY(-4px) scale(1.03); }
+  .yazi:hover .poster { transform: rotate(-1.5deg) translateY(-4px) scale(1.02); }
   .metin { display: grid; gap: var(--s-2xs); }
   .ust { display: flex; gap: .8em; font: var(--t-xs)/1 var(--f-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
   .ust b { color: var(--c-accent); font-weight: 600; }
@@ -107,10 +108,9 @@ const sayi = (n: number) => n.toLocaleString('tr-TR');
   .tarih b { font: 400 var(--t-2xl)/1 var(--f-serif); font-variation-settings: var(--axis-display);
              color: var(--c-text); font-variant-numeric: tabular-nums; }
   @media (max-width: 40rem) {
-    .yazi { grid-template-columns: 5.5rem minmax(0, 1fr); }
-    .tarih { grid-column: 2; grid-row: 1; text-align: start; display: flex; gap: .5em; align-items: baseline; }
+    .yazi { grid-template-columns: minmax(0, 1fr); gap: var(--s-s); }
+    .tarih { grid-row: 2; text-align: start; display: flex; gap: .5em; align-items: baseline; }
     .tarih b { font-size: var(--t-lg); }
-    .metin { grid-column: 1 / -1; }
     .poster { grid-row: 1; }
   }
   @media (prefers-reduced-motion: reduce) { .poster, h2 { transition: none; } }

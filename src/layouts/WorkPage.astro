@@ -1,4 +1,5 @@
 ---
+import Isaret from '../components/Isaret.astro';
 /**
  * Mesleki geçmiş sayfası.
  *
@@ -84,7 +85,7 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
   <div class="wrap work">
 
     <header class="head">
-      <h1>{p.baslik}</h1>
+      <h1><Isaret tur="konum" boy=".8em" />{p.baslik}</h1>
       {p.giris.map((c) => <p class="lead">{c}</p>)}
     </header>
 

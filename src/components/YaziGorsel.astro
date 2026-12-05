@@ -1,0 +1,128 @@
+---
+/**
+ * Yazıya özel kapak sahnesi. Her yazının görseli kendi konusundan çiziliyor
+ * (SVG, renkler tokens.css'ten). Bu sözlükte olmayan yazı, gövdesinden
+ * üretilen YaziIzi'ye düşüyor. Yeni yazıya sahne eklemek: SAHNELER'e slug.
+ */
+import YaziIzi from './YaziIzi.astro';
+
+interface Props { slug: string; body: string }
+const { slug, body } = Astro.props;
+
+const SAHNELER = ['how-buying-an-iphone-helped-me-to-land-my-first-job-as-a-developer',
+  'how-one-feature-from-a-failed-startup-can-become-a-billion-dollar-idea'];
+const sahne = SAHNELER.indexOf(slug);
+
+// iPhone yazısı: aylık satış grafiği, Eylül tepesi.
+const aylar = ['O', 'Ş', 'M', 'N', 'M', 'H', 'T', 'A', 'E', 'E', 'K', 'A'];
+const boy = [52, 46, 60, 56, 64, 58, 62, 76, 168, 104, 70, 90];
+
+// Girişim yazısı: dört deneme, değer eğrisi.
+const duraklar = [
+  { x: 52, yil: '2002', ad: 'oyun' },
+  { x: 140, yil: '2004', ad: 'fotoğraf' },
+  { x: 228, yil: '2009', ad: 'oyun' },
+  { x: 316, yil: '2013', ad: 'sohbet' },
+];
+---
+{sahne === 0 ? (
+  <svg class="sahne s-iphone" viewBox="0 0 400 300" role="img"
+       aria-label="Aylık satış grafiği; Eylül çubuğu diğerlerinin iki katından uzun ve üstünde bir telefon duruyor.">
+    <rect class="zemin" width="400" height="300" />
+    {[60, 120, 180, 240].map((y) => <line class="kilavuz" x1="24" x2="376" y1={y} y2={y} />)}
+    {boy.map((h, i) => (
+      <g style={`--i:${i}`}>
+        <rect class:list={['cubuk', { tepe: i === 8 }]} x={30 + i * 29} y={260 - h} width="21" height={h} rx="3" />
+        <text class="ay" x={40.5 + i * 29} y="282">{aylar[i]}</text>
+      </g>
+    ))}
+    <ellipse class="halka" cx="272.5" cy="94" rx="24" ry="17" pathLength="1" />
+    <g class="telefon" transform="translate(255 22)">
+      <rect width="35" height="50" rx="7" />
+      <rect class="ekran" x="3.5" y="4" width="28" height="42" rx="4.5" />
+      <rect class="centik" x="12" y="6" width="11" height="3" rx="1.5" />
+    </g>
+    <text class="not" x="300" y="100">Eylül</text>
+  </svg>
+) : sahne === 1 ? (
+  <svg class="sahne s-girisim" viewBox="0 0 400 300" role="img"
+       aria-label="Dört girişim denemesi: 2002 oyun, 2004 fotoğraf servisi, 2009 oyun, 2013 sohbet aracı. Değer eğrisi sonuncuda tavanı deliyor, tepesinde siyah bir kuğu var.">
+    <rect class="zemin" width="400" height="300" />
+    <line class="taban" x1="20" x2="380" y1="222" y2="222" />
+    <path class="egri" pathLength="1"
+          d="M20 220 L52 218 L96 216 L140 196 C160 192 170 214 228 216 L290 214 C318 210 332 140 346 84" />
+    <g class="kugu" transform="translate(340 64)">
+      <ellipse cx="0" cy="8" rx="17" ry="7" />
+      <path d="M12 4 C24 -2 14 -12 20 -20" />
+      <circle cx="21" cy="-21" r="3.4" />
+      <path class="gaga" d="M23 -22 L30 -19 L23 -18 Z" />
+    </g>
+    <text class="deger" x="146" y="186">25 M$</text>
+    <text class="deger buyuk" x="236" y="80">27,7 Mr$</text>
+    {duraklar.map((d, i) => (
+      <g class="durak" style={`--i:${i}`} transform={`translate(${d.x} 250)`}>
+        <circle class:list={['nokta', { son: i === 3, batti: i === 0 || i === 2 }]} cx="0" cy="-28" r="4.5" />
+        <text class="yil" x="0" y="8">{d.yil}</text>
+        <text class="ad" x="0" y="26">{d.ad}</text>
+      </g>
+    ))}
+    <!-- simgeler: piksel oyun, fotoğraf, piksel yaratık, sohbet balonu -->
+    <g class="simge" transform="translate(40 120)">
+      {[[0,0],[8,0],[16,0],[0,8],[16,8],[4,16],[12,16],[0,24],[8,24],[16,24]].map(([x, y]) => <rect x={x} y={y} width="7" height="7" />)}
+    </g>
+    <g class="simge" transform="translate(122 118)"><rect class="cer" width="36" height="28" rx="3" /><path d="M4 24 L14 12 L20 18 L26 10 L33 24 Z" /><circle cx="27" cy="7" r="3" /></g>
+    <g class="simge" transform="translate(212 118)">
+      {[[8,0],[16,0],[0,8],[8,8],[16,8],[24,8],[0,16],[24,16],[8,24],[16,24]].map(([x, y]) => <rect x={x} y={y} width="7" height="7" />)}
+    </g>
+    <g class="simge vurgu" transform="translate(300 152)"><path d="M0 4 a4 4 0 0 1 4 -4 h28 a4 4 0 0 1 4 4 v18 a4 4 0 0 1 -4 4 h-20 l-8 7 v-7 a4 4 0 0 1 -4 -4 Z" /><text x="18" y="19">#</text></g>
+  </svg>
+) : (
+  <YaziIzi body={body} />
+)}
+
+<style>
+  .sahne { display: block; inline-size: 100%; block-size: 100%; }
+  .zemin { fill: var(--c-surface); }
+  .kilavuz, .taban { stroke: var(--c-border); stroke-width: 1; }
+
+  /* iPhone */
+  .cubuk { fill: color-mix(in srgb, var(--c-text) 22%, var(--c-surface)); transform-box: fill-box; transform-origin: bottom; }
+  .cubuk.tepe { fill: var(--c-accent); }
+  .ay { font: 600 11px var(--f-sans); fill: var(--c-muted); text-anchor: middle; }
+  .halka { fill: none; stroke: var(--c-mark); stroke-width: 3; stroke-dasharray: 1; }
+  .telefon > rect:first-child { fill: var(--c-text); }
+  .telefon .ekran { fill: var(--c-mark); }
+  .telefon .centik { fill: var(--c-text); }
+  .not { font: italic 400 17px var(--f-serif); fill: var(--c-mark-ink); }
+
+  /* Girişim */
+  .egri { fill: none; stroke: var(--c-accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+  .kugu ellipse, .kugu circle, .kugu .gaga { fill: var(--c-text); }
+  .kugu path:not(.gaga) { fill: none; stroke: var(--c-text); stroke-width: 4.5; stroke-linecap: round; }
+  .kugu .gaga { fill: var(--c-accent); }
+  .deger { font: 600 13px var(--f-sans); fill: var(--c-muted); }
+  .deger.buyuk { font: 400 22px var(--f-serif); fill: var(--c-accent); }
+  .durak .nokta { fill: var(--c-surface); stroke: var(--c-text); stroke-width: 2.5; }
+  .durak .nokta.batti { stroke: var(--c-muted); }
+  .durak .nokta.son { fill: var(--c-accent); stroke: var(--c-accent); }
+  .yil { font: 600 12px var(--f-sans); fill: var(--c-text); text-anchor: middle; }
+  .ad { font: 400 11px var(--f-sans); fill: var(--c-muted); text-anchor: middle; }
+  .simge rect, .simge path, .simge circle { fill: color-mix(in srgb, var(--c-text) 55%, var(--c-surface)); }
+  .simge .cer { fill: none; stroke: color-mix(in srgb, var(--c-text) 55%, var(--c-surface)); stroke-width: 2.5; }
+  .simge.vurgu path { fill: var(--c-mark); }
+  .simge.vurgu text { font: 700 17px var(--f-sans); fill: var(--c-surface); text-anchor: middle; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cubuk { animation: yuksel .8s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 45ms); }
+    @keyframes yuksel { from { transform: scaleY(0); } }
+    .halka, .egri { animation: ciz 1.4s .6s ease-out both; }
+    @keyframes ciz { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .telefon, .not { animation: in .5s 1.2s ease-out both; }
+    .kugu, .deger.buyuk { animation: in .6s 1.7s ease-out both; }
+    @keyframes in { from { opacity: 0; translate: 0 8px; } }
+    :global(a:hover) .telefon { animation: zipla .6s ease-in-out infinite alternate; }
+    @keyframes zipla { to { translate: 0 -5px; } }
+    :global(a:hover) .kugu { animation: suz 1.6s ease-in-out infinite alternate; }
+    @keyframes suz { to { translate: -6px 2px; } }
+  }
+</style>

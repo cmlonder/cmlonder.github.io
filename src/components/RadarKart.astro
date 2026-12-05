@@ -11,6 +11,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import RadarGorsel from './RadarGorsel.astro';
+import RadarOyun from './RadarOyun.astro';
 import { RADAR_SERIES } from '../config';
 import { konu, seriOf, seriRenk, kisa, uzun, dakika } from '../lib/radar';
 
@@ -32,7 +33,10 @@ const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits:
 ---
 
 <article class:list={['rk', boy]} style={`--seri:${seriRenk(seri)}`}>
-  {boy !== 'satir' && (
+  {boy !== 'satir' && seri === 'indie-postmortem' && (
+    <RadarOyun entry={e} etiket={boy === 'manset' ? ad : undefined} />
+  )}
+  {boy !== 'satir' && seri !== 'indie-postmortem' && (
     <a class="gorsel" href={`/radar/${e.id}`} tabindex="-1" aria-hidden="true">
       <RadarGorsel entry={e} etiket={boy === 'manset' ? ad : undefined} />
     </a>

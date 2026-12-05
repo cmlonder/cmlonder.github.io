@@ -190,6 +190,15 @@ dizinde kalıyor ve ertesi gün tekrar deneniyor; bu yüzden ayrıca
 Ortak sözleşme (dosya adı, frontmatter, gövde, kaynak, görülmüş hatalar):
 `.claude/skills/radar-bulten/SKILL.md` — Spark'a da aynı dosya skill olarak veriliyor.
 
+### Görseller ve mini oyun (2026-12-06)
+
+Bülten görseli fotoğraf değil, içerikten çizilen SVG sahne: `RadarGorsel.astro`
+(seri başına sahne; konu, repo, arXiv, gelir `lib/radar.ts`'ten). Indie Oyun
+Bülteni'nde görsel `RadarOyun.astro` + `scripts/radar-oyun.ts`: bültenin piksel
+yaratığıyla oynanan beş seviyeli mini oyun. Hareketler yalnızca opacity/transform,
+ekrana girince başlar, `prefers-reduced-motion`'da durur. Cemal bu tür etkileşimi
+uygun her yerde istiyor.
+
 ### Yeni bülten ekleme
 
 ```bash
@@ -235,6 +244,13 @@ Editoryal rehber **[WRITING.md](./WRITING.md)** içinde: hangi içerik hangi
 bölüme ait, başlık nasıl atılır, ne yazılmaz. Bir girdi eklerken oradaki
 tanımlara uy — özellikle `signals` iki cümle, `playbooks` son başlığı atlamaz,
 `notes` emin olmadığını söyler.
+
+## Tasarım kuralları
+
+Yeni sayfa, bölüm ya da bileşen yaparken **[DESIGN.md](./DESIGN.md)**'ye uy:
+görsel önce gelir, PowerPoint tarzı diyagram yok, her proje oynanabilir bir
+sahne, her ana sayfada konusuna bağlı küçük animasyon (`Isaret.astro`),
+ölçüler işaretle. Ölçü sayfaları Raflar ve Projeler.
 
 ## Sahibinin yapacakları
 

@@ -5,6 +5,7 @@ import AiMark from '../../../components/AiMark.astro';
 import { Image } from 'astro:assets';
 import RadarMeta from '../../../components/RadarMeta.astro';
 import RadarGorsel from '../../../components/RadarGorsel.astro';
+import RadarOyun from '../../../components/RadarOyun.astro';
 import AjanlaOku from '../../../components/AjanlaOku.astro';
 import Subscribe from '../../../components/Subscribe.astro';
 import { RADAR, RADAR_SERIES, RADAR_REVENUE_SOURCE, SITE, type Locale } from '../../../config';
@@ -71,7 +72,9 @@ const baslik = konu(entry) || entry.data.title;
       <Image class="cover" src={kapak} alt="" widths={[640, 960, 1280]}
              sizes="(max-width: 46rem) 100vw, 46rem" loading="eager" />
     ) : (
-      <div class="cover"><RadarGorsel entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>
+      <div class="cover">{series === 'indie-postmortem'
+        ? <RadarOyun entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} />
+        : <RadarGorsel entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} />}</div>
     )}
 
     <div class="prose"><Content /></div>

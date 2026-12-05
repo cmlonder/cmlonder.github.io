@@ -1,4 +1,5 @@
 ---
+import Isaret from '../../../components/Isaret.astro';
 /**
  * Şu Sıralar: kısa kayıtlar ve beğendiğim linkler.
  *
@@ -39,7 +40,7 @@ const yil = f({ year: 'numeric' });
 <Base title={`${PAGE[lang].nowTitle} — Cemal Önder`} description={PAGE[lang].nowBlurb} lang={lang}>
   <div class="wrap defter">
     <header class="ust">
-      <h1>{PAGE[lang].nowTitle}</h1>
+      <h1><Isaret tur="saat" boy=".8em" />{PAGE[lang].nowTitle}</h1>
       <p class="giris">{PAGE[lang].nowIntro}</p>
       <div class="arac">
         <div class="suz" role="group" aria-label="Süz" hidden>
