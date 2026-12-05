@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import { RADAR, RADAR_SERIES, type Locale } from '../../config';
 import { formatDate, localePath } from '../../lib/content';
 import AiMark from '../../components/AiMark.astro';
+import RadarPano from '../../components/RadarPano.astro';
+import Kivilcim from '../../components/Kivilcim.astro';
 
 /* Radar içeriğini Spark Türkçe üretiyor, o yüzden bu sayfa İngilizce kökte
    dursa da Türkçe. Menüdeki tanıtım bunu İngilizce okura söylüyor. */
@@ -35,11 +37,13 @@ const series = Object.entries(RADAR_SERIES)
       </p>
     </header>
 
+    <RadarPano entries={all} seriler={series.map((s) => ({ ad: s.meta.name, tarihler: s.entries.map((e) => e.data.date) }))} />
+
     {series.map((s) => (
       <section class="series">
         <h2><a href={`/radar/${s.id}`}>{s.meta.name}</a></h2>
         <p class="sblurb">{s.meta.blurb}</p>
-        <p class="stats meta">{s.entries.length} bülten</p>
+        <p class="stats meta">{s.entries.length} bülten <Kivilcim tarihler={s.entries.map((e) => e.data.date)} /></p>
         <ul class="list">
           {s.entries.slice(0, 5).map((e) => {
             return (

@@ -1,0 +1,125 @@
+---
+/**
+ * Radar panosu — 364 bültenin sürekliliğini tek bakışta göstermek için.
+ *
+ * Üç parça, hepsi build sırasında dosya tarihlerinden çiziliyor, JS yok:
+ *   1. Rakam satırı: toplam, seri, ilk ve son bülten.
+ *   2. Takvim: GitHub katkı ızgarası gibi, her gün bir kare; ton o gün
+ *      çıkan bülten sayısı. Tek renk (aksan), yoğunluk = sayı.
+ *   3. Aylık sütunlar: ay ay kaç bülten.
+ * Renk tokens.css'ten; ham hex yok.
+ */
+interface Props { entries: { data: { date: Date } }[]; seriler: { ad: string; tarihler: Date[] }[] }
+const { entries, seriler } = Astro.props as Props;
+const seriSayisi = seriler.length;
+
+const gun = (d: Date) => d.toISOString().slice(0, 10);
+const sayac = new Map<string, number>();
+for (const e of entries) sayac.set(gun(e.data.date), (sayac.get(gun(e.data.date)) ?? 0) + 1);
+const tarihler = entries.map((e) => e.data.date.valueOf());
+const ilk = new Date(Math.min(...tarihler));
+const son = new Date(Math.max(...tarihler));
+
+// Seri × gün ızgarası: her satır bir seri, her sütun bir gün. Kare dolu =
+// o seri o gün çıktı. Takvim ızgarası (7 satır) 14 haftada pul gibi
+// kalıyordu; bu düzen genişliği dolduruyor ve serilerin sürekliliğini de
+// gösteriyor.
+const gunSayisi = Math.round((son.valueOf() - ilk.valueOf()) / 864e5) + 1;
+const fmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const ayFmt = new Intl.DateTimeFormat('tr-TR', { month: 'short', timeZone: 'UTC' });
+const satirlar = seriler.map((sr) => {
+  const set = new Set(sr.tarihler.map(gun));
+  return { ad: sr.ad, gunler: Array.from({ length: gunSayisi }, (_, i) => {
+    const d = new Date(ilk.valueOf() + i * 864e5);
+    return { var: set.has(gun(d)), t: `${sr.ad}, ${fmt.format(d)}` };
+  }) };
+});
+const ayEtiket = Array.from({ length: gunSayisi }, (_, i) => new Date(ilk.valueOf() + i * 864e5))
+  .map((d, i) => ({ i, d })).filter(({ d, i }) => d.getUTCDate() === 1 || i === 0)
+  .map(({ i, d }) => ({ i, ad: ayFmt.format(d) }));
+const C = 10, G = 2, SOL = 0;
+const gw = gunSayisi * (C + G), gh = satirlar.length * (C + 8 + G) + 14;
+
+// Aylık sütunlar.
+const aylar = new Map<string, number>();
+for (const e of entries) { const k = e.data.date.toISOString().slice(0, 7); aylar.set(k, (aylar.get(k) ?? 0) + 1); }
+const ayListe = [...aylar.entries()].sort();
+const ayMax = Math.max(...ayListe.map(([, n]) => n));
+const uzunAy = new Intl.DateTimeFormat('tr-TR', { month: 'long', timeZone: 'UTC' });
+const kisa = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const toplam = entries.length.toLocaleString('tr-TR');
+---
+
+<section class="pano" aria-label="Radar sayıları">
+  <dl class="rakam">
+    <div><dt>bülten</dt><dd>{toplam}</dd></div>
+    <div><dt>seri</dt><dd>{seriSayisi}</dd></div>
+    <div><dt>ilk sayı</dt><dd>{kisa.format(ilk)}</dd></div>
+    <div><dt>son sayı</dt><dd>{kisa.format(son)}</dd></div>
+  </dl>
+
+  <figure class="izgara">
+    <figcaption>Her satır bir seri, her kare bir gün. Dolu kare o gün bülten çıktı demek.</figcaption>
+    <div class="satirlar">
+      {satirlar.map((r) => (
+        <div class="satir">
+          <span class="ad">{r.ad}</span>
+          <svg viewBox={`0 0 ${gunSayisi * (C + G)} ${C}`} preserveAspectRatio="none" role="img" aria-label={`${r.ad}: ${r.gunler.filter((g) => g.var).length} gün`}>
+            {r.gunler.map((g, i) => (
+              <rect x={i * (C + G)} y="0" width={C} height={C} rx="2" class={g.var ? 'dolu' : 'bos'}><title>{g.t}</title></rect>
+            ))}
+          </svg>
+        </div>
+      ))}
+      <div class="satir eksen" aria-hidden="true">
+        <span class="ad"></span>
+        <span class="aylar">{ayEtiket.map((a) => <span style={`--x:${(a.i / gunSayisi * 100).toFixed(2)}%`}>{a.ad}</span>)}</span>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="aylik">
+    <figcaption>Ay ay bülten sayısı</figcaption>
+    <ol>
+      {ayListe.map(([k, n]) => (
+        <li style={`--h:${(n / ayMax * 100).toFixed(1)}%`}>
+          <b>{n}</b><span class="sutun" aria-hidden="true"></span><span>{uzunAy.format(new Date(k + '-01T00:00:00Z'))}</span>
+        </li>
+      ))}
+    </ol>
+  </figure>
+</section>
+
+<style>
+  .pano { margin-block: var(--s-l) var(--s-2xl); }
+  .rakam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-block: 1px solid var(--c-border); }
+  .rakam div { padding: var(--s-s) var(--s-s) var(--s-s) 0; }
+  .rakam div + div { padding-inline-start: var(--s-s); border-inline-start: 1px solid var(--c-border); }
+  .rakam dt { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); text-transform: uppercase; letter-spacing: .08em; }
+  .rakam dd { margin: .15em 0 0; font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-size: var(--t-xl); line-height: 1; font-variant-numeric: tabular-nums; }
+
+  figure { margin: var(--s-m) 0 0; }
+  figcaption { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); margin-block-end: var(--s-2xs); }
+  .satirlar { display: grid; gap: 6px; }
+  .satir { display: grid; grid-template-columns: 11rem 1fr; align-items: center; gap: var(--s-xs); }
+  .satir .ad { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .satir svg { display: block; inline-size: 100%; block-size: 14px; }
+  .satir .bos { fill: var(--c-tinted); }
+  .satir .dolu { fill: var(--c-accent); }
+  .satir rect:hover { fill: var(--c-text); }
+  .aylar { position: relative; block-size: 1.2em; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .aylar span { position: absolute; inset-inline-start: var(--x); }
+  .aylik { max-inline-size: 30rem; }
+  .aylik ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: var(--s-xs); block-size: 9.5rem; }
+  .aylik li { flex: 1; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; block-size: 100%; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .aylik b { color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .aylik .sutun { align-self: end; inline-size: 100%; block-size: var(--h); min-block-size: 3px; border-radius: 6px 6px 2px 2px; background: var(--c-accent); margin-block: .3em; }
+  .aylik li:last-child .sutun { opacity: .55; }
+
+  @media (max-width: 48rem) {
+    .satir { grid-template-columns: 1fr; gap: 2px; }
+    .rakam { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rakam div:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--c-border); }
+    .rakam div:nth-child(4) { border-block-start: 1px solid var(--c-border); }
+  }
+</style>

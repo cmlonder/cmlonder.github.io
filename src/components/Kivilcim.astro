@@ -1,0 +1,32 @@
+---
+/**
+ * Küçük çizgi grafik (sparkline): son 12 haftanın haftalık bülten sayısı.
+ * Seri kartında rakamın yanında duruyor; ekran okuyucuya özet cümle.
+ */
+interface Props { tarihler: Date[]; hafta?: number }
+const { tarihler, hafta = 12 } = Astro.props as Props;
+const son = Math.max(...tarihler.map((d) => d.valueOf()));
+const H = 7 * 864e5;
+const kova = Array.from({ length: hafta }, () => 0);
+for (const d of tarihler) {
+  const i = hafta - 1 - Math.floor((son - d.valueOf()) / H);
+  if (i >= 0) kova[i]++;
+}
+const max = Math.max(1, ...kova);
+const w = 96, h = 20;
+const nokta = kova.map((n, i) => `${(i / (hafta - 1) * w).toFixed(1)},${(h - 2 - n / max * (h - 4)).toFixed(1)}`);
+const alan = `0,${h} ${nokta.join(' ')} ${w},${h}`;
+const ozet = `Son ${hafta} haftada ${kova.reduce((a, b) => a + b, 0)} bülten`;
+---
+<svg class="kiv" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={ozet}>
+  <title>{ozet}</title>
+  <polygon points={alan} />
+  <polyline points={nokta.join(' ')} />
+  <circle cx={w} cy={nokta.at(-1)!.split(',')[1]} r="2.2" />
+</svg>
+<style>
+  .kiv { vertical-align: middle; margin-inline-start: .6em; overflow: visible; }
+  .kiv polygon { fill: var(--c-accent); fill-opacity: .12; }
+  .kiv polyline { fill: none; stroke: var(--c-accent); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .kiv circle { fill: var(--c-accent); }
+</style>
