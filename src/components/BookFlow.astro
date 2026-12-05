@@ -1,0 +1,92 @@
+---
+import type { InteractiveChapter } from '../lib/interactive-books';
+const { chapter } = Astro.props as { chapter: InteractiveChapter };
+const { sections, slides } = chapter;
+const slideFor = (id: string) => slides.filter(slide => slide.section === id);
+---
+<section id="oku" class="flow" data-book-flow data-has-slides={slides.length > 0} aria-label="Bölüm anlatımı">
+  {slides.length > 0 && (
+    <div class="stage" data-book-stage hidden>
+      <div class="stage-top"><span>Sunum</span><span data-slide-count></span></div>
+      <div class="slide-stack">
+        {slides.map((slide, index) => (
+          <div class="frame" data-slide={index} hidden={index !== 0}>
+            {slide.image
+              ? <img src={slide.image} alt={slide.text} loading={index ? 'lazy' : 'eager'} />
+              : <p class="slide-text">{slide.text}</p>}
+            <p class="caption">{slide.label}</p>
+          </div>
+        ))}
+      </div>
+      <div class="stage-controls" aria-label="Sunumda gezin">
+        <button type="button" data-slide-prev>Önceki</button>
+        <button type="button" data-slide-next>Sonraki</button>
+      </div>
+    </div>
+  )}
+  <div class="narrative">
+    {sections.map(section => (
+      <section id={section.id} class="reading-step" data-reading-step={section.id}>
+        {slideFor(section.id).map(slide => (
+          <figure class="inline-slide">
+            {slide.image
+              ? <img src={slide.image} alt={slide.text} loading="lazy" />
+              : <p>{slide.text}</p>}
+            <figcaption>{slide.label}</figcaption>
+          </figure>
+        ))}
+        <h2>{section.title}</h2>
+        {section.text.split(/\n\s*\n/).map(paragraph => <p>{paragraph}</p>)}
+      </section>
+    ))}
+  </div>
+  {slides.length > 0 && <template data-slide-map>{JSON.stringify(slides.map(slide => slide.section))}</template>}
+</section>
+
+<style>
+  .flow { display: grid; align-items: start; }
+  .stage {
+    color: var(--c-surface);
+    background: var(--c-text);
+    padding: var(--s-s);
+    border-radius: var(--radius);
+    min-inline-size: 0;
+  }
+  :global(html) .stage { background: var(--book-stage-bg); color: var(--book-stage-ink); }
+  .stage-top, .stage-controls { display: flex; justify-content: space-between; align-items: center; gap: var(--s-xs); font-size: var(--t-xs); }
+  .stage-top { margin-block-end: var(--s-xs); }
+  .stage-controls { margin-block-start: var(--s-xs); }
+  .slide-stack { border: 1px solid var(--book-stage-rule); border-radius: var(--radius); overflow: hidden; }
+  .frame { background: var(--book-stage-panel); }
+  .frame img, .inline-slide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+  .slide-text { margin: 0; min-block-size: clamp(8rem, 19vw, 15rem); display: grid; align-items: center; padding: var(--s-m); font: var(--t-xl)/1.2 var(--f-serif); }
+  .caption { margin: 0; padding: var(--s-2xs) var(--s-xs); border-block-start: 1px solid var(--book-stage-rule); font-size: var(--t-xs); }
+  .stage button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--book-stage-rule); border-radius: var(--radius); padding: .4rem .8rem; cursor: pointer; }
+  .stage button:disabled { opacity: .5; cursor: default; }
+  .narrative { min-inline-size: 0; max-inline-size: 68ch; }
+  .reading-step { padding-block: var(--s-m); border-block-end: 1px solid var(--c-border); scroll-margin-block-start: 5rem; }
+  .reading-step:first-child { padding-block-start: 0; }
+  .reading-step h2 { margin: 0 0 var(--s-xs); font: var(--t-xl)/1.2 var(--f-serif); }
+  .reading-step > p { margin-block: 0 var(--s-xs); white-space: pre-line; overflow-wrap: anywhere; }
+  .inline-slide { margin: 0 0 var(--s-s); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); overflow: hidden; }
+  .inline-slide p { padding: var(--s-s); margin: 0; }
+  figcaption { padding: var(--s-2xs) var(--s-xs); color: var(--c-muted); font-size: var(--t-xs); }
+
+  @media (min-width: 50rem) {
+    .flow[data-enhanced="true"][data-has-slides="true"] {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+    }
+    .stage { position: sticky; inset-block-start: 1rem; max-block-size: calc(100dvh - 2rem); overflow: auto; }
+    .flow[data-enhanced="true"] .inline-slide { display: none; }
+    .flow[data-enhanced="true"] .reading-step { min-block-size: min(18rem, 45vh); }
+  }
+  @media (max-width: 49.999rem) {
+    .stage { display: none; }
+    .reading-step + .reading-step { padding-block-start: var(--s-l); }
+  }
+</style>
+
+<script>
+  import '../scripts/book-flow';
+</script>

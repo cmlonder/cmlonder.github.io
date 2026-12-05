@@ -23,7 +23,14 @@ for (const reader of document.querySelectorAll<HTMLElement>('[data-study]')) {
     if (fallback) fallback.hidden = true;
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const correct = new FormData(form).get('answer') === form.dataset.answer;
+      const selected = new FormData(form).getAll('answer').map(Number).sort((a, b) => a - b);
+      if (!selected.length) {
+        feedback.textContent = 'En az bir seçenek işaretleyin.';
+        return;
+      }
+      const answers = (form.dataset.answers ?? '').split(',').map(Number).sort((a, b) => a - b);
+      const correct = selected.length === answers.length
+        && selected.every((answer, index) => answer === answers[index]);
       feedback.textContent = (correct ? 'Doğru. ' : 'Bir daha deneyin. ') + form.dataset.explanation;
     });
   }

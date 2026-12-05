@@ -2,18 +2,25 @@ import { z } from 'astro/zod';
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const text = z.string().trim().min(1);
+const answerIndex = z.number().int().nonnegative();
 const quiz = z.object({
-  id, prompt: text, choices: z.array(text).min(2), answer: z.number().int().nonnegative(), explanation: text,
-}).refine(item => item.answer < item.choices.length, 'Cevap seçenekler arasında olmalı');
+  id, prompt: text, choices: z.array(text).min(2), explanation: text,
+  answer: answerIndex.optional(), answers: z.array(answerIndex).min(1).optional(),
+}).transform(({ answer, answers, ...item }) => ({
+  ...item,
+  answers: answers ?? (answer === undefined ? [] : [answer]),
+})).refine(item => item.answers.length > 0 && new Set(item.answers).size === item.answers.length
+  && item.answers.every(answer => answer < item.choices.length), 'Cevaplar seçenekler arasında olmalı');
 const chapter = z.object({
   id, title: text, summary: text,
   sections: z.array(z.object({ id, title: text, text })).min(1),
-  slides: z.array(z.object({ section: id, label: text, text })),
+  slides: z.array(z.object({ section: id, label: text, text, image: z.string().regex(/^(?:\/decks\/[a-z0-9/-]+\.webp|data:image\/webp;base64,[a-zA-Z0-9+/=]+)$/).optional() })),
   quiz: z.array(quiz),
+  writtenQuiz: z.array(z.object({ id, prompt: text, modelAnswer: text, explanation: text.optional() })).default([]),
   cards: z.array(z.object({ id, front: text, back: text })),
   sources: z.array(z.object({ title: text, url: z.url({ protocol: /^https$/ }) })),
 }).superRefine((item, ctx) => {
-  for (const key of ['sections', 'quiz', 'cards'] as const) {
+  for (const key of ['sections', 'quiz', 'writtenQuiz', 'cards'] as const) {
     const ids = item[key].map(entry => entry.id);
     if (new Set(ids).size !== ids.length) {
       ctx.addIssue({ code: 'custom', path: [key], message: 'Kimlik tekrar ediyor' });
