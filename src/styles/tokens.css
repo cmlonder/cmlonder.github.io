@@ -157,6 +157,10 @@
 
 /* İnteraktif kitabın sunum yüzeyi her iki temada da aynı renkleri kullanır. */
 :root {
+  /* Radar sahne görselleri: terminal ve piksel ekran iki temada da koyu kalır. */
+  --radar-koyu: #14161b;
+  --radar-koyu-2: #232731;
+  --radar-acik: #f1efe8;
   --book-stage-bg: #111f2d;
   --book-stage-panel: #1b3142;
   --book-stage-ink: #edf4f7;

@@ -10,7 +10,7 @@
  * tarih zaten üst satırda.
  */
 import type { CollectionEntry } from 'astro:content';
-import Kapak from './Kapak.astro';
+import RadarGorsel from './RadarGorsel.astro';
 import { RADAR_SERIES } from '../config';
 import { konu, seriOf, seriRenk, kisa, uzun, dakika } from '../lib/radar';
 
@@ -34,7 +34,7 @@ const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits:
 <article class:list={['rk', boy]} style={`--seri:${seriRenk(seri)}`}>
   {boy !== 'satir' && (
     <a class="gorsel" href={`/radar/${e.id}`} tabindex="-1" aria-hidden="true">
-      <Kapak tohum={e.id} etiket={boy === 'manset' ? ad : undefined} />
+      <RadarGorsel entry={e} etiket={boy === 'manset' ? ad : undefined} />
     </a>
   )}
   {boy === 'satir' && !seriGoster && (
@@ -61,7 +61,7 @@ const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits:
 <style>
   .rk { position: relative; }
   .gorsel { display: block; }
-  .gorsel :global(.kapak) { --c-accent: var(--seri); border-radius: 12px; }
+  
   .metin { min-inline-size: 0; }
   .ust {
     display: flex; flex-wrap: wrap; align-items: center; gap: .25em .9em;
