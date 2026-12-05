@@ -9,8 +9,10 @@
  */
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import InteractiveBookNav from '../../../components/InteractiveBookNav.astro';
 import BookCard from '../../../components/BookCard.astro';
+import Kitap3B from '../../../components/Kitap3B.astro';
+import KitapHaritasi from '../../../components/KitapHaritasi.astro';
+import { kitapHaritasi } from '../../../lib/kitap-harita';
 import { BOOKS, DOMAINS, DOMAIN_UI, SHELVES, type Locale } from '../../../config';
 import { localePath, getDomains, getChapters } from '../../../lib/content';
 import { books, bookHref } from '../../../lib/interactive-books';
@@ -28,6 +30,8 @@ const alanlar = domains.map((d) => {
   };
 });
 
+const sayi = (n: number) => n.toLocaleString('tr-TR');
+
 const raf = (await getCollection('library'))
   .filter((e) => e.id.startsWith(`${lang}/`) && e.data.status !== 'queued')
   .sort((a, b) => a.data.order - b.data.order);
@@ -39,35 +43,36 @@ const raf = (await getCollection('library'))
     <header class="head">
       <h1>{BOOKS.name[lang]}</h1>
       <p class="blurb">{BOOKS.blurb[lang]}</p>
-      <InteractiveBookNav active="library" />
     </header>
 
-    {books.length > 0 && (
-      <section>
-        <h2 class="section-title">{BOOKS.interactive[lang]}</h2>
-        <ul class="list">
-          {books.map((book) => (
-            <li class:list={['kitap', { kapakli: !!book.cover }]}>
-              {book.cover && (
-                <a class="cover" href={bookHref(book.id)} aria-label={`${book.title} kitabını aç`}>
-                  <img src={book.cover} width="640" height="960" alt="" decoding="async" />
-                  <span aria-hidden="true">{book.title}</span>
-                </a>
-              )}
-              <div>
-                <h3><a href={bookHref(book.id)}>{book.title}</a></h3>
-                <p class="sub">{book.subtitle}</p>
-                <p>{book.description}</p>
-                <p class="meta">{book.chapters.length} bölüm · quiz ve bilgi kartlarıyla</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    {books.map((book) => {
+      const { toplam } = kitapHaritasi(book);
+      return (
+        <section class="vitrin" aria-labelledby={`k-${book.id}`}>
+          <Kitap3B href={bookHref(book.id)} title={book.title} cover={book.cover} bolum={book.chapters.length} />
+          <div class="bilgi">
+            <p class="tur">İnteraktif kitap</p>
+            <h2 id={`k-${book.id}`}><a href={bookHref(book.id)}>{book.title}</a></h2>
+            <p class="sub">{book.subtitle}</p>
+            <p class="desc">{book.description}</p>
+            <dl class="sayac">
+              <div><dt data-say={toplam.bolum}>{sayi(toplam.bolum)}</dt><dd>bölüm</dd></div>
+              <div><dt data-say={toplam.quiz}>{sayi(toplam.quiz)}</dt><dd>soru</dd></div>
+              <div><dt data-say={toplam.kart}>{sayi(toplam.kart)}</dt><dd>bilgi kartı</dd></div>
+              <div><dt data-say={toplam.slayt}>{sayi(toplam.slayt)}</dt><dd>slayt</dd></div>
+            </dl>
+            <p class="eylem">
+              <a class="birincil" href={bookHref(book.id, book.chapters[0].id)}>İlk bölümden başla</a>
+              <a href={bookHref(book.id)}>İçindekiler</a>
+            </p>
+          </div>
+          <div class="harita-yer"><KitapHaritasi book={book} baslik="Bölüm haritası" /></div>
+        </section>
+      );
+    })}
 
     {alanlar.length > 0 && (
-      <section>
+      <section class="blok">
         <h2 class="section-title">{BOOKS.domains[lang]}</h2>
         <ul class="list">
           {alanlar.map(({ d, slug, yazilan, toplam }) => (
@@ -82,7 +87,7 @@ const raf = (await getCollection('library'))
     )}
 
     {raf.length > 0 && (
-      <section>
+      <section class="blok">
         <h2 class="section-title">{SHELVES.library.done[lang]}</h2>
         <ul class="raf">
           {raf.map((entry) => <li><BookCard entry={entry} compact /></li>)}
@@ -92,8 +97,28 @@ const raf = (await getCollection('library'))
   </div>
 </Base>
 
+<script>
+  // Sayaçlar görünür olunca sıfırdan sayıyor.
+  const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = new Intl.NumberFormat('tr-TR');
+  const io = new IntersectionObserver((girdiler) => {
+    for (const g of girdiler) {
+      if (!g.isIntersecting) continue;
+      io.unobserve(g.target);
+      const el = g.target as HTMLElement, hedef = +el.dataset.say!, t0 = performance.now();
+      const kare = (t: number) => {
+        const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt.format(Math.round(hedef * e));
+        if (p < 1) requestAnimationFrame(kare);
+      };
+      requestAnimationFrame(kare);
+    }
+  }, { threshold: 0.6 });
+  if (!azHareket) document.querySelectorAll('[data-say]').forEach((el) => io.observe(el));
+</script>
+
 <style>
-  .head { margin-block-end: var(--s-l); }
+  .head { margin-block-end: var(--s-s); }
   h1 {
     font-family: var(--f-serif); font-variation-settings: var(--axis-display);
     font-weight: 400; font-size: var(--t-3xl);
@@ -103,26 +128,49 @@ const raf = (await getCollection('library'))
     margin-block-start: var(--s-2xs); max-inline-size: 52ch;
     font-family: var(--f-serif); font-size: var(--t-lg); line-height: 1.3; color: var(--c-muted);
   }
-  section { margin-block-start: var(--s-xl); }
+
+  .vitrin {
+    display: grid; grid-template-columns: minmax(12rem, 20rem) minmax(0, 1fr);
+    gap: var(--s-s) clamp(1.5rem, 5vw, 4rem); align-items: center;
+    margin-block-start: var(--s-m); padding-block-start: var(--s-m);
+    border-block-start: 1px solid var(--c-border);
+  }
+  .harita-yer { grid-column: 1 / -1; margin-block-start: var(--s-l); }
+  .tur { margin: 0; font: 600 var(--t-xs)/1 var(--f-sans); text-transform: uppercase;
+         letter-spacing: .08em; color: var(--c-mark-ink); }
+  .bilgi h2 { margin: var(--s-2xs) 0 0; font: 400 var(--t-2xl)/1.05 var(--f-serif);
+              font-variation-settings: var(--axis-display); letter-spacing: -.02em; }
+  .bilgi h2 a { text-decoration: none; }
+  .bilgi .sub { margin: var(--s-3xs) 0 0; font: var(--t-md)/1.3 var(--f-serif); color: var(--c-muted); }
+  .desc { margin-block-start: var(--s-s); max-inline-size: 52ch; }
+  .sayac {
+    display: grid; grid-template-columns: repeat(4, minmax(0, max-content)); gap: var(--s-s) var(--s-l);
+    margin: var(--s-m) 0 0; padding-block-start: var(--s-s); border-block-start: 1px solid var(--c-border);
+  }
+  .sayac dt { font: 400 var(--t-2xl)/1 var(--f-serif); font-variation-settings: var(--axis-display);
+              font-variant-numeric: tabular-nums; color: var(--c-accent); }
+  .sayac dd { margin: .3em 0 0; font: var(--t-xs)/1 var(--f-sans); color: var(--c-muted); }
+  .eylem { display: flex; flex-wrap: wrap; gap: var(--s-2xs) var(--s-m); align-items: center; margin-block-start: var(--s-m); }
+  .eylem a { font: 600 var(--t-sm)/1 var(--f-sans); min-block-size: 2.75rem; display: inline-flex; align-items: center; }
+  .eylem .birincil {
+    padding-inline: 1.2em; border-radius: 999px; text-decoration: none;
+    background: var(--c-accent); color: var(--c-bg);
+  }
+  .eylem .birincil:hover { background: var(--c-accent-lo); }
+
+  .blok { margin-block-start: var(--s-2xl); }
   .list { list-style: none; padding: 0; margin-block-start: var(--s-s); }
   .list > li { border-block-start: 1px solid var(--c-border); padding-block: var(--s-m); }
-  .kitap.kapakli { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2.5rem); align-items: center; }
-  .cover { display: block; border: 1px solid var(--c-border); border-radius: .5rem; overflow: hidden; aspect-ratio: 2/3; }
-  .cover { position: relative; }
-  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .cover span { position: absolute; inset: 9% 9% auto; color: var(--book-stage-bg); font: 650 clamp(.78rem, 2.2vw, 1.2rem)/1.05 var(--f-serif); letter-spacing: -.02em; text-wrap: balance; }
   h3 { font-family: var(--f-serif); font-size: var(--t-xl); line-height: var(--lh-snug); margin: 0 0 var(--s-3xs); }
   h3 a { text-decoration: none; }
-  .sub { font-family: var(--f-serif); color: var(--c-muted); margin: 0 0 var(--s-2xs); max-inline-size: 60ch; }
-  .list p { max-inline-size: 60ch; }
-  .list .meta { margin-block-start: var(--s-2xs); }
+  .list .sub { font-family: var(--f-serif); color: var(--c-muted); margin: 0 0 var(--s-2xs); }
   .raf {
     list-style: none; padding: 0; margin-block-start: var(--s-s);
     display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 10rem), 1fr));
     gap: var(--s-m) var(--s-s);
   }
-  @media (max-width: 36rem) {
-    .kitap.kapakli { grid-template-columns: minmax(0, 1fr); }
-    .cover { width: min(9rem, 50vw); }
+  @media (max-width: 44rem) {
+    .vitrin { grid-template-columns: minmax(0, 1fr); }
+    .sayac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

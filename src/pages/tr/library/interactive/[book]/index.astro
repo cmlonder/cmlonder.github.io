@@ -1,6 +1,7 @@
 ---
 import Base from '../../../../../layouts/Base.astro';
 import SavedStudy from '../../../../../components/SavedStudy.astro';
+import KitapHaritasi from '../../../../../components/KitapHaritasi.astro';
 import { books, bookHref, interactiveRoot, type InteractiveBook } from '../../../../../lib/interactive-books';
 
 export function getStaticPaths() {
@@ -17,6 +18,9 @@ const { book } = Astro.props as { book: InteractiveBook };
     <p>{book.description}</p>
     {book.origin === 'example' && <p class="note">Giriş sürümü. Metinler ve alıştırmalar yapay zekâ ile hazırlanan örneklerdir.</p>}
     <SavedStudy bookId={book.id} chapterTitles={Object.fromEntries(book.chapters.map(chapter => [chapter.id, chapter.title]))} />
+    </article>
+  <div class="harita-genis"><KitapHaritasi book={book} /></div>
+  <article class="book">
     <h2>İçindekiler</h2>
     {book.chapters.length > 15 && (
       <label class="chapter-search" hidden data-chapter-search>
@@ -58,6 +62,7 @@ const { book } = Astro.props as { book: InteractiveBook };
   }
 </script>
 <style>
+  .harita-genis { max-inline-size: 72rem; margin: var(--s-xl) auto 0; }
   .book { overflow-wrap: anywhere; max-inline-size: var(--w-narrow); margin-inline: auto; }
   h1 { margin-block: var(--s-m) 0; }
   .subtitle { font: var(--t-xl)/1.25 var(--f-serif); margin-block: var(--s-3xs) var(--s-s); }

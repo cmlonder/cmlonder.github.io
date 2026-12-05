@@ -1,0 +1,84 @@
+---
+/**
+ * Elde tutulur gibi duran kitap: ön kapak, sırt ve sayfa kenarı CSS 3B.
+ * Kalınlık bölüm sayısından geliyor; 256 bölümlük kitap gerçekten kalın.
+ * İmleç kitabı çeviriyor, hareket azaltma açıksa sabit duruyor.
+ */
+interface Props { href: string; title: string; cover?: string; bolum: number }
+const { href, title, cover, bolum } = Astro.props;
+const kalinlik = Math.min(4.2, 1 + bolum / 80).toFixed(2);
+---
+<a class="sahne" href={href} aria-label={`${title} kitabını aç`} data-kitap3b style={`--kal:${kalinlik}rem`}>
+  <span class="kitap">
+    <span class="on">
+      {cover && <img src={cover} width="640" height="960" alt="" decoding="async" />}
+      <span class="ad" aria-hidden="true">{title}</span>
+    </span>
+    <span class="sirt" aria-hidden="true"><span>{title}</span></span>
+    <span class="kenar" aria-hidden="true"></span>
+    <span class="arka" aria-hidden="true"></span>
+  </span>
+  <span class="golge" aria-hidden="true"></span>
+</a>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const s of document.querySelectorAll<HTMLElement>('[data-kitap3b]')) {
+      const k = s.querySelector<HTMLElement>('.kitap')!;
+      s.addEventListener('pointermove', (e) => {
+        const r = s.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        k.style.transform = `rotateY(${-28 + x * 50}deg) rotateX(${y * -14}deg)`;
+      });
+      s.addEventListener('pointerleave', () => { k.style.transform = ''; });
+    }
+  }
+</script>
+
+<style>
+  .sahne {
+    --w: clamp(9rem, 22vw, 14rem);
+    display: grid; place-items: center; perspective: 1400px;
+    padding-block: var(--s-m) var(--s-l); text-decoration: none;
+  }
+  .kitap {
+    position: relative; inline-size: var(--w); aspect-ratio: 2 / 3;
+    transform-style: preserve-3d; transform: rotateY(-28deg) rotateX(4deg);
+    transition: transform .5s cubic-bezier(.2,.9,.3,1);
+    animation: salin 7s ease-in-out infinite alternate;
+  }
+  .sahne:hover .kitap { animation: none; }
+  @keyframes salin { from { transform: rotateY(-32deg) rotateX(5deg); } to { transform: rotateY(-20deg) rotateX(2deg); } }
+  .kitap > span { position: absolute; }
+  .on {
+    inset: 0; transform: translateZ(calc(var(--kal) / 2));
+    border-radius: 2px 6px 6px 2px; overflow: hidden; background: var(--c-accent);
+    box-shadow: inset 4px 0 6px -3px color-mix(in srgb, var(--c-text) 50%, transparent);
+  }
+  .on img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+  .ad {
+    position: absolute; inset: 9% 9% auto; color: var(--book-stage-bg);
+    font: 650 calc(var(--w) * .1)/1.05 var(--f-serif); letter-spacing: -.02em; text-wrap: balance;
+  }
+  .arka { inset: 0; transform: translateZ(calc(var(--kal) / -2)) rotateY(180deg); background: var(--c-accent); border-radius: 6px 2px 2px 6px; }
+  .sirt {
+    inset-block: 0; inset-inline-start: calc(var(--kal) / -2); inline-size: var(--kal);
+    transform: rotateY(-90deg); background: color-mix(in srgb, var(--c-accent) 85%, var(--c-text));
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .sirt span {
+    writing-mode: vertical-rl; color: var(--c-bg);
+    font: 600 .72rem/1 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  }
+  .kenar {
+    inset-block: 3px; inset-inline-end: calc(var(--kal) / -2); inline-size: var(--kal);
+    transform: rotateY(90deg);
+    background: repeating-linear-gradient(90deg, var(--c-surface) 0 2px, var(--c-tinted) 2px 3px);
+  }
+  .golge {
+    inline-size: calc(var(--w, 12rem) * 1.1); block-size: 1.2rem; margin-block-start: .6rem;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--c-text) 28%, transparent), transparent);
+    filter: blur(4px);
+  }
+  @media (prefers-reduced-motion: reduce) { .kitap { animation: none; transition: none; } }
+</style>

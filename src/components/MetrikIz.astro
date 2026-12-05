@@ -1,0 +1,38 @@
+---
+/**
+ * Proje ölçüsünü sayı kadar işaretle gösteriyor: 213 commit 213 nokta,
+ * "1 / 3" üç yuvadan biri dolu. Sayı olmayan değer düz metin kalıyor.
+ */
+interface Props { value: string; label: string }
+const { value, label } = Astro.props;
+const oran = value.match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/);
+const tek = value.match(/^\s*(\d+)\s*$/);
+const dolu = oran ? +oran[1] : tek ? +tek[1] : 0;
+const toplam = oran ? +oran[2] : dolu;
+const goster = toplam > 0 && toplam <= 400;
+const iri = toplam <= 12;
+---
+<div class="mi">
+  <dt>{value}</dt>
+  <dd>{label}</dd>
+  {goster && (
+    <span class:list={['nokta', { iri }]} aria-hidden="true">
+      {Array.from({ length: toplam }, (_, i) => <i class:list={{ bos: i >= dolu }} style={`--i:${i}`}></i>)}
+    </span>
+  )}
+</div>
+
+<style>
+  .mi { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .1em .5em; align-content: start; }
+  dt { font: 400 var(--t-xl)/1 var(--f-serif); font-variation-settings: var(--axis-display); font-variant-numeric: tabular-nums; }
+  dd { margin: 0; font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); }
+  .nokta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px; margin-block-start: .45em; max-inline-size: 15rem; }
+  .nokta i { inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--c-accent); }
+  .nokta.iri { gap: 4px; }
+  .nokta.iri i { inline-size: 14px; block-size: 14px; border-radius: 4px; }
+  .nokta i.bos { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c-border); }
+  @media (prefers-reduced-motion: no-preference) {
+    .nokta i { animation: belir .4s ease both; animation-delay: calc(var(--i) * 6ms); }
+    @keyframes belir { from { transform: scale(0); } }
+  }
+</style>

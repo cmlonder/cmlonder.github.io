@@ -1,0 +1,86 @@
+---
+/**
+ * Projenin oynanabilir küçük kopyası. Projenin asıl fikrini elle
+ * denenebilir yapıyor; süs için değil. Slug'a göre seçiliyor, yoksa
+ * hiçbir şey basılmıyor.
+ */
+interface Props { slug: string }
+const { slug } = Astro.props;
+const TOYS: Record<string, { tag: string; baslik: string }> = {
+  rigged: { tag: 'c-rigged', baslik: 'Tahmin et, sonra izle' },
+  rewindbpf: { tag: 'c-rewind', baslik: 'Ajanı serbest bırak, sonra karar ver' },
+};
+const toy = TOYS[slug];
+---
+{toy && (
+  <figure class="oyuncak" data-oyuncak={slug}>
+    <figcaption>{toy.baslik}</figcaption>
+    {toy.tag === 'c-rigged' ? <c-rigged></c-rigged> : <c-rewind></c-rewind>}
+  </figure>
+)}
+
+<script>
+  if (document.querySelector('c-rigged')) import('../scripts/projeler/rigged');
+  if (document.querySelector('c-rewind')) import('../scripts/projeler/rewind');
+</script>
+
+<style is:global>
+  .oyuncak { margin: 0; padding: var(--s-s); border-radius: var(--radius-lg);
+             background: var(--c-surface); border: 1px solid var(--c-border); }
+  .oyuncak > figcaption { margin-block-end: var(--s-xs); font: 600 var(--t-xs)/1.2 var(--f-sans);
+                          text-transform: uppercase; letter-spacing: .08em; color: var(--c-mark-ink); }
+  .oyuncak button {
+    font: 600 var(--t-sm)/1 var(--f-sans); min-block-size: 2.75rem; padding-inline: 1.1em;
+    border-radius: 999px; cursor: pointer; color: var(--c-text);
+    background: var(--c-bg); border: 1px solid var(--c-border);
+  }
+  .oyuncak button:hover { border-color: var(--c-text); }
+  .oyuncak [hidden] { display: none !important; }
+
+  /* RIGGED */
+  .rg canvas { display: block; inline-size: 100%; border-radius: var(--radius); }
+  .rg-ust { display: flex; justify-content: space-between; gap: 1em; margin: 0 0 var(--s-2xs);
+            font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .rg-soru { margin: var(--s-xs) 0 0; font: 400 var(--t-lg)/1.2 var(--f-serif); }
+  .rg-dugmeler { display: flex; gap: .5rem; margin-block-start: var(--s-2xs); }
+  .rg-dugmeler button:first-child { background: var(--c-accent); color: var(--c-bg); border-color: var(--c-accent); }
+  .rg-sonuc { margin: var(--s-xs) 0 var(--s-2xs); font: 400 var(--t-md)/1.3 var(--f-serif); }
+  .rg-sonuc[data-bildi='true']::before { content: '✓ '; color: var(--c-mark-ink); }
+  .rg-sonuc[data-bildi='false']::before { content: '✗ '; color: var(--c-accent); }
+
+  /* RewindBPF */
+  .rw { display: grid; gap: var(--s-s); }
+  .rw-term { border-radius: var(--radius); background: var(--book-stage-bg); color: var(--book-stage-ink);
+             padding: .6rem .8rem .8rem; min-block-size: 12.5rem; font: var(--t-xs)/1.5 var(--f-mono); }
+  .rw-bas { display: flex; gap: .35rem; align-items: center; margin: 0 0 .5rem; opacity: .7; }
+  .rw-bas i { inline-size: .6rem; block-size: .6rem; border-radius: 50%; background: currentColor; opacity: .5; }
+  .rw-bas span { margin-inline-start: .5rem; font-family: var(--f-sans); }
+  .rw-term ol { list-style: none; padding: 0; margin: 0; display: grid; gap: .25rem; }
+  .rw-term code { font: inherit; display: block; overflow-wrap: anywhere; }
+  .rw-term output { display: block; padding-inline-start: 1.1em; opacity: .75; }
+  .rw-term [data-tur='engel'] output { color: var(--c-s4); opacity: 1; }
+  .rw-term [data-tur='dis'] output { color: var(--c-s5); opacity: 1; }
+  .rw-term [data-tur='yaz'] output { color: var(--c-s3); opacity: 1; }
+  .rw-term [data-tur='son'] output { padding: .4rem 0 0; font-family: var(--f-sans); opacity: 1; }
+  .rw-imlec { display: inline-block; inline-size: .55em; block-size: 1em; vertical-align: -.15em; background: currentColor; animation: yanson 1s steps(2) infinite; }
+  @keyframes yanson { 50% { opacity: 0; } }
+  .rw-katmanlar { display: grid; gap: 0; perspective: 900px; }
+  .rw-katman { border-radius: var(--radius); padding: .6rem .8rem; border: 1px solid var(--c-border);
+               font: var(--t-xs)/1.6 var(--f-mono); }
+  .rw-katman h4 { margin: 0 0 .3rem; font: 600 var(--t-xs)/1.2 var(--f-sans); }
+  .rw-katman small { font-weight: 400; color: var(--c-muted); margin-inline-start: .4em; }
+  .rw-katman ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+  .rw-katman li { padding: .05rem .5rem; border-radius: var(--radius-sm); background: var(--c-bg); border: 1px solid var(--c-border); }
+  .rw-ust { position: relative; z-index: 1; margin-block-end: -.4rem; transform: rotateX(14deg); transform-origin: bottom;
+            border-style: dashed; border-color: var(--c-accent);
+            background: color-mix(in srgb, var(--c-accent) 6%, var(--c-surface));
+            box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--c-text) 50%, transparent); }
+  .rw-alt { background: var(--c-tinted); padding-block-start: 1rem; }
+  .rw-ust li[data-d='sil'] { text-decoration: line-through; color: var(--c-accent); }
+  .rw-ust li[data-d='yeni'] { color: var(--c-mark-ink); }
+  .rw-ust li b { margin-inline-end: .35em; }
+  .rw-ust .rw-bos { border-style: dashed; color: var(--c-muted); background: transparent; }
+  .rw-alt li[data-golge] { opacity: .45; }
+  .rw-dugmeler { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .rw-dugmeler [data-onayla] { background: var(--c-accent); color: var(--c-bg); border-color: var(--c-accent); }
+</style>
