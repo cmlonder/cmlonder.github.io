@@ -113,7 +113,7 @@ for (const room of document.querySelectorAll<HTMLElement>('[data-study-room]')) 
       next.disabled = current === steps.length - 1;
       if (panel.dataset.activity === 'quiz') {
         const graded = steps[current].querySelector('[data-graded]');
-        next.hidden = Boolean(graded) || current === steps.length - 1;
+        next.hidden = Boolean(graded) || steps[current].dataset.questionKind === 'written' || current === steps.length - 1;
       }
       if (focus) steps[current].querySelector<HTMLElement>('[data-study-focus]')?.focus({ preventScroll: true });
     };

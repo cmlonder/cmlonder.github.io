@@ -23,8 +23,8 @@ const cards = chapter.cards;
         <span data-activity-count>1 / {questions.length} soru</span>
         <progress max={questions.length} value="1" aria-label="Quiz konumu"></progress>
       </div>
-      {questions.map((item, index) => (
-        <div class="step" data-study-step>
+      {questions.map(item => (
+        <div class="step" data-study-step data-question-kind={item.kind}>
           {item.kind === 'choice' ? (
             <form data-quiz={item.id} data-answers={item.answers.join(',')} data-explanation={item.explanation}>
               <fieldset>
@@ -56,12 +56,13 @@ const cards = chapter.cards;
           ) : (
             <div class="written">
               <h3 tabindex="-1" data-study-focus>{item.prompt}</h3>
-              <label for={'response-' + index}>Yanıtın</label>
-              <textarea id={'response-' + index} rows="3" placeholder="Yanıtını birkaç cümleyle yaz"></textarea>
+              <p class="hint written-hint">Önce kendi yanıtını düşün, sonra örnekle karşılaştır. Bu soru puana dahil değil.</p>
               <details class="model-answer">
                 <summary>Örnek yanıtı göster</summary>
-                <p>{item.modelAnswer}</p>
-                {item.explanation && <p>{item.explanation}</p>}
+                <div class="model-answer-body">
+                  <p>{item.modelAnswer}</p>
+                  {item.explanation && item.explanation !== item.modelAnswer && <p>{item.explanation}</p>}
+                </div>
               </details>
               <div class="question-action" data-activity-controls hidden>
                 <button class="primary" type="button" data-quiz-advance>Sonraki soru <span aria-hidden="true">→</span></button>
@@ -80,7 +81,7 @@ const cards = chapter.cards;
       <div class="step written" tabindex="-1" data-quiz-done hidden>
         <h3>Quiz özeti</h3>
         <p data-final-score></p>
-        <p class="hint">Açık uçlu yanıtları örnek yanıtla karşılaştırabilirsin.</p>
+        <p class="hint">Puan, kontrol edilen seçenekli sorulara göre hesaplanır.</p>
       </div>
       <footer class="activity-footer" data-activity-controls hidden>
         <button class="quiet" type="button" data-study-prev><span aria-hidden="true">←</span> Önceki soru</button>
@@ -187,10 +188,12 @@ const cards = chapter.cards;
   .feedback { margin-block: var(--s-s) 0; padding: var(--s-xs) var(--s-s); border-radius: .55rem; background: var(--c-tinted); font: var(--t-sm)/1.45 var(--f-sans); }
   .feedback strong { display: block; margin-block-end: .25em; }
   .feedback p { margin: 0; }
-  .written label { display: block; margin-block: var(--s-s) .35rem; font: var(--t-xs)/1.35 var(--f-sans); }
-  textarea { display: block; width: 100%; resize: vertical; font: inherit; color: var(--c-text); background: var(--c-bg); border: 1px solid var(--c-border); border-radius: .6rem; padding: .6rem; }
   summary { width: fit-content; cursor: pointer; font: 650 var(--t-sm)/1.45 var(--f-sans); }
-  .model-answer { margin-block-start: var(--s-s); }
+  .written-hint { margin-block-start: var(--s-xs); }
+  .model-answer { margin-block-start: var(--s-s); border: 1px solid var(--c-border); border-radius: .6rem; }
+  .model-answer summary { inline-size: auto; padding: var(--s-xs); }
+  .model-answer-body { padding: var(--s-xs); border-block-start: 1px solid var(--c-border); overflow-wrap: anywhere; }
+  .model-answer-body p:last-child { margin-block-end: 0; }
   .card-step { max-inline-size: 42rem; }
   button.flip-card {
     display: block;
