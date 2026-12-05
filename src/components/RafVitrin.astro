@@ -1,0 +1,226 @@
+---
+/**
+ * Raf vitrini — her ortam kendi biçiminde.
+ *
+ *   kitap: üç boyutlu kitap; kapak, sırt ve sayfa kenarı ayrı yüzler.
+ *          Rafta hafif yan duruyor, üzerine gelince öne dönüp çekiliyor.
+ *   oyun:  oyun kutusu ve içinden taşan disk. Diskin etiketi kapak
+ *          görseli; üzerine gelince disk dışarı kayıp dönüyor. Şu an
+ *          oynadığım oyunun diski sürekli dönüyor.
+ *   film:  kenarında film şeridi delikleri olan afiş ve arkasındaki
+ *          makara; üzerine gelince makara yuvarlanıp çıkıyor.
+ *
+ * Kapak görseli konvansiyonla: src/assets/covers/<slug>.jpg. Yoksa
+ * başlıktan tonlanan tipografik kapağa düşüyor.
+ */
+import { getImage } from 'astro:assets';
+
+export interface VitrinOge {
+  slug: string; href: string; ad: string; kim: string;
+  fav: boolean; simdi: boolean; kat: string[]; yil?: number;
+}
+interface Props { tur: 'kitap' | 'oyun' | 'film'; ogeler: VitrinOge[]; simdiEtiket: string }
+const { tur, ogeler, simdiEtiket } = Astro.props;
+
+const kapaklar = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/covers/*.{jpg,jpeg,png,webp}', { eager: true });
+const kapakBul = async (slug: string) => {
+  const yol = Object.keys(kapaklar).find((k) => /\/([^/]+)\.(jpg|jpeg|png|webp)$/.exec(k)?.[1] === slug);
+  if (!yol) return null;
+  const img = await getImage({ src: kapaklar[yol].default, width: 480, format: 'webp' });
+  return img.src;
+};
+const liste = await Promise.all(ogeler.map(async (o) => ({
+  ...o,
+  img: await kapakBul(o.slug),
+  ton: [...o.ad].reduce((n, c) => n + c.charCodeAt(0), 0) % 5 + 1,
+})));
+---
+
+<ul class:list={['vitrin', `v-${tur}`]}>
+  {liste.map((o, i) => (
+    <li class:list={['oge', o.simdi && 'simdi']} style={`--i:${i};--renk:var(--c-s${o.ton})`}
+        data-fav={o.fav ? '1' : '0'} data-kat={o.kat.join('|')}>
+      <a href={o.href} aria-label={[o.ad, o.kim, o.simdi && simdiEtiket, o.fav && 'en sevdiklerimden'].filter(Boolean).join(', ')}>
+        <span class="sahne" aria-hidden="true">
+          {tur === 'kitap' && (
+            <span class="k3d">
+              <span class="yuz on">
+                {o.img ? <img src={o.img} alt="" loading="lazy" decoding="async" /> : <span class="tipo"><b>{o.ad}</b><i>{o.kim}</i></span>}
+              </span>
+              <span class="yuz sirt"><span>{o.ad}</span></span>
+              <span class="yuz sayfa"></span>
+              <span class="yuz arka"></span>
+            </span>
+          )}
+          {tur === 'oyun' && (
+            <>
+              <span class="disk" style={o.img ? `--etiket:url(${o.img})` : ''}><span class="parilti"></span></span>
+              <span class="kutu">
+                {o.img ? <img src={o.img} alt="" loading="lazy" decoding="async" /> : <span class="tipo"><b>{o.ad}</b><i>{o.kim}</i></span>}
+              </span>
+            </>
+          )}
+          {tur === 'film' && (
+            <>
+              <span class="makara"></span>
+              <span class="afis">
+                {o.img ? <img src={o.img} alt="" loading="lazy" decoding="async" /> : <span class="tipo"><b>{o.ad}</b><i>{o.kim}</i></span>}
+              </span>
+            </>
+          )}
+          {o.fav && <span class="rozet fav">★</span>}
+          {o.simdi && <span class="rozet su-an">{simdiEtiket}</span>}
+        </span>
+        <span class="alt">
+          <b>{o.ad}</b>
+          <span>{o.kim}{o.yil ? ` · ${o.yil}` : ''}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .vitrin { list-style: none; margin: 0; padding: var(--s-m) var(--s-2xs) 0; display: flex; flex-wrap: wrap; gap: var(--s-l) var(--s-xl); align-items: flex-end; }
+  .oge { transition: opacity .3s ease, filter .3s ease; }
+  .oge.sonuk { opacity: .16; filter: grayscale(1); }
+  .oge a { display: grid; gap: var(--s-s); justify-items: center; text-decoration: none; color: inherit; }
+  .oge a:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 6px; border-radius: 8px; }
+  .sahne { position: relative; display: block; }
+  .alt { display: grid; text-align: center; max-inline-size: 11rem; gap: .1em; }
+  .alt b { font-family: var(--f-serif); font-weight: 400; font-size: var(--t-base); line-height: 1.2; }
+  .alt span { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .oge a:hover .alt b { color: var(--c-accent); }
+  .sahne img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .tipo {
+    display: flex; flex-direction: column; justify-content: space-between; inline-size: 100%; block-size: 100%; padding: .8rem;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--renk) 70%, var(--c-bg)), color-mix(in srgb, var(--renk) 35%, var(--c-text)));
+    color: var(--c-bg);
+  }
+  .tipo b { font-family: var(--f-serif); font-weight: 400; font-size: 1.05rem; line-height: 1.15; }
+  .tipo i { font-family: var(--f-sans); font-style: normal; font-size: .7rem; opacity: .85; }
+
+  .rozet { position: absolute; z-index: 5; font-family: var(--f-sans); font-size: .7rem; font-weight: 600; border-radius: 999px; pointer-events: none; }
+  .fav { inset-block-start: -.6rem; inset-inline-end: -.6rem; display: grid; place-items: center; inline-size: 1.8rem; block-size: 1.8rem; background: var(--c-accent); color: var(--c-bg); font-size: .9rem; box-shadow: 0 4px 10px color-mix(in srgb, var(--c-text) 25%, transparent); }
+  .su-an { inset-block-end: -.55rem; inset-inline-start: 50%; transform: translateX(-50%); padding: .2rem .7rem; background: var(--c-text); color: var(--c-bg); white-space: nowrap; }
+  .su-an::before { content: ''; display: inline-block; inline-size: .45rem; block-size: .45rem; margin-inline-end: .35rem; border-radius: 50%; background: var(--c-s3); animation: nabiz 1.6s ease-in-out infinite; vertical-align: .05em; }
+  @keyframes nabiz { 50% { opacity: .3; transform: scale(.7); } }
+
+  /* ───────── Kitap: 3B ───────── */
+  .v-kitap { --W: 8.6rem; --H: 12.8rem; --D: 1.9rem; padding-block-end: var(--s-xs); }
+  .v-kitap .sahne { inline-size: var(--W); block-size: var(--H); perspective: 900px; }
+  .k3d { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-32deg) rotateX(4deg); transition: transform .6s cubic-bezier(.25, 1.2, .4, 1); }
+  .oge a:hover .k3d, .oge a:focus-visible .k3d { transform: rotateY(-6deg) translateY(-12px) translateZ(30px); }
+  .yuz { position: absolute; backface-visibility: hidden; }
+  .on { inset: 0; transform: translateZ(calc(var(--D) / 2)); border-radius: 2px 6px 6px 2px; overflow: hidden;
+        box-shadow: inset 4px 0 6px -2px color-mix(in srgb, var(--c-text) 35%, transparent); }
+  .on::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--c-bg) 35%, transparent) 50%, transparent 60%); transform: translateX(-100%); transition: transform .8s ease; }
+  .oge a:hover .on::after { transform: translateX(100%); }
+  .arka { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--D) / 2)); background: color-mix(in srgb, var(--renk) 45%, var(--c-text)); border-radius: 6px 2px 2px 6px; }
+  .sirt {
+    inset-block: 0; inline-size: var(--D); inset-inline-start: calc(50% - var(--D) / 2);
+    transform: rotateY(-90deg) translateZ(calc(var(--W) / 2));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--renk) 40%, var(--c-text)), color-mix(in srgb, var(--renk) 60%, var(--c-text)) 50%, color-mix(in srgb, var(--renk) 40%, var(--c-text)));
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .sirt span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-serif); font-size: .72rem; color: var(--c-bg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-block-size: 90%; }
+  .sayfa {
+    inset-block: 3px; inline-size: calc(var(--D) - 2px); inset-inline-start: calc(50% - var(--D) / 2);
+    transform: rotateY(90deg) translateZ(calc(var(--W) / 2 - 3px));
+    background: repeating-linear-gradient(90deg, var(--c-surface) 0 2px, var(--c-tinted) 2px 3px);
+  }
+  /* Raf tahtası: her kitabın altında, aralığın yarısı kadar taşan bir parça; yan yana birleşiyor. */
+  .v-kitap { align-items: flex-start; }
+  .v-kitap .oge { position: relative; inline-size: 11rem; }
+  .v-kitap .oge::before {
+    content: ''; position: absolute; z-index: -1; inset-block-start: calc(var(--H) - 4px); block-size: 14px;
+    inset-inline: calc(-1 * var(--s-xl) / 2 - 1px);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c-s4) 45%, var(--c-text)), color-mix(in srgb, var(--c-s4) 25%, var(--c-text)));
+    box-shadow: 0 10px 18px -8px color-mix(in srgb, var(--c-text) 45%, transparent);
+  }
+  .v-kitap .vitrin, .v-kitap { isolation: isolate; }
+  .v-kitap .su-an { inset-block-end: auto; inset-block-start: -.6rem; }
+  .v-kitap .alt { margin-block-start: 14px; }
+
+  /* ───────── Oyun: kutu + disk ───────── */
+  .v-oyun .sahne { inline-size: 9.6rem; block-size: 12rem; margin-inline-end: 3.6rem; }
+  .kutu {
+    position: absolute; inset: 0; z-index: 2; border-radius: 6px; overflow: hidden;
+    box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--c-text) 55%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--c-bg) 25%, transparent);
+    transition: transform .5s cubic-bezier(.3, 1.3, .5, 1);
+  }
+  .kutu::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 9px; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--c-text) 55%, transparent), transparent); }
+  .kutu::after { content: ''; position: absolute; inset: 0; background: linear-gradient(130deg, color-mix(in srgb, var(--c-bg) 30%, transparent) 0%, transparent 35%); }
+  .disk {
+    position: absolute; z-index: 1; inline-size: 9.2rem; aspect-ratio: 1; border-radius: 50%;
+    inset-block-start: 1.4rem; inset-inline-start: .2rem;
+    background:
+      radial-gradient(circle, var(--c-bg) 0 11%, color-mix(in srgb, var(--c-text) 30%, var(--c-bg)) 11.5% 13%, transparent 13.5% 30%, color-mix(in srgb, var(--c-bg) 40%, transparent) 30.5% 31%, transparent 31.5%),
+      var(--etiket, linear-gradient(135deg, var(--renk), color-mix(in srgb, var(--renk) 40%, var(--c-text)))) center / cover;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-text) 12%, transparent), 0 8px 20px -6px color-mix(in srgb, var(--c-text) 40%, transparent);
+    transform: translateX(34%) rotate(0deg);
+    transition: transform .9s cubic-bezier(.25, 1, .3, 1);
+  }
+  .parilti { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen;
+    background: conic-gradient(from 20deg, transparent 0 8%, color-mix(in srgb, var(--c-bg) 55%, transparent) 12%, transparent 18% 48%, color-mix(in srgb, var(--c-s1) 35%, transparent) 55%, color-mix(in srgb, var(--c-s5) 35%, transparent) 60%, transparent 68%); }
+  .oge a:hover .disk, .oge a:focus-visible .disk { transform: translateX(62%) rotate(300deg); }
+  .oge a:hover .kutu { transform: rotate(-3deg) translateX(-4px); }
+  .v-oyun .simdi .disk { animation: don 4s linear infinite; }
+  @keyframes don { from { transform: translateX(48%) rotate(0); } to { transform: translateX(48%) rotate(360deg); } }
+  .v-oyun .simdi a:hover .disk { animation-duration: 1.2s; }
+  .v-oyun .alt { margin-inline-end: 3.6rem; }
+
+  /* ───────── Film: afiş + makara ───────── */
+  .v-film .sahne { inline-size: 9.4rem; block-size: 13.6rem; margin-inline-start: 3rem; }
+  .afis {
+    position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 4px;
+    padding-block: 14px; background: var(--c-text);
+    box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--c-text) 55%, transparent);
+    transition: transform .5s cubic-bezier(.3, 1.3, .5, 1);
+  }
+  .afis::before, .afis::after {
+    content: ''; position: absolute; inset-inline: 0; block-size: 14px; z-index: 1;
+    background: radial-gradient(circle at 50% 50%, var(--c-bg) 0 2.6px, transparent 3px) 0 0 / 12px 14px repeat-x, var(--c-text);
+  }
+  .afis::before { inset-block-start: 0; }
+  .afis::after { inset-block-end: 0; }
+  .afis img, .afis .tipo { block-size: 100%; }
+  .makara {
+    position: absolute; z-index: 1; inline-size: 9rem; aspect-ratio: 1; border-radius: 50%;
+    inset-block-start: 1.4rem; inset-inline-start: 0;
+    background:
+      radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c-text) 70%, var(--c-bg)) 0 7%, transparent 7.5%),
+      radial-gradient(circle at 50% 24%, var(--c-bg) 0 11%, transparent 11.5%),
+      radial-gradient(circle at 74.7% 42%, var(--c-bg) 0 11%, transparent 11.5%),
+      radial-gradient(circle at 65.3% 71%, var(--c-bg) 0 11%, transparent 11.5%),
+      radial-gradient(circle at 34.7% 71%, var(--c-bg) 0 11%, transparent 11.5%),
+      radial-gradient(circle at 25.3% 42%, var(--c-bg) 0 11%, transparent 11.5%),
+      radial-gradient(circle, color-mix(in srgb, var(--c-text) 85%, var(--c-bg)) 0 46%, color-mix(in srgb, var(--c-text) 55%, var(--c-bg)) 46.5% 49%, color-mix(in srgb, var(--c-text) 85%, var(--c-bg)) 49.5%);
+    transform: translateX(-30%) rotate(0);
+    transition: transform 1s cubic-bezier(.25, 1, .3, 1);
+  }
+  .oge a:hover .makara, .oge a:focus-visible .makara { transform: translateX(-58%) rotate(-280deg); }
+  .oge a:hover .afis { transform: rotate(2deg) translateX(4px); }
+  .v-film .alt { margin-inline-start: 3rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k3d, .disk, .kutu, .makara, .afis, .on::after { transition: none !important; }
+    .v-oyun .simdi .disk, .su-an::before { animation: none; }
+  }
+  @media (max-width: 34rem) {
+    .vitrin { gap: var(--s-l) var(--s-s); justify-content: center; }
+    .alt { max-inline-size: 9rem; }
+    .alt b { font-size: var(--t-sm); }
+    .v-kitap { --W: 6.6rem; --H: 9.8rem; --D: 1.4rem; }
+    .v-kitap .oge { inline-size: 8.6rem; }
+    .v-kitap .oge::before { inset-inline: calc(-1 * var(--s-s) / 2 - 1px); }
+    .v-oyun .sahne { inline-size: 6.6rem; block-size: 8.3rem; margin-inline-end: 2.2rem; }
+    .disk { inline-size: 6.3rem; inset-block-start: 1rem; }
+    .v-oyun .oge, .v-film .oge { inline-size: 9rem; }
+    .v-oyun .alt, .v-film .alt { margin-inline: 0; max-inline-size: 9rem; }
+    .v-film .sahne { inline-size: 6.6rem; block-size: 9.6rem; margin-inline-start: 2rem; }
+    .makara { inline-size: 6.2rem; inset-block-start: 1rem; }
+    .tipo b { font-size: .85rem; }
+  }
+</style>

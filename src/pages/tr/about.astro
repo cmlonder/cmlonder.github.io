@@ -8,10 +8,11 @@ const lang: Locale = 'tr';
   lang={lang}
   altHref="/about"
   baslik="Hakkımda"
-  blurb="Turkish Technology'de çözüm mimarıyım, havayolunun offer ve order tarafında çalışıyorum."
+  blurb="Turkish Technology'de çözüm mimarıyım, havayolunun teklif ve sipariş sistemleri üzerinde çalışıyorum."
   giris={[
-    'Turkish Technology’de çözüm mimarıyım, havayolunun offer ve order tarafında çalışıyorum. 2016’dan beri backend tarafındayım; arada telekom, e-ticaret ve çağrılı taşımacılık şirketlerinde çalıştım.',
-    'Burada kendi projelerimi, okuduklarımı ve kafama takılanları yazıyorum. Yazıların çoğunu ben anlatıyorum ya da kabaca karalıyorum, AI onu toparlayıp yazıya çeviriyor. Bu sayfa da öyle yazıldı.',
+    'Turkish Technology’de çözüm mimarı olarak havayolunun teklif ve sipariş sistemleri üzerinde çalışıyorum. 2016’dan beri yazılım sektöründeyim; havacılığa gelmeden önce telekom, e-ticaret ve çağrılı taşımacılık şirketlerinde çalıştım.',
+    'Bugün işimin büyük kısmı, büyük sistemlerin yük altında nasıl ölçekleneceğine, domain’lerin nasıl ayrılacağına ve servislerin birbirine nasıl bağlanacağına karar vermek. Bunun yanında kurumsal mimari ve yönetişim tarafında ekiplerin birlikte uyduğu standartları kuruyorum, son zamanlarda da ajanlarla çalışan yapılar tasarlıyorum.',
+    'Burada kendi projelerimi, okuduklarımı ve kafama takılanları yazıyorum. Yazıların çoğunu ben anlatıyorum ya da kabaca karalıyorum, AI onu toparlayıp yazıya çeviriyor; bu sayfa da öyle yazıldı.',
   ]}
   rolBaslik="Nerede çalıştım"
   roller={[
@@ -25,16 +26,24 @@ const lang: Locale = 'tr';
   ]}
   bilgiBaslik="Üzerine çalıştıklarım"
   bilgi={[
-    { grup: 'Mimari ve tasarım', oge: 'Dağıtık sistemler, yüksek hacimli işlemsel servisler, dağıtık tutarlılık ve idempotency, Domain-Driven Design, olay tabanlı mimari, mikroservis desenleri (Outbox, Saga, devre kesici, hız sınırlama), Strangler Fig modernizasyonu, C4 / ArchiMate / Structurizr modelleme, ADR ve RFC yönetişimi' },
-    { grup: 'Üretime hazırlık', oge: 'ISO/IEC 25010 tabanlı NFR çerçeveleri, canlıya çıkış kontrol listeleri ve puanlama modelleri, CI içinde otomatik hazırlık kapıları, SLA/SLO tanımı, nöbet ve olay yönetimi pratiği, runbook, sürüm kapıları' },
-    { grup: 'Ajanlarla mühendislik', oge: 'Mühendislik akışları için özel ajan becerileri, ajanlı test üretimi ve analizi, kaynaktan otomatik mimari ve doküman çıkarımı, Spec-Driven Development, özel GPT geliştirme' },
-    { grup: 'Diller ve çatılar', oge: 'Java, Spring Boot, Spring Cloud, GoLang, Kotlin, Python, Node.js / NestJS, gRPC, ReactJS' },
-    { grup: 'Veri ve mesajlaşma', oge: 'Kafka, RabbitMQ, ElasticSearch, Couchbase, PostgreSQL / CNPG, SQL Server, Redis, Hazelcast, Apicurio Schema Registry, Avro / Protobuf' },
-    { grup: 'Kural ve karar', oge: 'Drools, Rete tabanlı değerlendirme, GoRules, dağıtık kural değerlendirme, durumsuz oturum stratejileri' },
-    { grup: 'Bulut ve platform', oge: 'AWS, Kubernetes / OpenShift, Docker, Terraform, ArgoCD, GitHub Actions, GitLab CI, Jenkins, Backstage, Spring Cloud Gateway, APISIX, Keycloak, OAuth 2.0' },
-    { grup: 'Gözlemlenebilirlik', oge: 'OpenTelemetry, Grafana, Prometheus, Datadog, K6, JVM performans analizi (thread dump, GC ayarı, bağlantı havuzu)' },
-    { grup: 'Pratikler', oge: 'TDD, BDD, sözleşme testi, API-First, Spec-Driven Development, DORA metrikleri, Event Storming, kaos ve dayanıklılık testi' },
-    { grup: 'Alan', oge: 'IATA NDC 24.1, ONE Order, teklif ve sipariş yönetimi, PSS / GDS / ATPCO entegrasyonu' },
+    { ikon: 'olcek', grup: 'Ölçek ve performans', ozet: 'Yük altında ayakta kalan, gecikmesi ölçülen sistemler.',
+      oge: 'Yüksek hacimli işlemsel servisler, Dağıtık tutarlılık, Idempotency, JVM performans analizi, K6, OpenTelemetry, Grafana' },
+    { ikon: 'domain', grup: 'Domain tasarımı', ozet: 'Servislerin sınırını işin kendisine göre çizmek.',
+      oge: 'Domain-Driven Design, Event Storming, Olay tabanlı mimari, Outbox, Saga, Strangler Fig' },
+    { ikon: 'ajan', grup: 'Ajanlarla çalışan yapılar', ozet: 'Mühendislik işini ajanlara devreden araçlar ve akışlar.',
+      oge: 'Ajan skill’leri, Ajanlı test üretimi, Koddan mimari çıkarımı, Spec-Driven Development' },
+    { ikon: 'kurumsal', grup: 'Kurumsal mimari', ozet: 'Büyük resmi çizmek ve kararları kayıt altına almak.',
+      oge: 'C4, ArchiMate, Structurizr, TOGAF, ADR, RFC' },
+    { ikon: 'yonetisim', grup: 'Yönetişim ve canlıya hazırlık', ozet: 'Kalite beklentisini ölçülebilir bir kapıya çevirmek.',
+      oge: 'ISO/IEC 25010 NFR çerçevesi, Canlıya çıkış kontrol listeleri, CI kapıları, SLA ve SLO, Runbook' },
+    { ikon: 'havacilik', grup: 'Havacılık', ozet: 'Teklif, fiyat, sepet ve siparişin havayolundaki karşılığı.',
+      oge: 'IATA NDC, ONE Order, Teklif ve sipariş yönetimi, PSS, GDS, ATPCO' },
+    { ikon: 'kural', grup: 'Kural motorları', ozet: 'Binlerce kuralı milisaniyeler içinde değerlendirmek.',
+      oge: 'Drools, Rete, GoRules, Dağıtık kural değerlendirme' },
+    { ikon: 'kod', grup: 'Diller ve veri', ozet: 'Her gün elimin altında olanlar.',
+      oge: 'Java, Spring Boot, Go, Kotlin, Python, Kafka, PostgreSQL, Couchbase, ElasticSearch, Redis, Hazelcast' },
+    { ikon: 'bulut', grup: 'Bulut ve platform', ozet: 'Sistemlerin üzerinde koştuğu zemin.',
+      oge: 'Kubernetes, OpenShift, AWS, Terraform, ArgoCD, Backstage, Keycloak' },
   ]}
   egitimBaslik="Eğitim"
   egitim={[

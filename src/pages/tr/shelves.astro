@@ -2,20 +2,19 @@
 /**
  * Raflar — kitap, film ve oyun tek sayfada.
  *
- * Üstte "Şu an" şeridi: üç raftan `status: current` olanlar, büyük kapakla
- * ve "Okuyorum / İzliyorum / Oynuyorum" etiketiyle. Altında her raf kendi
- * bölümü: bitirdiklerim ızgarası, yanında sayılar ve sıradakilere bağlantı.
- * Boş raf gizlenmiyor, "henüz boş" diye duruyor; ama sayfanın kendisi
- * altbilgiye ancak bir raf dolunca bağlanıyor (FOOTER_LINKS).
+ * Her raf kendi ortamının biçiminde (RafVitrin): kitaplar üç boyutlu kitap,
+ * oyunlar kutu ve disk, filmler afiş ve makara. Şu an elimde olan önde ve
+ * rozetli. Üstte favori ve kategori süzgeci; JS yoksa süzgeç gizli kalıyor.
  */
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import ShelfCard from '../../components/ShelfCard.astro';
+import RafVitrin from '../../components/RafVitrin.astro';
 import { SHELVES, SHELF_NAMES, type Locale } from '../../config';
 import { localePath } from '../../lib/content';
 
 const lang: Locale = 'tr';
 const BASLIK = { library: 'Kitaplar', films: 'Filmler', games: 'Oyunlar' } as const;
+const TUR = { library: 'kitap', films: 'film', games: 'oyun' } as const;
 
 const raflar = await Promise.all(SHELF_NAMES.map(async (raf) => {
   const meta = SHELVES[raf];
@@ -34,7 +33,6 @@ const raflar = await Promise.all(SHELF_NAMES.map(async (raf) => {
     sirada: hepsi.filter((e: any) => e.data.status === 'queued'),
   };
 }));
-const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
 ---
 
 <Base title="Raflar — Cemal Önder" description="Okuduğum, izlediğim ve oynadığım şeyler; bitirdiklerim, şu an elimde olanlar ve sıradakiler." lang={lang} noindex={raflar.every((r) => r.bitti.length + r.simdi.length + r.sirada.length === 0)}>
@@ -48,20 +46,6 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
         ))}
       </nav>
     </header>
-
-    {simdi.length > 0 && (
-      <section class="simdi" aria-labelledby="simdi-h">
-        <h2 id="simdi-h" class="bolum">Şu an</h2>
-        <ul>
-          {simdi.map(({ e, r }) => (
-            <li>
-              <span class="durum">{r.meta.current[lang]}</span>
-              <ShelfCard entry={e} shelf={r.raf} lang={lang} href={r.yol(e)} level={3} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
 
     {raflar.map((r) => (
       <section class="raf" id={r.raf} aria-labelledby={`${r.raf}-h`}>
@@ -88,27 +72,13 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
                   ))}
                 </div>
               )}
-              <ul class="raf-sirt" id={`${r.raf}-sirt`} aria-label={`${BASLIK[r.raf]}: ${r.rafta.length}`}>
-                {r.rafta.map((e: any) => {
-                  const ad = e.data.title as string;
-                  const ton = [...ad].reduce((n, c) => n + c.charCodeAt(0), 0);
-                  const boy = 80 + (ton % 21);              // %80-100 yükseklik
-                  const en = 3.1 + (ad.length % 4) * 0.3;   // rem
-                  const kim = e.data.author ?? e.data.director ?? e.data.developer ?? '';
-                  const simdiMi = e.data.status === 'current';
-                  return (
-                    <li class:list={[ton % 4 >= 2 && 'koyu', simdiMi && 'simdi-sirt']}
-                        style={`--boy:${boy}%;--en:${en}rem;--ton:${ton % 4}`}
-                        data-fav={e.data.favorite ? '1' : '0'} data-kat={(e.data.categories as string[]).join('|')}>
-                      <a href={r.yol(e)} title={[ad, kim, simdiMi && r.meta.current[lang], e.data.favorite && 'en sevdiklerimden'].filter(Boolean).join(' · ')}>
-                        {e.data.favorite && <span class="yildiz" aria-label="en sevdiklerimden">★</span>}
-                        <span class="ad">{ad}</span>
-                        <span class="kim">{simdiMi ? r.meta.current[lang] : kim}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div id={`${r.raf}-sirt`}>
+                <RafVitrin tur={TUR[r.raf]} simdiEtiket={r.meta.current[lang]} ogeler={r.rafta.map((e: any) => ({
+                  slug: e.id.split('/').pop(), href: r.yol(e), ad: e.data.title,
+                  kim: e.data.author ?? e.data.director ?? e.data.developer ?? '',
+                  fav: e.data.favorite, simdi: e.data.status === 'current', kat: e.data.categories, yil: e.data.year,
+                }))} />
+              </div>
             </>
           )}
       </section>
@@ -126,7 +96,7 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
       if (!b || !raf) return;
       const k = b.dataset.k!;
       for (const x of grup.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
-      for (const li of raf.querySelectorAll<HTMLElement>('li')) {
+      for (const li of raf.querySelectorAll<HTMLElement>('li.oge')) {
         const uy = k === '*' || (k === 'fav' ? li.dataset.fav === '1' : (li.dataset.kat ?? '').split('|').includes(k));
         li.classList.toggle('sonuk', !uy);
       }
@@ -145,12 +115,7 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
   }
   .suzgec button:hover { border-color: var(--c-accent); color: var(--c-accent); }
   .suzgec button[aria-pressed='true'] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
-  .raf-sirt li { transition: opacity .25s ease, filter .25s ease; }
-  .raf-sirt li.sonuk { opacity: .18; filter: grayscale(1); }
-  .raf-sirt .yildiz { writing-mode: horizontal-tb; font-size: .8rem; line-height: 1; color: var(--c-accent); }
-  .raf-sirt li.koyu .yildiz { color: var(--c-bg); }
-  .raf-sirt li.simdi-sirt a { outline: 2px solid var(--c-accent); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .raf-sirt li, .suzgec button { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .suzgec button { transition: none; } }
 
   .wrap { max-inline-size: var(--w-page); margin-inline: auto; }
   .head { margin-block-end: var(--s-xl); }
@@ -167,18 +132,6 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
 
   .bolum, .raf h2 { font-family: var(--f-sans); font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
 
-  .simdi {
-    margin-block-end: var(--s-2xl); padding: var(--s-m); border-radius: 20px;
-    background: color-mix(in srgb, var(--c-accent) 6%, var(--c-surface));
-    border: 1px solid color-mix(in srgb, var(--c-accent) 20%, var(--c-border));
-  }
-  .simdi .bolum { color: var(--c-accent); }
-  .simdi ul { list-style: none; margin: var(--s-s) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s-m); }
-  .durum {
-    display: inline-block; margin-block-end: .5rem; padding: .15rem .6rem; border-radius: 999px;
-    background: var(--c-accent); color: var(--c-bg); font-family: var(--f-sans); font-size: var(--t-xs); font-weight: 600;
-  }
-
   .raf { scroll-margin-block-start: 4rem; padding-block: var(--s-l); border-block-start: 1px solid var(--c-border); }
   .raf > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; margin-block-end: var(--s-m); }
   .raf h2 { font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-size: var(--t-xl); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--c-text); }
@@ -186,26 +139,6 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
   .sayilar b { color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
   .sayilar a { color: var(--c-accent); text-decoration: none; }
   .sayilar a b { color: inherit; }
-  /* Kitap sırtı rafı: sırtlar yan yana, üzerine gelince öne çıkıyor.
-     Ton başlıktan türüyor (dört ton, hepsi aksanın karışımı). */
-  .raf-sirt {
-    list-style: none; margin: 0; padding: 0 0 6px; display: flex; align-items: flex-end; gap: 6px;
-    block-size: 19rem; overflow-x: auto; border-block-end: 6px solid var(--c-border); padding-inline: 4px; padding-block-start: 14px;
-  }
-  .raf-sirt li { flex: 0 0 var(--en); block-size: var(--boy); }
-  .raf-sirt a {
-    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-    block-size: 100%; padding: .6rem 0; border-radius: 4px 4px 2px 2px; text-decoration: none;
-    writing-mode: vertical-rl; transform-origin: bottom center;
-    background: color-mix(in srgb, var(--c-accent) calc(14% + var(--ton) * 24%), var(--c-surface));
-    color: var(--c-text); border: 1px solid color-mix(in srgb, var(--c-accent) 25%, var(--c-border));
-    transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease;
-  }
-  .raf-sirt li.koyu a { color: var(--c-bg); }
-  .raf-sirt a:hover, .raf-sirt a:focus-visible { transform: translateY(-10px) rotate(-2deg); box-shadow: 0 10px 24px color-mix(in srgb, var(--c-text) 22%, transparent); }
-  .raf-sirt .ad { font-family: var(--f-serif); font-size: var(--t-base); line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-block-size: 75%; }
-  .raf-sirt .kim { font-family: var(--f-sans); font-size: .7rem; opacity: .75; white-space: nowrap; overflow: hidden; max-block-size: 22%; }
-  @media (prefers-reduced-motion: reduce) { .raf-sirt a { transition: none; } .raf-sirt a:hover { transform: none; } }
   .izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--s-s); }
   .bos {
     padding: var(--s-l); border: 1px dashed var(--c-border); border-radius: 16px; text-align: center;
@@ -214,6 +147,5 @@ const simdi = raflar.flatMap((r) => r.simdi.map((e: any) => ({ e, r })));
   @media (max-width: 34rem) {
     h1 { font-size: var(--t-2xl); }
     .izgara { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--s-xs); }
-    .simdi ul { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
