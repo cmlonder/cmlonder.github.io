@@ -217,8 +217,8 @@ const projects = defineCollection({
 const rafBase = {
   title: z.string(),
   year: z.number().optional(),
-  /** done: bitirdim · queued: sırada bekliyor (Maggie'nin antilibrary'si) */
-  status: z.enum(['done', 'queued']).default('done'),
+  /** done: bitirdim · current: şu an elimde · queued: sırada bekliyor (Maggie'nin antilibrary'si) */
+  status: z.enum(['done', 'current', 'queued']).default('done'),
   /** 1-5. Yoksa hiç gösterilmiyor — zorunlu değil. */
   rating: z.number().int().min(1).max(5).optional(),
   /** Tek cümle: neden burada. Kartta görünen metin. */

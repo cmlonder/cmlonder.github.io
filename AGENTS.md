@@ -373,9 +373,21 @@ demek değil — önce bu beş kapıdan birinin altına sığıyor mu bak.
 
 Anasayfa boş bloğu basmaz: koleksiyon, kitap ya da proje yoksa o bölüm yok.
 
-Şu Sıralar (`/now`), Kullandıklarım (`/uses`) ve Künye (`/colophon`) içerikleri
-AI yazısıydı, 5 Ara 2026'da silindi ve altbilgiden çıktı. Rotaların kodu
-duruyor; Cemal gerçek içerik verince içerik dosyası + `FOOTER_LINKS` satırı yeter.
+**Şu Sıralar (`/tr/now`) = kısa paylaşım akışı** (5 Ara 2026). Tweet gibi:
+her dosya bir paylaşım, `src/content/now/tr/<YYYY-MM-DD-SSDD>.md`. Frontmatter
+`date` (saatli, +03:00), link paylaşımında `url` + `linkTitle` + `linkNote`,
+isteğe bağlı `quote` ve `pinned`. Gövde paylaşımın metni, birkaç cümle.
+Kendi RSS'i `/tr/now/rss.xml`. Cemal "şunu paylaş" dediğinde buraya yazılır.
+
+**Kullandıklarım (`/uses`)** veriden: `src/data/uses.ts` (Mac envanterinden,
+5 Ara 2026). **Raflar (`/tr/shelves`)**: kitap/film/oyun tek sayfa; durum
+`done | current | queued`. Raflar boşken altbilgide bağlantısı yok; ilk
+gerçek girdiyle `FOOTER_LINKS`'e `/shelves` eklenir. Künye (`/colophon`)
+içeriği silik, rota duruyor.
+
+Eski havacılık domain kitabı `archived: true` (5 Ara 2026): sayfaları
+üretilmiyor, adresleri `/library`'ye yönleniyor (`astro.config.mjs` →
+`ARCHIVED_DOMAINS`). Dosyalar repoda.
 
 Site metinleri (Hakkımda, anasayfa, bölüm açıklamaları, projeler, `/ai`)
 Cemal'in sesiyle yeniden yazıldı. Ses kaynağı:
