@@ -11,6 +11,20 @@ import Base from './Base.astro';
 import { CONTACT, type Locale } from '../config';
 import { localePath } from '../lib/content';
 import HakkimdaIkon from '../components/HakkimdaIkon.astro';
+import Yolculuk from '../components/hakkimda/Yolculuk.astro';
+import Egitim from '../components/hakkimda/Egitim.astro';
+import Iletisim from '../components/hakkimda/Iletisim.astro';
+import * as si from 'simple-icons';
+
+/** Çiplerdeki teknoloji adı -> simple-icons anahtarı. Olmayan ada ikon basılmıyor. */
+const MARKA: Record<string, string> = {
+  Java: 'siOpenjdk', 'Spring Boot': 'siSpringboot', Go: 'siGo', Kotlin: 'siKotlin', Python: 'siPython',
+  Kafka: 'siApachekafka', PostgreSQL: 'siPostgresql', Couchbase: 'siCouchbase', ElasticSearch: 'siElasticsearch',
+  Redis: 'siRedis', Kubernetes: 'siKubernetes', OpenShift: 'siRedhatopenshift', Terraform: 'siTerraform',
+  ArgoCD: 'siArgo', Backstage: 'siBackstage', Keycloak: 'siKeycloak', K6: 'siK6', OpenTelemetry: 'siOpentelemetry',
+  Grafana: 'siGrafana',
+};
+const markaYol = (ad: string) => (MARKA[ad] && (si as any)[MARKA[ad]]?.path) || null;
 
 export interface Rol {
   org: string;
@@ -40,6 +54,8 @@ interface Props {
   egitim: { ad: string; yer: string; ne_zaman: string }[];
   iletisimBaslik: string;
   iletisim: string;
+  /** Türkçe sayfada kaydırmalı yolculuk sahnesi, okul kartı ve zarf. */
+  eglenceli?: boolean;
 }
 
 const p = Astro.props as Props;
@@ -93,6 +109,7 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
 
     <section class="block">
       <h2>{p.rolBaslik}</h2>
+      {p.eglenceli ? <Yolculuk /> : (
       <div class="serit" data-reveal aria-hidden="true">
         <div class="serit-bant">
           {dilim.map((d, k) => (
@@ -105,6 +122,7 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
           {yillar.map((y) => <span style={`--sol:${((y * 12 - ilk) / toplam) * 100}%`}>{y}</span>)}
         </div>
       </div>
+      )}
       {sade ? (
         <ol class="rol-izgara">
           {p.roller.map((r, i) => (
@@ -154,7 +172,15 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
               <h3>{b.grup}</h3>
               {b.ozet && <p class="karo-ozet">{b.ozet}</p>}
               <ul class="cipler">
-                {b.oge.split(', ').map((o, j) => <li style={`--j:${j}`}>{o}</li>)}
+                {b.oge.split(', ').map((o, j) => {
+                  const yol = markaYol(o);
+                  return (
+                    <li style={`--j:${j}`} class:list={[yol && 'marka']}>
+                      {yol && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={yol} /></svg>}
+                      {o}
+                    </li>
+                  );
+                })}
               </ul>
             </li>
           ))}
@@ -166,6 +192,13 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
       )}
     </section>
 
+    {p.eglenceli ? (
+      <>
+        <Egitim baslik={p.egitimBaslik} egitim={p.egitim} />
+        <Iletisim baslik={p.iletisimBaslik} metin={p.iletisim} />
+      </>
+    ) : (
+      <>
     <section class="block" data-reveal>
       <h2>{p.egitimBaslik}</h2>
       <ul class="edu">
@@ -184,6 +217,9 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
         <a href={CONTACT.github} rel="me">GitHub</a>
       </p>
     </section>
+
+      </>
+    )}
 
   </div>
 </Base>
@@ -367,6 +403,14 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
     font-family: var(--f-sans); font-size: var(--t-xs); padding: .2em .65em; border-radius: 999px;
     background: var(--c-bg); color: var(--c-text); border: 1px solid color-mix(in srgb, var(--renk) 20%, var(--c-border));
   }
+  .cipler li.marka { display: inline-flex; align-items: center; gap: .35em; }
+  .cipler svg { inline-size: .95em; block-size: .95em; fill: currentColor; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), color .2s ease; }
+  .cipler li { cursor: default; transition: background-color .2s ease, border-color .2s ease; }
+  .cipler li:hover { border-color: var(--renk); background: color-mix(in srgb, var(--renk) 12%, var(--c-bg)); }
+  .cipler li:hover svg { transform: rotate(-12deg) scale(1.35); color: var(--renk); }
+  /* Karonun üzerine gelince çipler sırayla zıplıyor: dalga. */
+  .karo:hover .cipler li { animation: dalga .5s cubic-bezier(.3, 1.6, .5, 1) calc(var(--j) * .04s); }
+  @keyframes dalga { 40% { transform: translateY(-5px); } }
   .karo:not(.gorunur) .cipler li { opacity: 0; transform: translateY(6px) scale(.96); }
   .karo.gorunur .cipler li { transition: opacity .35s ease calc(.35s + var(--j) * .045s), transform .35s ease calc(.35s + var(--j) * .045s); }
   .karo.gorunur { transition: opacity .5s ease var(--gec), transform .35s cubic-bezier(.3, 1.3, .5, 1), box-shadow .35s ease, border-color .25s ease; }

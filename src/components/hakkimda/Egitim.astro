@@ -1,0 +1,89 @@
+---
+/**
+ * Eğitim — okul kartı. Solda Yıldız'ın saat kulesi (çizim), sağda dereceler.
+ * "Kep at" düğmesi kepleri havaya fırlatıyor; yüksek lisans satırında tez
+ * ilerlemesini gösteren bir çubuk var.
+ */
+interface Props { baslik: string; egitim: { ad: string; yer: string; ne_zaman: string }[] }
+const { baslik, egitim } = Astro.props;
+---
+
+<section class="egitim" data-reveal>
+  <h2>{baslik}</h2>
+  <div class="okul" data-okul>
+    <svg class="okul-cizim" viewBox="0 0 400 260" aria-hidden="true">
+      <rect class="o-gok" width="400" height="260" />
+      <circle class="o-gunes" cx="330" cy="60" r="28" />
+      <rect class="o-cimen" y="200" width="400" height="60" />
+      <rect class="o-tas" x="60" y="120" width="220" height="80" />
+      <rect class="o-tas" x="140" y="50" width="60" height="80" />
+      <path class="o-cati" d="M134 52 L170 10 L206 52 Z" />
+      <circle class="o-saat" cx="170" cy="82" r="16" />
+      <line class="o-yelkovan" x1="170" y1="82" x2="180" y2="82" />
+      {[0, 1, 2, 3, 4].map((n) => <rect class="o-pencere" x={74 + n * 42} y="140" width="18" height="34" rx="9" />)}
+      <g class="o-agac"><rect x="330" y="160" width="8" height="44" /><circle cx="334" cy="152" r="26" /></g>
+      {[0, 1, 2, 3, 4, 5].map((n) => (
+        <g class="o-kep" style={`--x:${60 + n * 52}px;--d:${n * 0.07}s;--r:${(n % 2 ? 1 : -1) * (180 + n * 40)}deg`}>
+          <path d="M0 0 l16 -5 l16 5 l-16 5 Z" /><rect x="12" y="2" width="8" height="6" />
+        </g>
+      ))}
+    </svg>
+    <ul class="dereceler">
+      {egitim.map((e) => (
+        <li>
+          <b>{e.ad}</b>
+          <span>{e.yer}{e.ne_zaman && <> · <em>{e.ne_zaman}</em></>}</span>
+          {/tez/i.test(e.ad) && <span class="tez" role="img" aria-label="Tez aşamasında"><i></i></span>}
+        </li>
+      ))}
+      <li class="kep-at-li"><button type="button" class="kep-at" data-kep-at>🎓 Kep at</button></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  for (const k of document.querySelectorAll<HTMLElement>('[data-okul]')) {
+    const b = k.querySelector<HTMLButtonElement>('[data-kep-at]');
+    b?.addEventListener('click', () => {
+      k.classList.remove('ucuyor'); void k.offsetWidth; k.classList.add('ucuyor');
+    });
+  }
+</script>
+
+<style>
+  .egitim { margin-block-end: var(--s-2xl); }
+  .egitim > h2 { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--c-muted); margin-block-end: var(--s-m); }
+  .okul { display: grid; gap: var(--s-m); align-items: center; padding: var(--s-s); border-radius: 22px; border: 1px solid var(--c-border); background: var(--c-surface); }
+  @media (min-width: 46rem) { .okul { grid-template-columns: 22rem 1fr; } }
+  .okul-cizim { inline-size: 100%; block-size: auto; border-radius: 16px; display: block; overflow: hidden; }
+  .o-gok { fill: color-mix(in srgb, var(--c-s1) 28%, white); }
+  .o-gunes { fill: var(--c-s4); }
+  .o-cimen { fill: color-mix(in srgb, var(--c-s3) 75%, var(--c-text)); }
+  .o-tas { fill: color-mix(in srgb, var(--c-s2) 25%, var(--c-surface)); }
+  .o-cati { fill: color-mix(in srgb, var(--c-s2) 60%, var(--c-text)); }
+  .o-saat { fill: white; stroke: color-mix(in srgb, var(--c-s2) 60%, var(--c-text)); stroke-width: 3; }
+  .o-yelkovan { stroke: var(--c-text); stroke-width: 3; stroke-linecap: round; transform-origin: 170px 82px; animation: o-tur 6s linear infinite; }
+  .o-pencere { fill: color-mix(in srgb, var(--c-s1) 45%, var(--c-text)); }
+  .o-agac rect { fill: color-mix(in srgb, var(--c-s2) 40%, var(--c-text)); } .o-agac circle { fill: color-mix(in srgb, var(--c-s3) 85%, var(--c-text)); }
+  .o-kep { fill: var(--c-text); transform: translate(var(--x), 270px); }
+  .ucuyor .o-kep { animation: o-kep 1.8s cubic-bezier(.2, .7, .3, 1) var(--d) both; }
+  @keyframes o-kep { 0% { transform: translate(var(--x), 230px) rotate(0); } 45% { transform: translate(calc(var(--x) + 10px), 30px) rotate(var(--r)); } 100% { transform: translate(calc(var(--x) + 18px), 280px) rotate(calc(var(--r) * 1.6)); } }
+  @keyframes o-tur { to { rotate: 360deg; } }
+
+  .dereceler { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-s); }
+  .dereceler li { display: grid; gap: .15em; }
+  .dereceler b { font-family: var(--f-serif); font-weight: 600; font-size: var(--t-md); }
+  .dereceler span { font-size: var(--t-sm); color: var(--c-muted); }
+  .dereceler em { font-family: var(--f-mono); font-style: normal; font-size: var(--t-xs); }
+  .tez { display: block; block-size: 8px; max-inline-size: 18rem; border-radius: 999px; background: var(--c-tinted); overflow: hidden; margin-block-start: .3em; }
+  .tez i { display: block; block-size: 100%; inline-size: 78%; border-radius: inherit;
+    background: repeating-linear-gradient(-45deg, var(--c-s3) 0 8px, color-mix(in srgb, var(--c-s3) 70%, white) 8px 16px);
+    background-size: 22px 22px; animation: tez 1.2s linear infinite; }
+  @keyframes tez { to { background-position: 22px 0; } }
+  .kep-at { font: inherit; font-family: var(--f-sans); font-size: var(--t-sm); cursor: pointer; justify-self: start;
+    padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--c-border); background: var(--c-bg); color: var(--c-text);
+    transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), border-color .2s ease; }
+  .kep-at:hover { transform: translateY(-2px) rotate(-2deg); border-color: var(--c-accent); }
+  .kep-at:active { transform: scale(.95); }
+  @media (prefers-reduced-motion: reduce) { .o-yelkovan, .tez i { animation: none; } .ucuyor .o-kep { animation: none; } }
+</style>

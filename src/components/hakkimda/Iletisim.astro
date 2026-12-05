@@ -1,0 +1,99 @@
+---
+/**
+ * İletişim — zarf. Üzerine gelince kapak açılıp mektup yükseliyor. "Yaz"
+ * düğmesi e-postayı kopyalıyor ve zarf kâğıt uçağa dönüşüp uçuyor; sonra
+ * yeni bir zarf yerine geliyor. Sosyal bağlantılar pul gibi.
+ */
+import { CONTACT } from '../../config';
+interface Props { baslik: string; metin: string }
+const { baslik, metin } = Astro.props;
+---
+
+<section class="iletisim" data-reveal>
+  <h2>{baslik}</h2>
+  <div class="masa-zarf">
+    <div class="zarf" data-zarf>
+      <div class="arka"></div>
+      <div class="mektup">
+        <p>{metin}</p>
+        <p class="adres">{CONTACT.email}</p>
+      </div>
+      <div class="on-sol"></div><div class="on-sag"></div><div class="on-alt"></div>
+      <div class="kapak"></div>
+      <svg class="ucak" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 30 L62 4 L44 58 L30 38 Z" /><path d="M30 38 L62 4 L24 34 Z" class="ucak-ic" /></svg>
+    </div>
+    <div class="eylemler">
+      <a class="yaz" href={`mailto:${CONTACT.email}`} data-yaz data-adres={CONTACT.email}>E-posta gönder <span aria-hidden="true">✈</span></a>
+      <button type="button" class="kopyala" data-kopyala-adres={CONTACT.email}>Adresi kopyala</button>
+      <p class="pullar">
+        <a class="pul p1" href={CONTACT.linkedin} rel="me">LinkedIn</a>
+        <a class="pul p2" href={CONTACT.github} rel="me">GitHub</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const z of document.querySelectorAll<HTMLElement>('[data-zarf]')) {
+    const kok = z.closest('.masa-zarf')!;
+    const uc = () => { z.classList.remove('uctu'); void z.offsetWidth; z.classList.add('uctu'); setTimeout(() => z.classList.remove('uctu'), 2600); };
+    kok.querySelector<HTMLElement>('[data-yaz]')?.addEventListener('click', uc);
+    const k = kok.querySelector<HTMLButtonElement>('[data-kopyala-adres]');
+    k?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(k.dataset.kopyalaAdres!); } catch { return; }
+      const eski = k.textContent; k.textContent = 'Kopyalandı'; uc();
+      setTimeout(() => { k.textContent = eski; }, 1800);
+    });
+  }
+</script>
+
+<style>
+  .iletisim { margin-block-end: var(--s-2xl); }
+  .iletisim > h2 { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--c-muted); margin-block-end: var(--s-m); }
+  .masa-zarf { display: grid; gap: var(--s-l); align-items: center; }
+  @media (min-width: 46rem) { .masa-zarf { grid-template-columns: 24rem 1fr; } }
+
+  .zarf { --zw: min(24rem, 100%); position: relative; inline-size: var(--zw); aspect-ratio: 1.55; margin-block-start: 5rem; perspective: 900px; }
+  .arka, .on-sol, .on-sag, .on-alt, .kapak { position: absolute; inset: 0; }
+  .arka { background: color-mix(in srgb, var(--c-s2) 55%, var(--c-text)); border-radius: 10px; }
+  .mektup {
+    position: absolute; inset: 6% 6% 10%; z-index: 1; padding: 1rem 1.1rem; border-radius: 6px;
+    background: var(--c-surface); box-shadow: 0 2px 8px color-mix(in srgb, var(--c-text) 20%, transparent);
+    transition: transform .7s cubic-bezier(.3, 1.2, .4, 1) .15s; display: grid; align-content: start; gap: .5rem;
+  }
+  .mektup p { margin: 0; font-family: var(--f-serif); font-size: var(--t-sm); line-height: 1.45; }
+  .mektup .adres { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--c-accent); }
+  .on-sol { z-index: 2; clip-path: polygon(0 0, 52% 55%, 0 100%); background: color-mix(in srgb, var(--c-s2) 75%, var(--c-surface)); border-radius: 10px; }
+  .on-sag { z-index: 2; clip-path: polygon(100% 0, 48% 55%, 100% 100%); background: color-mix(in srgb, var(--c-s2) 70%, var(--c-surface)); border-radius: 10px; }
+  .on-alt { z-index: 3; clip-path: polygon(0 100%, 50% 45%, 100% 100%); background: color-mix(in srgb, var(--c-s2) 85%, var(--c-surface)); border-radius: 10px; }
+  .kapak { z-index: 4; transform-origin: top; clip-path: polygon(0 0, 100% 0, 50% 58%); background: color-mix(in srgb, var(--c-s2) 60%, var(--c-text));
+    transition: transform .55s cubic-bezier(.4, 0, .2, 1), z-index 0s .25s; }
+  .masa-zarf:hover .kapak, .masa-zarf:focus-within .kapak { transform: rotateX(180deg); z-index: 0; transition: transform .55s cubic-bezier(.4, 0, .2, 1), z-index 0s .25s; }
+  .masa-zarf:hover .mektup, .masa-zarf:focus-within .mektup { transform: translateY(-62%); }
+
+  .ucak { position: absolute; z-index: 6; inset-block-start: 30%; inset-inline-start: 40%; inline-size: 4rem; opacity: 0; fill: var(--c-surface); stroke: var(--c-text); stroke-width: 1.5; }
+  .ucak .ucak-ic { fill: color-mix(in srgb, var(--c-text) 12%, var(--c-surface)); }
+  .uctu > :not(.ucak) { animation: zarf-kaybol 2.6s ease both; }
+  .uctu .ucak { animation: ucak 2.2s cubic-bezier(.5, 0, .7, 1) .35s both; }
+  @keyframes zarf-kaybol { 0% { opacity: 1; transform: scale(1); } 15% { opacity: 0; transform: scale(.4) rotate(-20deg); } 80% { opacity: 0; transform: scale(.4); } 100% { opacity: 1; transform: none; } }
+  @keyframes ucak { 0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(.6); } 30% { transform: translate(-60px, 20px) rotate(-15deg) scale(1); } 100% { opacity: 0; transform: translate(70vw, -50vh) rotate(-25deg) scale(.5); } }
+
+  .eylemler { display: grid; gap: var(--s-s); justify-items: start; }
+  .yaz { display: inline-flex; gap: .5em; align-items: center; padding: .7rem 1.3rem; border-radius: 999px; background: var(--c-accent); color: var(--c-bg); text-decoration: none; font-family: var(--f-sans); font-weight: 600;
+    transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .yaz:hover { transform: translateY(-3px) rotate(-1.5deg); }
+  .yaz:hover span { animation: titres .4s ease-in-out infinite; display: inline-block; }
+  @keyframes titres { 50% { transform: translate(3px, -3px) rotate(8deg); } }
+  .kopyala { font: inherit; font-family: var(--f-sans); font-size: var(--t-sm); background: none; border: 0; padding: 0; color: var(--c-accent); cursor: pointer; text-decoration: underline; text-underline-offset: .3em; }
+  .pullar { display: flex; gap: var(--s-s); margin: var(--s-2xs) 0 0; }
+  .pul {
+    position: relative; display: grid; place-items: center; inline-size: 6.4rem; block-size: 4.4rem; font-family: var(--f-serif); font-size: var(--t-sm); color: var(--c-text); text-decoration: none;
+    background: var(--c-surface);
+    border: 2px solid var(--renk); outline: 6px dotted var(--c-bg); outline-offset: -3px;
+    box-shadow: 0 0 0 6px var(--c-surface), 0 0 0 7px color-mix(in srgb, var(--c-text) 15%, transparent);
+    transition: transform .3s cubic-bezier(.3, 1.5, .5, 1);
+  }
+  .p1 { --renk: var(--c-s1); rotate: -4deg; } .p2 { --renk: var(--c-s3); rotate: 3deg; }
+  .pul:hover { transform: translateY(-4px) rotate(4deg) scale(1.05); }
+  @media (prefers-reduced-motion: reduce) { .mektup, .kapak, .yaz, .pul { transition: none; } .uctu *, .yaz:hover span { animation: none !important; } }
+</style>
