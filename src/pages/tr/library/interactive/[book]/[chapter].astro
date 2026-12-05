@@ -30,10 +30,12 @@ const next = book.chapters[index + 1];
     {(chapter.quiz.length > 0 || chapter.writtenQuiz.length > 0 || chapter.cards.length > 0) && (
       <BookStudy chapter={chapter} />
     )}
-    <section class="sources">
-      <h2>Kaynaklar</h2>
-      <ul>{chapter.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul>
-    </section>
+    {chapter.sources.length > 0 && (
+      <section class="sources">
+        <h2>Kaynaklar</h2>
+        <ul>{chapter.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul>
+      </section>
+    )}
     <nav class="chapter-links" aria-label="Bölümler">
       {previous && <a href={bookHref(book.id, previous.id)} rel="prev">Önceki · {previous.title}</a>}
       {next && <a href={bookHref(book.id, next.id)} rel="next">Sonraki · {next.title}</a>}

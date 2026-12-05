@@ -124,6 +124,11 @@ export default defineConfig({
     ...(TEK_DIL ? { '/': '/tr/' } : {}),
     // /work /about ile birleşti (19 Eyl 2026): eski adres gitmesin.
     '/work': '/about',
+    // Giriş örneğinin adreslerini kapsamlı kitabın ilgili bölümlerine bağla.
+    '/tr/library/interactive/airline-offers-orders/offer': '/tr/library/interactive/airline-offers-orders/c007/',
+    '/tr/library/interactive/airline-offers-orders/order': '/tr/library/interactive/airline-offers-orders/c095/',
+    '/tr/library/interactive/airline-offers-orders/distribution': '/tr/library/interactive/airline-offers-orders/c129/',
+    '/tr/library/interactive/airline-offers-orders-full': '/tr/library/interactive/airline-offers-orders/',
     '/tr/work': '/tr/about',
     ...domainYonlendirmeleri,
     ...(IS_CUTOVER

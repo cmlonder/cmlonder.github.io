@@ -10,19 +10,39 @@ import { books, bookHref } from '../../../../lib/interactive-books';
     <ul>
       {books.map(book => (
         <li>
-          <h2><a href={bookHref(book.id)}>{book.title}</a></h2>
-          <p class="subtitle">{book.subtitle}</p>
-          <p>{book.description}</p>
-          <a href={bookHref(book.id)}>İçindekiler · {book.chapters.length} bölüm</a>
+          {book.cover && (
+            <a class="cover" href={bookHref(book.id)} aria-label={book.title + ' kitabını aç'}>
+              <img src={book.cover} width="640" height="960" alt="" decoding="async" />
+              <span aria-hidden="true">{book.title}</span>
+            </a>
+          )}
+          <div class="book-info">
+            <h2><a href={bookHref(book.id)}>{book.title}</a></h2>
+            <p class="subtitle">{book.subtitle}</p>
+            <p>{book.description}</p>
+            <a class="contents" href={bookHref(book.id)}>İçindekiler · {book.chapters.length} bölüm</a>
+          </div>
         </li>
       ))}
     </ul>
   </div>
 </Base>
 <style>
-  .shelf { max-inline-size: var(--w-narrow); margin-inline: auto; }
-  ul { padding: 0; margin-block: var(--s-xl); list-style: none; }
+  .shelf { max-inline-size: 62rem; margin-inline: auto; }
+  ul { padding: 0; margin-block: var(--s-l); list-style: none; }
   li { border-block-start: 1px solid var(--c-border); padding-block: var(--s-m); }
+  li:has(.cover) { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; }
+  .cover { position: relative; display: block; border: 1px solid var(--c-border); border-radius: .5rem; overflow: hidden; aspect-ratio: 2/3; }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cover span { position: absolute; inset: 9% 9% auto; color: var(--book-stage-bg); font: 650 clamp(.78rem, 2.5vw, 1.38rem)/1.05 var(--f-serif); letter-spacing: -.02em; text-align: start; text-wrap: balance; }
   h2 { font-family: var(--f-serif); font-size: var(--t-xl); margin-block: 0 var(--s-3xs); }
   .subtitle { font-family: var(--f-serif); color: var(--c-muted); margin: 0; }
+  .book-info { max-inline-size: 53ch; }
+  .contents { font-size: var(--t-sm); }
+  @media (max-width: 36rem) {
+    .shelf { padding-inline: 1rem; }
+    li:has(.cover) { grid-template-columns: minmax(0, 1fr); gap: var(--s-m); }
+    .cover { width: min(10.5rem, 60vw); }
+    .cover span { font-size: 1.1rem; }
+  }
 </style>

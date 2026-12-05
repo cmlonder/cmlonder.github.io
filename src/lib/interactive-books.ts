@@ -35,7 +35,9 @@ const chapter = z.object({
 
 const book = z.object({
   schemaVersion: z.literal(1), status: z.enum(['published', 'draft']), id, language: z.literal('tr'),
-  title: text, subtitle: text, description: text, origin: z.enum(['notebooklm', 'example']).default('example'), chapters: z.array(chapter).min(1),
+  title: text, subtitle: text, description: text,
+  cover: z.string().regex(/^\/book-covers\/[a-z0-9-]+\.webp$/).optional(),
+  origin: z.enum(['notebooklm', 'example']).default('example'), chapters: z.array(chapter).min(1),
 });
 export type InteractiveBook = z.infer<typeof book>;
 export type InteractiveChapter = z.infer<typeof chapter>;
