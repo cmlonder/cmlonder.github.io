@@ -1,6 +1,8 @@
 ---
 import Base from '../../../../../layouts/Base.astro';
 import BookFlow from '../../../../../components/BookFlow.astro';
+import BookStudy from '../../../../../components/BookStudy.astro';
+import SavedStudy from '../../../../../components/SavedStudy.astro';
 import { books, bookHref, type InteractiveBook, type InteractiveChapter } from '../../../../../lib/interactive-books';
 
 export function getStaticPaths() {
@@ -16,67 +18,17 @@ const previous = book.chapters[index - 1];
 const next = book.chapters[index + 1];
 ---
 <Base title={chapter.title + ' — ' + book.title} description={chapter.summary} lang="tr" ai="generated">
-  <article class="reader" data-study={book.id + '/' + chapter.id}>
+  <article class="reader" data-study={book.id + '/' + chapter.id}
+    data-chapter-id={chapter.id} data-chapter-title={chapter.title} data-chapter-href={bookHref(book.id, chapter.id)}>
     <header>
       <a href={bookHref(book.id)}>{book.title} · İçindekiler</a>
       <h1>{chapter.title}</h1>
       <p class="intro">{chapter.summary}</p>
     </header>
-    <nav class="modes" aria-label="Bölüm modları">
-      <a href="#oku">{chapter.slides.length ? 'Sunumla oku' : 'Oku'}</a>
-      {(chapter.quiz.length > 0 || chapter.writtenQuiz.length > 0 || chapter.cards.length > 0) && <a href="#calis">Çalış</a>}
-    </nav>
+    <SavedStudy bookId={book.id} />
     <BookFlow chapter={chapter} />
     {(chapter.quiz.length > 0 || chapter.writtenQuiz.length > 0 || chapter.cards.length > 0) && (
-      <details id="calis" class="study">
-        <summary>Bölüm sonu · Quiz ve bilgi kartları</summary>
-        {(chapter.quiz.length > 0 || chapter.writtenQuiz.length > 0) && <h2>Quiz</h2>}
-        {chapter.quiz.map(item => (
-          <div class="question">
-            <form hidden data-quiz={item.id} data-answers={item.answers.join(',')} data-explanation={item.explanation}>
-              <fieldset>
-                <legend>{item.prompt}</legend>
-                {item.answers.length > 1 && <p class="quiz-instruction">Birden fazla seçenek işaretleyin.</p>}
-                {item.choices.map((choice, i) => (
-                  <label><input type={item.answers.length > 1 ? 'checkbox' : 'radio'} name="answer" value={i} required={item.answers.length === 1} /> {choice}</label>
-                ))}
-              </fieldset>
-              <button type="submit">Yanıtı kontrol et</button>
-              <p class="feedback" role="status"></p>
-            </form>
-            <div data-quiz-fallback>
-              <p>{item.prompt}</p>
-              <ul>{item.choices.map(choice => <li>{choice}</li>)}</ul>
-              <details><summary>Yanıtı göster</summary><p>{item.answers.map(answer => item.choices[answer]).join(' · ')}. {item.explanation}</p></details>
-            </div>
-          </div>
-        ))}
-        {chapter.writtenQuiz.map(item => (
-          <div class="question">
-            <label for={'response-' + item.id}>{item.prompt}</label>
-            <textarea id={'response-' + item.id} rows="3"></textarea>
-            <details>
-              <summary>Örnek yanıtı aç</summary>
-              <p>{item.modelAnswer}</p>
-              {item.explanation && <p>{item.explanation}</p>}
-            </details>
-          </div>
-        ))}
-        {chapter.cards.length > 0 && <h2>Bilgi kartları</h2>}
-        {chapter.cards.map(card => (
-          <details class="card" data-card={card.id}>
-            <summary>{card.front}</summary>
-            <p>{card.back}</p>
-            <div data-review hidden aria-label="Kartı değerlendir">
-              <button type="button" data-grade="again">Bilmiyorum</button>
-              <button type="button" data-grade="hard">Zor</button>
-              <button type="button" data-grade="good">İyi</button>
-              <button type="button" data-grade="easy">Kolay</button>
-            </div>
-            <p class="feedback" role="status"></p>
-          </details>
-        ))}
-      </details>
+      <BookStudy chapter={chapter} />
     )}
     <section class="sources">
       <h2>Kaynaklar</h2>
@@ -91,36 +43,13 @@ const next = book.chapters[index + 1];
 
 <script>
   import '../../../../../scripts/interactive-book';
-  const study = document.querySelector<HTMLDetailsElement>('#calis');
-  const openStudy = () => {
-    if (location.hash === '#calis' && study) study.open = true;
-  };
-  window.addEventListener('hashchange', openStudy);
-  document.querySelector('a[href="#calis"]')?.addEventListener('click', () => {
-    if (study) study.open = true;
-  });
-  openStudy();
 </script>
 
 <style>
   .reader { max-inline-size: 76rem; margin-inline: auto; }
   h1 { margin-block: var(--s-m) var(--s-xs); }
-  .intro { max-inline-size: 60ch; font: var(--t-lg)/1.4 var(--f-serif); }
-  .modes, .chapter-links { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-m); }
-  .modes { border-block: 1px solid var(--c-border); padding-block: var(--s-xs); margin-block: var(--s-l); }
-  #calis, .sources { margin-block: var(--s-xl); scroll-margin-block-start: 6rem; }
-  h2 { font-family: var(--f-serif); font-size: var(--t-xl); }
-  #calis, .sources { max-inline-size: 65ch; }
-  .study { border-block: 1px solid var(--c-border); padding-block: var(--s-s); }
-  .study h2 { margin-block: var(--s-m) var(--s-xs); }
-  .question, .card { padding-block: var(--s-s); border-block-end: 1px solid var(--c-border); }
-  fieldset { display: grid; gap: var(--s-2xs); padding: 0; border: 0; margin: 0 0 var(--s-xs); }
-  textarea { display: block; width: 100%; margin-block: var(--s-xs); background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-border); font: inherit; }
-  legend, summary { font-weight: 650; }
-  legend { margin-block-end: var(--s-2xs); }
-  summary { cursor: pointer; }
-  button { font: inherit; color: var(--c-text); background: var(--c-surface); border: 1px solid var(--c-border); padding: .3rem .65rem; margin-block-end: var(--s-3xs); cursor: pointer; }
-  button:hover { border-color: var(--c-mark-ink); }
-  .feedback { margin-block: var(--s-2xs) 0; color: var(--c-mark-ink); }
-  .feedback:empty { display: none; }
+  .intro { max-inline-size: 60ch; font: var(--t-md)/1.4 var(--f-serif); color: var(--c-muted); margin-block: 0; }
+  .chapter-links { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-m); }
+  .sources { margin-block: var(--s-xl); max-inline-size: 65ch; }
+  .sources h2 { font-family: var(--f-serif); font-size: var(--t-xl); }
 </style>

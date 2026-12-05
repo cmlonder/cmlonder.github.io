@@ -39,6 +39,7 @@ const home = localePath(lang, '');
  * arama motorlarına noindex diyor. Bkz. SITE.liveLocale.
  */
 const yayinda = isLive(lang);
+const yerelKitapTaslagi = process.env.BOOK_DRAFTS_LOCAL === '1';
 ---
 
 <!doctype html>
@@ -54,7 +55,7 @@ const yayinda = isLive(lang);
     {LANG_SWITCH && altLocale && (
       <link rel="alternate" hreflang={altLocale.lang} href={new URL(altLocale.href, SITE.url).href} />
     )}
-    {!yayinda && <meta name="robots" content="noindex, follow" />}
+    {(!yayinda || yerelKitapTaslagi) && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content={structured ? 'article' : 'website'} />
     <meta property="og:site_name" content={SITE.author} />
@@ -92,7 +93,7 @@ const yayinda = isLive(lang);
       global olmuyor. Sayfa görüntüleme yine gidiyor (dataLayer global)
       ama ileride olay göndermek isteyen kod gtag'i bulamıyor.
     */}
-    {ANALYTICS.enabled && import.meta.env.PROD && (
+    {!yerelKitapTaslagi && ANALYTICS.enabled && import.meta.env.PROD && (
       <>
         <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4}`}></script>
         <script is:inline set:html={`

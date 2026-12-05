@@ -1,0 +1,33 @@
+---
+const { bookId } = Astro.props as { bookId: string };
+---
+<details class="saved-study" id="calisma-listem" data-saved-study={bookId}>
+  <summary><span>Çalışma listem</span><span class="count" data-saved-count>0</span></summary>
+  <div class="saved-content">
+    <p class="hint" data-saved-empty>Tekrar bakmak istediğin soruları ve kartları burada biriktir. Liste bu tarayıcıda kalır.</p>
+    <div data-saved-items></div>
+    <p class="hint" data-saved-message role="status"></p>
+  </div>
+</details>
+
+<script>
+  import '../scripts/study-list';
+</script>
+
+<style>
+  .saved-study { margin-block: var(--s-xs) var(--s-m); border-block: 1px solid var(--c-border); }
+  summary { display: flex; align-items: center; gap: .65rem; padding-block: var(--s-xs); cursor: pointer; font: 650 var(--t-sm)/1.4 var(--f-sans); }
+  summary::before { content: '+'; color: var(--c-mark-ink); font-size: 1.15em; line-height: 1; }
+  details[open] > summary::before { content: '−'; }
+  .count { padding: .12em .55em; border: 1px solid var(--c-border); border-radius: 2em; color: var(--c-muted); font: var(--t-xs)/1.4 var(--f-sans); font-variant-numeric: tabular-nums; }
+  .saved-content { padding-block-end: var(--s-s); }
+  .hint { color: var(--c-muted); font: var(--t-xs)/1.45 var(--f-sans); margin: 0; }
+  .hint:empty { display: none; }
+  .saved-content :global(.saved-chapter) { margin-block: var(--s-s) var(--s-2xs); font: 650 var(--t-sm)/1.4 var(--f-sans); }
+  .saved-content :global(.saved-row) { padding-block: var(--s-2xs); border-block-end: 1px solid var(--c-border); }
+  .saved-content :global(.saved-row summary) { cursor: pointer; font-size: var(--t-sm); padding-block: .35rem; }
+  .saved-content :global(.saved-kind) { color: var(--c-mark-ink); margin-inline-end: .6em; font: 650 var(--t-xs)/1.4 var(--f-sans); }
+  .saved-content :global(.saved-answer) { padding-inline-start: var(--s-s); overflow-wrap: anywhere; }
+  .saved-content :global(.saved-actions) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs); margin-block: var(--s-xs); }
+  .saved-content :global(.saved-actions button) { font: inherit; color: inherit; background: var(--c-surface); border-radius: .5rem; border: 1px solid var(--c-border); cursor: pointer; padding: .45rem .75rem; }
+</style>

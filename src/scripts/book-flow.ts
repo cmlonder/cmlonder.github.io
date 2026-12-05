@@ -1,70 +1,43 @@
 for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
   const stage = flow.querySelector<HTMLElement>('[data-book-stage]');
   const count = flow.querySelector<HTMLElement>('[data-slide-count]');
+  const deck = flow.querySelector<HTMLElement>('[data-deck-label]');
+  const report = flow.querySelector<HTMLElement>('[data-complete-report]');
+  const alignment = flow.querySelector<HTMLElement>('[data-alignment-note]');
+  const controls = flow.querySelector<HTMLElement>('[data-slide-controls]');
+  const progress = stage?.querySelector<HTMLProgressElement>('progress');
   const previous = flow.querySelector<HTMLButtonElement>('[data-slide-prev]');
   const next = flow.querySelector<HTMLButtonElement>('[data-slide-next]');
   const frames = [...flow.querySelectorAll<HTMLElement>('[data-slide]')];
   const steps = [...flow.querySelectorAll<HTMLElement>('[data-reading-step]')];
-  const map = flow.querySelector<HTMLTemplateElement>('[data-slide-map]');
-  if (!stage || !count || !previous || !next || !frames.length || !map) continue;
-
-  const anchors = JSON.parse(map.content.textContent ?? '[]') as string[];
-  const indexByAnchor = new Map<string, number>();
-  anchors.forEach((anchor, index) => {
-    if (!indexByAnchor.has(anchor)) indexByAnchor.set(anchor, index);
-  });
-  const desktop = matchMedia('(min-width: 50rem)');
+  if (!stage || !count || !controls || !progress || !previous || !next || !frames.length) continue;
   let current = 0;
-  let activeStep: string | undefined;
-  let pending = false;
 
   const show = (index: number) => {
+    if (index < 0 || index >= frames.length) return;
     current = index;
+    const section = frames[index].dataset.section;
     frames.forEach((frame, i) => { frame.hidden = i !== index; });
+    steps.forEach(step => { step.hidden = step.id !== section; });
+    if (alignment) alignment.hidden = frames[index].dataset.alignmentReview !== 'true';
     count.textContent = (index + 1) + ' / ' + frames.length;
+    if (deck && frames[index].dataset.deck) deck.textContent = frames[index].dataset.deck;
+    progress.value = index + 1;
     previous.disabled = index === 0;
     next.disabled = index === frames.length - 1;
-  };
-
-  const sync = () => {
-    pending = false;
-    if (!desktop.matches) return;
-    const line = Math.min(innerHeight * 0.34, 250);
-    let step = steps[0];
-    for (const candidate of steps) {
-      if (candidate.getBoundingClientRect().top > line) break;
-      if (indexByAnchor.has(candidate.id)) step = candidate;
-    }
-    if (!step || step.id === activeStep) return;
-    activeStep = step.id;
-    const index = indexByAnchor.get(step.id);
-    if (index !== undefined) show(index);
-  };
-
-  const queueSync = () => {
-    if (!pending) {
-      pending = true;
-      requestAnimationFrame(sync);
-    }
-  };
-  const go = (offset: number) => {
-    const index = current + offset;
-    const step = steps.find(item => item.id === anchors[index]);
-    if (!step || index < 0 || index >= frames.length) return;
-    show(index);
-    activeStep = step.id;
-    step.scrollIntoView({ block: 'start', behavior: 'instant' });
-    // Yeni slaytta yön değiştirirken devre dışı bırakılan düğmede odak kalmasın.
     if (document.activeElement === previous && previous.disabled) next.focus({ preventScroll: true });
     if (document.activeElement === next && next.disabled) previous.focus({ preventScroll: true });
   };
 
-  previous.addEventListener('click', () => go(-1));
-  next.addEventListener('click', () => go(1));
-  window.addEventListener('scroll', queueSync, { passive: true });
-  desktop.addEventListener('change', queueSync);
-  flow.dataset.enhanced = 'true';
-  stage.hidden = false;
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  stage.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  controls.hidden = false;
+  if (report) report.hidden = false;
   show(0);
-  sync();
 }

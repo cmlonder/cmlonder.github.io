@@ -1,0 +1,242 @@
+---
+import type { InteractiveChapter } from '../lib/interactive-books';
+const { chapter } = Astro.props as { chapter: InteractiveChapter };
+const questions = [
+  ...chapter.quiz.map(item => ({ ...item, kind: 'choice' as const })),
+  ...chapter.writtenQuiz.map(item => ({ ...item, kind: 'written' as const })),
+].sort((a, b) => a.id.startsWith('soru-') && b.id.startsWith('soru-')
+  ? a.id.localeCompare(b.id, 'tr', { numeric: true }) : 0);
+const cards = chapter.cards;
+---
+<section class="study" id="calis" aria-labelledby="study-title" data-study-room>
+  <header class="study-header">
+    <h2 id="study-title">Bölümü pekiştir</h2>
+    <div class="study-modes" data-study-modes hidden aria-label="Çalışma türü">
+      {questions.length > 0 && <button type="button" data-mode="quiz" aria-pressed="false">Quiz <span>{questions.length}</span></button>}
+      {cards.length > 0 && <button type="button" data-mode="cards" aria-pressed="false">Bilgi kartları <span>{cards.length}</span></button>}
+    </div>
+  </header>
+  {questions.length > 0 && (
+    <div class="activity" data-activity="quiz">
+      <div class="activity-top" data-activity-controls hidden>
+        <span data-activity-count>1 / {questions.length} soru</span>
+        <progress max={questions.length} value="1" aria-label="Quiz konumu"></progress>
+      </div>
+      {questions.map((item, index) => (
+        <div class="step" data-study-step>
+          {item.kind === 'choice' ? (
+            <form data-quiz={item.id} data-answers={item.answers.join(',')} data-explanation={item.explanation}>
+              <fieldset>
+                <legend tabindex="-1" data-study-focus>{item.prompt}</legend>
+                <p class="hint">{item.answers.length > 1 ? 'Uyan tüm seçenekleri işaretle.' : 'Bir seçenek işaretle.'}</p>
+                <div class="choices">
+                  {item.choices.map((choice, i) => (
+                    <label>
+                      <input type={item.answers.length > 1 ? 'checkbox' : 'radio'} name="answer" value={i} required={item.answers.length === 1} />
+                      <span class="option-key" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+                      <span class="option-content">
+                        <span>{choice}</span>
+                        <span class="option-result" data-option-result hidden></span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div class="feedback" data-quiz-result role="status" hidden>
+                <strong data-result-title></strong>
+                <p data-result-explanation></p>
+              </div>
+              <div class="question-action" data-activity-controls hidden>
+                <button class="primary" type="submit" data-check-answer disabled>Yanıtı kontrol et</button>
+                <button class="primary" type="button" data-quiz-advance hidden>Sonraki soru <span aria-hidden="true">→</span></button>
+              </div>
+              <noscript><details><summary>Doğru yanıt</summary><p>{item.answers.map(i => item.choices[i]).join(' · ')}</p><p>{item.explanation}</p></details></noscript>
+            </form>
+          ) : (
+            <div class="written">
+              <h3 tabindex="-1" data-study-focus>{item.prompt}</h3>
+              <label for={'response-' + index}>Yanıtın</label>
+              <textarea id={'response-' + index} rows="3" placeholder="Yanıtını birkaç cümleyle yaz"></textarea>
+              <details class="model-answer">
+                <summary>Örnek yanıtı göster</summary>
+                <p>{item.modelAnswer}</p>
+                {item.explanation && <p>{item.explanation}</p>}
+              </details>
+              <div class="question-action" data-activity-controls hidden>
+                <button class="primary" type="button" data-quiz-advance>Sonraki soru <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          )}
+          <div class="save-row">
+            <button class="save-item" type="button" hidden data-save-item={JSON.stringify({
+              kind: 'quiz', id: item.kind + '-' + item.id, prompt: item.prompt,
+              answer: item.kind === 'choice' ? item.answers.map(answer => item.choices[answer]).join(' · ') : item.modelAnswer,
+              explanation: item.explanation, choices: item.kind === 'choice' ? item.choices : undefined,
+            })}><span data-save-mark aria-hidden="true"></span><span data-save-label>Çalışma listeme ekle</span></button>
+          </div>
+        </div>
+      ))}
+      <div class="step written" tabindex="-1" data-quiz-done hidden>
+        <h3>Quiz özeti</h3>
+        <p data-final-score></p>
+        <p class="hint">Açık uçlu yanıtları örnek yanıtla karşılaştırabilirsin.</p>
+      </div>
+      <footer class="activity-footer" data-activity-controls hidden>
+        <button class="quiet" type="button" data-study-prev><span aria-hidden="true">←</span> Önceki soru</button>
+        <button class="quiet" type="button" data-study-next>Atla <span aria-hidden="true">→</span></button>
+      </footer>
+    </div>
+  )}
+  {cards.length > 0 && (
+    <div class="activity" data-activity="cards">
+      <div class="activity-top" data-activity-controls hidden>
+        <span data-activity-count>1 / {cards.length} kart</span>
+        <progress max={cards.length} value="1" aria-label="Kart konumu"></progress>
+      </div>
+      {cards.map(card => (
+        <div class="step card-step" data-study-step data-card={card.id}>
+          <button type="button" class="flip-card" data-flip data-study-focus aria-pressed="false" hidden>
+            <span class="flip-inner">
+              <span class="flip-side flip-front" data-front>
+                <span class="face-label">Soru</span>
+                <span class="face-text">{card.front}</span>
+                <span class="flip-hint">Yanıtı görmek için çevir <span aria-hidden="true">↻</span></span>
+              </span>
+              <span class="flip-side flip-back" data-back aria-hidden="true">
+                <span class="face-label">Yanıt</span>
+                <span class="face-text">{card.back}</span>
+                <span class="flip-hint">Soruyu görmek için çevir <span aria-hidden="true">↻</span></span>
+              </span>
+            </span>
+          </button>
+          <div data-card-fallback>
+            <h3>{card.front}</h3>
+            <details><summary>Yanıtı göster</summary><p>{card.back}</p></details>
+          </div>
+          <div class="save-row">
+            <button class="save-item" type="button" hidden data-save-item={JSON.stringify({
+              kind: 'card', id: card.id, prompt: card.front, answer: card.back,
+            })}><span data-save-mark aria-hidden="true"></span><span data-save-label>Çalışma listeme ekle</span></button>
+          </div>
+        </div>
+      ))}
+      <footer class="activity-footer" data-activity-controls hidden>
+        <button type="button" data-study-prev>Önceki kart</button>
+        <button type="button" data-study-next>Sonraki kart</button>
+      </footer>
+    </div>
+  )}
+</section>
+
+<style>
+  .study { margin-block: clamp(3rem, 9vw, 8rem) var(--s-xl); scroll-margin-block-start: 2rem; border-block-start: 1px solid var(--c-border); padding-block-start: var(--s-l); }
+  .study-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--s-s); margin-block-end: var(--s-m); }
+  .study-header h2 { margin: 0; font: clamp(1.8rem, 4vw, 2.75rem)/1.08 var(--f-serif); }
+  .study-modes { display: flex; flex-wrap: wrap; gap: .25rem; padding: .25rem; border: 1px solid var(--c-border); border-radius: .7rem; }
+  .study-modes button { border: 0; background: transparent; border-radius: .45rem; }
+  .study-modes button[aria-pressed="true"], .primary { background: var(--book-stage-bg); color: var(--book-stage-ink); }
+  .study-modes span { margin-inline-start: .25em; font-variant-numeric: tabular-nums; opacity: .85; }
+  .activity { border: 1px solid var(--c-border); border-radius: 1rem; overflow: clip; background: var(--c-surface); }
+  .activity + .activity { margin-block-start: var(--s-s); }
+  .activity[hidden] + .activity { margin-block-start: 0; }
+  .activity-top, .activity-footer { display: flex; justify-content: space-between; align-items: center; gap: var(--s-s); padding: var(--s-xs) clamp(1rem, 4vw, 3rem); }
+  .activity-top { border-block-end: 1px solid var(--c-border); font: var(--t-xs)/1.35 var(--f-sans); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  progress { width: min(44%, 16rem); height: .5rem; accent-color: var(--c-mark-ink); }
+  .activity-footer { border-block-start: 1px solid var(--c-border); }
+  .step { padding: clamp(1.15rem, 4vw, 3rem); max-inline-size: 75ch; margin-inline: auto; }
+  fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  legend, .written h3 { padding: 0; margin: 0; font: clamp(1.3rem, 2.3vw, 2.05rem)/1.24 var(--f-serif); text-wrap: pretty; overflow-wrap: anywhere; }
+  .hint { font: var(--t-xs)/1.5 var(--f-sans); color: var(--c-muted); margin-block: var(--s-2xs); }
+  .choices { display: grid; gap: .55rem; margin-block: var(--s-s); }
+  .choices label { display: grid; grid-template-columns: 1.7em minmax(0, 1fr); align-items: start; gap: .7rem; position: relative; padding: .65rem .8rem; border: 1px solid var(--c-border); border-radius: .6rem; cursor: pointer; font: var(--t-sm)/1.45 var(--f-sans); }
+  form:not([data-graded]) .choices label:has(input:checked) {
+    border-color: var(--c-mark-ink);
+    background: color-mix(in srgb, var(--c-mark-ink) 9%, var(--c-surface));
+  }
+  .choices label:focus-within { outline: 2px solid var(--c-mark-ink); outline-offset: 2px; }
+  .choices label[data-result="correct"], .choices label[data-result="missed"] {
+    --option-result-ink: var(--book-quiz-correct-ink);
+    border-color: var(--option-result-ink);
+    background: var(--book-quiz-correct-bg);
+  }
+  .choices label[data-result="missed"] { border-style: dashed; }
+  .choices label[data-result="wrong"] {
+    --option-result-ink: var(--book-quiz-wrong-ink);
+    border-color: var(--option-result-ink);
+    background: var(--book-quiz-wrong-bg);
+  }
+  .choices label:has(input:disabled) { cursor: default; }
+  .option-content { min-inline-size: 0; overflow-wrap: anywhere; }
+  .option-result {
+    display: block;
+    margin-block-start: .18rem;
+    color: var(--option-result-ink);
+    font-size: .88em;
+    font-weight: 700;
+  }
+  .choices input { position: absolute; opacity: 0; }
+  .option-key { display: grid; place-items: center; min-height: 1.7em; border: 1px solid var(--c-border); border-radius: .32rem; font-size: .9em; }
+  button { font: var(--t-xs)/1.35 var(--f-sans); color: var(--c-text); background: transparent; border: 1px solid var(--c-border); border-radius: .5rem; padding: .55rem .8rem; cursor: pointer; min-block-size: 2.65rem; }
+  button:hover:not(:disabled) { border-color: var(--c-mark-ink); }
+  button:disabled { opacity: .47; cursor: default; }
+  .question-action { display: flex; justify-content: flex-end; margin-block-start: var(--s-s); }
+  .question-action button { padding-inline: 1.1rem; }
+  .quiet { border-color: transparent; text-underline-offset: .2em; }
+  .quiet:hover:not(:disabled) { border-color: transparent; text-decoration: underline; }
+  .feedback { margin-block: var(--s-s) 0; padding: var(--s-xs) var(--s-s); border-radius: .55rem; background: var(--c-tinted); font: var(--t-sm)/1.45 var(--f-sans); }
+  .feedback strong { display: block; margin-block-end: .25em; }
+  .feedback p { margin: 0; }
+  .written label { display: block; margin-block: var(--s-s) .35rem; font: var(--t-xs)/1.35 var(--f-sans); }
+  textarea { display: block; width: 100%; resize: vertical; font: inherit; color: var(--c-text); background: var(--c-bg); border: 1px solid var(--c-border); border-radius: .6rem; padding: .6rem; }
+  summary { width: fit-content; cursor: pointer; font: 650 var(--t-sm)/1.45 var(--f-sans); }
+  .model-answer { margin-block-start: var(--s-s); }
+  .card-step { max-inline-size: 42rem; }
+  button.flip-card {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    perspective: 1000px;
+  }
+  .flip-card:focus-visible { outline: 2px solid var(--c-mark-ink); outline-offset: 5px; }
+  .flip-inner { display: grid; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.75,.2,1); }
+  .flip-card[aria-pressed="true"] .flip-inner { transform: rotateY(180deg); }
+  .flip-side {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: var(--s-s);
+    min-block-size: clamp(15rem, 36vw, 20rem);
+    padding: clamp(1.25rem, 5vw, 3rem);
+    border-radius: 1rem;
+    backface-visibility: hidden;
+  }
+  .flip-front { background: var(--book-stage-bg); color: var(--book-stage-ink); }
+  .flip-back { background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-border); transform: rotateY(180deg); }
+  .face-label { font: 650 var(--t-xs)/1.25 var(--f-sans); }
+  .face-text { font: clamp(1.28rem, 2.45vw, 2.1rem)/1.3 var(--f-serif); text-wrap: pretty; overflow-wrap: anywhere; }
+  .flip-hint { font: var(--t-xs)/1.4 var(--f-sans); text-decoration: underline; text-underline-offset: .24em; }
+  .flip-hint span { margin-inline-start: .4em; }
+  .save-row { display: flex; justify-content: flex-start; margin-block-start: var(--s-s); }
+  .save-item { display: inline-flex; align-items: center; gap: .5rem; }
+  .save-item[aria-pressed="true"] {
+    border-color: var(--c-mark-ink);
+    color: var(--c-mark-ink);
+    background: color-mix(in srgb, var(--c-mark-ink) 8%, var(--c-surface));
+  }
+  [data-save-mark] { display: inline-block; font-weight: 700; min-inline-size: .9em; }
+  [data-save-mark]::before { content: '+'; }
+  [aria-pressed="true"] [data-save-mark]::before { content: '✓'; }
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner { transition: none; }
+  }
+  @media (max-width: 34rem) {
+    .question-action button { inline-size: 100%; }
+  }
+  .due { margin-block-start: var(--s-xs); }
+  [hidden] { display: none !important; }
+</style>

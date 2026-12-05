@@ -139,4 +139,8 @@
   --book-stage-panel: #1b3142;
   --book-stage-ink: #edf4f7;
   --book-stage-rule: #657e91;
+  --book-quiz-correct-ink: light-dark(#245737, #b5e1bb);
+  --book-quiz-correct-bg: light-dark(#e9f3e9, #20392a);
+  --book-quiz-wrong-ink: light-dark(#8a2c2a, #f5b7b5);
+  --book-quiz-wrong-bg: light-dark(#fcebea, #452626);
 }

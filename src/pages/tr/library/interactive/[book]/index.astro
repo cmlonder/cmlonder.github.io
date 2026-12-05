@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../../layouts/Base.astro';
+import SavedStudy from '../../../../../components/SavedStudy.astro';
 import { books, bookHref, interactiveRoot, type InteractiveBook } from '../../../../../lib/interactive-books';
 
 export function getStaticPaths() {
@@ -14,11 +15,19 @@ const { book } = Astro.props as { book: InteractiveBook };
     <h1>{book.title}</h1>
     <p class="subtitle">{book.subtitle}</p>
     <p>{book.description}</p>
-    <p class="note">Giriş sürümü. Metinler ve alıştırmalar yapay zekâ ile hazırlanan örneklerdir.</p>
+    {book.origin === 'example' && <p class="note">Giriş sürümü. Metinler ve alıştırmalar yapay zekâ ile hazırlanan örneklerdir.</p>}
+    <SavedStudy bookId={book.id} />
     <h2>İçindekiler</h2>
-    <ol>
+    {book.chapters.length > 15 && (
+      <label class="chapter-search" hidden data-chapter-search>
+        Bölüm ara
+        <input type="search" placeholder="Başlık veya bölüm numarası" />
+        <span data-chapter-count role="status"></span>
+      </label>
+    )}
+    <ol data-chapter-list>
       {book.chapters.map(chapter => (
-        <li>
+        <li data-chapter-name={chapter.title}>
           <a href={bookHref(book.id, chapter.id)}>{chapter.title}</a>
           <p>{chapter.summary}</p>
         </li>
@@ -26,6 +35,28 @@ const { book } = Astro.props as { book: InteractiveBook };
     </ol>
   </article>
 </Base>
+<script>
+  const search = document.querySelector<HTMLElement>('[data-chapter-search]');
+  const input = search?.querySelector('input');
+  const count = search?.querySelector<HTMLElement>('[data-chapter-count]');
+  const chapters = [...document.querySelectorAll<HTMLElement>('[data-chapter-name]')];
+  const normalize = (value: string) => value.toLocaleLowerCase('tr')
+    .normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/ı/g, 'i');
+  if (search && input && count) {
+    const update = () => {
+      const query = normalize(input.value.trim());
+      let visible = 0;
+      for (const item of chapters) {
+        item.hidden = !normalize(item.dataset.chapterName ?? '').includes(query);
+        if (!item.hidden) visible++;
+      }
+      count.textContent = visible ? visible + ' bölüm' : 'Eşleşen bölüm yok.';
+    };
+    search.hidden = false;
+    input.addEventListener('input', update);
+    update();
+  }
+</script>
 <style>
   .book { max-inline-size: var(--w-narrow); margin-inline: auto; }
   h1 { margin-block: var(--s-m) 0; }
@@ -36,4 +67,8 @@ const { book } = Astro.props as { book: InteractiveBook };
   ol { padding-inline-start: var(--s-m); }
   li { margin-block: var(--s-s); padding-inline-start: var(--s-xs); }
   li p { margin: 0; }
+  .chapter-search { display: grid; gap: .35rem; margin-block: var(--s-s); font: var(--t-sm)/1.4 var(--f-sans); }
+  .chapter-search input { font: inherit; padding: .55rem .7rem; color: var(--c-text); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: .4rem; }
+  .chapter-search span { color: var(--c-muted); font-size: var(--t-xs); }
+  [hidden] { display: none !important; }
 </style>
