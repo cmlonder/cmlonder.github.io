@@ -3,7 +3,8 @@
 Bu dosya Multica'daki zamanlanmış ajanın talimatı. Ajan Claude; seçimi API
 anahtarıyla değil, görselleri kendi gözüyle açarak yapıyor.
 
-Repo: `/Users/cemalonder/Dev/cmlonder.github.io`. `main` dalında çalış,
+Repo: `/Users/cemalonder/Dev/cmlonder-radar-foto` (yalnızca bu işe ayrılmış temiz kopya;
+Cemal'in kendi çalışma klasörüne dokunma). `main` dalında çalış,
 PR açma.
 
 ## Adımlar
