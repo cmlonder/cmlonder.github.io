@@ -35,10 +35,12 @@ const hero = HERO[lang];
 const tarih = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' });
 const kisalt = (t: string, n: number) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
 
-// Şu an: akıştaki son paylaşım ve raflarda elde olanlar.
-const paylasim = (await getCollection('now'))
+// Şu an: akıştaki son üç paylaşım ve raflarda elde olanlar.
+const paylasimlar = (await getCollection('now'))
   .filter((e) => e.id.startsWith('tr/') && !e.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0];
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const saat = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
 
 const TUR = { library: 'kitap', films: 'film', games: 'oyun' } as const;
 const raflar = await Promise.all(SHELF_NAMES.map(async (raf) => {
@@ -109,13 +111,23 @@ const B = {
   <h1 class="sr-only">{hero.name}</h1>
 
   <div class="wrap pano">
-    {paylasim && (
-      <a class="kart paylasim" href={`/tr/now/${paylasim.id.split('/').pop()}`}>
-        <span class="etiket"><Isaret tur="saat" boy="1.1em" />Son paylaşım · {tarih.format(paylasim.data.date)}</span>
-        <p>{kisalt((paylasim.body ?? '').replace(/\s+/g, ' ').trim(), 200)}</p>
-        {paylasim.data.url && <span class="soluk">↗ {paylasim.data.linkTitle ?? new URL(paylasim.data.url).hostname}</span>}
-        <span class="soluk dip">Şu Sıralar →</span>
-      </a>
+    {paylasimlar.length > 0 && (
+      <section class="kart paylasim" aria-labelledby="h-simdi">
+        <h2 class="etiket" id="h-simdi"><a href={localePath(lang, 'now')}><Isaret tur="saat" boy="1.1em" />Şu Sıralar</a></h2>
+        <ol class="akis">
+          {paylasimlar.map((p) => (
+            <li>
+              <a href={localePath(lang, 'now', p.id.split('/').pop()!)}>
+                <time datetime={p.data.date.toISOString()}>{tarih.format(p.data.date)}<span>{saat.format(p.data.date)}</span></time>
+                <p>{kisalt((p.body ?? '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim(), paylasimlar.length > 1 ? 140 : 220)}</p>
+                {(p.data.tweet || p.data.url) && (
+                  <span class="soluk">↗ {p.data.tweet ? `@${p.data.tweet.handle.replace(/^@/, '')}` : ''}{p.data.tweet && p.data.url ? ' · ' : ''}{p.data.url ? (p.data.linkTitle ?? new URL(p.data.url).hostname) : ''}</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
     )}
 
     {elimde.length > 0 && (
@@ -331,9 +343,21 @@ const B = {
     padding: var(--s-s); border-radius: var(--radius-lg);
     border: 1px solid var(--c-border); background: var(--c-surface);
   }
-  .paylasim { grid-column: span 2; align-self: stretch; color: inherit; text-decoration: none; transition: border-color .18s ease; }
-  .paylasim:hover { border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-border)); }
-  .paylasim p { margin: 0; font: 400 var(--t-lg)/1.3 var(--f-serif); font-variation-settings: var(--axis-display); text-wrap: pretty; max-inline-size: 48ch; }
+  .paylasim { grid-column: span 2; align-self: stretch; }
+  .akis { list-style: none; margin: 0; padding: 0; display: grid; }
+  .akis li + li { border-block-start: 1px dashed var(--c-border); }
+  .akis a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .15rem var(--s-s); padding-block: var(--s-2xs); color: inherit; text-decoration: none; }
+  .akis time { grid-row: span 2; padding-block-start: .3em; font: 400 var(--t-xs)/1.3 var(--f-mono); color: var(--c-muted); }
+  .akis time span { display: block; }
+  .akis p { margin: 0; font: 400 var(--t-md)/1.35 var(--f-serif); text-wrap: pretty; max-inline-size: 60ch; transition: color .15s ease; }
+  .akis a:hover p { color: var(--c-accent); }
+  .akis .soluk { grid-column: 2; }
+  @media (max-width: 34rem) {
+    .akis a { grid-template-columns: minmax(0, 1fr); }
+    .akis time { grid-row: auto; padding: 0; display: flex; gap: .6em; }
+    .akis time span { display: inline; }
+    .akis .soluk { grid-column: 1; }
+  }
   .elimde { align-self: stretch; }
   .yazilar { grid-column: span 2; align-self: stretch; }
   .raflar, .hakkimda { grid-column: 1 / -1; }
@@ -493,7 +517,7 @@ const B = {
     .yazi { grid-template-columns: 6.5rem minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .paylasim, .poster, .mini i, .nokta, .duraklar ol::before, .etiket a::after { transition: none; }
+    .akis p, .poster, .mini i, .nokta, .duraklar ol::before, .etiket a::after { transition: none; }
     .yazi:hover .poster { transform: none; }
     .zar:not(:disabled):hover svg { animation: none; }
   }

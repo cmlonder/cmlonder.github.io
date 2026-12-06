@@ -438,7 +438,7 @@ bölüme açmak = o bölümün gövdesine `data-vurgu`, `data-vurgu-api` ve çer
 
 ## Gezinme (2026-12-05 sadeleştirmesi)
 
-Menü altı düz bağlantı (Raflar 5 Ara'da eklendi), açılır menü yok: **Yazılar** (`/workbench`, dört
+Menü yedi düz bağlantı (Raflar 5 Ara'da, Şu Sıralar 6 Ara'da eklendi; mobilde satır yana kayıyor), açılır menü yok: **Yazılar** (`/workbench`, dört
 koleksiyonun tek akışı; tür satırdaki etiket), **Kitaplar** (`/tr/library`:
 interaktif kitaplar + domain kitapları + okuma rafı, raf boşken görünmez),
 **Radar**, **Projeler**, **Hakkımda**. Liste `src/config.ts` → `NAV`;

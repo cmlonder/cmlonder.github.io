@@ -135,7 +135,14 @@ const current = Astro.url.pathname;
     .wordmark { margin-inline-end: auto; }
   }
   @media (max-width: 34rem) {
-    /* Altı kapı 390px'te tek satıra sığsın: aralık daralıyor, satır iki yana yaslanıyor. */
-    .bar > nav { gap: var(--s-xs) .6rem; flex-wrap: wrap; justify-content: space-between; }
+    /* Yedi kapı 390px'e sığmıyor: satır kırılmıyor, yana kayıyor. Sağ kenardaki
+       yarım kalan bağlantı devamı olduğunu söylüyor. */
+    .bar > nav {
+      gap: .9rem; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+      scrollbar-width: none; margin-inline-end: calc(-1 * clamp(var(--s-s), 3vw, var(--s-xl)));
+      padding-inline-end: clamp(var(--s-s), 3vw, var(--s-xl));
+    }
+    .bar > nav::-webkit-scrollbar { display: none; }
+    .bar > nav a.top { white-space: nowrap; }
   }
 </style>

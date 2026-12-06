@@ -622,7 +622,7 @@ export const HERO: Record<Locale, { name: string; rest: string; role: string; no
 /**
  * Üst navigasyon — beş kapı, açılır menü yok (2026-12-05 sadeleştirmesi).
  * `global: true` dil önekini almayan adres demek (Radar dil bağımsız).
- * Şu Sıralar, Kullandıklarım, Arşiv ve abonelik altbilgide: FOOTER_LINKS.
+ * Kullandıklarım, Arşiv ve abonelik altbilgide: FOOTER_LINKS.
  */
 export type NavItem = { label: string; href: string; global?: boolean };
 export const NAV: Record<Locale, NavItem[]> = {
@@ -637,6 +637,7 @@ export const NAV: Record<Locale, NavItem[]> = {
     { label: 'Yazılar', href: '/workbench' },
     { label: 'Kitaplar', href: '/library' },
     { label: 'Raflar', href: '/shelves' },
+    { label: 'Şu Sıralar', href: '/now' },
     { label: 'Radar', href: '/radar', global: true },
     { label: 'Projeler', href: '/projects' },
     { label: 'Hakkımda', href: '/about' },
@@ -651,7 +652,6 @@ export const FOOTER_LINKS: Record<Locale, NavItem[]> = {
     { label: 'AI usage', href: '/ai' },
   ],
   tr: [
-    { label: 'Şu Sıralar', href: '/now' },
     { label: 'Kullandıklarım', href: '/uses' },
     { label: 'Sayılarla site', href: '/stats' },
     { label: 'Arşiv', href: '/archive' },
