@@ -64,6 +64,8 @@ const rafta = raflar.filter((r) => r.bitti.length > 0);
 const projeler = (await getCollection('projects'))
   .filter((e) => e.id.startsWith('tr/'))
   .sort((a, b) => a.data.order - b.data.order)
+  // Esma anasayfada hep ilk sekme (Cemal, 6 Ara).
+  .sort((a, b) => Number(b.id.endsWith('/esma')) - Number(a.id.endsWith('/esma')))
   .filter((e) => oyuncakVar(e.id.split('/').pop()!));
 
 // Radar: Indie Oyun Bülteni'nin son sayısı mini oyunuyla, yanında öteki serilerin son sayıları.
