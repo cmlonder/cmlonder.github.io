@@ -86,7 +86,7 @@ const liste = await Promise.all(ogeler.map(async (o) => ({
               {tur === 'film' && (
                 <svg viewBox="0 0 24 24" aria-hidden="true"><g class="makara-ik"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="7" r="1.8" /><circle cx="16.8" cy="10.5" r="1.8" /><circle cx="15" cy="16" r="1.8" /><circle cx="9" cy="16" r="1.8" /><circle cx="7.2" cy="10.5" r="1.8" /></g></svg>
               )}
-              {simdiEtiket}
+              <span class="rz-yazi">{simdiEtiket}</span>
             </span>
           )}
         </span>
@@ -98,6 +98,17 @@ const liste = await Promise.all(ogeler.map(async (o) => ({
     </li>
   ))}
 </ul>
+
+<script>
+  // Dokunmatikte rozete dokunmak bağlantıyı açmasın, yalnız yazıyı göstersin.
+  for (const r of document.querySelectorAll<HTMLElement>('.su-an')) {
+    r.addEventListener('click', (e) => {
+      if (matchMedia('(hover: hover)').matches) return;
+      e.preventDefault(); e.stopPropagation();
+      r.classList.toggle('acik');
+    });
+  }
+</script>
 
 <style>
   .vitrin { list-style: none; margin: 0; padding: var(--s-m) var(--s-2xs) 0; display: flex; flex-wrap: wrap; gap: var(--s-l) var(--s-xl); align-items: flex-end; }
@@ -122,7 +133,11 @@ const liste = await Promise.all(ogeler.map(async (o) => ({
   .rozet { position: absolute; z-index: 5; font-family: var(--f-sans); font-size: .7rem; font-weight: 600; border-radius: 999px; pointer-events: none; }
   .fav { inset-block-start: -.6rem; inset-inline-end: -.6rem; display: grid; place-items: center; inline-size: 1.8rem; block-size: 1.8rem; background: var(--c-accent); color: var(--c-bg); font-size: .9rem; box-shadow: 0 4px 10px color-mix(in srgb, var(--c-text) 25%, transparent); }
   .su-an { inset-block-end: -.55rem; inset-inline-start: 50%; transform: translateX(-50%); padding: .2rem .7rem; background: var(--c-text); color: var(--c-bg); white-space: nowrap; }
-  .su-an { display: inline-flex; align-items: center; gap: .35rem; padding: .22rem .75rem .22rem .5rem; }
+  .su-an { display: inline-flex; align-items: center; gap: 0; padding: .3rem; pointer-events: auto; cursor: pointer; }
+  /* Yazı yalnız üzerine gelince ya da (dokunmatikte) rozete dokununca açılıyor. */
+  .rz-yazi { display: inline-block; max-inline-size: 0; overflow: hidden; opacity: 0; white-space: nowrap;
+    transition: max-inline-size .35s cubic-bezier(.3, 1.2, .5, 1), opacity .2s ease, margin .35s ease; }
+  .oge a:hover .rz-yazi, .oge a:focus-visible .rz-yazi, .su-an.acik .rz-yazi { max-inline-size: 8rem; opacity: 1; margin-inline: .35rem .25rem; }
   .su-an svg { inline-size: 1.05rem; block-size: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
   /* Okuyorum: mavi, sağ sayfa ara ara çevriliyor. */
   .su-an-kitap { background: color-mix(in srgb, var(--c-s1) 80%, black); color: white; }
