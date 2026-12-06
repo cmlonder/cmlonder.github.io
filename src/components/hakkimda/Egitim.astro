@@ -1,6 +1,10 @@
 ---
+import { getImage } from 'astro:assets';
+import okul from '../../assets/hakkimda/foto/ytu.jpg';
+import amblem from '../../assets/hakkimda/logo/ytu.svg';
+const okulFoto = await getImage({ src: okul, width: 900, format: 'webp', quality: 76 });
 /**
- * Eğitim — okul kartı. Solda Yıldız'ın saat kulesi (çizim), sağda dereceler.
+ * Eğitim — okul kartı. Solda Yıldız kampüsünün fotoğrafı ve amblemi, sağda dereceler.
  * "Kep at" düğmesi kepleri havaya fırlatıyor; yüksek lisans satırında tez
  * ilerlemesini gösteren bir çubuk var.
  */
@@ -12,16 +16,9 @@ const { baslik, egitim } = Astro.props;
   <h2>{baslik}</h2>
   <div class="okul" data-okul>
     <svg class="okul-cizim" viewBox="0 0 400 260" aria-hidden="true">
-      <rect class="o-gok" width="400" height="260" />
-      <circle class="o-gunes" cx="330" cy="60" r="28" />
-      <rect class="o-cimen" y="200" width="400" height="60" />
-      <rect class="o-tas" x="60" y="120" width="220" height="80" />
-      <rect class="o-tas" x="140" y="50" width="60" height="80" />
-      <path class="o-cati" d="M134 52 L170 10 L206 52 Z" />
-      <circle class="o-saat" cx="170" cy="82" r="16" />
-      <line class="o-yelkovan" x1="170" y1="82" x2="180" y2="82" />
-      {[0, 1, 2, 3, 4].map((n) => <rect class="o-pencere" x={74 + n * 42} y="140" width="18" height="34" rx="9" />)}
-      <g class="o-agac"><rect x="330" y="160" width="8" height="44" /><circle cx="334" cy="152" r="26" /></g>
+      <image href={okulFoto.src} width="400" height="260" preserveAspectRatio="xMidYMid slice" />
+      <rect class="o-perde" width="400" height="260" />
+      <g class="o-amblem"><circle cx="366" cy="34" r="24" /><image href={amblem.src} x="344" y="12" width="44" height="44" /></g>
       {[0, 1, 2, 3, 4, 5].map((n) => (
         <g class="o-kep" style={`--x:${60 + n * 52}px;--d:${n * 0.07}s;--r:${(n % 2 ? 1 : -1) * (180 + n * 40)}deg`}>
           <path d="M0 0 l16 -5 l16 5 l-16 5 Z" /><rect x="12" y="2" width="8" height="6" />
@@ -56,16 +53,12 @@ const { baslik, egitim } = Astro.props;
   .okul { display: grid; gap: var(--s-m); align-items: center; padding: var(--s-s); border-radius: 22px; border: 1px solid var(--c-border); background: var(--c-surface); }
   @media (min-width: 46rem) { .okul { grid-template-columns: 22rem 1fr; } }
   .okul-cizim { inline-size: 100%; block-size: auto; border-radius: 16px; display: block; overflow: hidden; }
-  .o-gok { fill: color-mix(in srgb, var(--c-s1) 28%, white); }
-  .o-gunes { fill: var(--c-s4); }
-  .o-cimen { fill: color-mix(in srgb, var(--c-s3) 75%, var(--c-text)); }
-  .o-tas { fill: color-mix(in srgb, var(--c-s2) 25%, var(--c-surface)); }
-  .o-cati { fill: color-mix(in srgb, var(--c-s2) 60%, var(--c-text)); }
-  .o-saat { fill: white; stroke: color-mix(in srgb, var(--c-s2) 60%, var(--c-text)); stroke-width: 3; }
-  .o-yelkovan { stroke: var(--c-text); stroke-width: 3; stroke-linecap: round; transform-origin: 170px 82px; animation: o-tur 6s linear infinite; }
-  .o-pencere { fill: color-mix(in srgb, var(--c-s1) 45%, var(--c-text)); }
-  .o-agac rect { fill: color-mix(in srgb, var(--c-s2) 40%, var(--c-text)); } .o-agac circle { fill: color-mix(in srgb, var(--c-s3) 85%, var(--c-text)); }
-  .o-kep { fill: var(--c-text); transform: translate(var(--x), 270px); }
+  /* Okulun gerçek fotoğrafı; kepler üstünde okunsun diye hafif koyu perde. */
+  .o-perde { fill: black; opacity: .12; }
+  .o-amblem circle { fill: white; }
+  .o-amblem { transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+  .okul:hover .o-amblem { transform: rotate(360deg) scale(1.1); }
+  .o-kep { fill: black; stroke: white; stroke-width: 1.2; transform: translate(var(--x), 270px); }
   .ucuyor .o-kep { animation: o-kep 1.8s cubic-bezier(.2, .7, .3, 1) var(--d) both; }
   @keyframes o-kep { 0% { transform: translate(var(--x), 230px) rotate(0); } 45% { transform: translate(calc(var(--x) + 10px), 30px) rotate(var(--r)); } 100% { transform: translate(calc(var(--x) + 18px), 280px) rotate(calc(var(--r) * 1.6)); } }
   @keyframes o-tur { to { rotate: 360deg; } }
@@ -85,5 +78,5 @@ const { baslik, egitim } = Astro.props;
     transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), border-color .2s ease; }
   .kep-at:hover { transform: translateY(-2px) rotate(-2deg); border-color: var(--c-accent); }
   .kep-at:active { transform: scale(.95); }
-  @media (prefers-reduced-motion: reduce) { .o-yelkovan, .tez i { animation: none; } .ucuyor .o-kep { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tez i { animation: none; } .o-amblem { transition: none; } .ucuyor .o-kep { animation: none; } }
 </style>

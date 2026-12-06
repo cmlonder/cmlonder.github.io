@@ -1,4 +1,5 @@
 ---
+import { logolar } from '../lib/logolar';
 import Isaret from '../components/Isaret.astro';
 /**
  * Mesleki geçmiş sayfası.
@@ -129,6 +130,7 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
           {p.roller.map((r, i) => (
             <li data-reveal style={`--renk:var(--c-s${((p.roller.length - 1 - i) % 5) + 1});--gec:${i * 0.05}s`}>
               <span class="rol-nokta" aria-hidden="true"></span>
+              {logolar(r.org).map((l) => <span class="rol-logo"><img src={l.src} alt="" loading="lazy" decoding="async" /></span>)}
               <b>{r.org}</b>
               <span>{r.unvan}</span>
               <span class="rol-donem">{r.donem}{r.yer && <> · {r.yer}</>}</span>
@@ -372,8 +374,14 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
     border-radius: 14px; border: 1px solid var(--c-border); background: var(--c-surface);
     transition: border-color .2s ease, transform .3s cubic-bezier(.3, 1.3, .5, 1);
   }
-  .rol-izgara li:hover { border-color: var(--renk); transform: translateY(-2px); }
+  .rol-logo { display: flex; align-items: center; block-size: 2.6rem; padding: .45rem .7rem; margin-block-end: .35rem; border-radius: 10px; background: white;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-text) 10%, transparent); justify-self: start; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .rol-logo img { block-size: 100%; inline-size: auto; max-inline-size: 9rem; display: block; }
+  .rol-izgara li:hover .rol-logo { transform: translateY(-3px) rotate(-3deg) scale(1.06); }
+  .rol-izgara li:hover { border-color: color-mix(in srgb, var(--c-text) 35%, var(--c-border)); transform: translateY(-2px); }
   .rol-nokta { position: absolute; inset-inline-start: var(--s-s); inset-block-start: calc(var(--s-s) + .45em); inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: var(--renk); }
+  .rol-izgara li:not(:first-child) .rol-nokta { display: none; }
+  .rol-izgara li:first-child .rol-nokta { background: var(--c-accent); --renk: var(--c-accent); }
   .rol-izgara li:first-child .rol-nokta { box-shadow: 0 0 0 4px color-mix(in srgb, var(--renk) 25%, transparent); animation: nabiz-rol 2s ease-in-out infinite; }
   @keyframes nabiz-rol { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--renk) 0%, transparent); } }
   .rol-izgara b { font-family: var(--f-serif); font-weight: 600; font-size: var(--t-md); }
