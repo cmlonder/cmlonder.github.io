@@ -430,6 +430,10 @@ ikincil sayfalar `FOOTER_LINKS`. Yeni bölüm eklemek menüye öğe eklemek
 demek değil — önce bu beş kapıdan birinin altına sığıyor mu bak.
 
 Anasayfa boş bloğu basmaz: koleksiyon, kitap ya da proje yoksa o bölüm yok.
+Türkçe anasayfa `src/layouts/AnaSayfa.astro` (6 Ara 2026): her bölüm kendi
+sayfasının oynanabilir parçasını taşıyor (raf vitrini, proje oyuncakları, Radar
+mini oyunu, yazı kapakları, Kitap3B + mini bölüm haritası ve zar, Hakkımda
+durakları `src/data/duraklar.ts`). `HomePage.astro` yalnızca ölü İngilizce anasayfa.
 
 **Şu Sıralar (`/tr/now`) = kısa paylaşım akışı** (5 Ara 2026). Tweet gibi:
 her dosya bir paylaşım, `src/content/now/tr/<YYYY-MM-DD-SSDD>.md`. Frontmatter

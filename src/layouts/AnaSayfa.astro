@@ -1,0 +1,422 @@
+---
+/**
+ * Türkçe anasayfa (6 Ara 2026). Her bölüm kendi sayfasındaki oynanabilir
+ * parçayı vitrine taşıyor: rafta dönen disk ve kitap, projelerin
+ * oyuncakları, Radar'ın mini oyunu, yazıların kapak sahneleri, kitabın
+ * bölüm haritası ve Hakkımda'nın durakları. Kaynağı boş olan bölüm basılmıyor.
+ *
+ * İngilizce anasayfa (HomePage.astro) tek dil modunda ölü; ona dokunulmadı.
+ */
+import { getCollection } from 'astro:content';
+import Base from './Base.astro';
+import Isaret from '../components/Isaret.astro';
+import RafVitrin, { type VitrinOge } from '../components/RafVitrin.astro';
+import ProjeOyuncak from '../components/ProjeOyuncak.astro';
+import RadarKart from '../components/RadarKart.astro';
+import YaziGorsel from '../components/YaziGorsel.astro';
+import Kitap3B from '../components/Kitap3B.astro';
+import {
+  SITE, HERO, HUB, BOOKS, PROJECTS, PROJECT_STATUS, RADAR_SERIES, SHELVES, SHELF_NAMES,
+  COLLECTION_LABELS,
+} from '../config';
+import { getAllEntries, localePath, entryPath, parseId } from '../lib/content';
+import { books, bookHref } from '../lib/interactive-books';
+import { kitapHaritasi } from '../lib/kitap-harita';
+import { seriOf } from '../lib/radar';
+import { logolar } from '../lib/logolar';
+import { DURAKLAR } from '../data/duraklar';
+
+const lang = 'tr' as const;
+const hero = HERO[lang];
+const tarih = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' });
+const kisalt = (t: string, n: number) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
+
+// Şu an: akıştaki son paylaşım ve raflarda elde olanlar.
+const paylasim = (await getCollection('now'))
+  .filter((e) => e.id.startsWith('tr/') && !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0];
+
+const TUR = { library: 'kitap', films: 'film', games: 'oyun' } as const;
+const raflar = await Promise.all(SHELF_NAMES.map(async (raf) => {
+  const meta = SHELVES[raf];
+  const hepsi = (await getCollection(raf)).filter((e: any) => e.id.startsWith('tr/'))
+    .sort((a: any, b: any) => a.data.order - b.data.order);
+  const oge = (e: any): VitrinOge => ({
+    slug: e.id.split('/').pop(), href: localePath(lang, meta.path, e.id.split('/').pop()!),
+    ad: e.data.title, kim: e.data.author ?? e.data.director ?? e.data.developer ?? '',
+    fav: e.data.favorite, simdi: e.data.status === 'current', kat: e.data.categories, yil: e.data.year,
+  });
+  return {
+    raf, tur: TUR[raf], etiket: meta.current[lang],
+    simdi: hepsi.filter((e: any) => e.data.status === 'current').map(oge),
+    bitti: hepsi.filter((e: any) => e.data.status === 'done')
+      .sort((a: any, b: any) => Number(b.data.favorite) - Number(a.data.favorite)).map(oge),
+  };
+}));
+const elimde = raflar.filter((r) => r.simdi.length > 0);
+const rafta = raflar.filter((r) => r.bitti.length > 0);
+
+// Projeler, oyuncaklarıyla.
+const projeler = (await getCollection('projects'))
+  .filter((e) => e.id.startsWith('tr/'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+
+// Radar: Indie Oyun Bülteni'nin son sayısı mini oyunuyla, yanında öteki serilerin son sayıları.
+const radar = (await getCollection('radar')).filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const oyunlu = radar.find((e) => seriOf(e) === 'indie-postmortem');
+const serininSonu = (Object.keys(RADAR_SERIES) as string[])
+  .filter((s) => s !== 'indie-postmortem')
+  .map((s) => radar.find((e) => seriOf(e) === s))
+  .filter((e): e is NonNullable<typeof e> => !!e)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+
+// Yazılar, kapak sahneleriyle.
+const yazilar = (await getAllEntries(lang)).slice(0, 4).map(({ collection, entry }) => ({
+  entry, href: entryPath(lang, collection, parseId(entry.id).slug), slug: parseId(entry.id).slug,
+  tur: COLLECTION_LABELS[collection][lang].replace(/lar$|ler$/, ''),
+}));
+
+// İnteraktif kitap ve bölüm haritası.
+const kitap = books[0];
+const harita = kitap ? kitapHaritasi(kitap) : null;
+const oran = (k: number) => (harita && harita.kisimlar.length > 1 ? k / (harita.kisimlar.length - 1) : 0);
+const haritaVeri = kitap && harita
+  ? JSON.stringify(harita.bolumler.map((b) => [b.t, bookHref(kitap.id, b.id)]))
+  : '[]';
+
+const bolumBaslik = (ad: string, href: string, isaret: string) => ({ ad, href, isaret });
+const B = {
+  projeler: bolumBaslik(PROJECTS.name[lang], localePath(lang, PROJECTS.path), 'proje'),
+  radar: bolumBaslik('Radar', '/radar', 'radar'),
+  yazilar: bolumBaslik(HUB.name[lang], localePath(lang, HUB.path), 'kalem'),
+  kitaplar: bolumBaslik(BOOKS.name[lang], localePath(lang, 'library'), 'kitap'),
+  raflar: bolumBaslik('Raflar', localePath(lang, 'shelves'), 'disk'),
+  hakkimda: bolumBaslik('Hakkımda', localePath(lang, 'about'), 'konum'),
+};
+---
+
+<Base title={`${SITE.author} — ${hero.role}`} description={hero.rest.replace(/^\.\s*/, '').trim()} lang={lang}
+      altLocale={{ lang: 'en', href: localePath('en', '') }}>
+  <h1 class="sr-only">{hero.name}</h1>
+
+  {(paylasim || elimde.length > 0) && (
+    <section class="wrap su-an" aria-label="Şu an">
+      {paylasim && (
+        <a class="paylasim" href={`/tr/now/${paylasim.id.split('/').pop()}`}>
+          <span class="ust"><Isaret tur="saat" boy="1.15em" />Son paylaşım · {tarih.format(paylasim.data.date)}</span>
+          <p>{kisalt((paylasim.body ?? '').replace(/\s+/g, ' ').trim(), 200)}</p>
+          {paylasim.data.url && <span class="link">↗ {paylasim.data.linkTitle ?? new URL(paylasim.data.url).hostname}</span>}
+          <span class="git">Şu Sıralar →</span>
+        </a>
+      )}
+      {elimde.length > 0 && (
+        <div class="elimde">
+          <p class="ust">Elimde</p>
+          <div class="elimde-raf">
+            {elimde.map((r) => <RafVitrin tur={r.tur} ogeler={r.simdi} simdiEtiket={r.etiket} />)}
+          </div>
+        </div>
+      )}
+    </section>
+  )}
+
+  {projeler.length > 0 && (
+    <section class="wrap blok" aria-labelledby="h-projeler">
+      <h2 class="bas" id="h-projeler"><a href={B.projeler.href}><Isaret tur="proje" boy="1.1em" />{B.projeler.ad}<span class="ok" aria-hidden="true">→</span></a></h2>
+      <div class="projeler">
+        {projeler.map((p) => {
+          const slug = p.id.split('/').pop()!;
+          return (
+            <article class="proje">
+              <p class="proje-ust">
+                <a href={localePath(lang, PROJECTS.path, slug)}><strong>{p.data.title}</strong></a>
+                <span class="st">{PROJECT_STATUS[p.data.status][lang]}</span>
+              </p>
+              <p class="proje-ozet">{p.data.summary}</p>
+              <ProjeOyuncak slug={slug} />
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  {radar.length > 0 && (
+    <section class="wrap blok" aria-labelledby="h-radar">
+      <h2 class="bas" id="h-radar"><a href={B.radar.href}><Isaret tur="radar" boy="1.1em" />{B.radar.ad}<span class="ok" aria-hidden="true">→</span></a>
+        <span class="sayi">{radar.length.toLocaleString('tr-TR')} bülten</span></h2>
+      <div class="radar">
+        {oyunlu && <div class="radar-oyun"><RadarKart entry={oyunlu} boy="kart" oyun /></div>}
+        <div class="radar-liste">
+          {serininSonu.map((e) => <RadarKart entry={e} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {yazilar.length > 0 && (
+    <section class="wrap blok" aria-labelledby="h-yazilar">
+      <h2 class="bas" id="h-yazilar"><a href={B.yazilar.href}><Isaret tur="kalem" boy="1.1em" />{B.yazilar.ad}<span class="ok" aria-hidden="true">→</span></a></h2>
+      <ul class="yazilar">
+        {yazilar.map((y) => (
+          <li>
+            <a href={y.href} class="yazi">
+              <span class="poster"><YaziGorsel slug={y.slug} body={y.entry.body ?? ''} /></span>
+              <span class="yazi-tur">{y.tur} · {y.entry.data.pubDate.getFullYear()}</span>
+              <h3>{y.entry.data.title}</h3>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {kitap && harita && (
+    <section class="wrap blok" aria-labelledby="h-kitaplar">
+      <h2 class="bas" id="h-kitaplar"><a href={B.kitaplar.href}><Isaret tur="kitap" boy="1.1em" />{B.kitaplar.ad}<span class="ok" aria-hidden="true">→</span></a></h2>
+      <div class="kitap" data-mini-harita>
+        <div class="kitap-3b"><Kitap3B href={bookHref(kitap.id)} title={kitap.title} cover={kitap.cover} bolum={kitap.chapters.length} /></div>
+        <div class="kitap-baslik">
+          <h3><a href={bookHref(kitap.id)}>{kitap.title}</a></h3>
+          <p class="kitap-alt">{kitap.subtitle}</p>
+        </div>
+        <div class="kitap-harita">
+          <div class="mini" aria-hidden="true" data-mini-izgara>
+            {harita.bolumler.map((b) => (
+              <i style={`--p:${(oran(b.k) * 100).toFixed(1)}%`} data-i={b.i - 1}></i>
+            ))}
+          </div>
+          <p class="mini-bilgi" aria-live="polite"><span data-mini-yazi>{harita.bolumler.length} bölüm, {harita.kisimlar.length} kısım</span></p>
+          <p class="kitap-dugmeler">
+            <a class="birinci" href={bookHref(kitap.id, harita.bolumler[0].id)}>İlk bölümden başla</a>
+            <button type="button" class="zar" data-mini-zar hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><circle cx="8" cy="8" r="1.6" /><circle cx="16" cy="16" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="16" cy="8" r="1.6" /><circle cx="8" cy="16" r="1.6" /></svg>
+              Rastgele bölüm
+            </button>
+          </p>
+          <script type="application/json" data-mini-veri set:html={haritaVeri} />
+        </div>
+      </div>
+    </section>
+  )}
+
+  {rafta.length > 0 && (
+    <section class="wrap blok" aria-labelledby="h-raflar">
+      <h2 class="bas" id="h-raflar"><a href={B.raflar.href}><Isaret tur="disk" boy="1.1em" />{B.raflar.ad}<span class="ok" aria-hidden="true">→</span></a></h2>
+      <div class="raflar">
+        {rafta.map((r) => <RafVitrin tur={r.tur} ogeler={r.bitti.slice(0, 3)} simdiEtiket={r.etiket} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap blok" aria-labelledby="h-hakkimda">
+    <h2 class="bas" id="h-hakkimda"><a href={B.hakkimda.href}><Isaret tur="konum" boy="1.1em" />{B.hakkimda.ad}<span class="ok" aria-hidden="true">→</span></a></h2>
+    <a class="duraklar" href={B.hakkimda.href} aria-label="Nerelerde çalıştım, 2015'ten bugüne">
+      <ol data-duraklar>
+        {DURAKLAR.map((d, i) => (
+          <li style={`--i:${i}`}>
+            <span class="plakalar">{logolar(d.yer).map((l) => <span class="plaka"><img src={l.src} alt="" loading="lazy" decoding="async" /></span>)}</span>
+            <span class="nokta" aria-hidden="true"></span>
+            <b>{d.yer}</b>
+            <span>{d.sehir} · {d.yil.split(' · ')[0]}</span>
+          </li>
+        ))}
+      </ol>
+    </a>
+  </section>
+</Base>
+
+<script>
+  // Kitabın mini haritası: imleç karenin üstündeyken bölüm adı altta; zar bir
+  // bölüm seçip haritada gezdiriyor, sonra açıyor. JS yoksa zar gizli kalıyor.
+  for (const kok of document.querySelectorAll<HTMLElement>('[data-mini-harita]')) {
+    const veri = JSON.parse(kok.querySelector('[data-mini-veri]')!.textContent!) as [string, string][];
+    const izgara = kok.querySelector<HTMLElement>('[data-mini-izgara]')!;
+    const kareler = [...izgara.querySelectorAll<HTMLElement>('i')];
+    const yazi = kok.querySelector<HTMLElement>('[data-mini-yazi]')!;
+    const ilk = yazi.textContent;
+    const zar = kok.querySelector<HTMLButtonElement>('[data-mini-zar]')!;
+    const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let secili: HTMLElement | null = null;
+    const goster = (i: number | null) => {
+      secili?.classList.remove('secili');
+      secili = i == null ? null : kareler[i];
+      secili?.classList.add('secili');
+      yazi.textContent = i == null ? ilk : `Bölüm ${i + 1} · ${veri[i][0]}`;
+    };
+    izgara.addEventListener('pointerover', (e) => {
+      const k = (e.target as HTMLElement).closest<HTMLElement>('i');
+      if (k) goster(+k.dataset.i!);
+    });
+    izgara.addEventListener('pointerleave', () => goster(null));
+    izgara.addEventListener('click', (e) => {
+      const k = (e.target as HTMLElement).closest<HTMLElement>('i');
+      if (k) location.href = veri[+k.dataset.i!][1];
+    });
+    zar.hidden = false;
+    zar.addEventListener('click', () => {
+      const hedef = Math.floor(Math.random() * veri.length);
+      if (azHareket) { location.href = veri[hedef][1]; return; }
+      zar.disabled = true;
+      let adim = 0;
+      const tur = () => {
+        adim++;
+        if (adim < 14) { goster(Math.floor(Math.random() * veri.length)); setTimeout(tur, 40 + adim * 12); }
+        else { goster(hedef); setTimeout(() => { location.href = veri[hedef][1]; }, 650); }
+      };
+      tur();
+    });
+  }
+
+  // Duraklar ekrana girince çizgi uzayıp noktalar sırayla yanıyor.
+  const d = document.querySelector<HTMLElement>('[data-duraklar]');
+  if (d && 'IntersectionObserver' in window) {
+    d.classList.add('bekle');
+    new IntersectionObserver((g, o) => {
+      if (g[0].isIntersecting) { d.classList.remove('bekle'); o.disconnect(); }
+    }, { threshold: 0.4 }).observe(d);
+  }
+</script>
+
+<style>
+  .su-an {
+    display: grid; gap: var(--s-s); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    padding-block-start: var(--s-l); align-items: stretch;
+  }
+  .ust { margin: 0; display: flex; align-items: center; gap: .45em; font: 600 var(--t-xs)/1.2 var(--f-sans);
+         text-transform: uppercase; letter-spacing: .08em; color: var(--c-accent); }
+  .paylasim {
+    display: flex; flex-direction: column; gap: var(--s-2xs); padding: var(--s-m);
+    border-radius: var(--radius-lg); border: 1px solid var(--c-border); background: var(--c-surface);
+    color: inherit; text-decoration: none; transition: border-color .18s ease, transform .18s ease;
+  }
+  .paylasim:hover { border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-border)); transform: translateY(-2px); }
+  .paylasim p { margin: 0; font: 400 var(--t-xl)/1.25 var(--f-serif); font-variation-settings: var(--axis-display); text-wrap: pretty; }
+  .link, .git { font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); }
+  .git { margin-block-start: auto; }
+  .elimde {
+    display: flex; flex-direction: column; gap: var(--s-2xs); padding: var(--s-s) var(--s-m) 0;
+    border-radius: var(--radius-lg); border: 1px solid var(--c-border); background: var(--c-surface);
+    overflow: hidden;
+  }
+  .elimde-raf { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: var(--s-s); flex: 1; padding-block-end: var(--s-s); }
+
+  .blok { margin-block-start: var(--s-2xl); }
+  .bas { display: flex; align-items: baseline; gap: var(--s-s); margin-block-end: var(--s-m);
+         font: 400 var(--t-2xl)/1.1 var(--f-serif); font-variation-settings: var(--axis-display); letter-spacing: -.015em; }
+  .bas a { display: inline-flex; align-items: center; gap: .4em; color: inherit; text-decoration: none; }
+  .bas a:hover { color: var(--c-accent); }
+  .ok { font-size: .6em; transition: transform .2s ease; }
+  .bas a:hover .ok { transform: translateX(.25em); }
+  .sayi { font: var(--t-sm)/1 var(--f-sans); color: var(--c-muted); }
+
+  .projeler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-l); align-items: start; }
+  .proje-ust { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-xs); margin: 0; }
+  .proje-ust a { text-decoration: none; color: inherit; }
+  .proje-ust a:hover { color: var(--c-accent); }
+  .proje-ust strong { font: 400 var(--t-xl)/1.1 var(--f-serif); font-variation-settings: var(--axis-display); }
+  .st { font: 600 var(--t-xs)/1 var(--f-sans); text-transform: uppercase; letter-spacing: .06em; color: var(--c-mark-ink); }
+  .proje-ozet { margin: var(--s-3xs) 0 var(--s-s); font: var(--t-sm)/1.5 var(--f-sans); color: var(--c-muted); max-inline-size: 52ch; }
+
+  .radar { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s-l); align-items: start; }
+  .radar-liste { display: grid; }
+  .radar-liste > :global(*) + :global(*) { border-block-start: 1px solid var(--c-border); }
+
+  .yazilar { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: var(--s-l); }
+  .yazi { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--s-m); row-gap: var(--s-2xs); color: inherit; text-decoration: none; }
+  .yazi .poster { grid-row: span 2; }
+  .yazi h3 { align-self: start; }
+  .poster {
+    display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius);
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    box-shadow: 0 1px 0 var(--c-border), 0 12px 24px -18px color-mix(in srgb, var(--c-text) 40%, transparent);
+    transition: transform .35s cubic-bezier(.2, .9, .3, 1);
+  }
+  .yazi:hover .poster { transform: rotate(-1.5deg) translateY(-4px) scale(1.02); }
+  .yazi-tur { margin-block-start: var(--s-2xs); font: 600 var(--t-xs)/1 var(--f-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--c-accent); }
+  .yazi h3 { margin: 0; font: 400 var(--t-lg)/1.2 var(--f-serif); text-wrap: balance; }
+  .yazi:hover h3 { color: var(--c-accent); }
+
+  .kitap { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'k b' 'k h'; column-gap: var(--s-xl); align-items: end; }
+  .kitap-3b { grid-area: k; align-self: center; }
+  .kitap-baslik { grid-area: b; }
+  .kitap-harita { grid-area: h; align-self: start; }
+  .kitap h3 { margin: 0; font: 400 var(--t-2xl)/1.1 var(--f-serif); font-variation-settings: var(--axis-display); }
+  .kitap h3 a { color: inherit; text-decoration: none; }
+  .kitap h3 a:hover { color: var(--c-accent); }
+  .kitap-alt { margin: var(--s-3xs) 0 var(--s-s); font: var(--t-md)/1.3 var(--f-serif); color: var(--c-muted); }
+  .mini { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 3px; max-inline-size: 34rem; cursor: pointer; }
+  .mini i {
+    --renk: color-mix(in oklch, var(--c-mark) var(--p), var(--c-accent));
+    aspect-ratio: 1; border-radius: 2px; background: color-mix(in oklch, var(--renk) 75%, var(--c-bg));
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .mini i:hover, .mini i.secili { background: var(--renk); transform: scale(1.7); position: relative; z-index: 1;
+    box-shadow: 0 0 0 2px var(--c-bg); border-radius: 3px; }
+  .mini-bilgi { margin: var(--s-2xs) 0 0; min-block-size: 1.4em; font: var(--t-sm)/1.4 var(--f-sans); color: var(--c-muted);
+                white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-inline-size: 34rem; }
+  .kitap-dugmeler { display: flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; margin-block-start: var(--s-s); }
+  .birinci, .zar {
+    display: inline-flex; align-items: center; gap: .45em; min-block-size: 2.75rem; padding-inline: 1.1em;
+    border-radius: 999px; font: 600 var(--t-sm)/1 var(--f-sans); text-decoration: none; cursor: pointer;
+  }
+  .birinci { background: var(--c-accent); color: var(--c-bg); border: 1px solid var(--c-accent); }
+  .zar { background: transparent; color: var(--c-text); border: 1px solid var(--c-border); }
+  .zar:hover { border-color: var(--c-text); }
+  .zar[hidden] { display: none; }
+  .zar svg { inline-size: 1.15em; block-size: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .zar svg circle { fill: currentColor; stroke: none; }
+  .zar:not(:disabled):hover svg { animation: yuvarlan .5s ease; }
+  @keyframes yuvarlan { 50% { transform: rotate(90deg) scale(.9); } 100% { transform: rotate(180deg); } }
+
+  .raflar { display: flex; flex-wrap: wrap; gap: var(--s-l) var(--s-xl); align-items: flex-end; }
+
+  .duraklar { display: block; color: inherit; text-decoration: none; overflow-x: auto; scrollbar-width: thin; padding-block-end: var(--s-2xs); }
+  .duraklar ol {
+    --hat: calc(3.62rem - 1px);
+    list-style: none; margin: 0; padding: 0; position: relative;
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(8.5rem, 1fr); gap: var(--s-s);
+  }
+  .duraklar ol::before {
+    content: ''; position: absolute; inset-inline: 0; inset-block-start: var(--hat); block-size: 2px;
+    background: var(--c-border); transform-origin: left; transition: transform 1.2s cubic-bezier(.3, .8, .3, 1);
+  }
+  .duraklar li { display: grid; gap: .25rem; justify-items: start; position: relative; }
+  .plakalar { display: flex; gap: .3rem; block-size: 2.4rem; align-items: center; }
+  .plaka { display: grid; place-items: center; block-size: 2.4rem; min-inline-size: 2.4rem; padding: .3rem .45rem;
+           border-radius: 8px; background: white; border: 1px solid var(--c-border); }
+  .plaka img { block-size: 1.5rem; inline-size: auto; max-inline-size: 5.5rem; object-fit: contain; }
+  .nokta { margin-block: .45rem .35rem; inline-size: .8rem; block-size: .8rem; border-radius: 50%;
+           background: var(--c-bg); border: 2px solid var(--c-accent); position: relative; z-index: 1;
+           transition: transform .4s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * 120ms + .3s), background-color .3s ease calc(var(--i) * 120ms + .3s); }
+  .duraklar li:last-child .nokta { background: var(--c-accent); }
+  .duraklar b { font: 400 var(--t-md)/1.2 var(--f-serif); }
+  .duraklar li > span:last-child { font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); }
+  .duraklar:hover b { color: var(--c-accent); }
+  .duraklar li:hover .nokta { transform: scale(1.5); }
+  .bekle::before { transform: scaleX(0); }
+  .bekle .nokta { transform: scale(0); }
+
+  @media (max-width: 56rem) {
+    .su-an, .projeler, .radar { grid-template-columns: minmax(0, 1fr); }
+    .kitap { grid-template-areas: 'k b' 'h h'; column-gap: var(--s-s); row-gap: var(--s-m); align-items: center; }
+    .kitap-3b :global(.sahne) { --w: 6.5rem; padding-block: var(--s-2xs) var(--s-s); }
+    .kitap h3 { font-size: var(--t-xl); }
+    .mini { gap: 2px; }
+    .yazi { grid-template-columns: minmax(0, 1fr); }
+    .yazi .poster { grid-row: auto; }
+    /* Mobilde raf yana kayan tek sıra; nesneler RafVitrin'in mobil boyunda. */
+    .elimde-raf, .raflar { flex-wrap: nowrap; justify-content: flex-start; gap: var(--s-s); overflow-x: auto;
+                           margin-inline: calc(-1 * var(--s-s)); padding-inline: var(--s-s); scrollbar-width: none; }
+    .elimde-raf :global(.vitrin), .raflar :global(.vitrin) { flex-wrap: nowrap; justify-content: flex-start; }
+    .elimde-raf :global(.oge), .raflar :global(.oge) { flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .paylasim, .poster, .mini i, .ok, .nokta, .duraklar ol::before { transition: none; }
+    .paylasim:hover, .yazi:hover .poster { transform: none; }
+    .zar:not(:disabled):hover svg { animation: none; }
+  }
+</style>
