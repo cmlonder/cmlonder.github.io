@@ -1,6 +1,53 @@
 {
  "airline-offers-orders": [
   {
+   "bolum": "c002",
+   "altBaslik": "konu-2",
+   "capa": "Teknolojik Standart | De",
+   "etiket": "c-order-kayitlari",
+   "kavram": "PNR + e-bilet + EMD yerine tek Order",
+   "aciklama": "Bagaj ve koltuk eklendikçe ayrı EMD kayıtları çoğalır; \"ONE Order'a geç\" hepsini tek siparişe toplar.",
+   "ayar": {
+    "tohum": "64"
+   }
+  },
+  {
+   "bolum": "c002",
+   "altBaslik": "konu-2",
+   "capa": "IATA'nın New Distributio",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "GDS akışı ile NDC akışı",
+   "aciklama": "İki mesaj akışı yan yana; fiyatı kimin hesapladığı adım adım vurgulanır.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "64"
+   }
+  },
+  {
+   "bolum": "c003",
+   "altBaslik": "konu-7",
+   "capa": "ATPCO Category 8 Esnekli",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Stopover ile aktarma",
+   "aciklama": "2 saatlik aktarma ile 3 günlük stopover zaman çizelgesi; Cat 8 kuralı açık/kapalıyken fiyat.",
+   "ayar": {
+    "varyant": "mola",
+    "tohum": "100"
+   }
+  },
+  {
+   "bolum": "c004",
+   "altBaslik": "konu-2",
+   "capa": "İdeal Perakendecilik (Ço",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Basic Economy'nin GDS'ten çekilmesi",
+   "aciklama": "GDS ve havayolu sitesi yan yana; içerik kısıtlaması açılınca acentenin gördüğü seçenekler azalır.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "126"
+   }
+  },
+  {
    "bolum": "c005",
    "altBaslik": "konu-3",
    "capa": "Gelir yönetimi konsepti ",
@@ -70,13 +117,26 @@
   },
   {
    "bolum": "c006",
-   "altBaslik": "konu-4",
-   "capa": "Kazanılmamış Gelir (Unre",
-   "etiket": "c-surekli-fiyat",
-   "kavram": "700$ ile 1000$ arasındaki kaçan gelir",
-   "aciklama": "24 basamaklı merdiven; 700$ kapanınca talep 1000$'a atlar, kesintisiz fiyat 830$ gibi ara değer üretir.",
+   "altBaslik": "konu-5",
+   "capa": "Fiyatlandırma Gücünün Ha",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Fiyatlama yetkisinin GDS'ten havayoluna geçişi",
+   "aciklama": "Klasik akışta GDS fiyatı birleştirir, NDC'de havayolunun DPE'si türetilmiş fiyat döner.",
    "ayar": {
-    "tohum": "190"
+    "varyant": "akis",
+    "tohum": "191"
+   }
+  },
+  {
+   "bolum": "c006",
+   "altBaslik": "konu-5",
+   "capa": "Adım 1: Dinamik Fiyatlan",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Kurumsal Cat 25 fiyatı ve denetim izi",
+   "aciklama": "DPE baz fiyat, Cat 25 indirimi, denetim kaydı adım adım.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "191"
    }
   },
   {
@@ -102,6 +162,18 @@
    }
   },
   {
+   "bolum": "c007",
+   "altBaslik": "konu-5",
+   "capa": "Geleneksel Küresel Dağıt",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "ATPCO/GDS akışından NDC teklif akışına",
+   "aciklama": "S5/S7 ile ek hizmet birleştirme ve NDC'de havayolu paketi, kim neyi hesaplıyor.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "222"
+   }
+  },
+  {
    "bolum": "c009",
    "altBaslik": "konu-3",
    "capa": "Bacak/Segment (Leg/Segme",
@@ -110,6 +182,18 @@
    "aciklama": "Aynı yolcular leg gözlüğüyle ve O&D gözlüğüyle; A-B-C yolculuğu bacak verisinde kaybolur.",
    "ayar": {
     "tohum": "282"
+   }
+  },
+  {
+   "bolum": "c009",
+   "altBaslik": "konu-4",
+   "capa": "Uçuşla ilgili veya uçuş ",
+   "etiket": "c-siparis",
+   "kavram": "EMD-A ve EMD-S",
+   "aciklama": "Bagaj, koltuk, lounge, ceza kartları doğru kutuya sürüklenir.",
+   "ayar": {
+    "varyant": "emd",
+    "tohum": "283"
    }
   },
   {
@@ -147,17 +231,6 @@
    }
   },
   {
-   "bolum": "c011",
-   "altBaslik": "konu-5",
-   "capa": "Gerçek Zamanlı Stok Kont",
-   "etiket": "c-nesting",
-   "kavram": "Markalı ürün için yukarıdan aşağı tahmin",
-   "aciklama": "Basic/Main/Plus talebi RBD'lere dağılır.",
-   "ayar": {
-    "tohum": "346"
-   }
-  },
-  {
    "bolum": "c012",
    "altBaslik": "konu-7",
    "capa": "Geleneksel gelir yönetim",
@@ -166,6 +239,18 @@
    "aciklama": "Sadakat indirimi oranı ve tam fiyat verecek yolcu oranı; sulanma ile ek talep.",
    "ayar": {
     "tohum": "379"
+   }
+  },
+  {
+   "bolum": "c014",
+   "altBaslik": "konu-2",
+   "capa": "Tüccar Kaydı (Merchant o",
+   "etiket": "c-para-akisi",
+   "kavram": "MoR ve iade para akışı",
+   "aciklama": "Uçuş iptal olur; acente 7 günde iade etmek zorunda, havayolundan para gelmemiş, kasa eksiye düşer.",
+   "ayar": {
+    "varyant": "mor",
+    "tohum": "436"
    }
   },
   {
@@ -181,6 +266,30 @@
    }
   },
   {
+   "bolum": "c016",
+   "altBaslik": "konu-3",
+   "capa": "NDC (New Distribution Ca",
+   "etiket": "c-raf",
+   "kavram": "GDS içerik küratörlüğü",
+   "aciklama": "LCC, NDC ve EDIFACT teklifleri normalize edilip tek listeye akar.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "499"
+   }
+  },
+  {
+   "bolum": "c016",
+   "altBaslik": "konu-11",
+   "capa": "Kasım 2025'te ise Almany",
+   "etiket": "c-codeshare",
+   "kavram": "Interline ve codeshare farkı",
+   "aciklama": "Hahnair üzerinden WN uçuşu; interline ve codeshare modunda pazarlayan/işleten.",
+   "ayar": {
+    "varyant": "roller",
+    "tohum": "507"
+   }
+  },
+  {
    "bolum": "c017",
    "altBaslik": "konu-2",
    "capa": "Yan hizmet ve ürünlerin ",
@@ -189,6 +298,42 @@
    "aciklama": "Yan hizmet fiyatı arttıkça hem ek ürün hem bilet istekliliği düşer.",
    "ayar": {
     "tohum": "529"
+   }
+  },
+  {
+   "bolum": "c017",
+   "altBaslik": "konu-5",
+   "capa": "Agentic AI sistemlerinin",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Aracısızlaşma",
+   "aciklama": "Ajan kanalı payı arttıkça GDS/OTA komisyon kalemleri erir.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "532"
+   }
+  },
+  {
+   "bolum": "c021",
+   "altBaslik": "konu-6",
+   "capa": "Bilet değişiklik ücretle",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Değişiklik ücreti ve fiyat farkı",
+   "aciklama": "Ücret sıfır olsa da fiyat farkı hep ödenir.",
+   "ayar": {
+    "varyant": "degisim",
+    "tohum": "657"
+   }
+  },
+  {
+   "bolum": "c024",
+   "altBaslik": "konu-3",
+   "capa": "Çoklu Ödeme Yöntemleri v",
+   "etiket": "c-odeme",
+   "kavram": "Pazar yeri ödeme dağıtımı",
+   "aciklama": "Tek ödeme üç tedarikçiye farklı para birimlerinde bölünür.",
+   "ayar": {
+    "varyant": "pazar",
+    "tohum": "747"
    }
   },
   {
@@ -416,17 +561,6 @@
   },
   {
    "bolum": "c044",
-   "altBaslik": "konu-3",
-   "capa": "Kontrolsüz Durum (No Con",
-   "etiket": "c-nesting",
-   "kavram": "AUS-DFW gelir fırsatı",
-   "aciklama": "100 koltuk ilk gelen alır (7.200$), gerçekleşen (9.590$), mükemmel (12.270$).",
-   "ayar": {
-    "tohum": "1367"
-   }
-  },
-  {
-   "bolum": "c044",
    "altBaslik": "konu-6",
    "capa": "Bozulma = Maksimum Gelir",
    "etiket": "c-koruma",
@@ -435,6 +569,18 @@
    "ayar": {
     "varyant": "seyrelme",
     "tohum": "1370"
+   }
+  },
+  {
+   "bolum": "c045",
+   "altBaslik": "konu-2",
+   "capa": "İndirekt dağıtım kanalla",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Dört rezervasyon yolu",
+   "aciklama": "EDIFACT ve NDC mesaj akışları zaman ekseninde.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "1397"
    }
   },
   {
@@ -473,17 +619,6 @@
    }
   },
   {
-   "bolum": "c047",
-   "altBaslik": "konu-5",
-   "capa": "Tablo 4.4 vaka incelemes",
-   "etiket": "c-nesting",
-   "kavram": "Seri ve karma yuvalama",
-   "aciklama": "İç içe kutular; promosyon sınıfı ayrı dalda.",
-   "ayar": {
-    "tohum": "1462"
-   }
-  },
-  {
    "bolum": "c048",
    "altBaslik": "konu-2",
    "capa": "Tek bir uçuş numarasıyla",
@@ -496,17 +631,6 @@
   },
   {
    "bolum": "c048",
-   "altBaslik": "konu-3",
-   "capa": "SCI'ın sunduğu statik aç",
-   "etiket": "c-bacak-od",
-   "kavram": "Segment limiti ve SCI",
-   "aciklama": "Sayısal limit sınıfı kendiliğinden açar ve kapatır.",
-   "ayar": {
-    "tohum": "1491"
-   }
-  },
-  {
-   "bolum": "c048",
    "altBaslik": "konu-5",
    "capa": "Çift RBD (Dual RBD - Res",
    "etiket": "c-nesting",
@@ -514,28 +638,6 @@
    "aciklama": "Premium koltuklar zaman çizelgesinde erir.",
    "ayar": {
     "tohum": "1493"
-   }
-  },
-  {
-   "bolum": "c048",
-   "altBaslik": "konu-6",
-   "capa": "Üç kabinli (First - F, B",
-   "etiket": "c-nesting",
-   "kavram": "Tam ve kısmi kabin paylaşımı",
-   "aciklama": "F-J-Y arasında koltuk akışı.",
-   "ayar": {
-    "tohum": "1494"
-   }
-  },
-  {
-   "bolum": "c048",
-   "altBaslik": "konu-9",
-   "capa": "Paylaşımlı ürün envanter",
-   "etiket": "c-nesting",
-   "kavram": "Paylaşımlı kabin envanteri NRT-LAX",
-   "aciklama": "Business 44, Coach 420; paylaşımlı sayaç 8'den 0'a.",
-   "ayar": {
-    "tohum": "1497"
    }
   },
   {
@@ -576,14 +678,26 @@
   },
   {
    "bolum": "c049",
-   "altBaslik": "konu-5",
-   "capa": "Doğrusal ilişki varsayım",
-   "etiket": "c-bid-price",
-   "kavram": "Teklif fiyatı vektörü",
-   "aciklama": "AUS-DFW; her rezervasyonda fiyat 160$, 163$, 168$ diye sıçrar.",
+   "altBaslik": "konu-8",
+   "capa": "Bu standart sayesinde or",
+   "etiket": "c-codeshare",
+   "kavram": "Vektör paylaşımı ve AVS",
+   "aciklama": "Ortak havayoluna açık/kapalı yerine vektör gider.",
    "ayar": {
-    "varyant": "ag",
-    "tohum": "1524"
+    "varyant": "avs",
+    "tohum": "1527"
+   }
+  },
+  {
+   "bolum": "c050",
+   "altBaslik": "konu-4",
+   "capa": "Peki, bilet arama anında",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Sorgu anında kontrol edilebilen kurallar",
+   "aciklama": "Tek bacak aranınca min/max kalış grileşir.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "1554"
    }
   },
   {
@@ -600,26 +714,26 @@
   },
   {
    "bolum": "c050",
-   "altBaslik": "konu-6",
-   "capa": "İki ayaklı bir seyahat d",
-   "etiket": "c-bid-price",
-   "kavram": "Teklif fiyatlarının toplanması",
-   "aciklama": "LAX-DFW bacağı üç bağlantıda yeniden kullanılır.",
+   "altBaslik": "konu-8",
+   "capa": "Doğrudan Bağlantı Müsait",
+   "etiket": "c-codeshare",
+   "kavram": "DCA ve AVS, zaman aşımında AVS'ye düşüş",
+   "aciklama": "Gecikme artınca GDS bacak bazlı AVS'ye döner.",
    "ayar": {
-    "varyant": "ag",
-    "tohum": "1556"
+    "varyant": "avs",
+    "tohum": "1558"
    }
   },
   {
    "bolum": "c050",
-   "altBaslik": "konu-7",
-   "capa": "Aşağıdaki tabloda, yukar",
-   "etiket": "c-bid-price",
-   "kavram": "O&D x sınıf açık/kapalı panosu",
-   "aciklama": "14 satır canlı; DFW-BOS 475$'tan 425$'a inince LAX-BOS B açılır.",
+   "altBaslik": "konu-10",
+   "capa": "Tarihsel Dönüm Noktası: ",
+   "etiket": "c-onbellek",
+   "kavram": "Salt okunur müsaitlik vekili",
+   "aciklama": "Aramalar vekilde biter, satış envantere gider.",
    "ayar": {
-    "varyant": "ag",
-    "tohum": "1557"
+    "varyant": "ttl",
+    "tohum": "1560"
    }
   },
   {
@@ -716,30 +830,6 @@
   },
   {
    "bolum": "c054",
-   "altBaslik": "konu-7",
-   "capa": "Birleşik Rezervasyon Sın",
-   "etiket": "c-koruma",
-   "kavram": "EMSRb: sınıfları birleştirme",
-   "aciklama": "Y ve B birleşir; 24 talep, 64,69 varyans, 441,67$ ağırlıklı ücret.",
-   "ayar": {
-    "varyant": "emsr",
-    "tohum": "1681"
-   }
-  },
-  {
-   "bolum": "c054",
-   "altBaslik": "konu-8",
-   "capa": "İki yöntemin ürettiği ye",
-   "etiket": "c-koruma",
-   "kavram": "EMSRa ve EMSRb yan yana",
-   "aciklama": "Alt sınıflarda erişimin daralması.",
-   "ayar": {
-    "varyant": "emsr",
-    "tohum": "1682"
-   }
-  },
-  {
-   "bolum": "c054",
    "altBaslik": "konu-11",
    "capa": "> Teklif Fiyatı (Bid Pri",
    "etiket": "c-bid-price",
@@ -824,14 +914,14 @@
   },
   {
    "bolum": "c057",
-   "altBaslik": "konu-4",
-   "capa": "Sınıflar arasındaki yuva",
-   "etiket": "c-bid-price",
-   "kavram": "CER ve displacement",
-   "aciklama": "Upline/downline maliyetleri ücretten düşülür.",
+   "altBaslik": "konu-5",
+   "capa": "Smith et al. (1997) mode",
+   "etiket": "c-para-akisi",
+   "kavram": "Bacak gelir paylaştırması",
+   "aciklama": "900$ iki bacağa mil, ücret ve teklif fiyatıyla bölünür.",
    "ayar": {
-    "varyant": "ag",
-    "tohum": "1771"
+    "varyant": "prorate",
+    "tohum": "1772"
    }
   },
   {
@@ -870,17 +960,6 @@
    }
   },
   {
-   "bolum": "c060",
-   "altBaslik": "konu-11",
-   "capa": "Priceable (Fiyat Odaklı ",
-   "etiket": "c-citler",
-   "kavram": "Priceable ve yieldable müşteri",
-   "aciklama": "Karışım kaydırıcısı; alt sınıf kapanınca kayıp ya da sell-up.",
-   "ayar": {
-    "tohum": "1871"
-   }
-  },
-  {
    "bolum": "c061",
    "altBaslik": "konu-2",
    "capa": "Özdeş Kısıtlamalar ve Te",
@@ -915,17 +994,6 @@
   },
   {
    "bolum": "c062",
-   "altBaslik": "konu-5",
-   "capa": "Çok Değişkenli Sansürlü ",
-   "etiket": "c-citler",
-   "kavram": "Q-forecasting",
-   "aciklama": "Y, B, M rezervasyonları Q-eşdeğerine çevrilir.",
-   "ayar": {
-    "tohum": "1927"
-   }
-  },
-  {
-   "bolum": "c062",
    "altBaslik": "konu-6",
    "capa": "FRAT5 Tanımı: Talebin %5",
    "etiket": "c-esneklik",
@@ -944,6 +1012,18 @@
    "aciklama": "Ayarlanmış ücret canlı; θ yükselince Y'ye daha çok koltuk korunur.",
    "ayar": {
     "tohum": "1956"
+   }
+  },
+  {
+   "bolum": "c064",
+   "altBaslik": "konu-4",
+   "capa": "1988 öncesinde rezervasy",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "TTY, EDIFACT ve NDC mesajları",
+   "aciklama": "Son koltuk senaryosunda çifte satış riski.",
+   "ayar": {
+    "varyant": "bicim",
+    "tohum": "1988"
    }
   },
   {
@@ -967,6 +1047,30 @@
    "ayar": {
     "varyant": "ag",
     "tohum": "1992"
+   }
+  },
+  {
+   "bolum": "c064",
+   "altBaslik": "konu-9",
+   "capa": "Bir rezervasyon sorgusu ",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Satış ekranına giden yol",
+   "aciklama": "Müsaitlik, kural, ek ücret, vergi; ücret çubuğu büyür.",
+   "ayar": {
+    "varyant": "katman",
+    "tohum": "1993"
+   }
+  },
+  {
+   "bolum": "c065",
+   "altBaslik": "konu-2",
+   "capa": "Geleneksel bilet dağıtım",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "GDS akışı ve NDC akışı",
+   "aciklama": "Fiyatlama yetkisi kimde.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "2017"
    }
   },
   {
@@ -1003,14 +1107,27 @@
    }
   },
   {
-   "bolum": "c066",
-   "altBaslik": "konu-5",
-   "capa": "Dinamik Fiyatlandırma is",
-   "etiket": "c-surekli-fiyat",
-   "kavram": "Ayrık tarifeden sürekli fiyata",
-   "aciklama": "Kaçan gelir alanı küçülür.",
+   "bolum": "c067",
+   "altBaslik": "konu-4",
+   "capa": "Günümüz havacılık dağıtı",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Hibrit dönem ve GDS'in boruya dönüşmesi",
+   "aciklama": "Üç yol; ATPCO akışı kurur.",
    "ayar": {
-    "tohum": "2051"
+    "varyant": "akis",
+    "tohum": "2081"
+   }
+  },
+  {
+   "bolum": "c067",
+   "altBaslik": "konu-5",
+   "capa": "Geleneksel bilet fiyatla",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Satış ücreti hesabı",
+   "aciklama": "Ücret, kural, dipnot, rotalama, RBD; sınıf kapanınca akış durur.",
+   "ayar": {
+    "varyant": "katman",
+    "tohum": "2082"
    }
   },
   {
@@ -1060,6 +1177,41 @@
    }
   },
   {
+   "bolum": "c072",
+   "altBaslik": "konu-2",
+   "capa": "Geleneksel havayolu dağı",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "GDS ve NDC'de teklif kontrolü",
+   "aciklama": "Aracının teklifi kopyalayamadığı görülür.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "2234"
+   }
+  },
+  {
+   "bolum": "c072",
+   "altBaslik": "konu-4",
+   "capa": "Havayolu sektörünün pera",
+   "etiket": "c-order-kayitlari",
+   "kavram": "PNR, e-bilet, EMD ve Order",
+   "aciklama": "Uçuş değişikliği ve iadede üç kayıt kopar, tek Order güncellenir.",
+   "ayar": {
+    "tohum": "2236"
+   }
+  },
+  {
+   "bolum": "c072",
+   "altBaslik": "konu-4",
+   "capa": "> Teklif (Offer) ➔ Sipar",
+   "etiket": "c-siparis",
+   "kavram": "OOSD yaşam döngüsü",
+   "aciklama": "Offer, Order, Settle, Deliver adımları.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "2236"
+   }
+  },
+  {
    "bolum": "c073",
    "altBaslik": "konu-2",
    "capa": "Fiyat esnekliği kavramın",
@@ -1068,17 +1220,6 @@
    "aciklama": "Esneklik 0 ile -2; -1 sınırında gelir yön değiştirir.",
    "ayar": {
     "tohum": "2265"
-   }
-  },
-  {
-   "bolum": "c073",
-   "altBaslik": "konu-4",
-   "capa": "İş Seyahati Yolcuları (B",
-   "etiket": "c-esneklik",
-   "kavram": "İş ve tatil duyarlılığı",
-   "aciklama": "Aynı fiyat artışında iki kitle.",
-   "ayar": {
-    "tohum": "2267"
    }
   },
   {
@@ -1093,28 +1234,6 @@
    }
   },
   {
-   "bolum": "c074",
-   "altBaslik": "konu-6",
-   "capa": "Aşağıdaki tablo, Brons e",
-   "etiket": "c-esneklik",
-   "kavram": "Segmente göre esneklik (Brons)",
-   "aciklama": "-0,27'de gelir artar, -1,52'de düşer.",
-   "ayar": {
-    "tohum": "2300"
-   }
-  },
-  {
-   "bolum": "c074",
-   "altBaslik": "konu-7",
-   "capa": "Standart talep esnekliği",
-   "etiket": "c-esneklik",
-   "kavram": "Veblen ürünü",
-   "aciklama": "Normal ve Veblen talep eğrisi.",
-   "ayar": {
-    "tohum": "2301"
-   }
-  },
-  {
    "bolum": "c075",
    "altBaslik": "konu-4",
    "capa": "Gelir yöneticileri için ",
@@ -1126,17 +1245,6 @@
    }
   },
   {
-   "bolum": "c075",
-   "altBaslik": "konu-10",
-   "capa": "Bilet Satın Alım Anı (At",
-   "etiket": "c-esneklik",
-   "kavram": "Satın alma sonrası ödeme istekliliği",
-   "aciklama": "Rezervasyondan uçuş gününe yan ürün istekliliği artar.",
-   "ayar": {
-    "tohum": "2335"
-   }
-  },
-  {
    "bolum": "c076",
    "altBaslik": "konu-1",
    "capa": "Modern havayolu perakend",
@@ -1145,28 +1253,6 @@
    "aciklama": "Fiyat noktası 1'den 5'e; doğru ancak sonra belirir.",
    "ayar": {
     "tohum": "2357"
-   }
-  },
-  {
-   "bolum": "c076",
-   "altBaslik": "konu-4",
-   "capa": "Conjoint analizinin geli",
-   "etiket": "c-esneklik",
-   "kavram": "Seçim tabanlı conjoint",
-   "aciklama": "Birkaç tur seçimden ağırlıklar ve WTP.",
-   "ayar": {
-    "tohum": "2360"
-   }
-  },
-  {
-   "bolum": "c076",
-   "altBaslik": "konu-8",
-   "capa": "Stratejik açıdan en çarp",
-   "etiket": "c-esneklik",
-   "kavram": "Bagaj WTP'si bilet fiyatına oranı",
-   "aciklama": "150-400$ baz fiyatta %28-%74.",
-   "ayar": {
-    "tohum": "2364"
    }
   },
   {
@@ -1262,6 +1348,18 @@
   },
   {
    "bolum": "c089",
+   "altBaslik": "konu-2",
+   "capa": "ATPCO, bünyesindeki veri",
+   "etiket": "c-raf",
+   "kavram": "İçerik kürasyon katmanı",
+   "aciklama": "IST-FRA ham teklifleri: kopyalar elenir, fayda puanıyla sıralanır.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "2761"
+   }
+  },
+  {
+   "bolum": "c089",
    "altBaslik": "konu-3",
    "capa": "Acente ekranlarındaki gü",
    "etiket": "c-baglanti",
@@ -1270,6 +1368,42 @@
    "ayar": {
     "varyant": "normal",
     "tohum": "2762"
+   }
+  },
+  {
+   "bolum": "c089",
+   "altBaslik": "konu-4",
+   "capa": "Bagaj hakları, uçuş içi ",
+   "etiket": "c-ucret-kurali",
+   "kavram": "ATPCO S5, S6, S7",
+   "aciklama": "Ek bagaj sorgusu kayıtlardan geçer.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "2763"
+   }
+  },
+  {
+   "bolum": "c090",
+   "altBaslik": "konu-3",
+   "capa": "Satırlar: Tek bir havayo",
+   "etiket": "c-raf",
+   "kavram": "Raflar",
+   "aciklama": "Satır havayolu, sütun ürün; özellik değişince ürün raf değiştirir.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "2793"
+   }
+  },
+  {
+   "bolum": "c091",
+   "altBaslik": "konu-2",
+   "capa": "İçerik normalizasyonunu,",
+   "etiket": "c-raf",
+   "kavram": "Ürün normalizasyonu",
+   "aciklama": "Özellik ağırlıklarıyla değer puanı ve raf sırası.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "2823"
    }
   },
   {
@@ -1284,6 +1418,206 @@
    }
   },
   {
+   "bolum": "c093",
+   "altBaslik": "konu-3",
+   "capa": "Havayolu teklif yönetimi",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Doğrudan ve dolaylı teklif akışı",
+   "aciklama": "EDIFACT modunda orkestrasyon kaybolur.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "2886"
+   }
+  },
+  {
+   "bolum": "c094",
+   "altBaslik": "konu-2",
+   "capa": "Görüldüğü üzere Çevrimiç",
+   "etiket": "c-onbellek",
+   "kavram": "Look-to-book oranı",
+   "aciklama": "TMC 10:1-20:1, OTA 300:1-2.000:1; ajan eklenince maliyet.",
+   "ayar": {
+    "varyant": "l2b",
+    "tohum": "2916"
+   }
+  },
+  {
+   "bolum": "c094",
+   "altBaslik": "konu-3",
+   "capa": "Ultra Hızlı Alışveriş Mo",
+   "etiket": "c-onbellek",
+   "kavram": "P-Cache ve TTL",
+   "aciklama": "Kısa TTL maliyet, uzun TTL bayat fiyat; kişiye özel teklifte önbellek çalışmaz.",
+   "ayar": {
+    "varyant": "ttl",
+    "tohum": "2917"
+   }
+  },
+  {
+   "bolum": "c094",
+   "altBaslik": "konu-4",
+   "capa": "Günümüz PNR mimarisi tem",
+   "etiket": "c-siparis",
+   "kavram": "PNR kaydı",
+   "aciklama": "Kayıt kodu yazılır, bileşenler tıklanarak açılır.",
+   "ayar": {
+    "varyant": "pnr",
+    "tohum": "2918"
+   }
+  },
+  {
+   "bolum": "c094",
+   "altBaslik": "konu-9",
+   "capa": "Benzersiz Kimlik (Unique",
+   "etiket": "c-order-kayitlari",
+   "kavram": "PNR, e-bilet ve EMD ilişkisi",
+   "aciklama": "Yan ürün eklenince hangi belge kesilir.",
+   "ayar": {
+    "tohum": "2923"
+   }
+  },
+  {
+   "bolum": "c095",
+   "altBaslik": "konu-2",
+   "capa": "Belge Türü | Tanıtım / Z",
+   "etiket": "c-siparis",
+   "kavram": "E-bilet numarası",
+   "aciklama": "13 hane: 3 havayolu kodu ve 10 seri.",
+   "ayar": {
+    "varyant": "kupon",
+    "tohum": "2947"
+   }
+  },
+  {
+   "bolum": "c095",
+   "altBaslik": "konu-3",
+   "capa": "Sistem mimarisi açısında",
+   "etiket": "c-codeshare",
+   "kavram": "Validating ve operating carrier mesajları",
+   "aciklama": "Associate/disassociate, proration ve fulfillment şeritlerde.",
+   "ayar": {
+    "varyant": "avs",
+    "tohum": "2948"
+   }
+  },
+  {
+   "bolum": "c095",
+   "altBaslik": "konu-5",
+   "capa": "Dinamik Sipariş Yaşam Dö",
+   "etiket": "c-siparis",
+   "kavram": "Dinamik sipariş yaşam döngüsü",
+   "aciklama": "Uçuş değişikliğinde üç kayıt uyumsuz kalır.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "2950"
+   }
+  },
+  {
+   "bolum": "c096",
+   "altBaslik": "konu-3",
+   "capa": "Ek bir yan hizmet satın ",
+   "etiket": "c-siparis",
+   "kavram": "ASVC SSR ve EMD-A",
+   "aciklama": "Onay gelmezse belge çıkmaz.",
+   "ayar": {
+    "varyant": "emd",
+    "tohum": "2979"
+   }
+  },
+  {
+   "bolum": "c096",
+   "altBaslik": "konu-4",
+   "capa": "Gelişmiş Müşteri Hizmetl",
+   "etiket": "c-order-kayitlari",
+   "kavram": "Tek kayıt ve hızlı takas",
+   "aciklama": "Satışın muhasebeye ulaşma süresi.",
+   "ayar": {
+    "tohum": "2980"
+   }
+  },
+  {
+   "bolum": "c097",
+   "altBaslik": "konu-1",
+   "capa": "Havacılık sektörü, dijit",
+   "etiket": "c-order-kayitlari",
+   "kavram": "PNR parçalı kayıt ve tek sipariş",
+   "aciklama": "Değişiklikte güncellenecek kayıt sayısı.",
+   "ayar": {
+    "tohum": "3008"
+   }
+  },
+  {
+   "bolum": "c097",
+   "altBaslik": "konu-3",
+   "capa": "Doğru mimarilenmiş bir S",
+   "etiket": "c-siparis",
+   "kavram": "Kalem bazında ödeme ve ifa",
+   "aciklama": "Her kalemin durumu bağımsız değişir.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "3010"
+   }
+  },
+  {
+   "bolum": "c098",
+   "altBaslik": "konu-1",
+   "capa": "Oluşturulan bir teklif r",
+   "etiket": "c-siparis",
+   "kavram": "Teklif sipariş olur",
+   "aciklama": "Teklif kalemlere bölünüp sistemlere dağılır.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "3039"
+   }
+  },
+  {
+   "bolum": "c098",
+   "altBaslik": "konu-2",
+   "capa": "Dünyadaki tüm havayollar",
+   "etiket": "c-order-kayitlari",
+   "kavram": "PNR ve sipariş birlikte yaşar",
+   "aciklama": "Geçiş yüzdesi ve çevirici katman.",
+   "ayar": {
+    "tohum": "3040"
+   }
+  },
+  {
+   "bolum": "c099",
+   "altBaslik": "konu-2",
+   "capa": "Siparişe eklenen bir ote",
+   "etiket": "c-siparis",
+   "kavram": "Super Order",
+   "aciklama": "Uçak, tren, otobüs alt siparişleri ana siparişe bildirir.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "3071"
+   }
+  },
+  {
+   "bolum": "c100",
+   "altBaslik": "konu-2",
+   "capa": "Mevcut havayolu rezervas",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Type B, EDIFACT, XML",
+   "aciklama": "Aynı talep üç biçimde.",
+   "ayar": {
+    "varyant": "bicim",
+    "tohum": "3102"
+   }
+  },
+  {
+   "bolum": "c100",
+   "altBaslik": "konu-3",
+   "capa": "Çift Sistem Çalıştırma M",
+   "etiket": "c-siparis",
+   "kavram": "IROPS: reissue ve NDC waiver",
+   "aciklama": "Waiver tanımlı değilse işlem reddedilir.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "3103"
+   }
+  },
+  {
    "bolum": "c104",
    "altBaslik": "konu-2",
    "capa": "Negatif Çapraz Talep Esn",
@@ -1292,6 +1626,18 @@
    "aciklama": "Uçuş ucuzlayınca otel ve araç satışı artar.",
    "ayar": {
     "tohum": "3226"
+   }
+  },
+  {
+   "bolum": "c105",
+   "altBaslik": "konu-2",
+   "capa": "Sanal biletleme (Virtual",
+   "etiket": "c-codeshare",
+   "kavram": "Sanal interline",
+   "aciklama": "Tek bilet ve iki ayrı bilet; gecikmede bağlantı ve bagaj kimin sorumluluğunda.",
+   "ayar": {
+    "varyant": "roller",
+    "tohum": "3257"
    }
   },
   {
@@ -1341,6 +1687,30 @@
   },
   {
    "bolum": "c108",
+   "altBaslik": "konu-3",
+   "capa": "Bilet fiyatlarının ATPCO",
+   "etiket": "c-ucret-kurali",
+   "kavram": "ATPCO dosyalama penceresi",
+   "aciklama": "Değişikliğin acente ekranına düştüğü an.",
+   "ayar": {
+    "varyant": "dosyalama",
+    "tohum": "3351"
+   }
+  },
+  {
+   "bolum": "c108",
+   "altBaslik": "konu-3",
+   "capa": "Bu operasyonel süreçteki",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Pazarların uzun kuyruğu",
+   "aciklama": "Her pazar talepten bağımsız kural ve vergi kaydı ister.",
+   "ayar": {
+    "varyant": "katman",
+    "tohum": "3351"
+   }
+  },
+  {
+   "bolum": "c108",
    "altBaslik": "konu-5",
    "capa": "> Mevcut Hibrid Dönem il",
    "etiket": "c-surekli-fiyat",
@@ -1348,6 +1718,18 @@
    "aciklama": "NDC payıyla ATPCO'ya dosyalanan fiyatlar azalır.",
    "ayar": {
     "tohum": "3353"
+   }
+  },
+  {
+   "bolum": "c109",
+   "altBaslik": "konu-2",
+   "capa": "Boyut (Dimension) | Tanı",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Fiyatın 6 bağımsız boyutu",
+   "aciklama": "Fare basis kaydından kural, dipnot, routing, RBD kayıtlarına referanslar açılır.",
+   "ayar": {
+    "varyant": "fbc",
+    "tohum": "3381"
    }
   },
   {
@@ -1375,6 +1757,54 @@
    }
   },
   {
+   "bolum": "c109",
+   "altBaslik": "konu-8",
+   "capa": "Kamu Fiyatları (Public F",
+   "etiket": "c-raf",
+   "kavram": "Public, private, web, opak fiyat",
+   "aciklama": "Alıcı seçildikçe görünen fiyat kategorileri.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "3387"
+   }
+  },
+  {
+   "bolum": "c110",
+   "altBaslik": "konu-2",
+   "capa": "Havayolu biletleme dünya",
+   "etiket": "c-ucret-kurali",
+   "kavram": "CAT 1 kim alır, CAT 15/35 kim satar",
+   "aciklama": "İki filtre geçilirse fiyat görünür.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "3412"
+   }
+  },
+  {
+   "bolum": "c110",
+   "altBaslik": "konu-4",
+   "capa": "Bölgesel Yaygınlık ve Do",
+   "etiket": "c-para-akisi",
+   "kavram": "Net/net",
+   "aciklama": "Brüt ücretten komisyon ve indirimler düşer.",
+   "ayar": {
+    "varyant": "mor",
+    "tohum": "3414"
+   }
+  },
+  {
+   "bolum": "c110",
+   "altBaslik": "konu-5",
+   "capa": "Geçmişte havayolları, ac",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "GDS ve NDC akışı",
+   "aciklama": "GDS önbellekli fiyat ile havayolunun ürettiği fiyat.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "3415"
+   }
+  },
+  {
    "bolum": "c110",
    "altBaslik": "konu-5",
    "capa": "Hibrit Çağ (Hybrid Era):",
@@ -1383,6 +1813,18 @@
    "aciklama": "CAT 25 basamakları ile sürekli eğri.",
    "ayar": {
     "tohum": "3415"
+   }
+  },
+  {
+   "bolum": "c111",
+   "altBaslik": "konu-4",
+   "capa": "IATA NDC standartlarının",
+   "etiket": "c-raf",
+   "kavram": "NDC kanal kontrolü",
+   "aciklama": "Kanal başına görünen fiyat; Basic'in GDS'ten çekilmesi.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "3445"
    }
   },
   {
@@ -1398,13 +1840,38 @@
   },
   {
    "bolum": "c111",
-   "altBaslik": "konu-7",
-   "capa": "NDC ve Continuous Pricin",
-   "etiket": "c-surekli-fiyat",
-   "kavram": "200$ ile 250$ arasında 225$",
-   "aciklama": "Talep ve kalan koltukla fiyat iki basamak arasında kayar.",
+   "altBaslik": "konu-8",
+   "capa": "Havayolu bilet fiyatland",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Rota haritası",
+   "aciklama": "Dolambaçlı rota reddedilir.",
    "ayar": {
-    "tohum": "3448"
+    "varyant": "rota",
+    "tohum": "3449"
+   }
+  },
+  {
+   "bolum": "c112",
+   "altBaslik": "konu-1",
+   "capa": "Nihai bilet maliyeti; he",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Fiyatın katmanları",
+   "aciklama": "Taban, vergi, surcharge, yan hizmet açılıp kapanır.",
+   "ayar": {
+    "varyant": "katman",
+    "tohum": "3473"
+   }
+  },
+  {
+   "bolum": "c112",
+   "altBaslik": "konu-3",
+   "capa": "Terim | Tanım / Formül |",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Circuity, TPM/MPM ve mesafe aşımı",
+   "aciklama": "Rota dolambaçlılaştıkça %5-%25 ek ücret.",
+   "ayar": {
+    "varyant": "rota",
+    "tohum": "3475"
    }
   },
   {
@@ -1443,6 +1910,18 @@
   },
   {
    "bolum": "c113",
+   "altBaslik": "konu-9",
+   "capa": "Routing (Güzergah): Yolc",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Gönüllü ve gönülsüz değişiklik",
+   "aciklama": "Yolcu istedi / havayolu iptal etti; ek maliyet ve haklar.",
+   "ayar": {
+    "varyant": "degisim",
+    "tohum": "3512"
+   }
+  },
+  {
+   "bolum": "c113",
    "altBaslik": "konu-12",
    "capa": "Standby: Yolcunun uçuş g",
    "etiket": "c-kapi",
@@ -1450,6 +1929,78 @@
    "aciklama": "Uçuş kapanırken boşalan koltuğa sıradaki standby girer (c042 kapı sahnesi).",
    "ayar": {
     "tohum": "3515"
+   }
+  },
+  {
+   "bolum": "c113",
+   "altBaslik": "konu-12",
+   "capa": "Standby: Yolcunun uçuş g",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Stopover ve bağlantı",
+   "aciklama": "Aktarma süresi uzayınca mola olur.",
+   "ayar": {
+    "varyant": "mola",
+    "tohum": "3515"
+   }
+  },
+  {
+   "bolum": "c113",
+   "altBaslik": "konu-14",
+   "capa": "TFC (Taxes, Fees, and Ch",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Bilet fiyatı bileşenleri",
+   "aciklama": "Baz, YQ/YR, vergi; başlangıç fiyatı ile toplam arasındaki makas.",
+   "ayar": {
+    "varyant": "katman",
+    "tohum": "3517"
+   }
+  },
+  {
+   "bolum": "c114",
+   "altBaslik": "konu-2",
+   "capa": "Tek Yön (One-Way): Yolcu",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Tek yön yarım gidiş-dönüş değildir",
+   "aciklama": "İki çubuk (örnek sayı gerekir).",
+   "ayar": {
+    "varyant": "yolculuk",
+    "tohum": "3536"
+   }
+  },
+  {
+   "bolum": "c114",
+   "altBaslik": "konu-6",
+   "capa": "Açık çene (open jaw) yol",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Open jaw mil kuralı",
+   "aciklama": "Yüzey etabı uzayınca bilet iki tek yöne düşer.",
+   "ayar": {
+    "varyant": "rota",
+    "tohum": "3540"
+   }
+  },
+  {
+   "bolum": "c115",
+   "altBaslik": "konu-3",
+   "capa": "Kategori 1 (Eligibility ",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Yolcu tipi kodu",
+   "aciklama": "PTC seçilince ücret ailesi.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "3568"
+   }
+  },
+  {
+   "bolum": "c115",
+   "altBaslik": "konu-9",
+   "capa": "Kategori 8 (Stopover / M",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Stopover mı bağlantı mı (4 saat / 24 saat)",
+   "aciklama": "Bekleme süresiyle yolculuk moladan bağlantıya döner.",
+   "ayar": {
+    "varyant": "mola",
+    "tohum": "3574"
    }
   },
   {
@@ -1461,6 +2012,210 @@
    "aciklama": "A-B rakip fiyatı düştükçe motor ucuz olanı seçer.",
    "ayar": {
     "tohum": "3579"
+   }
+  },
+  {
+   "bolum": "c116",
+   "altBaslik": "konu-4",
+   "capa": "Kategori 31 (Gönüllü Değ",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Cat 31/33 yoksa ücretsiz",
+   "aciklama": "Kayıt yokken değişiklik ve iade cezasız.",
+   "ayar": {
+    "varyant": "degisim",
+    "tohum": "3600"
+   }
+  },
+  {
+   "bolum": "c116",
+   "altBaslik": "konu-9",
+   "capa": "Kategori 25 (Fare by Rul",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Fare by Rule",
+   "aciklama": "Baz ücret ve indirim kuralıyla türetilmiş ücret.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "3605"
+   }
+  },
+  {
+   "bolum": "c116",
+   "altBaslik": "konu-10",
+   "capa": "Teknik olarak bu kategor",
+   "etiket": "c-ucret-kurali",
+   "kavram": "HIP koruması",
+   "aciklama": "Pahalı ara nokta fiyatı yukarı çeker.",
+   "ayar": {
+    "varyant": "rota",
+    "tohum": "3606"
+   }
+  },
+  {
+   "bolum": "c117",
+   "altBaslik": "konu-4",
+   "capa": "Record 1 (Fare Class App",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Ücret kaydı arama zinciri",
+   "aciklama": "Record 1, 2, 3, 0; eşleşme yoksa genel kurala düşer.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "3631"
+   }
+  },
+  {
+   "bolum": "c117",
+   "altBaslik": "konu-5",
+   "capa": "RBD İstisnaları (Record ",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Record 7 HIP kontrolü",
+   "aciklama": "Ara nokta çiftleri karşılaştırılır.",
+   "ayar": {
+    "varyant": "rota",
+    "tohum": "3632"
+   }
+  },
+  {
+   "bolum": "c117",
+   "altBaslik": "konu-9",
+   "capa": "Kullanıcıların dijital k",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Air shopping kombinasyon patlaması",
+   "aciklama": "Aday rota sayısı binlerden milyonlara; budama.",
+   "ayar": {
+    "varyant": "patlama",
+    "tohum": "3636"
+   }
+  },
+  {
+   "bolum": "c118",
+   "altBaslik": "konu-3",
+   "capa": "Özellik | Ücret Bileşeni",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Bilet fiyatı bileşenleri",
+   "aciklama": "Kalemler tek tek açılıp kapanır.",
+   "ayar": {
+    "varyant": "katman",
+    "tohum": "3661"
+   }
+  },
+  {
+   "bolum": "c118",
+   "altBaslik": "konu-6",
+   "capa": "Bir seyahat itinererinde",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Fiyatlama kombinasyon patlaması",
+   "aciklama": "ORD/DFW dört uçuşta bölme noktaları açılıp kapanır.",
+   "ayar": {
+    "varyant": "patlama",
+    "tohum": "3664"
+   }
+  },
+  {
+   "bolum": "c119",
+   "altBaslik": "konu-3",
+   "capa": "Günümüz havacılık endüst",
+   "etiket": "c-ucret-kurali",
+   "kavram": "MPM ve fare construction",
+   "aciklama": "c116 bileşeninin GDS bakışı.",
+   "ayar": {
+    "varyant": "rota",
+    "tohum": "3692"
+   }
+  },
+  {
+   "bolum": "c119",
+   "altBaslik": "konu-4",
+   "capa": "IATA, bilet fiyatlandırm",
+   "etiket": "c-ucret-kurali",
+   "kavram": "IATA TC1/TC2/TC3",
+   "aciklama": "İki şehir seçilince konferans kodu.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "3693"
+   }
+  },
+  {
+   "bolum": "c120",
+   "altBaslik": "konu-3",
+   "capa": "Kayıt Tipi | Sahibi ve İ",
+   "etiket": "c-ucret-kurali",
+   "kavram": "S1/S2 YQ/YR ve interline onayı",
+   "aciklama": "Onay yoksa YQ/YR bilete girmez.",
+   "ayar": {
+    "varyant": "katman",
+    "tohum": "3723"
+   }
+  },
+  {
+   "bolum": "c120",
+   "altBaslik": "konu-4",
+   "capa": "> GDS Fiyatlandırma Zorl",
+   "etiket": "c-ucret-kurali",
+   "kavram": "YQ/YR alt sınırla budama",
+   "aciklama": "Naif arama ile LB'li arama hesap sayısı.",
+   "ayar": {
+    "varyant": "patlama",
+    "tohum": "3724"
+   }
+  },
+  {
+   "bolum": "c121",
+   "altBaslik": "konu-2",
+   "capa": "Yan Hizmet Ücretleri (Ot",
+   "etiket": "c-siparis",
+   "kavram": "S5/S6/S7 ve EMD-A/EMD-S",
+   "aciklama": "Kayıtlı bagaj seçilince kartlar sırayla açılır.",
+   "ayar": {
+    "varyant": "emd",
+    "tohum": "3753"
+   }
+  },
+  {
+   "bolum": "c121",
+   "altBaslik": "konu-7",
+   "capa": "YQ/YR ve OB Ücretleri: D",
+   "etiket": "c-ucret-kurali",
+   "kavram": "YQ/YR, OB, OC kim için",
+   "aciklama": "Her kalemin taşıyıcısı ve EMD'si.",
+   "ayar": {
+    "varyant": "katman",
+    "tohum": "3758"
+   }
+  },
+  {
+   "bolum": "c122",
+   "altBaslik": "konu-2",
+   "capa": "Nitelik tabanlı alışveri",
+   "etiket": "c-raf",
+   "kavram": "Nitelik tabanlı arama",
+   "aciklama": "Wi-Fi, diz mesafesi, bagaj filtreleri.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "3784"
+   }
+  },
+  {
+   "bolum": "c122",
+   "altBaslik": "konu-7",
+   "capa": "> Mini Rules (Mini Kural",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Mini rules",
+   "aciklama": "Beş rozet yeşil/kırmızı.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "3789"
+   }
+  },
+  {
+   "bolum": "c123",
+   "altBaslik": "konu-1",
+   "capa": "Ek hizmet satışlarının f",
+   "etiket": "c-siparis",
+   "kavram": "EMD-A düzenleme akışı",
+   "aciklama": "Ödeme, EMD-A, PNR'a bağlama, muhasebe.",
+   "ayar": {
+    "varyant": "emd",
+    "tohum": "3814"
    }
   },
   {
@@ -1510,6 +2265,18 @@
   },
   {
    "bolum": "c126",
+   "altBaslik": "konu-2",
+   "capa": "Taban Fiyatı Aşabilen Yü",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Rakip toplam fiyatı ayrıştırma",
+   "aciklama": "Taban, vergi, YQ/YR, CAT 12 yığılmış çubuk.",
+   "ayar": {
+    "varyant": "katman",
+    "tohum": "3908"
+   }
+  },
+  {
+   "bolum": "c126",
    "altBaslik": "konu-9",
    "capa": "Endüstri günümüzde önced",
    "etiket": "c-surekli-fiyat",
@@ -1517,6 +2284,361 @@
    "aciklama": "Sabit fiyat ızgarası ile arama anı teklifi.",
    "ayar": {
     "tohum": "3915"
+   }
+  },
+  {
+   "bolum": "c127",
+   "altBaslik": "konu-5",
+   "capa": "Kanal Türü | Örnekler ve",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Dağıtım kanalı haritası",
+   "aciklama": "Beş kanal ve uğranan sistemler.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "3942"
+   }
+  },
+  {
+   "bolum": "c127",
+   "altBaslik": "konu-6",
+   "capa": "AIRIMP (1976): *Airline ",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "AIRIMP, EDIFACT, XML",
+   "aciklama": "Aynı istek üç biçimde.",
+   "ayar": {
+    "varyant": "bicim",
+    "tohum": "3943"
+   }
+  },
+  {
+   "bolum": "c128",
+   "altBaslik": "konu-3",
+   "capa": "Tam İçerik Anlaşması (FC",
+   "etiket": "c-raf",
+   "kavram": "FCA aç/kapat",
+   "aciklama": "Kapatınca özel fiyat yalnızca direkt kanalda.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "3971"
+   }
+  },
+  {
+   "bolum": "c128",
+   "altBaslik": "konu-4",
+   "capa": "En Çok Kayrılan Ülke (MF",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "MFN",
+   "aciklama": "Bir havayoluna verilen şart diğerine yansır.",
+   "ayar": {
+    "varyant": "sira",
+    "tohum": "3972"
+   }
+  },
+  {
+   "bolum": "c128",
+   "altBaslik": "konu-5",
+   "capa": "Geleneksel dağıtımın sın",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "GDS ve NDC akışı",
+   "aciklama": "Her adımda kaybolan ve gelen veri.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "3973"
+   }
+  },
+  {
+   "bolum": "c128",
+   "altBaslik": "konu-5",
+   "capa": "*Stratejik Analiz:* Dağı",
+   "etiket": "c-order-kayitlari",
+   "kavram": "PNR, e-bilet, EMD tek Order'a",
+   "aciklama": "Üç belge tek karta sürüklenir.",
+   "ayar": {
+    "tohum": "3973"
+   }
+  },
+  {
+   "bolum": "c129",
+   "altBaslik": "konu-3",
+   "capa": "Özellik | XML | JSON",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "EDIFACT, XML, JSON boyutu",
+   "aciklama": "Bayt sayacı ve istek hızı.",
+   "ayar": {
+    "varyant": "bicim",
+    "tohum": "4002"
+   }
+  },
+  {
+   "bolum": "c130",
+   "altBaslik": "konu-3",
+   "capa": "Havayolları, pazardaki r",
+   "etiket": "c-ucret-kurali",
+   "kavram": "ATPCO iletim saatleri",
+   "aciklama": "Dosyalama saati sürüklenir, GDS'te görünme anı.",
+   "ayar": {
+    "varyant": "dosyalama",
+    "tohum": "4033"
+   }
+  },
+  {
+   "bolum": "c130",
+   "altBaslik": "konu-4",
+   "capa": "Geleneksel GDS mimarisin",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "GDS arama ve müsaitlik sorgusu",
+   "aciklama": "Fiyat GDS'te, host'a yalnızca sınıf müsaitliği sorulur.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "4034"
+   }
+  },
+  {
+   "bolum": "c130",
+   "altBaslik": "konu-4",
+   "capa": "GDS'lerin hava seyahati ",
+   "etiket": "c-onbellek",
+   "kavram": "Tepe TPS",
+   "aciklama": "25.487 TPS ve 3 saniye sınırı.",
+   "ayar": {
+    "varyant": "l2b",
+    "tohum": "4034"
+   }
+  },
+  {
+   "bolum": "c130",
+   "altBaslik": "konu-5",
+   "capa": "Kullanıcı GDS tarafından",
+   "etiket": "c-siparis",
+   "kavram": "PNR sahipliği ve görünürlük",
+   "aciklama": "GDS tam kaydı, host yalnızca kendi segmentini görür.",
+   "ayar": {
+    "varyant": "gorunurluk",
+    "tohum": "4035"
+   }
+  },
+  {
+   "bolum": "c130",
+   "altBaslik": "konu-6",
+   "capa": "Bu modelde müşteri ödeme",
+   "etiket": "c-para-akisi",
+   "kavram": "Geleneksel acente para akışı",
+   "aciklama": "100 birim bilet bedeli havayolu hesabına akar.",
+   "ayar": {
+    "varyant": "mor",
+    "tohum": "4036"
+   }
+  },
+  {
+   "bolum": "c130",
+   "altBaslik": "konu-7",
+   "capa": "Bu yöntemde seyahat acen",
+   "etiket": "c-para-akisi",
+   "kavram": "Merchant of Record ve BSP",
+   "aciklama": "Para önce acentede, takas sonunda havayolunda.",
+   "ayar": {
+    "varyant": "bsp",
+    "tohum": "4037"
+   }
+  },
+  {
+   "bolum": "c131",
+   "altBaslik": "konu-3",
+   "capa": "Geleneksel Altyapı: GDS ",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "PAOREQ/PAORES ile NDC shopping",
+   "aciklama": "Fiyat hesabının kimde olduğu renkle.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "4064"
+   }
+  },
+  {
+   "bolum": "c131",
+   "altBaslik": "konu-4",
+   "capa": "GDS'lerin Rolü ve Pasif ",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "GDS pass-through, direct connect, aggregator",
+   "aciklama": "Mesajın uğradığı duraklar.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "4065"
+   }
+  },
+  {
+   "bolum": "c131",
+   "altBaslik": "konu-5",
+   "capa": "Teklif ve Ek Hizmet Seçi",
+   "etiket": "c-order-kayitlari",
+   "kavram": "NDC order create beş adım",
+   "aciklama": "Pasif segmentte değişiklik havayoluna düşer.",
+   "ayar": {
+    "tohum": "4066"
+   }
+  },
+  {
+   "bolum": "c132",
+   "altBaslik": "konu-3",
+   "capa": "Özelleştirilmiş Teklifle",
+   "etiket": "c-raf",
+   "kavram": "Kanal ve POS'a göre teklif",
+   "aciklama": "Seçim değiştikçe teklif içeriği.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "4095"
+   }
+  },
+  {
+   "bolum": "c132",
+   "altBaslik": "konu-6",
+   "capa": "Merchant of Record (İşle",
+   "etiket": "c-para-akisi",
+   "kavram": "MoR ve kart verisi sorumluluğu",
+   "aciklama": "Veri ihlalinde sorumluluk kayar.",
+   "ayar": {
+    "varyant": "mor",
+    "tohum": "4098"
+   }
+  },
+  {
+   "bolum": "c132",
+   "altBaslik": "konu-7",
+   "capa": "NDC programının tamamlay",
+   "etiket": "c-order-kayitlari",
+   "kavram": "PNR + ETKT + EMD birleşip Order olur",
+   "aciklama": "Bagaj eklemede değişen kayıt sayısı.",
+   "ayar": {
+    "tohum": "4099"
+   }
+  },
+  {
+   "bolum": "c133",
+   "altBaslik": "konu-2",
+   "capa": "Bu durum, 4'ten fazla uç",
+   "etiket": "c-siparis",
+   "kavram": "Birleşik bilet ve 4 kupon sınırı",
+   "aciklama": "Segment 4'ü aşınca ikinci bilet numarası.",
+   "ayar": {
+    "varyant": "kupon",
+    "tohum": "4125"
+   }
+  },
+  {
+   "bolum": "c133",
+   "altBaslik": "konu-3",
+   "capa": "Peki, bu karmaşık ve par",
+   "etiket": "c-order-kayitlari",
+   "kavram": "Tek Order ID ve değişiklik",
+   "aciklama": "Dokunulan kayıt sayısı karşılaştırılır.",
+   "ayar": {
+    "tohum": "4126"
+   }
+  },
+  {
+   "bolum": "c134",
+   "altBaslik": "konu-1",
+   "capa": "Joseph Heller’ın ünlü sa",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "NDC payının büyümesi",
+   "aciklama": "%7'den %21'e.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "4155"
+   }
+  },
+  {
+   "bolum": "c134",
+   "altBaslik": "konu-3",
+   "capa": "NDC’nin yaygınlaşmasıyla",
+   "etiket": "c-onbellek",
+   "kavram": "Look-to-book ve altyapı maliyeti",
+   "aciklama": "Sunucu maliyeti ve GDS tasarrufu başa baş noktası.",
+   "ayar": {
+    "varyant": "l2b",
+    "tohum": "4157"
+   }
+  },
+  {
+   "bolum": "c135",
+   "altBaslik": "konu-3",
+   "capa": "NDC Kategorisi | Kapsamı",
+   "etiket": "c-siparis",
+   "kavram": "Shop, Order, Pay, Settle, Account, Setup",
+   "aciklama": "Sipariş altı kategoriden geçer.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "4188"
+   }
+  },
+  {
+   "bolum": "c136",
+   "altBaslik": "konu-2",
+   "capa": "NDC, sektör genelinde ye",
+   "etiket": "c-raf",
+   "kavram": "Aynı alan, farklı havayolu biçimi",
+   "aciklama": "Terminal A, Ter-A, A; sıralama bozulur.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "4218"
+   }
+  },
+  {
+   "bolum": "c136",
+   "altBaslik": "konu-4",
+   "capa": "1980'lerden bu yana hava",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "EDIFACT ile XML aynı rezervasyon",
+   "aciklama": "Karşılık gelen alan vurgulanır.",
+   "ayar": {
+    "varyant": "bicim",
+    "tohum": "4220"
+   }
+  },
+  {
+   "bolum": "c136",
+   "altBaslik": "konu-6",
+   "capa": "NDC mesaj yapılarının mo",
+   "etiket": "c-order-kayitlari",
+   "kavram": "Atomik güncelleme ve monolitik mesaj",
+   "aciklama": "Telefon eklemek bütün siparişi yeniden doğrular.",
+   "ayar": {
+    "tohum": "4222"
+   }
+  },
+  {
+   "bolum": "c137",
+   "altBaslik": "konu-3",
+   "capa": "Seyahat sağlayıcılarının",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Üç kanal karşılaştırma",
+   "aciklama": "İhtiyaçlara göre skor.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "4250"
+   }
+  },
+  {
+   "bolum": "c138",
+   "altBaslik": "konu-1",
+   "capa": "Havacılık sektöründe kür",
+   "etiket": "c-codeshare",
+   "kavram": "Operatör ve pazarlamacı taşıyıcı",
+   "aciklama": "Tek uçak, iki uçuş numarası.",
+   "ayar": {
+    "varyant": "roller",
+    "tohum": "4279"
+   }
+  },
+  {
+   "bolum": "c138",
+   "altBaslik": "konu-2",
+   "capa": "Anlaşma Türü | Çalışma P",
+   "etiket": "c-codeshare",
+   "kavram": "Hard block, soft block, free sale",
+   "aciklama": "Satılmayan koltuğun riski kimde.",
+   "ayar": {
+    "varyant": "blok",
+    "tohum": "4280"
    }
   },
   {
@@ -1533,6 +2655,18 @@
   },
   {
    "bolum": "c138",
+   "altBaslik": "konu-6",
+   "capa": "Uluslararası uçuşlarda u",
+   "etiket": "c-codeshare",
+   "kavram": "AVS gecikmesi ve stop-sell",
+   "aciklama": "Pazarlamacıda sınıf açık görünür, satış sızar.",
+   "ayar": {
+    "varyant": "avs",
+    "tohum": "4284"
+   }
+  },
+  {
+   "bolum": "c138",
    "altBaslik": "konu-7",
    "capa": "True Availability (Gerçe",
    "etiket": "c-bid-price",
@@ -1541,6 +2675,42 @@
    "ayar": {
     "varyant": "ag",
     "tohum": "4285"
+   }
+  },
+  {
+   "bolum": "c139",
+   "altBaslik": "konu-3",
+   "capa": "Hard Block ve Soft Block",
+   "etiket": "c-codeshare",
+   "kavram": "ORA/OPA teklif akışı",
+   "aciklama": "Hard/soft block ve free sale için akış.",
+   "ayar": {
+    "varyant": "blok",
+    "tohum": "4312"
+   }
+  },
+  {
+   "bolum": "c139",
+   "altBaslik": "konu-4",
+   "capa": "Geleneksel AVS Mantığı |",
+   "etiket": "c-codeshare",
+   "kavram": "NDC anlık teklif ve AVS sızıntısı",
+   "aciklama": "İki paralel zaman çizelgesi.",
+   "ayar": {
+    "varyant": "avs",
+    "tohum": "4313"
+   }
+  },
+  {
+   "bolum": "c139",
+   "altBaslik": "konu-6",
+   "capa": "Ödeme Toplama ve Satış R",
+   "etiket": "c-para-akisi",
+   "kavram": "BSP takası ve Order Receipt",
+   "aciklama": "Gün gün satış ve takas.",
+   "ayar": {
+    "varyant": "bsp",
+    "tohum": "4315"
    }
   },
   {
@@ -1555,6 +2725,269 @@
    }
   },
   {
+   "bolum": "c140",
+   "altBaslik": "konu-2",
+   "capa": "Program ve Bağlantı Veri",
+   "etiket": "c-para-akisi",
+   "kavram": "Interline biletleme ve ödeme talebi",
+   "aciklama": "600$ validating carrier'da, operatörler talep eder.",
+   "ayar": {
+    "varyant": "bsp",
+    "tohum": "4342"
+   }
+  },
+  {
+   "bolum": "c140",
+   "altBaslik": "konu-3",
+   "capa": "Bir yolcu GDS üzerinden ",
+   "etiket": "c-siparis",
+   "kavram": "Interline PNR görünürlüğü",
+   "aciklama": "Her havayolu yalnızca kendi segmentini görür.",
+   "ayar": {
+    "varyant": "gorunurluk",
+    "tohum": "4343"
+   }
+  },
+  {
+   "bolum": "c140",
+   "altBaslik": "konu-4",
+   "capa": "Sabit Ücret (Fixed Rate)",
+   "etiket": "c-para-akisi",
+   "kavram": "Prorate yöntemleri",
+   "aciklama": "Sabit, mil, karekök mil, yerel ücret; paylar yan yana.",
+   "ayar": {
+    "varyant": "prorate",
+    "tohum": "4344"
+   }
+  },
+  {
+   "bolum": "c141",
+   "altBaslik": "konu-2",
+   "capa": "Geleneksel biletleme yap",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "Segment ücretinin bilet içindeki payı",
+   "aciklama": "Ucuz bilette pay yükselir.",
+   "ayar": {
+    "varyant": "pay",
+    "tohum": "4373"
+   }
+  },
+  {
+   "bolum": "c141",
+   "altBaslik": "konu-3",
+   "capa": "Acenteler aracılığıyla y",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "Ek ücret ve arama sıralaması",
+   "aciklama": "EDIFACT ek ücreti artınca liste sırası kayar.",
+   "ayar": {
+    "varyant": "sira",
+    "tohum": "4374"
+   }
+  },
+  {
+   "bolum": "c142",
+   "altBaslik": "konu-4",
+   "capa": "Latin Amerika pazarına y",
+   "etiket": "c-raf",
+   "kavram": "En ucuz sınıfın EDIFACT'ten çekilmesi",
+   "aciklama": "Kanal anahtarıyla XS, S, Light belirir.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "4406"
+   }
+  },
+  {
+   "bolum": "c142",
+   "altBaslik": "konu-7",
+   "capa": "Havayolu | GDS Ek Ücret ",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "Havayolu ek ücret karşılaştırıcı",
+   "aciklama": "Altı havayolunun toplam maliyeti.",
+   "ayar": {
+    "varyant": "sira",
+    "tohum": "4409"
+   }
+  },
+  {
+   "bolum": "c143",
+   "altBaslik": "konu-3",
+   "capa": "Güncel Ücret Yapısı ve P",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "Ücret bileşeni ve Q ücreti",
+   "aciklama": "Ücret oluşturma noktaları sürüklenir.",
+   "ayar": {
+    "varyant": "sira",
+    "tohum": "4436"
+   }
+  },
+  {
+   "bolum": "c143",
+   "altBaslik": "konu-4",
+   "capa": "Stratejik Eleştiri ve Çe",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "LATAM iç ve dış hat",
+   "aciklama": "Sabit ücretin bilete oranı.",
+   "ayar": {
+    "varyant": "pay",
+    "tohum": "4437"
+   }
+  },
+  {
+   "bolum": "c144",
+   "altBaslik": "konu-8",
+   "capa": "Doğrudan Kanal ve NDC Ba",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "Ek ücret birimi: segment, bilet, bileşen",
+   "aciklama": "Aynı yolculukta dört havayolunun ek ücreti.",
+   "ayar": {
+    "varyant": "sira",
+    "tohum": "4472"
+   }
+  },
+  {
+   "bolum": "c145",
+   "altBaslik": "konu-2",
+   "capa": "Bir senaryoda, sürşarj u",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "Sürşarj ve düşük fiyat sıralaması",
+   "aciklama": "A, B'nin altına düşer.",
+   "ayar": {
+    "varyant": "sira",
+    "tohum": "4497"
+   }
+  },
+  {
+   "bolum": "c145",
+   "altBaslik": "konu-3",
+   "capa": "İçerik Paritesi ve Fiyat",
+   "etiket": "c-raf",
+   "kavram": "Deduping",
+   "aciklama": "EDIFACT ve NDC fiyatı; OBT'nin seçimi.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "4498"
+   }
+  },
+  {
+   "bolum": "c146",
+   "altBaslik": "konu-4",
+   "capa": "Özel Kanal yapısı dört t",
+   "etiket": "c-para-akisi",
+   "kavram": "Özel kanal para akışı",
+   "aciklama": "Dört aktör, DTC ek ücreti kimde.",
+   "ayar": {
+    "varyant": "mor",
+    "tohum": "4530"
+   }
+  },
+  {
+   "bolum": "c147",
+   "altBaslik": "konu-8",
+   "capa": "> Analist Vurgusu: Dağıt",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "GDS segment ücreti ve agregatör ücreti",
+   "aciklama": "LCC payıyla maliyet eğrileri.",
+   "ayar": {
+    "varyant": "pay",
+    "tohum": "4565"
+   }
+  },
+  {
+   "bolum": "c147",
+   "altBaslik": "konu-9",
+   "capa": "NDC teknolojisi havayoll",
+   "etiket": "c-order-kayitlari",
+   "kavram": "Pasif rezervasyon",
+   "aciklama": "Elle her adım maliyet sayacını artırır.",
+   "ayar": {
+    "tohum": "4566"
+   }
+  },
+  {
+   "bolum": "c148",
+   "altBaslik": "konu-2",
+   "capa": "GDS satış temsilcileri v",
+   "etiket": "c-onbellek",
+   "kavram": "Arama kombinasyon hunisi",
+   "aciklama": "1000x1000 rotasyon; eleme ve ekran limiti.",
+   "ayar": {
+    "varyant": "huni",
+    "tohum": "4590"
+   }
+  },
+  {
+   "bolum": "c148",
+   "altBaslik": "konu-6",
+   "capa": "Geleneksel dağıtım mimar",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Fiyatı kim üretir",
+   "aciklama": "ATPCO/OAG ve PSS şeritleri.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "4594"
+   }
+  },
+  {
+   "bolum": "c149",
+   "altBaslik": "konu-2",
+   "capa": "Çoklu Kaynak Veri Toplam",
+   "etiket": "c-raf",
+   "kavram": "Ürün normalizasyonu ve kürasyon",
+   "aciklama": "Mükerrerler elenir, fayda puanıyla sıralanır.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "4621"
+   }
+  },
+  {
+   "bolum": "c149",
+   "altBaslik": "konu-5",
+   "capa": "GDS'ler varsayılan olara",
+   "etiket": "c-raf",
+   "kavram": "GDS ve agregatör kapsamı",
+   "aciklama": "Kesişim ve fark.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "4624"
+   }
+  },
+  {
+   "bolum": "c150",
+   "altBaslik": "konu-4",
+   "capa": "> Hibrit Durum İstatisti",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Sertifikalı havayolu oranı",
+   "aciklama": "340 noktadan 75'i renkli.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "4654"
+   }
+  },
+  {
+   "bolum": "c151",
+   "altBaslik": "konu-3",
+   "capa": "Tam İçerik (Tarifeler ve",
+   "etiket": "c-raf",
+   "kavram": "FCA paritesi",
+   "aciklama": "Web fiyatı GDS'ten düşük olamaz.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "4684"
+   }
+  },
+  {
+   "bolum": "c151",
+   "altBaslik": "konu-6",
+   "capa": "Geçmiş: Air Canada, GDS'",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "DCR ve alt sınıflar",
+   "aciklama": "Yalnızca en düşük sınıflar ücret öder.",
+   "ayar": {
+    "varyant": "sira",
+    "tohum": "4687"
+   }
+  },
+  {
    "bolum": "c151",
    "altBaslik": "konu-11",
    "capa": "2023: İç hat ve kısa mes",
@@ -1563,6 +2996,125 @@
    "aciklama": "Basamaklı ve akıcı fiyat.",
    "ayar": {
     "tohum": "4692"
+   }
+  },
+  {
+   "bolum": "c152",
+   "altBaslik": "konu-2",
+   "capa": "GDS'ler, havayollarından",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "Segment ücreti ve acente teşviki",
+   "aciklama": "%56'ya varan teşvik; NDC payıyla küçülür.",
+   "ayar": {
+    "varyant": "pay",
+    "tohum": "4714"
+   }
+  },
+  {
+   "bolum": "c156",
+   "altBaslik": "konu-7",
+   "capa": "EDIFACT vs. NDC Segment ",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "EDIFACT ve NDC segment geliri",
+   "aciklama": "Teşvik havuzu küçülür.",
+   "ayar": {
+    "varyant": "tesvik",
+    "tohum": "4843"
+   }
+  },
+  {
+   "bolum": "c157",
+   "altBaslik": "konu-4",
+   "capa": "TMC'ler tarafından kurum",
+   "etiket": "c-odeme",
+   "kavram": "Kurumsal kart ve CVV",
+   "aciklama": "CVV saklanamadığı için akış durur.",
+   "ayar": {
+    "varyant": "sanal",
+    "tohum": "4871"
+   }
+  },
+  {
+   "bolum": "c157",
+   "altBaslik": "konu-5",
+   "capa": "Bacak Bazlı Arama Imkanı",
+   "etiket": "c-onbellek",
+   "kavram": "Bacak bazlı alışveriş",
+   "aciklama": "Paket ve serbest kombinasyon.",
+   "ayar": {
+    "varyant": "huni",
+    "tohum": "4872"
+   }
+  },
+  {
+   "bolum": "c157",
+   "altBaslik": "konu-7",
+   "capa": "Kurumsal seyahat pazarın",
+   "etiket": "c-order-kayitlari",
+   "kavram": "Kullanılmamış bilet kredisi",
+   "aciklama": "Kredi türü NDC'ye uygulanır mı.",
+   "ayar": {
+    "tohum": "4874"
+   }
+  },
+  {
+   "bolum": "c157",
+   "altBaslik": "konu-8",
+   "capa": "Bu sorunu çözmek adına N",
+   "etiket": "c-siparis",
+   "kavram": "NDC siparişi ve PCC hiyerarşisi",
+   "aciklama": "Ofisler arası erişim.",
+   "ayar": {
+    "varyant": "gorunurluk",
+    "tohum": "4875"
+   }
+  },
+  {
+   "bolum": "c157",
+   "altBaslik": "konu-9",
+   "capa": "Plan dışı (involuntary) ",
+   "etiket": "c-ucret-kurali",
+   "kavram": "İstenmeyen değişiklik ve waiver",
+   "aciklama": "Waiver kodu cezayı sıfırlar.",
+   "ayar": {
+    "varyant": "degisim",
+    "tohum": "4876"
+   }
+  },
+  {
+   "bolum": "c158",
+   "altBaslik": "konu-2",
+   "capa": "İçerik karmaşası (*conte",
+   "etiket": "c-raf",
+   "kavram": "Tek istek ile çoklu API",
+   "aciklama": "Kaynak sayısı arttıkça çağrı ve format çoğalır.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "4900"
+   }
+  },
+  {
+   "bolum": "c161",
+   "altBaslik": "konu-4",
+   "capa": "Merchant modelinde ise m",
+   "etiket": "c-para-akisi",
+   "kavram": "Agency ve Merchant para akışı ve float",
+   "aciklama": "Merchant'ta para konaklamaya kadar OTA'da bekler.",
+   "ayar": {
+    "varyant": "mor",
+    "tohum": "4995"
+   }
+  },
+  {
+   "bolum": "c163",
+   "altBaslik": "konu-8",
+   "capa": "Yatak bankaları, otel en",
+   "etiket": "c-para-akisi",
+   "kavram": "Yatak bankası MoR",
+   "aciklama": "Tahsilat ve marj kimde.",
+   "ayar": {
+    "varyant": "mor",
+    "tohum": "5061"
    }
   },
   {
@@ -1592,6 +3144,30 @@
    }
   },
   {
+   "bolum": "c167",
+   "altBaslik": "konu-14",
+   "capa": "Veri Kaynağı (CRS/PMS): ",
+   "etiket": "c-codeshare",
+   "kavram": "Kanal yöneticisi ve ARI gecikmesi",
+   "aciklama": "Son oda iki kez satılır.",
+   "ayar": {
+    "varyant": "avs",
+    "tohum": "5191"
+   }
+  },
+  {
+   "bolum": "c168",
+   "altBaslik": "konu-8",
+   "capa": "UCP'nin otelciliğe uyarl",
+   "etiket": "c-para-akisi",
+   "kavram": "Sohbet içi ödeme",
+   "aciklama": "Para doğrudan otelin hesabına.",
+   "ayar": {
+    "varyant": "mor",
+    "tohum": "5216"
+   }
+  },
+  {
    "bolum": "c169",
    "altBaslik": "konu-2",
    "capa": "RBD'lerin Mevcut Rolü | ",
@@ -1604,6 +3180,30 @@
    }
   },
   {
+   "bolum": "c169",
+   "altBaslik": "konu-3",
+   "capa": "IATA'nın NDC (New Distri",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "GDS availability ve NDC teklif",
+   "aciklama": "Kim fiyatı belirliyor.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "5242"
+   }
+  },
+  {
+   "bolum": "c170",
+   "altBaslik": "konu-2",
+   "capa": "Bu iki şartın sağlanması",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Uzun kuyruk",
+   "aciklama": "348 havayolu, 600.000 acente; NDC'ye hazır olanlar yeşile döner.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "5272"
+   }
+  },
+  {
    "bolum": "c170",
    "altBaslik": "konu-3",
    "capa": "Tanımlanan TPS segment s",
@@ -1613,6 +3213,18 @@
    "ayar": {
     "varyant": "sayac",
     "tohum": "5273"
+   }
+  },
+  {
+   "bolum": "c170",
+   "altBaslik": "konu-4",
+   "capa": "> NDC Codeshare Teklif O",
+   "etiket": "c-codeshare",
+   "kavram": "Codeshare teklif akışı ORA/OPA",
+   "aciklama": "AVS/cascading ile yan yana.",
+   "ayar": {
+    "varyant": "avs",
+    "tohum": "5274"
    }
   },
   {
@@ -1629,14 +3241,38 @@
   },
   {
    "bolum": "c171",
-   "altBaslik": "konu-2",
-   "capa": "Envanter kayıtlarındaki ",
-   "etiket": "c-rbd-harf",
-   "kavram": "Gece mutabakatı",
-   "aciklama": "PNI'dan sayılan koltuklar IND'ye yazılır.",
+   "altBaslik": "konu-5",
+   "capa": "Kesintisiz erişim anlaşm",
+   "etiket": "c-codeshare",
+   "kavram": "DCA/DCS ile AVS/AVN sapması",
+   "aciklama": "Son koltuk satılır, ekran eski sayıyı gösterir.",
    "ayar": {
-    "varyant": "sayac",
-    "tohum": "5303"
+    "varyant": "avs",
+    "tohum": "5306"
+   }
+  },
+  {
+   "bolum": "c171",
+   "altBaslik": "konu-10",
+   "capa": "Gelir yönetimi, biletlem",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Ücret birleştirilebilirliği",
+   "aciklama": "Rota çizilince Cat 10 alt kategorisi.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "5311"
+   }
+  },
+  {
+   "bolum": "c172",
+   "altBaslik": "konu-2",
+   "capa": "> ÖNEMLİ OPERASYONEL VE ",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Kategori 10 kombinasyon kontrolü",
+   "aciklama": "Record 6 eksikse fiyat teklifi başarısız.",
+   "ayar": {
+    "varyant": "patlama",
+    "tohum": "5334"
    }
   },
   {
@@ -1649,6 +3285,18 @@
    "ayar": {
     "varyant": "tasma",
     "tohum": "5336"
+   }
+  },
+  {
+   "bolum": "c172",
+   "altBaslik": "konu-5",
+   "capa": "Chart 2 (İşletici Taşıyı",
+   "etiket": "c-codeshare",
+   "kavram": "Chart 1 ve Chart 2",
+   "aciklama": "İşletici bir RBD'yi kapatır, bilet kabul edilmez.",
+   "ayar": {
+    "varyant": "avs",
+    "tohum": "5337"
    }
   },
   {
@@ -1683,6 +3331,30 @@
    "aciklama": "Açık kaldığı sürece seyrelme sayacı.",
    "ayar": {
     "tohum": "5369"
+   }
+  },
+  {
+   "bolum": "c174",
+   "altBaslik": "konu-3",
+   "capa": "Kategori 25 (FBR) ve Hiy",
+   "etiket": "c-ucret-kurali",
+   "kavram": "FBR ile kurumsal indirim",
+   "aciklama": "Yalnızca üst RBD'ler.",
+   "ayar": {
+    "varyant": "kural",
+    "tohum": "5397"
+   }
+  },
+  {
+   "bolum": "c174",
+   "altBaslik": "konu-5",
+   "capa": "Bilet Satışı: Pazarlamac",
+   "etiket": "c-codeshare",
+   "kavram": "Codeshare RBD eşleme ve SPA",
+   "aciklama": "AA kodu BA'nın L'sine; gelir bölüşümü.",
+   "ayar": {
+    "varyant": "avs",
+    "tohum": "5399"
    }
   },
   {
@@ -1769,33 +3441,11 @@
   },
   {
    "bolum": "c176",
-   "altBaslik": "konu-4",
-   "capa": "Müşterinin WTP davranışı",
-   "etiket": "c-esneklik",
-   "kavram": "WTP logit S eğrisi",
-   "aciklama": "a ve b parametreleri.",
-   "ayar": {
-    "tohum": "5460"
-   }
-  },
-  {
-   "bolum": "c176",
    "altBaslik": "konu-5",
    "capa": "Müşterinin yüksek ödemey",
    "etiket": "c-citler",
    "kavram": "WTP ve buy-down engelleme",
    "aciklama": "İndirim yalnızca düşük WTP'liye.",
-   "ayar": {
-    "tohum": "5461"
-   }
-  },
-  {
-   "bolum": "c176",
-   "altBaslik": "konu-5",
-   "capa": "Karıştırıcı Değişkenleri",
-   "etiket": "c-esneklik",
-   "kavram": "A/B fiyat deneyi ve karıştırıcı",
-   "aciklama": "Seçmeli atamada tahmin sapar.",
    "ayar": {
     "tohum": "5461"
    }
@@ -1860,13 +3510,26 @@
   },
   {
    "bolum": "c180",
-   "altBaslik": "konu-3",
-   "capa": "Avantaj Adı | Operasyone",
-   "etiket": "c-surekli-fiyat",
-   "kavram": "Talep eğrisindeki boşluklar",
-   "aciklama": "Kesikli sistemde yolcu para bırakır.",
+   "altBaslik": "konu-4",
+   "capa": "Eski Altyapı Sorunu: Taş",
+   "etiket": "c-codeshare",
+   "kavram": "Codeshare AVS gecikmesi ve sızıntı",
+   "aciklama": "Gecikme ve satış hızıyla kaybedilen gelir.",
    "ayar": {
-    "tohum": "5583"
+    "varyant": "avs",
+    "tohum": "5584"
+   }
+  },
+  {
+   "bolum": "c180",
+   "altBaslik": "konu-6",
+   "capa": "O&D envanter kontrolleri",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Sıra dışı rezervasyon",
+   "aciklama": "LON-BOM ve BOM-LHR segment sırası fiyatı değiştirir.",
+   "ayar": {
+    "varyant": "patlama",
+    "tohum": "5586"
    }
   },
   {
@@ -1905,17 +3568,6 @@
   },
   {
    "bolum": "c181",
-   "altBaslik": "konu-5",
-   "capa": "Ücret Niteliklerinin Eşi",
-   "etiket": "c-nesting",
-   "kavram": "Çapraz örtüşme",
-   "aciklama": "B Premium 695$, Y Basic 700$'ı aşınca uyarı.",
-   "ayar": {
-    "tohum": "5616"
-   }
-  },
-  {
-   "bolum": "c181",
    "altBaslik": "konu-6",
    "capa": "GDS ortamında segmentler",
    "etiket": "c-bacak-od",
@@ -1923,6 +3575,18 @@
    "aciklama": "GDS'te ortada kopukluk, NDC'de tek bağ.",
    "ayar": {
     "tohum": "5617"
+   }
+  },
+  {
+   "bolum": "c181",
+   "altBaslik": "konu-9",
+   "capa": "Acentelerin GDS üzerinde",
+   "etiket": "c-onbellek",
+   "kavram": "TTL churn ve teklif süresi",
+   "aciklama": "GDS'te koltuk günlerce kilitli, NDC'de teklif biter.",
+   "ayar": {
+    "varyant": "ttl",
+    "tohum": "5620"
    }
   },
   {
@@ -1935,6 +3599,30 @@
    "ayar": {
     "varyant": "seyrelme",
     "tohum": "5647"
+   }
+  },
+  {
+   "bolum": "c184",
+   "altBaslik": "konu-2",
+   "capa": "Kurumsal Seyahat Yönetic",
+   "etiket": "c-raf",
+   "kavram": "İçerik parçalanması",
+   "aciklama": "Kanal kapanınca sonuçlar kaybolur.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "5706"
+   }
+  },
+  {
+   "bolum": "c187",
+   "altBaslik": "konu-3",
+   "capa": "Bu girişimde \"Eşitlik du",
+   "etiket": "c-raf",
+   "kavram": "Tie-goes-to-NDC",
+   "aciklama": "Eşit fiyatta NDC üste çıkar.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "5800"
    }
   },
   {
@@ -1972,6 +3660,114 @@
    }
   },
   {
+   "bolum": "c190",
+   "altBaslik": "konu-5",
+   "capa": "ISO 8583 Standardının Sı",
+   "etiket": "c-odeme",
+   "kavram": "ISO 8583 ve ISO 20022",
+   "aciklama": "Yeni alan eklemek.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "5895"
+   }
+  },
+  {
+   "bolum": "c191",
+   "altBaslik": "konu-2",
+   "capa": "Seyahat acenteleri ile o",
+   "etiket": "c-odeme",
+   "kavram": "Sanal kredi kartı",
+   "aciklama": "Limit ve süreyle reddedilen çekim.",
+   "ayar": {
+    "varyant": "sanal",
+    "tohum": "5923"
+   }
+  },
+  {
+   "bolum": "c191",
+   "altBaslik": "konu-3",
+   "capa": "Seyahat sektöründeki çok",
+   "etiket": "c-odeme",
+   "kavram": "IATA Financial Gateway",
+   "aciklama": "Tek bağlantıdan çok yöntem.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "5924"
+   }
+  },
+  {
+   "bolum": "c191",
+   "altBaslik": "konu-8",
+   "capa": "> Tokenization (Jetonlaş",
+   "etiket": "c-odeme",
+   "kavram": "Tokenization",
+   "aciklama": "Sızan token başka yerde kullanılamaz.",
+   "ayar": {
+    "varyant": "token",
+    "tohum": "5929"
+   }
+  },
+  {
+   "bolum": "c192",
+   "altBaslik": "konu-3",
+   "capa": "Düşüş Gösteren Kabul Mal",
+   "etiket": "c-odeme",
+   "kavram": "Kart ve A2A / IATA Pay",
+   "aciklama": "Kesinti ve takas zaman çizelgesi.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "5955"
+   }
+  },
+  {
+   "bolum": "c193",
+   "altBaslik": "konu-4",
+   "capa": "NDC standartları ile bir",
+   "etiket": "c-para-akisi",
+   "kavram": "Ödeme aracısı ve aktarıcısı",
+   "aciklama": "BSP, GDS kart onayı, NDC pass-through; para kimde durur.",
+   "ayar": {
+    "varyant": "bsp",
+    "tohum": "5987"
+   }
+  },
+  {
+   "bolum": "c193",
+   "altBaslik": "konu-7",
+   "capa": "ONE Order mimarisi ise e",
+   "etiket": "c-siparis",
+   "kavram": "Bölünmüş ödeme: PNR sınırı ve Order",
+   "aciklama": "Dördüncü ödemede EMD/MCO duvarı; Order'da sınırsız satır.",
+   "ayar": {
+    "varyant": "odeme",
+    "tohum": "5990"
+   }
+  },
+  {
+   "bolum": "c194",
+   "altBaslik": "konu-3",
+   "capa": "Örneğin; aynı rezervasyo",
+   "etiket": "c-siparis",
+   "kavram": "Parçalı ödemede EMD/MCO akışı",
+   "aciklama": "Acentenin adımları ve Order'daki tek adım.",
+   "ayar": {
+    "varyant": "odeme",
+    "tohum": "6017"
+   }
+  },
+  {
+   "bolum": "c194",
+   "altBaslik": "konu-5",
+   "capa": "IATA tarafından yönetile",
+   "etiket": "c-para-akisi",
+   "kavram": "BSP haftalık mahsuplaşma",
+   "aciklama": "Üç acentenin satışları tek net tutara.",
+   "ayar": {
+    "varyant": "bsp",
+    "tohum": "6019"
+   }
+  },
+  {
    "bolum": "c194",
    "altBaslik": "konu-9",
    "capa": "Gelişmiş yapay zekâ ve b",
@@ -1991,17 +3787,6 @@
    "aciklama": "En uygun karışımı okur arar.",
    "ayar": {
     "tohum": "6047"
-   }
-  },
-  {
-   "bolum": "c195",
-   "altBaslik": "konu-3",
-   "capa": "Veri Toplama: Otomatik r",
-   "etiket": "c-esneklik",
-   "kavram": "Rekabetçi fiyat verisinin envantere akışı",
-   "aciklama": "Rakip fiyatı oynatınca envanter kararı kayar.",
-   "ayar": {
-    "tohum": "6048"
    }
   },
   {
@@ -2061,6 +3846,41 @@
    }
   },
   {
+   "bolum": "c202",
+   "altBaslik": "konu-9",
+   "capa": "Ancak operasyonel gerçek",
+   "etiket": "c-order-kayitlari",
+   "kavram": "Çeviri katmanı PNR ile Order",
+   "aciklama": "Alanlar eşleşirken kaybolan bilgi.",
+   "ayar": {
+    "tohum": "6271"
+   }
+  },
+  {
+   "bolum": "c204",
+   "altBaslik": "konu-4",
+   "capa": "NDC (New Distribution Ca",
+   "etiket": "c-raf",
+   "kavram": "Kanal bazında fiyat farkı",
+   "aciklama": "Kanal karışımına göre marj.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "6328"
+   }
+  },
+  {
+   "bolum": "c204",
+   "altBaslik": "konu-5",
+   "capa": "Ödeme İşleme (Payments):",
+   "etiket": "c-siparis",
+   "kavram": "Sipariş yaşam döngüsü",
+   "aciklama": "Ödeme, mutabakat, ifa.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "6329"
+   }
+  },
+  {
    "bolum": "c207",
    "altBaslik": "konu-5",
    "capa": "Bu fonksiyon, dinamik bi",
@@ -2069,17 +3889,6 @@
    "aciklama": "Bagaj ücretiyle satış ve gelir tepesi.",
    "ayar": {
     "tohum": "6422"
-   }
-  },
-  {
-   "bolum": "c207",
-   "altBaslik": "konu-7",
-   "capa": "Bu süreç; geçmiş ve anlı",
-   "etiket": "c-esneklik",
-   "kavram": "Ödeme istekliliği ve kademeli teklif",
-   "aciklama": "Paket kademeleri eklenince gelir artar.",
-   "ayar": {
-    "tohum": "6424"
    }
   },
   {
@@ -2092,6 +3901,18 @@
    "ayar": {
     "varyant": "seyrelme",
     "tohum": "6453"
+   }
+  },
+  {
+   "bolum": "c210",
+   "altBaslik": "konu-3",
+   "capa": "Büyük dil modelleri ve d",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Aracısızlaşma",
+   "aciklama": "Halka sayısıyla havayoluna kalan net.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "6513"
    }
   },
   {
@@ -2141,6 +3962,30 @@
    }
   },
   {
+   "bolum": "c215",
+   "altBaslik": "konu-12",
+   "capa": "Komisyonlar, birden fazl",
+   "etiket": "c-para-akisi",
+   "kavram": "Komisyon ve ADM",
+   "aciklama": "Bileşen başına komisyon farkı ADM doğurur.",
+   "ayar": {
+    "varyant": "mor",
+    "tohum": "6677"
+   }
+  },
+  {
+   "bolum": "c221",
+   "altBaslik": "konu-5",
+   "capa": "Seyahat araştırma, karma",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Ajanla aracı atlama",
+   "aciklama": "Komisyon payı havayoluna kalır.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "6856"
+   }
+  },
+  {
    "bolum": "c222",
    "altBaslik": "konu-3",
    "capa": "Sektörde asıl devrim nit",
@@ -2163,6 +4008,125 @@
     "varyant": "esik",
     "birim": "koltuk",
     "tohum": "6887"
+   }
+  },
+  {
+   "bolum": "c223",
+   "altBaslik": "konu-3",
+   "capa": "NDC yapısında seyahat ac",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "NDC yayınla-abone ol",
+   "aciklama": "Tek AirShopping isteğine her havayolu kendi teklifini döner.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "6916"
+   }
+  },
+  {
+   "bolum": "c232",
+   "altBaslik": "konu-5",
+   "capa": "Geleneksel yapıda satış ",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Ajan POS",
+   "aciklama": "Katmanlar atlanır.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "7197"
+   }
+  },
+  {
+   "bolum": "c233",
+   "altBaslik": "konu-1",
+   "capa": "Bu noktada teknolojik al",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "GDS, aggregator, direct connect",
+   "aciklama": "Katman sayısı ve işlem maliyeti.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "7224"
+   }
+  },
+  {
+   "bolum": "c234",
+   "altBaslik": "konu-3",
+   "capa": "ATPCO'nun Geleneksel İşl",
+   "etiket": "c-ucret-kurali",
+   "kavram": "Ücret dosyalama akışı",
+   "aciklama": "ATPCO-GDS hattı ve doğrudan hat.",
+   "ayar": {
+    "varyant": "dosyalama",
+    "tohum": "7257"
+   }
+  },
+  {
+   "bolum": "c236",
+   "altBaslik": "konu-5",
+   "capa": "GDS'lerin havayollarıyla",
+   "etiket": "c-raf",
+   "kavram": "İçerik açığı",
+   "aciklama": "GDS ve doğrudan NDC'de teklif sayısı.",
+   "ayar": {
+    "varyant": "raf",
+    "tohum": "7321"
+   }
+  },
+  {
+   "bolum": "c236",
+   "altBaslik": "konu-6",
+   "capa": "API Erişim Ücreti İmkans",
+   "etiket": "c-siparis",
+   "kavram": "PNR/Order kuyruğu ve biletleme yetkisi",
+   "aciklama": "Ajan bilet kesemez, kayıt TMC kuyruğuna düşer.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "7322"
+   }
+  },
+  {
+   "bolum": "c236",
+   "altBaslik": "konu-7",
+   "capa": "GDS ve Toplayıcı (Aggreg",
+   "etiket": "c-onbellek",
+   "kavram": "Keşif sorgularını emen katman",
+   "aciklama": "Katman kapanınca havayolu yükü fırlar.",
+   "ayar": {
+    "varyant": "l2b",
+    "tohum": "7323"
+   }
+  },
+  {
+   "bolum": "c237",
+   "altBaslik": "konu-2",
+   "capa": "Ancak bu durum seyahat t",
+   "etiket": "c-onbellek",
+   "kavram": "Look-to-book patlaması",
+   "aciklama": "Ajan sayısıyla sorgu ve yük.",
+   "ayar": {
+    "varyant": "l2b",
+    "tohum": "7349"
+   }
+  },
+  {
+   "bolum": "c237",
+   "altBaslik": "konu-4",
+   "capa": "Ultra Hızlı Arama Motoru",
+   "etiket": "c-onbellek",
+   "kavram": "Shopping cache ve fiyat tazeliği",
+   "aciklama": "İsabet oranı arttıkça bayat fiyat farkı.",
+   "ayar": {
+    "varyant": "ttl",
+    "tohum": "7351"
+   }
+  },
+  {
+   "bolum": "c239",
+   "altBaslik": "konu-1",
+   "capa": "Havacılık sektörü, gelen",
+   "etiket": "c-order-kayitlari",
+   "kavram": "Koltuk envanteri ve teklif-sipariş",
+   "aciklama": "Yan hizmette ayrı EMD.",
+   "ayar": {
+    "tohum": "7410"
    }
   },
   {
@@ -2204,11 +4168,82 @@
    "bolum": "c241",
    "altBaslik": "konu-12",
    "capa": "Ayrık Sistemlerden Tek B",
+   "etiket": "c-order-kayitlari",
+   "kavram": "PNR + e-bilet + EMD'den tek Order",
+   "aciklama": "Bagaj eklemede tutarsızlık uyarısı.",
+   "ayar": {
+    "tohum": "7483"
+   }
+  },
+  {
+   "bolum": "c241",
+   "altBaslik": "konu-12",
+   "capa": "Ayrık Sistemlerden Tek B",
    "etiket": "c-surekli-fiyat",
    "kavram": "Dosyalanmış ücret çapası",
    "aciklama": "Fiyat çapa etrafında sapar, eskisi 26 basamağa oturur.",
    "ayar": {
     "tohum": "7483"
+   }
+  },
+  {
+   "bolum": "c242",
+   "altBaslik": "konu-3",
+   "capa": "Pazarda başarı hedefleye",
+   "etiket": "c-onbellek",
+   "kavram": "Takvimde lead price",
+   "aciklama": "Altı ay ısı haritası, bütçe kutusu.",
+   "ayar": {
+    "varyant": "takvim",
+    "tohum": "7505"
+   }
+  },
+  {
+   "bolum": "c242",
+   "altBaslik": "konu-4",
+   "capa": "p-cache üzerindeki bir ö",
+   "etiket": "c-onbellek",
+   "kavram": "p-cache, TTL ve UC riski",
+   "aciklama": "Teklif ömrü ve kişiselleştirme oranı; isabet ve UC oranı.",
+   "ayar": {
+    "varyant": "ttl",
+    "tohum": "7506"
+   }
+  },
+  {
+   "bolum": "c242",
+   "altBaslik": "konu-5",
+   "capa": "GDS arama ortamları son ",
+   "etiket": "c-onbellek",
+   "kavram": "Look-to-book ve ajan yükü",
+   "aciklama": "Ajan payıyla arama sayısı.",
+   "ayar": {
+    "varyant": "l2b",
+    "tohum": "7507"
+   }
+  },
+  {
+   "bolum": "c243",
+   "altBaslik": "konu-4",
+   "capa": "Küresel ittifaklar ve iş",
+   "etiket": "c-codeshare",
+   "kavram": "ATI JV, CPM ve sanal interline",
+   "aciklama": "Gecikmede yolcunun korunduğu senaryo.",
+   "ayar": {
+    "varyant": "roller",
+    "tohum": "7537"
+   }
+  },
+  {
+   "bolum": "c246",
+   "altBaslik": "konu-3",
+   "capa": "İş Odaklı (Business-Cent",
+   "etiket": "c-onbellek",
+   "kavram": "LOS bazlı genişletilmiş takvim",
+   "aciklama": "DFW-MCO aylık en düşük fiyatlar, günlük takvim.",
+   "ayar": {
+    "varyant": "takvim",
+    "tohum": "7629"
    }
   },
   {
@@ -2223,6 +4258,30 @@
    }
   },
   {
+   "bolum": "c253",
+   "altBaslik": "konu-4",
+   "capa": "EDIFACT Dönemi | NDC Dön",
+   "etiket": "c-kanal-maliyeti",
+   "kavram": "TMC gelir yığını",
+   "aciklama": "GDS teşviki ve komisyon dilimleri.",
+   "ayar": {
+    "varyant": "tesvik",
+    "tohum": "7847"
+   }
+  },
+  {
+   "bolum": "c255",
+   "altBaslik": "konu-2",
+   "capa": "Akıllı Sözleşmeler ve Op",
+   "etiket": "c-para-akisi",
+   "kavram": "Akıllı sözleşmeyle interline mutabakatı",
+   "aciklama": "Manuel clearing ile anında bölüşüm.",
+   "ayar": {
+    "varyant": "prorate",
+    "tohum": "7907"
+   }
+  },
+  {
    "bolum": "c255",
    "altBaslik": "konu-6",
    "capa": "Yoğun Saatler ve Etkinli",
@@ -2231,6 +4290,18 @@
    "aciklama": "Talep, doluluk, zaman tasarrufu.",
    "ayar": {
     "tohum": "7911"
+   }
+  },
+  {
+   "bolum": "c256",
+   "altBaslik": "konu-3",
+   "capa": "Eksiksiz İfa (Razor Focu",
+   "etiket": "c-siparis",
+   "kavram": "Sipariş yaşam döngüsü ve ifa",
+   "aciklama": "IROPS tetiklenince bir kalem ifa edilemez.",
+   "ayar": {
+    "varyant": "yasam",
+    "tohum": "7939"
    }
   }
  ]

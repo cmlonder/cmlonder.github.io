@@ -25,4 +25,32 @@ export const AILE = {
   F11: m => ({ etiket: 'c-rbd-harf', ayar: { varyant: /B5|B0|sayaç|mutabakat|INM|kova/i.test(m) ? 'sayac' : 'tasma' } }),
   F12: () => ({ etiket: 'c-citler' }),
   F17: () => ({ etiket: 'c-esneklik' }),
+  F06: m => {
+    const varyant = v(m, [
+      [/yaşam|OOSD|ifa|teklif sipariş|PGTL|Super Order|Settle|OCN|Notification|Shop, Order|kalem bazında ödeme ve|IROPS|kuyruğ/i, 'yasam'],
+      [/zorunlu PNR|PNR kaydı/i, 'pnr'],
+      [/bilet numarası|kupon sınırı|Birleşik bilet/i, 'kupon'],
+      [/EMD-A ve EMD-S|RFIC|S5\/S6|ASVC|düzenleme akışı/i, 'emd'],
+      [/ödeme|ödeyen|MCO/i, 'odeme'],
+      [/görünürlü|sahipliği|PCC/i, 'gorunurluk'],
+    ], '');
+    return varyant ? { etiket: 'c-siparis', ayar: { varyant } } : { etiket: 'c-order-kayitlari' };
+  },
+  F14: m => ({ etiket: 'c-mesaj-akisi', ayar: { varyant: v(m, [[/TTY|EDIFACT, XML|XML'in|EDIFACT ile XML|AIRIMP|Type B|bayt|boyut/i, 'bicim'], [/kanal|aggregator|direct connect|katman|aracısız|aracı atlama|uzun kuyruk|payının|sertifikalı|POS|Dört rezervasyon/i, 'kanal']], 'akis') } }),
+  F15: m => ({ etiket: 'c-codeshare', ayar: { varyant: v(m, [[/block|free sale/i, 'blok'], [/Interline ve codeshare|sanal interline|Operatör ve pazarlamacı|JV/i, 'roller']], 'avs') } }),
+  F16: m => ({ etiket: 'c-para-akisi', ayar: { varyant: v(m, [[/prorat|paylaştır|bölü|Prorate/i, 'prorate'], [/BSP|takas|mahsup|ICH|clearing|mutabakat|Interline bilet/i, 'bsp']], 'mor') } }),
+  F20: m => ({ etiket: 'c-ucret-kurali', ayar: { varyant: v(m, [
+    [/stopover|mola/i, 'mola'],
+    [/değişiklik|24 saat|waiver|Cat 31|iade/i, 'degisim'],
+    [/fare basis|KL14/i, 'fbc'],
+    [/MPM|TPM|circuity|rota haritası|HIP|routing|dolambaç|Open jaw mil/i, 'rota'],
+    [/RT, circle|tek yön|end-on-end|ARNK|dünya turu|open jaw|yolculuk tip/i, 'yolculuk'],
+    [/kombinasyon|patlama|budama|sıra dışı/i, 'patlama'],
+    [/dosyalama|iletim saat|ATPCO-GDS/i, 'dosyalama'],
+    [/bileşen|katman|YQ|vergi|toplam fiyat|satış ekranına|Satış ücreti|surcharge|constructed/i, 'katman'],
+  ], 'kural') } }),
+  F22: m => ({ etiket: 'c-raf', ayar: { varyant: /kanal|FCA|POS|çekilmesi|parite|alıcı seçildikçe|tie-goes|kapsam|içerik açığı|parçalanma/i.test(m) ? 'kanal' : 'raf' } }),
+  F23: m => ({ etiket: 'c-onbellek', ayar: { varyant: v(m, [[/takvim|lead price|tema ve bütçe|LOS/i, 'takvim'], [/huni|kombinasyon|permütasyon|parametre|bacak bazlı/i, 'huni'], [/look-to-book|ajan|TPS|keşif|MCP/i, 'l2b']], 'ttl') } }),
+  F24: m => ({ etiket: 'c-kanal-maliyeti', ayar: { varyant: v(m, [[/payı|oranı|LATAM/i, 'pay'], [/teşvik|gelir yığını|segment geliri|agregatör ücreti/i, 'tesvik']], 'sira') } }),
+  F33: m => ({ etiket: 'c-odeme', ayar: { varyant: v(m, [[/token/i, 'token'], [/sanal kredi|CVV/i, 'sanal'], [/pazar yeri/i, 'pazar']], 'akis') } }),
 };

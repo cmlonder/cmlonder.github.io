@@ -19,6 +19,15 @@ const KAYIT: Record<string, () => Promise<unknown>> = {
   'c-ucus-no': () => import('./ucus-no'),
   'c-baglanti': () => import('./baglanti'),
   'c-rotar': () => import('./rotar'),
+  'c-siparis': () => import('./siparis'),
+  'c-mesaj-akisi': () => import('./mesaj-akisi'),
+  'c-codeshare': () => import('./codeshare'),
+  'c-para-akisi': () => import('./para-akisi'),
+  'c-ucret-kurali': () => import('./ucret-kurali'),
+  'c-raf': () => import('./raf'),
+  'c-onbellek': () => import('./onbellek'),
+  'c-kanal-maliyeti': () => import('./kanal-maliyeti'),
+  'c-odeme': () => import('./odeme'),
 };
 
 for (const [etiket, yukle] of Object.entries(KAYIT)) {

@@ -51,6 +51,9 @@ const ELLE = new Set(['c034/3/F01', 'c043/3/F02', 'c042/3/F03', 'c065/7/F05', 'c
 
 const satirlar = readFileSync('scripts/data/kitap-sahne-plani.tsv', 'utf8').trim().split('\n').map(l => l.split('\t'));
 const cikti = [];
+// Aynı bölümde aynı sahne iki kez çıkmasın: ilk geçtiği yerde kalır.
+const gorulen = new Set(['c034|c-ag-terimleri|', 'c043|c-bacak-od|', 'c042|c-kapi|', 'c065|c-turnaround|', 'c095|c-order-kayitlari|']);
+let tekrar = 0;
 const kullanilan = new Map();
 let atlanan = 0;
 for (const [bolum, no, aile, oncelik, kavram, oneri] of satirlar) {
@@ -58,6 +61,9 @@ for (const [bolum, no, aile, oncelik, kavram, oneri] of satirlar) {
   const kural = AILE[aile];
   const secim = kural?.(`${kavram} ${oneri}`, { bolum, no: Number(no), kavram, oneri });
   if (!secim) { atlanan++; continue; }
+  const imza = `${bolum}|${secim.etiket}|${secim.ayar?.varyant ?? ''}`;
+  if (gorulen.has(imza)) { tekrar++; continue; }
+  gorulen.add(imza);
   const bolumVeri = bolumler[bolum];
   const alt = bolumVeri?.sections.find(s => s.id === `konu-${no}`);
   if (!alt) throw new Error(`Alt başlık yok: ${bolum} konu-${no}`);
@@ -82,4 +88,4 @@ for (const [bolum, no, aile, oncelik, kavram, oneri] of satirlar) {
   cikti.push({ bolum, altBaslik: `konu-${no}`, capa, etiket: secim.etiket, kavram, aciklama: oneri, ayar: { ...(secim.ayar ?? {}), tohum: String(Number(bolum.slice(1)) * 31 + Number(no)) } });
 }
 writeFileSync('src/data/kitap-sahneleri.json', JSON.stringify({ [KITAP]: cikti }, null, 1) + '\n');
-console.log(`${cikti.length} sahne yerleşti, ${atlanan} öneri henüz bileşensiz.`);
+console.log(`${cikti.length} sahne yerleşti, ${tekrar} bölüm içi tekrar atlandı, ${atlanan} öneri henüz bileşensiz.`);
