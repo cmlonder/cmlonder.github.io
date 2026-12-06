@@ -46,6 +46,7 @@
  *   node scripts/radar-foto.mjs hazirla [--eksik]
  *   node scripts/radar-foto.mjs topla [girdi.json] [hedef-klasör]
  *   node scripts/radar-foto.mjs kontakt [aday-klasörü]
+ *   node scripts/radar-foto.mjs sec [aday-klasörü] [karar.json]   (ANTHROPIC_API_KEY ister)
  *   node scripts/radar-foto.mjs yerlestir [aday-klasörü] [karar.json]
  *   node scripts/radar-foto.mjs eksik
  */
@@ -399,10 +400,108 @@ function eksik() {
   console.log(`${yok.length} bültenin fotoğrafı yok`);
 }
 
+// ————————————————————————————————————————————————————————— sec (Claude ile kontrol)
+//
+// Zamanlanmış iş için elle bakmanın yerini tutar: her bültenin adaylarını
+// Claude'a görsel olarak gösterir, kurallara göre seçip eler, karar.json yazar.
+// ANTHROPIC_API_KEY yoksa hiçbir şey seçmez (kontrolsüz görsel konmaz).
+// Hiç uygun görsel çıkmayan bülten manifest'e boş liste olarak yazılır, ertesi
+// gün yeniden denenmez (hazirla --eksik onu atlar).
+
+const KURAL = `Kişisel bir blogun Radar bölümündeki bir bülten için görsel seçiyorsun.
+Sana bültenin konusu ve numaralı aday görseller veriliyor. Görevin:
+
+1. Konuyla gerçekten ilgili 1 ile 3 arası görsel seç. İlki kapak olacak, en iyisini başa koy.
+2. Şunları KESİNLİKLE ele (red listesine yaz):
+   - Kadın ya da kız çocuğu görünen her görsel: fotoğraf, çizim, oyun karakteri, avatar,
+     heykel, küçücük bir profil resmi, arka planda bir figür bile olsa. Emin değilsen ele.
+   - Müstehcen, çıplaklık içeren ya da imalı her şey.
+   - Konuyla ilgisiz stok fotoğraf, yapay zekâ üretimi gibi duran parlak illüstrasyonlar,
+     yalnızca metin olan kartlar (daha iyisi varsa), bozuk ya da boş görseller,
+     aynı görselin kopyası.
+3. Tercih sırası: konunun kendi görseli (ürün ekranı, README görseli, makale figürü,
+   oyun ekranı ya da kapak), sonra şirketin ya da projenin logosu.
+4. Her seçilen görsel için kısa, doğal Türkçe bir alt metni yaz: görselde ne var.
+
+Uygun görsel yoksa sec boş kalsın. Kural dışı bir görseli seçmektense hiç seçmemek iyidir.`;
+
+const SEMA = {
+  type: 'object',
+  properties: {
+    sec: { type: 'array', items: { type: 'string' }, description: 'Seçilen aday numaraları, ilki kapak' },
+    alt: { type: 'array', items: { type: 'string' }, description: 'sec ile aynı sırada Türkçe alt metinleri' },
+    red: { type: 'array', items: { type: 'string' }, description: 'Kurala uymadığı için elenen aday numaraları' },
+    not: { type: 'string', description: 'Kısa gerekçe' },
+  },
+  required: ['sec', 'alt', 'red', 'not'],
+  additionalProperties: false,
+};
+
+async function sec([hedef = join(KOK, 'aday'), kararYolu = join(KOK, 'karar.json')] = []) {
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.warn('sec: ANTHROPIC_API_KEY yok, görsel seçilmedi');
+    return;
+  }
+  const sharp = (await import('sharp')).default;
+  const Anthropic = (await import('@anthropic-ai/sdk')).default;
+  const client = new Anthropic();
+  const girdi = json(join(KOK, 'girdi.json'), []);
+  const manifest = json(MANIFEST, {});
+  const karar = {};
+  let bos = 0;
+  for (const g of girdi) {
+    const klasor = join(hedef, g.seri, g.tarih);
+    const a = json(join(klasor, 'aday.json'), null);
+    if (!a) { console.warn(`sec: ${g.id} toplanmamış, atlandı`); continue; }
+    const adaylar = a.adaylar.filter((x) => dosyaBul(klasor, x));
+    if (!adaylar.length) { manifest[g.id] = []; bos++; console.log(`sec: ${g.id} aday yok`); continue; }
+    const icerik = [{
+      type: 'text',
+      text: `Bülten: ${g.baslik}\nÖzet: ${g.ozet ?? ''}\nKonular: ${(g.konular ?? []).join(', ')}${g.repo ? `\nRepo: ${g.repo}` : ''}`,
+    }];
+    for (const x of adaylar.slice(0, 10)) {
+      let buf;
+      try {
+        buf = await sharp(dosyaBul(klasor, x), { density: 96, animated: false })
+          .flatten({ background: '#ffffff' }).resize({ width: 900, height: 900, fit: 'inside', withoutEnlargement: true })
+          .jpeg({ quality: 78 }).toBuffer();
+      } catch { continue; }
+      icerik.push({ type: 'text', text: `Aday ${x.no} (${x.tur}, kaynak: ${new URL(x.kaynakSayfa ?? x.url).hostname})` });
+      icerik.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: buf.toString('base64') } });
+    }
+    let cevap;
+    try {
+      const r = await client.beta.messages.create({
+        model: 'claude-opus-5-5',
+        max_tokens: 16000,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        output_config: { effort: 'medium', format: { type: 'json_schema', schema: SEMA } },
+        system: KURAL,
+        messages: [{ role: 'user', content: icerik }],
+      });
+      if (r.stop_reason === 'refusal') { console.warn(`sec: ${g.id} reddedildi`); continue; }
+      const metin = r.content.find((b) => b.type === 'text')?.text;
+      cevap = JSON.parse(metin);
+    } catch (e) {
+      console.warn(`sec: ${g.id} hata: ${e.message}`);
+      continue; // ertesi gün yeniden denenir
+    }
+    const gecerli = new Set(adaylar.map((x) => x.no));
+    const secilen = cevap.sec.filter((n) => gecerli.has(n)).slice(0, 3);
+    if (!secilen.length) { manifest[g.id] = []; bos++; console.log(`sec: ${g.id} uygun görsel yok (${cevap.not})`); continue; }
+    karar[g.id] = { sec: secilen, red: cevap.red.filter((n) => gecerli.has(n)), alt: cevap.alt };
+    console.log(`sec: ${g.id} -> ${secilen.join(' ')} | red: ${karar[g.id].red.join(' ')}`);
+  }
+  yaz(kararYolu, karar);
+  yaz(MANIFEST, Object.fromEntries(Object.entries(manifest).sort(([x], [y]) => x.localeCompare(y))));
+  console.log(`sec: ${Object.keys(karar).length} bülten seçildi, ${bos} bültende uygun görsel yok`);
+}
+
 const [komut, ...arg] = process.argv.slice(2);
-const KOMUT = { hazirla, topla, kontakt, yerlestir, eksik };
+const KOMUT = { hazirla, topla, kontakt, sec, yerlestir, eksik };
 if (!KOMUT[komut]) {
-  console.error('kullanım: node scripts/radar-foto.mjs hazirla|topla|kontakt|yerlestir|eksik');
+  console.error('kullanım: node scripts/radar-foto.mjs hazirla|topla|kontakt|sec|yerlestir|eksik');
   process.exit(1);
 }
 await KOMUT[komut](arg);

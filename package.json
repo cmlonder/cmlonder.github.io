@@ -24,6 +24,7 @@
     "books:stage": "python3 -B scripts/notebooklm-import.py stage"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@astrojs/markdown-satteri": "0.4.1",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
