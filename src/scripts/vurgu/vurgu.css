@@ -1,0 +1,130 @@
+/* Vurgu yorumları. Renk yalnızca tokens.css'ten. */
+
+mark.vurgu {
+  background: var(--c-vurgu);
+  color: inherit;
+  border-block-end: 2px solid var(--c-vurgu-cizgi);
+  padding-block: .05em;
+  cursor: pointer;
+  transition: background-color .15s ease;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+mark.vurgu mark.vurgu { border-block-end-width: 3px; }
+mark.vurgu:hover, mark.vurgu.etkin { background: var(--c-vurgu-etkin); }
+mark.vurgu.taslak { background: transparent; border-block-end-style: dashed; }
+mark.vurgu.taslak.etkin { background: var(--c-vurgu); }
+mark.vurgu:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+
+/* Seçim düğmesi: belge koordinatında, kaydırmayla birlikte gidiyor. */
+.vurgu-dugme {
+  position: absolute; inset: 0 auto auto 0; z-index: 40;
+  display: inline-flex; align-items: center; gap: .4em;
+  min-block-size: 2.4rem; padding: 0 .85rem;
+  font: 500 var(--t-sm)/1 var(--f-sans);
+  color: var(--c-bg); background: var(--c-text);
+  border: 0; border-radius: 99px; cursor: pointer;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--c-text) 22%, transparent);
+  animation: vurgu-cik .14s ease-out;
+}
+.vurgu-dugme[hidden] { display: none; }
+.vurgu-dugme:hover { background: var(--c-accent); }
+@keyframes vurgu-cik { from { opacity: 0; scale: .9; } }
+
+/* Kenar: metnin sağındaki boşluk. Balonlar kendi vurgularının hizasında. */
+.vurgu-cerceve { position: relative; }
+.vurgu-kenar {
+  position: absolute; inset-block-start: 0; inset-inline-start: calc(100% + 1.5rem);
+  inline-size: 16rem;
+}
+.vb {
+  position: absolute; inset: 0 0 auto 0;
+  transition: transform .2s ease;
+}
+.vb-ozet {
+  display: grid; gap: .3rem; inline-size: 100%; text-align: start;
+  padding: .5rem .65rem .55rem; font: inherit;
+  background: none; border: 0; border-inline-start: 2px solid var(--c-vurgu-cizgi);
+  border-radius: 0; cursor: pointer; color: inherit;
+}
+.vb-ozet:hover { background: var(--c-surface); }
+.vb-metin {
+  font: var(--t-sm)/1.45 var(--f-sans); color: var(--c-muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  white-space: pre-line;
+}
+.vb-sayi { margin-inline-start: auto; font: var(--t-xs)/1 var(--f-mono); color: var(--c-muted); }
+.vb.etkin {
+  z-index: 2;
+  background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius-lg);
+  padding: .7rem .75rem;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--c-text) 10%, transparent);
+}
+
+/* Konu: yorum listesi ve yazma kutusu (kenarda ve alt sayfada aynı). */
+.vt { display: grid; gap: .7rem; }
+.vt-alinti {
+  margin: 0; padding-inline-start: .7rem; border-inline-start: 2px solid var(--c-vurgu-cizgi);
+  font: italic var(--t-base)/1.45 var(--f-serif); color: var(--c-text);
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.vt-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.vy { display: grid; gap: .25rem; }
+.vy-ust { display: flex; align-items: center; gap: .45rem; margin: 0; font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); }
+.vy-av { inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--c-tinted); flex: none; }
+.vy-ad { font-weight: 600; color: var(--c-text); text-decoration: none; }
+a.vy-ad:hover, .vy-t:hover { text-decoration: underline; }
+.vy-t { color: var(--c-muted); text-decoration: none; }
+.vy-metin { margin: 0; font: var(--t-sm)/1.5 var(--f-sans); color: var(--c-text); white-space: pre-line; overflow-wrap: anywhere; }
+
+.vk { display: grid; gap: .45rem; }
+.vk-ta {
+  inline-size: 100%; resize: vertical; min-block-size: 2.6rem; field-sizing: content; max-block-size: 14rem;
+  padding: .5rem .6rem; font: var(--t-sm)/1.45 var(--f-sans); color: var(--c-text);
+  background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--radius);
+}
+.vk-ta:focus { outline: none; border-color: var(--c-vurgu-cizgi); }
+.vk-alt { display: flex; align-items: center; gap: .4rem; }
+.vk-kim { display: inline-flex; align-items: center; gap: .35rem; margin-inline-end: auto; min-inline-size: 0; font: var(--t-xs)/1 var(--f-sans); color: var(--c-muted); }
+.vk-kim .vy-av { inline-size: 18px; block-size: 18px; }
+.vk-cik { font: inherit; color: var(--c-muted); background: none; border: 0; padding: .2rem; cursor: pointer; text-decoration: underline; }
+.vk-dug {
+  min-block-size: 2rem; padding: 0 .75rem; font: 500 var(--t-xs)/1 var(--f-sans);
+  color: var(--c-bg); background: var(--c-text); border: 1px solid var(--c-text); border-radius: var(--radius); cursor: pointer;
+}
+.vk-dug:hover { background: var(--c-accent); border-color: var(--c-accent); }
+.vk-dug:disabled { opacity: .55; cursor: progress; }
+.vk-dug.ikincil { color: var(--c-muted); background: none; border-color: transparent; }
+.vk-dug.ikincil:hover { color: var(--c-text); background: none; }
+.vk-hata { margin: 0; font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-accent); }
+.vk-hata:empty { display: none; }
+
+/* Dar ekran: alttan açılan sayfa. */
+.vurgu-sayfa {
+  inline-size: 100%; max-inline-size: 36rem; max-block-size: 80dvh;
+  margin: auto auto 0; padding: 1.1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  color: var(--c-text); background: var(--c-surface);
+  border: 1px solid var(--c-border); border-block-end: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: auto;
+}
+.vurgu-sayfa[open] { animation: vurgu-yuksel .2s ease-out; }
+.vurgu-sayfa::backdrop { background: color-mix(in srgb, var(--c-text) 30%, transparent); }
+.vurgu-sayfa > .vt { padding-block-start: .2rem; }
+.vurgu-sayfa .vt-alinti { margin-inline-end: 2.4rem; }
+.vs-kapa {
+  position: absolute; inset-block-start: .35rem; inset-inline-end: .35rem;
+  inline-size: 2.75rem; block-size: 2.75rem; font: 1.4rem/1 var(--f-sans);
+  color: var(--c-muted); background: none; border: 0; cursor: pointer;
+}
+.vurgu-sayfa .vk-ta { font-size: var(--t-base); }   /* iOS 16px altında yakınlaştırıyor */
+.vurgu-sayfa .vk-dug { min-block-size: 2.75rem; padding-inline: 1rem; }
+@keyframes vurgu-yuksel { from { translate: 0 30%; opacity: 0; } }
+
+/* Yeri kaybolan yorumlar. */
+.vurgu-yetim { margin-block-start: .6rem; font: var(--t-xs)/1.4 var(--f-sans); color: var(--c-muted); }
+.vurgu-yetim summary { cursor: pointer; }
+.vy-blok { display: grid; gap: .5rem; margin-block-start: .7rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vb, mark.vurgu { transition: none; }
+  .vurgu-dugme, .vurgu-sayfa[open] { animation: none; }
+}

@@ -10,7 +10,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
-import { SITE } from '../../config';
+import { SITE, VURGU } from '../../config';
 import Tweet from './Tweet.astro';
 
 interface Props { entry: CollectionEntry<'now'>; href: string; tek?: boolean }
@@ -31,9 +31,9 @@ const tam = new URL(href, SITE.url).toString();
     {d.pinned && <span class="sabit-et">üstte</span>}
   </p>
 
-  <div class="icerik">
+  <div class="icerik" data-vurgu-cerceve>
     {d.title && <h2 class="baslik">{d.title}</h2>}
-    <div class="metin"><Content /></div>
+    <div class="metin" data-vurgu={VURGU.api ? href : undefined} data-vurgu-api={VURGU.api || undefined}><Content /></div>
 
     {d.tweet && <Tweet {...d.tweet} />}
 

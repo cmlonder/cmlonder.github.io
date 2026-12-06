@@ -1,0 +1,13 @@
+# Vurgu yorumları ara katmanı. Kurulum adımları: README.md
+name = "vurgu"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+REPO = "cmlonder/cmlonder.github.io"
+CATEGORY_ID = "DIC_kwDOUbFfA84DFpWk"   # giscus ile aynı kategori (Announcements)
+ORIGINS = "https://cmlonder.com,http://localhost:4321"
+KEY_PREFIX = "/tr/"
+
+# GitHub App'e ait dört değer dosyada değil, secret olarak duruyor
+# (APP_ID, CLIENT_ID, CLIENT_SECRET, APP_PRIVATE_KEY). Bkz. README.md.

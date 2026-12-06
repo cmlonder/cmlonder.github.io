@@ -420,6 +420,22 @@ Yorum kutusu `commentable: true` olan girdilerde çıkar. Essay'lerde varsayıla
 açık, diğer koleksiyonlarda kapalı — boş bir yorum kutusu sayfayı fakir
 gösteriyor.
 
+## Vurgu yorumları
+
+Okur metinden bir parça seçip Notion'daki gibi kenarda yorum bırakıyor; şimdilik
+yalnızca Şu Sıralar'da (`Paylasim.astro` içindeki `.metin`, `data-vurgu` = kalıcı yol).
+Yorumlar giscus'la aynı Discussions kategorisinde, okurun GitHub hesabıyla duruyor.
+Site ile GitHub arasında `workers/vurgu` (Cloudflare Worker) var, çünkü giscus.app
+başka kökenlere CORS vermiyor ve GraphQL okumak bile token istiyor. Kurulum ve
+uç noktalar `workers/vurgu/README.md`.
+
+`src/config.ts` → `VURGU.api` boşken sayfaya hiçbir şey düşmez. İstemci
+`src/scripts/vurgu/` (dinamik import, yalnızca `[data-vurgu]` varsa iner).
+Çapa alıntı + önündeki/arkasındaki 32 karakter; metin değişip alıntı bulunamazsa
+yorum silinmiyor, metnin altında "yeri kaybolan" olarak listeleniyor. Başka bir
+bölüme açmak = o bölümün gövdesine `data-vurgu`, `data-vurgu-api` ve çerçeveye
+`data-vurgu-cerceve`; worker'da `KEY_PREFIX` zaten `/tr/`.
+
 ## Gezinme (2026-12-05 sadeleştirmesi)
 
 Menü altı düz bağlantı (Raflar 5 Ara'da eklendi), açılır menü yok: **Yazılar** (`/workbench`, dört

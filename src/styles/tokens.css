@@ -95,6 +95,11 @@
   /* --c-muted krem zeminde 4.5:1 ama TONLU yüzeyde 3.85'e düşüyor.
      Kart kapağı gibi tonlu zeminlerde ikincil metin bunu kullanıyor. */
   --c-muted-on-tint: #5f5c59;  /* tonlu zeminde 5.2:1 */
+  /* Vurgu yorumu: okurun altını çizdiği metin. Zemin hafif, çizgi belirgin;
+     açık olan vurgu koyu zemine geçiyor. Gövde metni ikisinde de AA üstü. */
+  --c-vurgu:       #f7e9b0;  /* metin 10.1:1 */
+  --c-vurgu-etkin: #f0d77a;  /* metin 8.6:1 */
+  --c-vurgu-cizgi: #c99a12;
 
   /* Radar seri renkleri — kategorik, sabit sıra (RADAR_SERIES sırası).
      SADECE grafik işareti ve şerit; metin rengi olarak kullanma (bazıları
@@ -122,6 +127,9 @@
   --c-mark:      #2bc4da;
   --c-mark-ink:  #45d3e6;  /* 9.6:1 */
   --c-muted-on-tint: #b6b2ad;  /* koyu tonlu zeminde okunur */
+  --c-vurgu:       #40391c;  /* metin 6.3:1 */
+  --c-vurgu-etkin: #5a4c1a;  /* metin 4.6:1 */
+  --c-vurgu-cizgi: #d9aa2a;
   --c-s1: #338ced;
   --c-s2: #e76624;
   --c-s3: #00a888;
@@ -145,6 +153,9 @@
     --c-mark:      #2bc4da;
   --c-mark-ink:  #45d3e6;  /* 9.6:1 */
   --c-muted-on-tint: #b6b2ad;  /* koyu tonlu zeminde okunur */
+  --c-vurgu:       #40391c;  /* metin 6.3:1 */
+  --c-vurgu-etkin: #5a4c1a;  /* metin 4.6:1 */
+  --c-vurgu-cizgi: #d9aa2a;
   --c-s1: #338ced;
   --c-s2: #e76624;
   --c-s3: #00a888;

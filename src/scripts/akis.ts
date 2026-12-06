@@ -40,3 +40,6 @@ if (tweetler.length && 'IntersectionObserver' in window) {
   }, { rootMargin: '600px 0px' });
   tweetler.forEach((t) => io.observe(t));
 }
+
+// Vurgu yorumları: modül yalnızca açıkken ve sayfada vurgulanabilir metin varken iniyor.
+if (document.querySelector('[data-vurgu]')) import('./vurgu').catch(() => {});

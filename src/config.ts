@@ -484,6 +484,18 @@ export const COMMENTS = {
 };
 
 /**
+ * Vurgu yorumları: okur metinden bir parça seçip kenarda yorum bırakıyor.
+ * Yorumlar giscus'la aynı Discussions kategorisinde, okurun kendi GitHub
+ * hesabıyla duruyor; site ile GitHub arasında `workers/vurgu` var.
+ *
+ * `api` boşken sayfaya HİÇBİR ŞEY düşmez (öznitelik yok, modül indirilmez).
+ * Kurulum: workers/vurgu/README.md.
+ */
+export const VURGU = {
+  api: '',                  // https://vurgu.<hesap>.workers.dev
+};
+
+/**
  * Radar — makine üretimi bölge. Bilerek ayrı tutuluyor: ana RSS'e karışmaz,
  * anasayfada Essays kartlarıyla aynı ızgarada durmaz.
  */
