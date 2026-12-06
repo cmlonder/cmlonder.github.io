@@ -114,7 +114,7 @@ class Kpi extends Sahne {
     };
     const tablo = el('div', { class: 'kk-isi', role: 'grid', 'aria-label': 'Bacak ve gösterge ısı haritası' }, '', this.kok);
     el('span', {}, '', tablo); KPI.forEach(k2 => el('b', {}, k2, tablo));
-    const metin = el('p', { class: 'ks-metin-kutu', 'aria-live': 'polite' }, '▼ işaretli bacaklardan birine dokun.', this.kok);
+    const metin = el('p', { class: 'ks-metin-kutu', 'aria-live': 'polite' }, '▼ işaretli bacaklar hedefin altında kalan göstergeler.', this.kok);
     BAC.forEach((b, i) => {
       const bb = el('button', { type: 'button', class: 'kk-isi-bacak' }, b, tablo);
       bb.addEventListener('click', () => {

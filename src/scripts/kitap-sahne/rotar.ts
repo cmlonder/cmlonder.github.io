@@ -68,7 +68,7 @@ class Rotar extends Sahne {
     this.metin.textContent = this.yedek
       ? 'Yedek uçak öğleden sonraki iki bacağı devralıyor; zincir ikinci bacakta kesiliyor. Maliyeti, o yedeği yerde boş bekletmek.'
       : gec[3] > 0 ? `${this.tampon} dakikalık tampon ${this.gecikme} dakikayı eritmeye yetmiyor; rötar gün boyu taşınıyor ve son uçuş ${gec[3]} dakika geç. Kısa turnaround verimli ama kırılgan.`
-      : 'Tampon rötarı yutuyor: gün planına dönülüyor. Tamponu kısaltınca kartopunu izle.';
+      : 'Tampon rötarı yutuyor: gün planına dönülüyor.';
   }
 }
 

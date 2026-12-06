@@ -93,7 +93,7 @@ class Nesting extends Sahne {
     this.oku([para(gelir), `${this.spill}`, `${this.yukari}`, `${bos}`]);
     if (bitti) this.metin.textContent = this.mod === 'ic'
       ? `İç içe kotada pahalı sınıf hiçbir zaman ucuz sınıf yüzünden geri çevrilmiyor: Q'nun kotası dolunca Q kapanıyor, ama Y her boş koltuğu kullanabiliyor. ${bos} koltuk boş, ${this.spill} talep reddedildi.`
-      : `Ayrık kotada her sınıf kendi kutusunda: Y kutusu dolunca uçakta boş koltuk olsa bile Y yolcusu reddediliyor. ${bos} koltuk boş kaldı ama ${this.spill} talep geri döndü. İç içe moda geçip karşılaştır.`;
+      : `Ayrık kotada her sınıf kendi kutusunda: Y kutusu dolunca uçakta boş koltuk olsa bile Y yolcusu reddediliyor. ${bos} koltuk boş kaldı ama ${this.spill} talep geri döndü.`;
     else this.metin.textContent = 'Talepler geliyor: önce ucuz sınıflar, kalkışa doğru pahalı sınıflar. Üstteki satır, ajansın ekranında görünen müsaitlik.';
   }
 }

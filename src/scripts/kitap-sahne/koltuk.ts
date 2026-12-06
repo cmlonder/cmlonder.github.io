@@ -99,8 +99,8 @@ class KoltukHaritasi extends Sahne {
       const b = binisKarti(kart, { ad: 'ÖNDER/CEMAL', rota: ['IST', 'AMS'], ucus: 'TK 1951', koltuk: secili?.id ?? '—', grup: marka === 'flex' ? '1' : marka === 'standard' ? '3' : '5', durum: secili ? (fiyat(secili) ? `+${fiyat(secili)} $` : 'Pakete dahil') : 'Koltuk seç' });
       if (secili) b.setAttribute('data-cevir', '');
       metin.textContent = !secili
-        ? marka === 'basic' ? 'Basic bilette hiçbir bölge dahil değil: ya ödeyip seçersin ya da check-in\'de rastgele bir koltuğa düşersin. Bir koltuğa dokun.'
-          : `${marka === 'flex' ? 'Flex' : 'Standard'} bilette vurgulu koltuklar pakete dahil. Diğerlerine dokun, fiyatı gör.`
+        ? marka === 'basic' ? 'Basic bilette hiçbir bölge dahil değil: ya ödeyip seçersin ya da check-in\'de rastgele bir koltuğa düşersin.'
+          : `${marka === 'flex' ? 'Flex' : 'Standard'} bilette vurgulu koltuklar pakete dahil, diğerleri ücretli.`
         : `${secili.id}: ${BOLGE[secili.bolge].ad}. ${fiyat(secili) ? `Bu markada ${para(fiyat(secili))} ek ücret.` : 'Bu markada ücretsiz.'} Aynı koltuk üç markada üç farklı fiyat.`;
     };
     this.secim('Bilet markası', [['basic', 'Basic'], ['standard', 'Standard'], ['flex', 'Flex']], marka, v => { marka = v; ciz(); }, k);
@@ -141,7 +141,7 @@ class KoltukHaritasi extends Sahne {
     const panel = (ad: string) => { const p = el('div', { class: 'ko-yan kk-panel' }, '', iki); el('h3', {}, ad, p); return el('dl', { class: 'kk-sayac' }, '', p); };
     const prsP = panel('PRS: koltuk sistemi'), envP = panel('Envanter: satılabilir koltuk tipi');
     const kanal = el('div', { class: 'ko-mesaj', 'aria-hidden': 'true' }, '', this.kok);
-    const metin = el('p', { class: 'ks-metin-kutu', 'aria-live': 'polite' }, 'Bir koltuğa dokun: boşsa satılır, doluysa iptal olur.', this.kok);
+    const metin = el('p', { class: 'ks-metin-kutu', 'aria-live': 'polite' }, 'Boş koltuk satılır, dolu koltuk iptal edilir; sayaçlar envanteri izliyor.', this.kok);
     let kayip = false;
     const say = (): Record<Bolge, number> => {
       const c = { on: 0, cikis: 0, std: 0, arka: 0 };
@@ -275,7 +275,7 @@ class KoltukHaritasi extends Sahne {
       });
       metin.textContent = filtre
         ? `Filtre açık: ${kalan} uçuş kaldı. Biri son üçlüden bir koltuk alınca o uçuş listeden düşer; arama sonucu saniyeler içinde eskir.`
-        : 'Beş uçuş, saat ve fiyatla listeleniyor. Üç kişilik aile için asıl soru yan yana koltuk; filtreyi aç.';
+        : 'Beş uçuş, saat ve fiyatla listeleniyor. Üç kişilik aile için asıl soru yan yana koltuk.';
     };
     const a = el('label', { class: 'ks-anahtar' }, '', k);
     const c = el('input', { type: 'checkbox' }, '', a) as HTMLInputElement; a.append('3 yan yana boş koltuk');
@@ -324,7 +324,7 @@ class KoltukHaritasi extends Sahne {
     };
     this.secim('Oturma', [['acik', 'Açık oturma'], ['atanmis', 'Atanmış koltuk']], mod, v => { mod = v; oynat(); }, k);
     this.dugme('Binişi başlat', oynat, k, 'ks-dugme ks-birincil');
-    metin.textContent = 'İlk 30 yolcu vurgulu. Binişi başlat.';
+    metin.textContent = 'İlk 30 yolcu vurgulu.';
   }
 }
 

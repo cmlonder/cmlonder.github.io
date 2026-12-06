@@ -51,7 +51,7 @@ class Ajan extends Sahne {
           svg('rect', { x: X[a] - 9, y: y - 6, width: 18, height: 12, rx: 2, class: 'k-dolu-vurgu' }, z);
         }
       });
-      metin.textContent = i ? ADIM[i - 1][3] : 'Uçuş iptal oldu. Ajanın ne yaptığını adım adım izle.';
+      metin.textContent = i ? ADIM[i - 1][3] : 'Uçuş iptal oldu; ajan yeniden rezervasyonu kendi başına yürütüyor.';
       ileri.disabled = i >= ADIM.length;
     };
     const ileri = this.dugme('Sonraki mesaj', () => { this.durdur(); i = Math.min(i + 1, ADIM.length); ciz(); }, k, 'ks-dugme ks-birincil');
@@ -115,7 +115,7 @@ class Ajan extends Sahne {
       });
       metin.textContent = dogrula
         ? `Ajanın her teklifi havayolunun canlı fiyatıyla karşılaştırılıyor; dil modelinin "0 $ business" uydurması kırmızıya düştü. ${gecen} seçenek kaldı.`
-        : `Yalnızca ücret sınırı var: ${gecen} seçenek geçiyor ve bunlardan biri modelin uydurduğu fiyat. Çapraz doğrulamayı aç.`;
+        : `Yalnızca ücret sınırı var: ${gecen} seçenek geçiyor ve bunlardan biri modelin uydurduğu fiyat. Çapraz doğrulama bu fiyatı yakalıyor.`;
     };
     this.kaydirici('Ajanın onaysız ödeyebileceği fark', 0, 120, 10, sinir, v => `${v} $`, v => { sinir = v; ciz(); }, k);
     const a = el('label', { class: 'ks-anahtar' }, '', k);

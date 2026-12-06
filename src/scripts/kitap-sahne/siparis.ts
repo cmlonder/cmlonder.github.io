@@ -83,7 +83,7 @@ class Siparis extends Sahne {
       kayit = 'K7Q2MX'; ciz(); this.metin.textContent = 'Beş alan tamam, kayıt kapandı ve 6 karakterlik kayıt kodu (record locator) verildi.';
     }, k, 'ks-dugme ks-birincil');
     ciz();
-    this.metin.textContent = 'Boş bir PNR. Alanları ekle ve kaydetmeyi dene.';
+    this.metin.textContent = 'Boş bir PNR: zorunlu alanlar dolmadan kaydedilmiyor.';
   }
 
   private kupon(k: HTMLElement) {
@@ -118,7 +118,7 @@ class Siparis extends Sahne {
         KART.forEach((c, i) => { if (secim.get(i) === t) emdFisi(y, { tur: `EMD-${t}` as 'EMD-A', ad: c.ad, ikonAd: c.ikon, bag: c.dogru === t ? '✓' : 'yanlış kutu', yeni: true }); });
       }
       const dogru = KART.filter((c, i) => secim.get(i) === c.dogru).length;
-      this.metin.textContent = secim.size < KART.length ? 'Her hizmet için bir kutu seç. Uçuşun kendisinde tüketilen hizmet kupona bağlanır.' : `${dogru}/6 doğru. Bagaj, koltuk ve yemek belirli bir uçuş kuponunda kullanılır (EMD-A); ceza, lounge ve sigorta uçuştan bağımsızdır (EMD-S).`;
+      this.metin.textContent = secim.size < KART.length ? 'Uçuşun kendisinde tüketilen hizmet kupona bağlanır.' : `${dogru}/6 doğru. Bagaj, koltuk ve yemek belirli bir uçuş kuponunda kullanılır (EMD-A); ceza, lounge ve sigorta uçuştan bağımsızdır (EMD-S).`;
     };
     KART.forEach((c, i) => {
       const g = el('div', { class: 'ks-kart-sec' }, '', k);
@@ -140,7 +140,7 @@ class Siparis extends Sahne {
       for (let i = 3; i < kart; i++) emdFisi(sol, { tur: 'EMD-S', ad: `MCO ödeme ${i + 1}`, ikonAd: 'bilet', bag: 'ayrı belge', yeni: true });
       const sag = el('div', { class: 'ko-yan' }, '', iki); el('h3', {}, 'Order', sag);
       orderFisi(sag, 'OR-58K2', Array.from({ length: kart }, (_, i) => ({ ad: `${['Uçuş', 'Bagaj', 'Lounge', 'Koltuk', 'Yemek', 'Wi-Fi'][i]} · kart ${i + 1}`, ikonAd: ['ucak', 'bavul', 'fincan', 'koltuk', 'yemek', 'wifi'][i] })));
-      this.metin.textContent = kart > 3 ? `Bilete en fazla üç ödeme şekli yazılabiliyor; ${kart - 3} ödeme MCO ya da EMD ile ayrı belgeye taşınıyor. Order'da her kalem kendi kartıyla ödeniyor.` : 'Ödeme şekli sayısını artır; bilet tarafında duvara çarpıldığı yeri izle.';
+      this.metin.textContent = kart > 3 ? `Bilete en fazla üç ödeme şekli yazılabiliyor; ${kart - 3} ödeme MCO ya da EMD ile ayrı belgeye taşınıyor. Order'da her kalem kendi kartıyla ödeniyor.` : 'Bilete en fazla üç ödeme şekli yazılabiliyor; üçüne kadar iki taraf aynı.';
     };
     this.kaydirici('Farklı kartla ödeme', 1, 6, 1, kart, v => `${v}`, v => { kart = v; ciz(); }, k);
     ciz();

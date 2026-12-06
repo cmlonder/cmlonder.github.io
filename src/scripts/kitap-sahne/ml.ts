@@ -57,7 +57,7 @@ class Ml extends Sahne {
       }
       oku([`${dogru} / ${N.length}`, xor ? (gizli ? 'gizli katmanlı' : 'tek doğru') : marj.toFixed(3)]);
       metin.textContent = xor
-        ? gizli ? 'Gizli katman iki doğru çiziyor ve bunları birleştiriyor: XOR ayrıldı.' : `Tek doğru en iyi ihtimalle ${dogru}/${N.length}: XOR verisi doğrusal ayrılamaz. Doğruyu ne kadar çevirsen de olmuyor; gizli katmanı aç.`
+        ? gizli ? 'Gizli katman iki doğru çiziyor ve bunları birleştiriyor: XOR ayrıldı.' : `Tek doğru en iyi ihtimalle ${dogru}/${N.length}: XOR verisi doğrusal ayrılamaz. Doğru hangi yöne dönerse dönsün sonuç değişmiyor; gizli katman gerekiyor.`
         : dogru === N.length ? `Hepsi doğru. Kesikli çizgiler marj: en yakın noktaya uzaklık. SVM aynı doğru sayısı içinde marjı en büyük olanı seçer.` : `Halkalı noktalar yanlış tarafta. Açıyı ve eşiği oynat; perceptron her hatada doğruyu biraz döndürerek aynı şeyi yapar.`;
     };
     this.kaydirici('Doğrunun açısı', -80, 80, 1, aci, v => `${v}°`, v => { aci = v; ciz(); }, k);
@@ -200,7 +200,7 @@ class Ml extends Sahne {
       });
       metin.textContent = saf === gruplar.length && gruplar.length > 1
         ? 'Her yaprak tek renk: ağaç iş (İ) ve tatil (T) rezervasyonlarını tamamen ayırdı. İki soru yetti.'
-        : 'Karışık yapraklar var. Ağaç her adımda grupları en saf hale getiren soruyu seçer; sen seç.';
+        : 'Karışık yapraklar var. Ağaç her adımda grupları en saf hale getiren soruyu seçer.';
     };
     this.secim('İlk soru', [['yok', 'Yok'], ['ap', 'Kalkışa kalan < 14 gün?'], ['cmt', 'Cumartesi kalıyor mu?']], 'yok', v => { bol1 = v; ciz(); }, k);
     this.secim('İkinci soru', [['yok', 'Yok'], ['ap', '< 14 gün?'], ['cmt', 'Cumartesi?']], 'yok', v => { bol2 = v; ciz(); }, k);

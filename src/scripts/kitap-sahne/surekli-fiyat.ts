@@ -63,7 +63,7 @@ class SurekliFiyat extends Sahne {
     this.oku([para(bp), para(sp), para(basamakli), para(surekli)]);
     this.metin.textContent = surekli - basamakli > 1
       ? `Basamaklı sistemde iki dosyalı ücret arasındaki fiyatı teklif edemiyorsun. Sürekli fiyat ${para(sp)} ile ${para(surekli - basamakli)} daha fazla gelir topluyor; fark iki basamağın arasına düşen yolculardan geliyor.`
-      : 'Bu talep ve koltuk sayısında en iyi fiyat zaten bir basamağın üstüne denk geliyor; iki yöntem aynı geliri topluyor. Talebi ya da koltuğu kaydır.';
+      : 'Bu talep ve koltuk sayısında en iyi fiyat zaten bir basamağın üstüne denk geliyor; iki yöntem aynı geliri topluyor.';
   }
 }
 

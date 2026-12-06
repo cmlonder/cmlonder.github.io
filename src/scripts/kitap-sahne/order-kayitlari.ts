@@ -48,7 +48,7 @@ class OrderKayitlari extends Sahne {
     };
     [this.eski, this.eskiSayac, this.eskiMesaj] = yan('PNR, e-bilet ve EMD');
     [this.yeni, this.yeniSayac, this.yeniMesaj] = yan('ONE Order');
-    this.metin = el('p', { class: 'ks-metin-kutu', 'aria-live': 'polite' }, 'Bilet alındı: eski dünyada bir PNR ve bir e-bilet, Order dünyasında tek sipariş ve bir uçuş kalemi var. Bir işlem seç.', this.kok);
+    this.metin = el('p', { class: 'ks-metin-kutu', 'aria-live': 'polite' }, 'Bilet alındı: eski dünyada bir PNR ve bir e-bilet, Order dünyasında tek sipariş ve bir uçuş kalemi var.', this.kok);
     el('p', { class: 'ks-not' }, 'Her zarf bir mesaj. Mavi zarflar havayolunun kendi sistemleri arasında kalıyor, diğer renktekiler karşı taşıyıcıya gidiyor.', this.kok);
     this.sifirla();
   }

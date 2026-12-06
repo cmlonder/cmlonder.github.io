@@ -46,9 +46,9 @@ class RbdHarf extends Sahne {
     for (let i = 0; i < Math.min(tasan, 30); i++) el('span', { class: 'ks-tus ks-tasan' }, '?', this.izgara);
     this.oku([`${gerek}`, `${kapasite}`, `${tasan}`]);
     this.metin.textContent = tasan
-      ? `${this.seviye} fiyat seviyesi ve ${this.marka} marka için ${gerek} kod lazım ama klavyede 26 harf var. ${tasan} seviye ya birleştirilecek ya da hiç satılamayacak. Dual RBD'yi aç.`
+      ? `${this.seviye} fiyat seviyesi ve ${this.marka} marka için ${gerek} kod lazım ama klavyede 26 harf var. ${tasan} seviye ya birleştirilecek ya da hiç satılamayacak. Dual RBD bu sınırı aşmanın yolu.`
       : this.dual ? `İki harfli çiftlerle (birincil + ikincil harf) aynı 26 harf ${kapasite} kombinasyon taşıyor; ${gerek} seviye rahat sığıyor. Bedeli, her sistemin çifti doğru okuması.`
-      : `${gerek} kod 26 harfe sığıyor. Marka ya da seviye ekledikçe klavyenin bitişini izle.`;
+      : `${gerek} kod 26 harfe sığıyor.`;
   }
 
   private kurSayac() {

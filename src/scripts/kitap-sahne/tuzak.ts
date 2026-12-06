@@ -56,7 +56,7 @@ class Tuzak extends Sahne {
     const ibreler = el('div', { class: 'kt-ibreler' }, '', this.kok);
     const kaz = ibre(ibreler, `Bagaj hakkı eklendi: +${fark} $ değer`);
     const kay = ibre(ibreler, `Bagaj hakkı kaldırıldı: −${fark} $ değer`);
-    const metin = el('p', { class: 'ks-metin-kutu', 'aria-live': 'polite' }, 'İki teklif aynı para. Hangisini daha adil bulduğunu seç.', this.kok);
+    const metin = el('p', { class: 'ks-metin-kutu', 'aria-live': 'polite' }, 'İki teklif aynı para; yalnızca anlatılış biçimi farklı.', this.kok);
     let secilen = '';
     const ciz = () => {
       const o = Math.pow(fark, this.alfa) * 2.4;
@@ -152,7 +152,7 @@ class Tuzak extends Sahne {
       const gelir = kutuK.Basic.length * B + kutuK.Flex.length * F + kutuK.Yem.length * yemFiyat;
       oku([`${kutuK.Basic.length}`, `${kutuK.Flex.length}`, `${kutuK.Yem.length}`, para(gelir / 100)]);
       metin.textContent = !yemVar
-        ? 'İki seçenek var: yolcunun çoğu Basic ile Flex arasındaki 60 $ farkı tartıyor ve ucuzu alıyor. Yemi rafa koy.'
+        ? 'İki seçenek var: yolcunun çoğu Basic ile Flex arasındaki 60 $ farkı tartıyor ve ucuzu alıyor.'
         : etki > 5
           ? `Flex Light neredeyse Flex fiyatında ama bagajsız. Kimse onu almak zorunda değil; işi Flex'i kelepir göstermek. Flex'e geçen yolcu sayısı ${kutuK.Flex.length}.`
           : 'Yem Flex\'ten çok ucuz kalınca baskın olunan bir seçenek olmaktan çıkıyor, kendi müşterisini çalıyor. Fiyatını Flex\'e yaklaştır.';

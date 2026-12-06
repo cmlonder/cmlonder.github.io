@@ -37,7 +37,12 @@ export type HaritaBolum = {
 /** "C047 Başlık" -> "Başlık" */
 export const temizBaslik = (t: string) => t.replace(/^C\d{3}\s+/, '');
 
-const kisalt = (s: string, n: number) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s);
+/** Uzun özeti son tam cümlede keser; tek cümleyse olduğu gibi bırakır. */
+const kisalt = (s: string, n: number) => {
+  if (s.length <= n) return s;
+  const son = [...s.slice(0, n + 1).matchAll(/[.!?](?=\s)/g)].pop();
+  return son ? s.slice(0, son.index + 1) : s;
+};
 
 export function kitapHaritasi(book: InteractiveBook) {
   const kisimlar = (KISIMLAR[book.id] ?? [{ bas: 1, ad: book.title }])

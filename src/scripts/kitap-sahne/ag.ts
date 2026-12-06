@@ -191,7 +191,7 @@ class Ag extends Sahne {
       svg('line', { x1: X(16 + 3.5), x2: X(16 + 3.5), y1: 60, y2: 100, class: 'k-soluk' }, s);
       svg('text', { x: X(16 + 3.5) + 4, y: 98, class: 'k-kucuk' }, s).textContent = 'ekip süre sınırı';
       metin.textContent = kay === 0
-        ? 'Uçak, ekip ve bakım birbirine bağlı üç plan. Bir uçuşu kaydır.'
+        ? 'Uçak, ekip ve bakım birbirine bağlı üç plan: biri kayınca diğer ikisi de etkileniyor.'
         : `${kay} saatlik kayma uçağın sonraki seferlerini itti${kay > 0.5 ? ', ekip görev süresi sınırını aştı' : ''}${kay > 1.5 ? ' ve gece bakım penceresi kaçtı' : ''}. Tek değişiklik, birden çok planın yeniden çözülmesi demek.`;
     };
     this.kaydirici('ADB-IST kayması', 0, 3, 0.5, 0, v => `${v} sa`, ciz, k);

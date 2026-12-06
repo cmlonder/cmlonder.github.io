@@ -288,7 +288,7 @@ class Haydut extends Sahne {
         const sira = this.politikalar().sort((a, b) => pis(a) - pis(b));
         return `Bu tohumda en az kaçıran ${POL_AD[sira[0]]} (${para(pis(sira[0]))}), en çok kaçıran ${POL_AD[sira[3]]} (${para(pis(sira[3]))}). Naive yöntem ilk şanslı kola yapışabiliyor; tohumu değiştirince bunu görürsün.`;
       }
-      case 'baglam': return `Tek haydut iş ve tatil yolcusunu aynı kefeye koyduğu için ortalama bir kazanana yakınsadı ve ${para(pis('tek'))} kaçırdı. Bağlamsal haydut iki segmentte iki ayrı kazanan buldu: ${para(pis('baglamsal'))}. Bağlam düğmesiyle kartlardaki kazananın yer değiştirdiğine bak.`;
+      case 'baglam': return `Tek haydut iş ve tatil yolcusunu aynı kefeye koyduğu için ortalama bir kazanana yakınsadı ve ${para(pis('tek'))} kaçırdı. Bağlamsal haydut iki segmentte iki ayrı kazanan buldu: ${para(pis('baglamsal'))}.`;
       case 'fiyat': return `Sabit 25 $ politikası her ziyaretçide aynı kayıpla devam ediyor (${para(pis('sabit'))}). Haydut dört fiyatı deneyip 30 $ civarına yakınsadı, bedeli ${para(pis('thompson'))}.`;
       case 'degisen': return `Tercih ortada değişti. ε = 0 olan öğrenici bir daha keşfetmediği için eski kazananda kaldı (${para(pis('greedy'))}); ε-greedy ara ara denediği için yeni kazananı yakaladı (${para(pis('egreedy'))}).`;
       default: return `A/B testi 500 ziyaretçi boyunca trafiği eşit böldü ve kötü kollara da ödedi: ${para(pis('ab'))}. Haydut kazanmaya başlayan kola trafiği erkenden kaydırdı, bedeli ${para(pis('thompson'))}.`;

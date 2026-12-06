@@ -117,9 +117,42 @@ def side(value):
                      if isinstance(block.get("content"), str)).strip()
 
 
+# Baş harf, kısaltma ve sayı içindeki noktada cümle bitmez.
+KISALTMA = re.compile(r"(?:\b[A-ZÇĞİÖŞÜ]|\b(?:vb|vs|örn|Dr|Prof|bkz|yy|St|Inc|Ltd|Co|vd|No|ör|Mr|Mrs|vs\.)|\d)\.$")
+
+
+def temiz(t):
+    t = re.sub(r"^>\s*", "", t.strip())
+    t = re.sub(r"\*\*?([^*]+)\*\*?", r"\1", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def cumleler(t):
+    out, bas = [], 0
+    for m in re.finditer(r"[.!?…]+[\"”'’»)]*(?=\s+[\"“'‘(«]?[A-ZÇĞİÖŞÜ0-9]|\s*$)", t):
+        parca = t[bas:m.end()]
+        if KISALTMA.search(t[max(0, m.start() - 6):m.start() + 1]) and m.end() < len(t):
+            continue
+        out.append(parca.strip()); bas = m.end()
+    kalan = t[bas:].strip()
+    if kalan: out.append(kalan)
+    return out
+
+
+def ozet(metin, hedef=230):
+    paragraf = temiz(metin.split("\n\n", 1)[0].replace("\n", " "))
+    cs = cumleler(paragraf)
+    s = cs[0]
+    for c in cs[1:]:
+        if len(s) + 1 + len(c) > hedef: break
+        s += " " + c
+    return s
+
+
 def summarize(text):
-    paragraph = text.split("\n\n", 1)[0].replace("\n", " ")
-    return paragraph if len(paragraph) <= 190 else paragraph[:185].rsplit(" ", 1)[0] + "…"
+    # Bölüm başındaki özet cümle ortasında kesilmez: ilk paragrafın tam
+    # cümleleri, ~230 karakteri geçmeden; ilk cümle uzunsa bütünüyle.
+    return ozet(text)
 
 
 def compile_book(archive, output, config, allow_partial):

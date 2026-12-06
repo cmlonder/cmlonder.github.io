@@ -272,7 +272,7 @@ class Tekil extends Sahne {
         el('span', { class: 'ks-fiyat' }, para(f), t);
         t.addEventListener('click', () => { if (secili.has(i)) secili.delete(i); else secili.add(i); ciz(); });
       });
-      this.metin(secili.size ? `${secili.size} segment yükseltildi, toplam ${para([...secili].reduce((a, i) => a + S[i][1], 0))}. Her segment ayrı teklif; uzun bacağı alan kısa bacakta ekonomide kalabilir.` : 'Dört segmentlik yolculukta her segmente ayrı upgrade teklifi var. Yalnızca istediğine dokun.');
+      this.metin(secili.size ? `${secili.size} segment yükseltildi, toplam ${para([...secili].reduce((a, i) => a + S[i][1], 0))}. Her segment ayrı teklif; uzun bacağı alan kısa bacakta ekonomide kalabilir.` : 'Dört segmentlik yolculukta her segmente ayrı upgrade teklifi var.');
     };
     ciz();
   }
@@ -492,7 +492,7 @@ class Tekil extends Sahne {
         svg(t === 'otel' ? 'rect' : 'circle', t === 'otel' ? { x: x - 16, y: y - 16, width: 32, height: 32, rx: 4, class: 'k-dolu-isaret' } : { cx: x, cy: y, r: 16, class: sil && ad === 'Ann' ? 'k-dolu-vurgu' : 'k-dolu-metin' }, s);
         svg('text', { x, y: y + 34, 'text-anchor': 'middle' }, s).textContent = ad === 'H1' ? 'Otel A' : ad === 'H2' ? 'Otel B' : ad;
       });
-      this.metin(sil ? 'GDPR silme talebi: Ann düğümüne bağlı her kenar vurgulu. Grafikte silmek, ondan türetilmiş önerileri de geri almak demek.' : adim >= 5 ? 'Kesikli kenar kimsenin girmediği, çıkarılan bir ilişki: Judy, Ross ve Ann\'in kaldığı oteli sevebilir.' : 'Grafiği adım adım kur.');
+      this.metin(sil ? 'GDPR silme talebi: Ann düğümüne bağlı her kenar vurgulu. Grafikte silmek, ondan türetilmiş önerileri de geri almak demek.' : adim >= 5 ? 'Kesikli kenar kimsenin girmediği, çıkarılan bir ilişki: Judy, Ross ve Ann\'in kaldığı oteli sevebilir.' : 'Yolcular, oteller ve aralarındaki ilişkiler tek bir grafikte.');
     };
     this.dugme('Bir kenar ekle', () => { adim = Math.min(K.length, adim + 1); ciz(); }, this.k, 'ks-dugme ks-birincil');
     this.anahtar('Ann silinmek istiyor', v => { sil = v; adim = K.length; ciz(); });
@@ -701,7 +701,7 @@ class Tekil extends Sahne {
         k.addEventListener('click', () => { duzen = duzen === i ? -1 : i; ciz(); });
         onceki = hash;
       });
-      this.metin(duzen < 0 ? 'Her blok bir öncekinin hash\'ini taşıyor. Bir bloğa dokun, içindeki tutarı değiştir.' : `${duzen + 1}. bloktaki tutar değişti; o bloğun hash'i değişti, ondan sonraki her blok artık yanlış önceki hash'i taşıyor (vurgulu). Sessizce değiştirmek mümkün değil.`);
+      this.metin(duzen < 0 ? 'Her blok bir öncekinin hash\'ini taşıyor.' : `${duzen + 1}. bloktaki tutar değişti; o bloğun hash'i değişti, ondan sonraki her blok artık yanlış önceki hash'i taşıyor (vurgulu). Sessizce değiştirmek mümkün değil.`);
     };
     ciz();
   }
