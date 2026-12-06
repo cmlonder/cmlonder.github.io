@@ -1362,6 +1362,24 @@
       "kaynak": "https://raw.githubusercontent.com/kubevirt/community/main/logo/KubeVirt_icon.png"
     }
   ],
+  "github-radar/2026-12-05": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-05/01.webp",
+      "w": 914,
+      "h": 689,
+      "tur": "readme",
+      "alt": "Garnet'in özelliklerini kırmızı bir elmasın çevresinde sıralayan README şeması",
+      "kaynak": "https://github.com/microsoft/garnet/assets/18355833/851be90b-e43a-40ca-ae56-7dc087cf6adc"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-05/02.webp",
+      "w": 1200,
+      "h": 1214,
+      "tur": "readme",
+      "alt": "Garnet'in ağ oturumlarından ana ve nesne deposuna uzanan mimari şeması",
+      "kaynak": "https://github.com/microsoft/garnet/assets/18355833/8d89f719-f86b-4b1f-81d1-1ae7bd450001"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3165,6 +3183,32 @@
       "kaynak": "https://stephenwidom.com/"
     }
   ],
+  "indie-postmortem/2026-12-05": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-05/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Evidence Vault'ta raflara dizilmiş delil kutuları ve yere saçılmış dosyalarla dolu arşiv deposu",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5386810/832876a76f2e5ccf30a275649cefa65d4d45442c/ss_832876a76f2e5ccf30a275649cefa65d4d45442c.1920x1080.jpg?t=1795966273"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-05/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Evidence Vault'ta polis arşivinin girişindeki çalışma masası ve arkadaki raflar",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5386810/8f28d3117413bd465eae0cb95f4b64c083e52213/ss_8f28d3117413bd465eae0cb95f4b64c083e52213.1920x1080.jpg?t=1795966273"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-05/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Evidence Vault'ta açılacak araçların iple bağlandığı mantar pano",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5386810/4f49ab414af674367c76208ff50d5094da497d86/ss_4f49ab414af674367c76208ff50d5094da497d86.1920x1080.jpg?t=1795966273"
+    }
+  ],
   "paper-to-prod/2026-09-21": [
     {
       "src": "/radar/foto/paper-to-prod/2026-09-21/01.webp",
@@ -4897,6 +4941,16 @@
       "tur": "readme",
       "alt": "deepseek-ai/deepseek-r1 deposunun README görseli",
       "kaynak": "https://raw.githubusercontent.com/deepseek-ai/deepseek-r1/HEAD/figures/benchmark.jpg"
+    }
+  ],
+  "paper-to-prod/2026-12-05": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-05/01.webp",
+      "w": 1200,
+      "h": 1254,
+      "tur": "figur",
+      "alt": "GraphRAG makalesinden, bilgi grafiğindeki toplulukları renklerle ayıran ağ görselleştirmesi",
+      "kaynak": "https://arxiv.org/html/2404.16130v2/Level0Multihop.jpg"
     }
   ],
   "saas/2026-09-20": [
@@ -6731,6 +6785,24 @@
       "kaynak": "https://louisbouchard.substack.com/p/stop-building-agent-loops-start-building"
     }
   ],
+  "saas/2026-12-06": [
+    {
+      "src": "/radar/foto/saas/2026-12-06/01.webp",
+      "w": 768,
+      "h": 402,
+      "tur": "paylasim",
+      "alt": "Tilled'in kurucusu Caleb Avery'nin konuk olduğu SaaS Podcast bölümünün kapağı",
+      "kaynak": "https://saasclub.io/podcast/tilled-caleb-avery-412/"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-06/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Tilled'in kurucusu ve CEO'su Caleb Avery'nin yazılım ödemeleri üzerine konuşmasının kapağı",
+      "kaynak": "https://www.youtube.com/watch?v=HR0LmgdUs4M"
+    }
+  ],
   "solo-founder/2026-09-01": [
     {
       "src": "/radar/foto/solo-founder/2026-09-01/01.webp",
@@ -8353,6 +8425,50 @@
       "tur": "paylasim",
       "alt": "Liinks ve Play Designer Pro hakkında superblog.ai sayfasının paylaşım görseli",
       "kaynak": "https://superblog.ai/images/og/main.png"
+    }
+  ],
+  "solo-founder/2026-12-05": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-05/01.webp",
+      "w": 750,
+      "h": 215,
+      "tur": "paylasim",
+      "alt": "BuiltWith'in kurucusu, gelir grafiklerinin açık olduğu ekranların önünde telefonla konuşuyor",
+      "kaynak": "https://medium.com/@gmitslouie/how-builtwith-generates-14-million-a-year-with-zero-employees-f53a87e40f0a"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-05/02.webp",
+      "w": 1200,
+      "h": 660,
+      "tur": "paylasim",
+      "alt": "TrustMRR'ın sahte ve doğrulanmış MRR grafiklerini yan yana gösteren görseli",
+      "kaynak": "https://trustmrr.com/opengraph-image.png?64f2b66277614554"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-05/03.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "Mentionable'ın uygulama simgesi",
+      "kaynak": "https://mentionable.ai/apple-icon.png"
+    }
+  ],
+  "solo-founder/2026-12-06": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-06/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Açık kaynak araçları yıldız ve fork sayılarıyla listeleyen OpenAlternative dizininin ekranı",
+      "kaynak": "https://www.indiehustle.co/p/making-6000-monthly-running-a-directory"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-06/02.webp",
+      "w": 512,
+      "h": 512,
+      "tur": "logo",
+      "alt": "LaunchRepo'nun yeşil zemin üzerinde ok biçimli logosu",
+      "kaynak": "https://launchrepo.dev/brand/launchrepo-icon.png"
     }
   ]
 }

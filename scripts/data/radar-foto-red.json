@@ -1283,5 +1283,105 @@
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4766500/773a1a7ba4fcfad4c7b22c2a3f09d641bc893ac6/header.jpg?t=1796309551",
     "id": "indie-postmortem/2026-12-04",
     "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/03/garnet-bg-1920x720-1.png",
+    "id": "github-radar/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5386810/31da6f6f39c24aff8d76be392323281a0c7d986c/ss_31da6f6f39c24aff8d76be392323281a0c7d986c.1920x1080.jpg?t=1795966273",
+    "id": "indie-postmortem/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5386810/4715a110d2649ba8f064af5f1d0220217cf21f53/ss_4715a110d2649ba8f064af5f1d0220217cf21f53.1920x1080.jpg?t=1795966273",
+    "id": "indie-postmortem/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5386810/1047a5413481d5ff85e1dc4d8721a3ba5712af37/header.jpg?t=1795966273",
+    "id": "indie-postmortem/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/2404.16130v2/Level1Multihop.jpg",
+    "id": "paper-to-prod/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.360digitaltransformation.com/cdn/shop/files/AI_Engineer_purple_fixed_19482cb9-b0e5-4817-b0c0-f582fede1b8d.png?v=1786635556&width=1200",
+    "id": "paper-to-prod/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://img.poddtoppen.se/the-saas-podcast-how-b2b-saas-ai-founders-get-customers-xD5VodFT5dKy-1792868011.jpg?width=1200&height=1200",
+    "id": "saas/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://saasclub.io/wp-content/uploads/2023/08/Anshu-Sharma-Skyflow-768x402.png",
+    "id": "saas/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://news.crunchbase.com/wp-content/uploads/2018/08/money_clothesline.png",
+    "id": "saas/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://trustmrr.com/twitter-image.png?64f2b66277614554",
+    "id": "solo-founder/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://trustmrr.com/apple-icon.png?345d258f0c76f040",
+    "id": "solo-founder/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://mentionable.ai/og/site?l=fr",
+    "id": "solo-founder/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/63eccec0440983539b09e569/643bef929aaee66ee7cc57cc_6406386b1654457a7e3ba26e_GaryBrewer-1600x460.jpeg",
+    "id": "solo-founder/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://indiemakerlist.com/og/products/trustmrr.png",
+    "id": "solo-founder/2026-12-05",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://launchrepo.dev/og/home-en.png?v=ef63b125df",
+    "id": "solo-founder/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://getlatka.com/companies/saashub/opengraph-image.png",
+    "id": "solo-founder/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://trustmrr.com/startup/openalternative/opengraph-image?034a9e04a0b0b83d",
+    "id": "solo-founder/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.thedroptimes.com/sites/thedroptimes.com/files/styles/facebook/public/2025-01/openalternative_your_go-to_resource_for_open_source_alternatives_1.png?h=d1cb525d&itok=w3B1BzPt",
+    "id": "solo-founder/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://dirstarter.com/blog/directory-revenue-models/cover.webp",
+    "id": "solo-founder/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://launchrepo.dev/og/about-en.png?v=f14afb7b0c",
+    "id": "solo-founder/2026-12-06",
+    "neden": "kontrolde elendi"
   }
 ]
