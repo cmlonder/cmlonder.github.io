@@ -232,9 +232,9 @@ export const PROJECT_UI: Record<Locale, Record<string, string>> = {
  */
 export const AI_UI: Record<Locale, { label: string; mini: string; title: string; anchor: string }> = {
   en: { label: 'ai-written', mini: 'ai', anchor: '#the-label',
-        title: 'An agent wrote this text; I edited it. Click for how that works.' },
+        title: 'An agent wrote this text; I edited it.' },
   tr: { label: 'ai üretimi', mini: 'ai', anchor: '#etiket',
-        title: 'Bu metin bir yapay zekâ ajanı tarafından üretildi ve tarafımdan gözden geçirildi. Detaylar için tıklayın.' },
+        title: 'Bu metni bir yapay zekâ ajanı yazdı, ben gözden geçirdim.' },
 };
 
 export const DOMAINS = {
@@ -759,15 +759,15 @@ export const PAGE: Record<Locale, {
     audience: 'Hedef kitle',
     recently: 'Son eklenenler',
     findTitle: 'Hangi kılavuz?',
-    findBlurb: 'Gördüğünüz belirtileri seçin, uyan kılavuzlar üste çıkar.',
+    findBlurb: 'Seçilen belirtilere uyan kılavuzlar üste çıkar.',
     symptoms: 'Belirtiler',
     clear: 'Temizle',
     allPlaybooks: "Tüm kılavuzlar",
     problem: 'Problem',
     context: 'Bağlam',
     match: 'eşleşme',
-    noSelection: 'Belirti seçmediniz, bütün kılavuzlar en kolay çözümden başlayarak sıralı.',
-    noMatch: 'Bu belirtilere uyan kılavuz yok, birini kaldırıp tekrar deneyin.',
+    noSelection: 'Bütün kılavuzlar, en kolay çözümden başlayarak.',
+    noMatch: 'Bu belirtilere uyan kılavuz yok.',
     findAction: 'Hangi kılavuz? Belirtiden bul',
     notFoundTitle: 'Sayfa bulunamadı',
     notFoundDek: 'Adres değişmiş ya da sayfayı kaldırmış olabilirim.',

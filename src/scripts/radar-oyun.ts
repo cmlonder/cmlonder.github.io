@@ -259,9 +259,8 @@ class RadarOyun extends HTMLElement {
     if (this.durum !== 'oynuyor') {
       c.fillStyle = R.koyu; c.globalAlpha = 0.72; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
       this.yazi(this.mesaj, W / 2, H / 2 - 6, 22, R.acik, 'center');
-      const alt = this.durum === 'ara' ? `${sv.hedef} wishlist topla, bug'lardan zıpla`
-        : this.durum === 'bitti' ? `${this.toplam} wishlist toplandı · tekrar için dokun`
-        : `${this.toplam} wishlist · baştan oynamak için dokun`;
+      const alt = this.durum === 'ara' ? `hedef ${sv.hedef} wishlist`
+        : `${this.toplam} wishlist toplandı`;
       this.yazi(alt, W / 2, H / 2 + 20, 12, R.seri, 'center');
     }
   }

@@ -7,7 +7,7 @@ const { bookId, chapterTitles = {} } = Astro.props as {
 <details class="saved-study" id="calisma-listem" data-saved-study={bookId} data-chapter-titles={JSON.stringify(chapterTitles)}>
   <summary><span>Çalışma listem</span><span class="count" data-saved-count>0</span></summary>
   <div class="saved-content">
-    <p class="hint" data-saved-empty>Tekrar bakmak istediğin soruları ve kartları burada biriktir. Liste bu tarayıcıda kalır.</p>
+    <p class="hint" data-saved-empty>Kaydedilen soru ya da kart yok. Liste bu tarayıcıda kalır.</p>
     <div data-saved-items></div>
     <p class="hint" data-saved-message role="status"></p>
   </div>

@@ -111,5 +111,13 @@ Projeler sayfasının yaklaşımı bütün "ne yaptım" içeriği için kural:
 - Sayfa nasıl okunacağını anlatmıyor ("Bu sayfada ... bulacaksınız", "Her kare
   bir bölüm"). Tasarım kendini anlatmıyorsa tasarım düzeltiliyor; gerekirse
   küçük bir lejant konuyor.
+- Okura ne yapacağını söyleyen yönerge yazılmıyor: "kaydırdıkça içeri gir",
+  "üzerine gel", "tıkla", "dokun", "çevir", "tekrar için dokun", "Detaylar
+  için tıklayın" gibi altyazı, rozet ve tooltip'ler okura aptal muamelesi
+  yapıyor. Okur kaydırmayı, tıklamayı, kartı çevirmeyi kendisi bulur. Kalan
+  tek şey gerçek bir kontrolün adı ("Oyna", "Ajanı çalıştır", "Sıradaki
+  düzenek") ve bir bilginin kendisi ("Birden fazla doğru yanıt var", "Bu soru
+  puana dahil değil"). Ekran okuyucu için `aria-label` içindeki kullanım
+  bilgisi bunun dışında, o görünmüyor ve gerekli.
 - Site metni sitenin geçmişini anlatmıyor, Cemal'in Claude'a söylediği
   gerekçeleri tekrar etmiyor. Değişiklik kaydı commit mesajına gidiyor.

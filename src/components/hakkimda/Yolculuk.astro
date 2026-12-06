@@ -484,7 +484,6 @@ const R = (n: number, f: (i: number) => any) => Array.from({ length: n }, (_, i)
     <nav class="duraklar" aria-label="Duraklar">
       {DURAKLAR.map((d, i) => <button type="button" data-git={i} aria-label={`${d.yil}, ${d.yer}`}><span></span></button>)}
     </nav>
-    <p class="ipucu" aria-hidden="true">kaydırdıkça içeri gir ↓</p>
   </div>
 </section>
 
@@ -596,7 +595,7 @@ const R = (n: number, f: (i: number) => any) => Array.from({ length: n }, (_, i)
   .yil { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--c-muted); }
   .altyazi b { font-family: var(--f-serif); font-weight: 600; font-size: var(--t-md); }
   .not { font-size: var(--t-sm); color: var(--c-muted); }
-  .duraklar, .ipucu { display: none; }
+  .duraklar { display: none; }
 
   /* ── Canlı: yapışık sahne, kaydırma uzunluğu durak sayısıyla ── */
   .yolculuk.canli { block-size: calc(var(--n) * 110vh); margin-inline: calc(50% - 50vw); inline-size: 100vw; }
@@ -636,11 +635,6 @@ const R = (n: number, f: (i: number) => any) => Array.from({ length: n }, (_, i)
   .duraklar span { inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: color-mix(in srgb, white 70%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, black 30%, transparent); transition: transform .25s ease, background-color .25s ease; }
   .duraklar button[aria-current='true'] span { background: var(--c-accent); transform: scale(1.6); }
   .duraklar button:hover span { transform: scale(1.4); }
-  .canli .ipucu {
-    display: block; position: absolute; inset-block-start: 1.2rem; inset-inline: 0; text-align: center; margin: 0;
-    font-family: var(--f-mono); font-size: var(--t-xs); color: white; opacity: calc(1 - var(--ilerleme, 0) * 8);
-    text-shadow: 0 1px 6px color-mix(in srgb, black 60%, transparent);
-  }
 
   /* ── Ortak boyalar ── */
   .kafes-cizgi { stroke: color-mix(in srgb, var(--murekkep) 75%, var(--c-s1)); stroke-width: 1.4; }

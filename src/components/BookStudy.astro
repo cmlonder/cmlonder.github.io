@@ -29,7 +29,7 @@ const cards = chapter.cards;
             <form data-quiz={item.id} data-answers={item.answers.join(',')} data-explanation={item.explanation}>
               <fieldset>
                 <legend tabindex="-1" data-study-focus>{item.prompt}</legend>
-                <p class="hint">{item.answers.length > 1 ? 'Uyan tüm seçenekleri işaretle.' : 'Bir seçenek işaretle.'}</p>
+                {item.answers.length > 1 && <p class="hint">Birden fazla doğru yanıt var.</p>}
                 <div class="choices">
                   {item.choices.map((choice, i) => (
                     <label>
@@ -56,7 +56,7 @@ const cards = chapter.cards;
           ) : (
             <div class="written">
               <h3 tabindex="-1" data-study-focus>{item.prompt}</h3>
-              <p class="hint written-hint">Önce kendi yanıtını düşün, sonra örnekle karşılaştır. Bu soru puana dahil değil.</p>
+              <p class="hint written-hint">Bu soru puana dahil değil.</p>
               <details class="model-answer">
                 <summary>Örnek yanıtı göster</summary>
                 <div class="model-answer-body">
@@ -102,12 +102,12 @@ const cards = chapter.cards;
               <span class="flip-side flip-front" data-front>
                 <span class="face-label">Soru</span>
                 <span class="face-text">{card.front}</span>
-                <span class="flip-hint">Yanıtı görmek için çevir <span aria-hidden="true">↻</span></span>
+                <span class="flip-hint">Yanıt <span aria-hidden="true">↻</span></span>
               </span>
               <span class="flip-side flip-back" data-back aria-hidden="true">
                 <span class="face-label">Yanıt</span>
                 <span class="face-text">{card.back}</span>
-                <span class="flip-hint">Soruyu görmek için çevir <span aria-hidden="true">↻</span></span>
+                <span class="flip-hint">Soru <span aria-hidden="true">↻</span></span>
               </span>
             </span>
           </button>
