@@ -438,7 +438,9 @@ durakları `src/data/duraklar.ts`). `HomePage.astro` yalnızca ölü İngilizce 
 **Şu Sıralar (`/tr/now`) = kısa paylaşım akışı** (5 Ara 2026). Tweet gibi:
 her dosya bir paylaşım, `src/content/now/tr/<YYYY-MM-DD-SSDD>.md`. Frontmatter
 `date` (saatli, +03:00), link paylaşımında `url` + `linkTitle` + `linkNote`,
-isteğe bağlı `quote` ve `pinned`. Gövde paylaşımın metni, birkaç cümle.
+isteğe bağlı `quote`, `pinned` ve `tweet`
+(`url`, `author`, `handle`, `text`, `date`: önce düz alıntı basılır, X'in widgets.js'i
+yalnızca kayıt ekrana yaklaşınca yüklenir). Süzgeç sekmesi yok, tek akış. Gövde paylaşımın metni, birkaç cümle.
 Kendi RSS'i `/tr/now/rss.xml`. Cemal "şunu paylaş" dediğinde buraya yazılır.
 
 **Raflar (`/tr/shelves`, menüde, 5 Ara 2026)**: kitap, film, oyun. Girdi
