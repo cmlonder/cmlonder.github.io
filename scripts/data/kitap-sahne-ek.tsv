@@ -1,0 +1,15 @@
+c022	2	F19	B	Öncelikli hizmetler sepeti	Öncelikli biniş, hızlı geçiş ve lounge sepete atılır; tek tek toplam ile paket karşılaştırılır.
+c022	6	F18	B	Havalimanında sürpriz ücretler	Damlama fiyat: kontuar yardımı ve biniş kartı basımı adım adım toplama eklenir.
+c027	2	F18	B	Sahiplik etkisi S eğrisi	Kayıp tarafı dik; sahip olunan hakkın kaybı kazançtan ağır basar.
+c046	2	F02	A	Leg ve O&D envanter kontrolü	Son koltuğu yerel yolcu mu aktarmalı yolcu mu alır; bacak ve O&D kararı yan yana.
+c059	4	F19	B	LCC ve FSC karşılaştırması	Ucuz taban bilete ekler eklendikçe her şey dahil biletle kesişme.
+c059	3	F29	B	LCC ve FSC ağ modeli	Hub-and-spoke ile noktadan noktaya aynı şehirlerde.
+c070	2	F31	B	Halüsinasyon ve doğrulama	Uydurulan fiyat çapraz doğrulamada elenir.
+c070	3	F13	B	Pekiştirmeli öğrenme ile teklif	Keşif ve istismar; algoritmalar yan yana.
+c070	5	F31	B	Otonomi merdiveni	Öneriden tam otonomiye altı düzey.
+c186	2	F31	B	Agentic AI akışı	Ajan, MCP ve havayolu arasında mesajlar.
+c225	5	F21	B	Bağlama dayalı kişiselleştirme	Arama formundan bağlam ve teklif.
+c225	8	F13	B	Öngörüsel kişiselleştirme	Bağlamsal haydut segmente göre kazanan.
+c244	4	F32	B	Transformatör ve dikkat	Cümlede dikkat çizgileri.
+c244	9	F31	B	Seyahat planlamasında zincirleme hata	Adım sayısı arttıkça toplam başarı düşer.
+c102	5	F19	C	Perakendeci sepeti	Ek hizmetler sepete; paket ile alakart.

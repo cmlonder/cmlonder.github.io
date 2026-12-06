@@ -424,3 +424,6 @@
 .kt-blok[data-kirik='true'] { border-color: var(--c-accent); transform: translateY(2px); }
 .kt-blok[data-kirik='true'] small { color: var(--c-accent); }
 .ks-gds[data-yeni] { animation: b-cevir .6s cubic-bezier(.3, .7, .2, 1); border-color: var(--c-accent); }
+.kk-kaydir { overflow-x: auto; overscroll-behavior-x: contain; }
+@container (max-width: 34rem) { .kk-kaydir svg.kk-kabin { inline-size: 760px; max-inline-size: none; } }
+button.ks-teklif { font: inherit; color: inherit; text-align: start; cursor: pointer; min-block-size: 44px; }

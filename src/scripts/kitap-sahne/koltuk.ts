@@ -23,7 +23,8 @@ function kabin(parent: Element, o: { sira: number; duzen: string; cikis: number[
   const rw = (W - burun - 20) / o.sira;
   const koridor = harfler.filter(h => h === ' ').length;
   const H = (harfler.length - koridor) * sh + koridor * 18 + 34;
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: o.secilebilir ? 'group' : 'img', 'aria-label': o.etiket, class: 'kk-kabin' }, parent);
+  const kap = el('div', { class: 'kk-kaydir' }, '', parent);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: o.secilebilir ? 'group' : 'img', 'aria-label': o.etiket, class: 'kk-kabin' }, kap);
   svg('path', { d: `M${burun + 10} 4 H${W - 6} V${H - 4} H${burun + 10} C ${burun - 50} ${H - 4}, ${-6} ${H / 2 + 10}, 6 ${H / 2} C ${-6} ${H / 2 - 10}, ${burun - 50} 4, ${burun + 10} 4 Z`, class: 'k-yuzey' }, s).style.cssText = 'stroke:var(--c-border);stroke-width:2';
   const koltuklar: Koltuk[] = [];
   const bolge = (r: number): Bolge => o.cikis.includes(r) ? 'cikis' : r <= 3 ? 'on' : r > o.sira - 4 ? 'arka' : 'std';

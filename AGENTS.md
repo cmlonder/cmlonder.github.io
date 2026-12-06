@@ -359,6 +359,17 @@ custom element (`ortak.ts` tabanı, `boot.ts` kaydı), stil
 `src/styles/kitap-sahne.css`. Bölüm bölüm öneri planı (738 öneri, 34 aile):
 https://claude.ai/artifact/DmiGYuphbF5Z8cNLjrMKHF
 
+Plan elle değil üreteçle yerleşiyor: `node scripts/kitap-sahne-yerlestir.mjs`
+`scripts/data/kitap-sahne-plani.tsv` (plan) ve `kitap-sahne-ek.tsv` (planın
+dışında sonradan bulunan yerler) satırlarını okuyor, aile kuralıyla
+(`scripts/data/kitap-sahne-aileleri.mjs`, metinden varyant seçen regex'ler)
+bileşene çeviriyor, çapayı anahtar kelimeyle buluyor ve
+`src/data/kitap-sahneleri.json`'a yazıyor. Aynı bölümde aynı bileşen ve
+varyant bir kez çıkar. Yeni sahne = ek TSV'ye satır, gerekirse aile kuralına
+varyant, sonra üreteci çalıştır. Belge çizimleri (PNR ekranı, bilet koçanı,
+EMD, Order fişi, biniş kartı) `belgeler.ts` içinde, kayıt gösteren her sahne
+bunları kullanıyor.
+
 ## Sunum slaytları
 
 NotebookLM gibi araçlardan çıkan sunumlar **ayrı bir sayfa değil**: slaytlar

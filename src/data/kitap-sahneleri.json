@@ -2849,17 +2849,6 @@
   },
   {
    "bolum": "c095",
-   "altBaslik": "konu-4",
-   "capa": "IATA, 2012 yılında Yeni ",
-   "etiket": "c-order-kayitlari",
-   "kavram": "ONE Order'ın 6 bileşeni",
-   "aciklama": "Her bileşenin eski belgedeki karşılığı.",
-   "ayar": {
-    "tohum": "2949"
-   }
-  },
-  {
-   "bolum": "c095",
    "altBaslik": "konu-5",
    "capa": "Dinamik Sipariş Yaşam Dö",
    "etiket": "c-siparis",
@@ -7266,6 +7255,185 @@
    "ayar": {
     "varyant": "yasam",
     "tohum": "7939"
+   }
+  },
+  {
+   "bolum": "c022",
+   "altBaslik": "konu-2",
+   "capa": "Havalimanlarındaki uzun ",
+   "etiket": "c-paket",
+   "kavram": "Öncelikli hizmetler sepeti",
+   "aciklama": "Öncelikli biniş, hızlı geçiş ve lounge sepete atılır; tek tek toplam ile paket karşılaştırılır.",
+   "ayar": {
+    "varyant": "sepet",
+    "tohum": "684"
+   }
+  },
+  {
+   "bolum": "c022",
+   "altBaslik": "konu-6",
+   "capa": "Havalimanında sunulan ür",
+   "etiket": "c-tuzak",
+   "kavram": "Havalimanında sürpriz ücretler",
+   "aciklama": "Damlama fiyat: kontuar yardımı ve biniş kartı basımı adım adım toplama eklenir.",
+   "ayar": {
+    "varyant": "damla",
+    "tohum": "688"
+   }
+  },
+  {
+   "bolum": "c027",
+   "altBaslik": "konu-2",
+   "capa": "Tüketici davranışlarını ",
+   "etiket": "c-tuzak",
+   "kavram": "Sahiplik etkisi S eğrisi",
+   "aciklama": "Kayıp tarafı dik; sahip olunan hakkın kaybı kazançtan ağır basar.",
+   "ayar": {
+    "varyant": "egri",
+    "tohum": "839"
+   }
+  },
+  {
+   "bolum": "c046",
+   "altBaslik": "konu-2",
+   "capa": "Ağ Taşıyıcıları (O&D Kon",
+   "etiket": "c-bacak-od",
+   "kavram": "Leg ve O&D envanter kontrolü",
+   "aciklama": "Son koltuğu yerel yolcu mu aktarmalı yolcu mu alır; bacak ve O&D kararı yan yana.",
+   "ayar": {
+    "tohum": "1428"
+   }
+  },
+  {
+   "bolum": "c059",
+   "altBaslik": "konu-4",
+   "capa": "Özellik / Metrik | Düşük",
+   "etiket": "c-paket",
+   "kavram": "LCC ve FSC karşılaştırması",
+   "aciklama": "Ucuz taban bilete ekler eklendikçe her şey dahil biletle kesişme.",
+   "ayar": {
+    "varyant": "ulcc",
+    "tohum": "1833"
+   }
+  },
+  {
+   "bolum": "c059",
+   "altBaslik": "konu-3",
+   "capa": "2010 ile 2024 yılları ar",
+   "etiket": "c-ag",
+   "kavram": "LCC ve FSC ağ modeli",
+   "aciklama": "Hub-and-spoke ile noktadan noktaya aynı şehirlerde.",
+   "ayar": {
+    "varyant": "hub",
+    "tohum": "1832"
+   }
+  },
+  {
+   "bolum": "c070",
+   "altBaslik": "konu-2",
+   "capa": "Buna karşın LLM'ler doğa",
+   "etiket": "c-ajan",
+   "kavram": "Halüsinasyon ve doğrulama",
+   "aciklama": "Uydurulan fiyat çapraz doğrulamada elenir.",
+   "ayar": {
+    "varyant": "korkuluk",
+    "tohum": "2172"
+   }
+  },
+  {
+   "bolum": "c070",
+   "altBaslik": "konu-3",
+   "capa": "Teklif oluşturma mimaris",
+   "etiket": "c-haydut",
+   "kavram": "Pekiştirmeli öğrenme ile teklif",
+   "aciklama": "Keşif ve istismar; algoritmalar yan yana.",
+   "ayar": {
+    "varyant": "algoritma",
+    "tohum": "2173"
+   }
+  },
+  {
+   "bolum": "c070",
+   "altBaslik": "konu-5",
+   "capa": "Yapay zeka ile güçlendir",
+   "etiket": "c-ajan",
+   "kavram": "Otonomi merdiveni",
+   "aciklama": "Öneriden tam otonomiye altı düzey.",
+   "ayar": {
+    "varyant": "merdiven",
+    "tohum": "2175"
+   }
+  },
+  {
+   "bolum": "c186",
+   "altBaslik": "konu-2",
+   "capa": "Agentic AI veya Yapay Ze",
+   "etiket": "c-ajan",
+   "kavram": "Agentic AI akışı",
+   "aciklama": "Ajan, MCP ve havayolu arasında mesajlar.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "5768"
+   }
+  },
+  {
+   "bolum": "c225",
+   "altBaslik": "konu-5",
+   "capa": "İçerik kişiselleştirme; ",
+   "etiket": "c-baglam",
+   "kavram": "Bağlama dayalı kişiselleştirme",
+   "aciklama": "Arama formundan bağlam ve teklif.",
+   "ayar": {
+    "varyant": "arama",
+    "tohum": "6980"
+   }
+  },
+  {
+   "bolum": "c225",
+   "altBaslik": "konu-8",
+   "capa": "Öngörüsel kişiselleştirm",
+   "etiket": "c-haydut",
+   "kavram": "Öngörüsel kişiselleştirme",
+   "aciklama": "Bağlamsal haydut segmente göre kazanan.",
+   "ayar": {
+    "varyant": "baglam",
+    "tohum": "6983"
+   }
+  },
+  {
+   "bolum": "c244",
+   "altBaslik": "konu-4",
+   "capa": "Mevcut yapay zeka patlam",
+   "etiket": "c-ml",
+   "kavram": "Transformatör ve dikkat",
+   "aciklama": "Cümlede dikkat çizgileri.",
+   "ayar": {
+    "varyant": "dikkat",
+    "tohum": "7568"
+   }
+  },
+  {
+   "bolum": "c244",
+   "altBaslik": "konu-9",
+   "capa": "Seyahat planlaması; gezg",
+   "etiket": "c-ajan",
+   "kavram": "Seyahat planlamasında zincirleme hata",
+   "aciklama": "Adım sayısı arttıkça toplam başarı düşer.",
+   "ayar": {
+    "varyant": "bilesik",
+    "tohum": "7573"
+   }
+  },
+  {
+   "bolum": "c102",
+   "altBaslik": "konu-5",
+   "capa": "Kesintisiz müşteri deney",
+   "etiket": "c-paket",
+   "kavram": "Perakendeci sepeti",
+   "aciklama": "Ek hizmetler sepete; paket ile alakart.",
+   "ayar": {
+    "varyant": "sepet",
+    "tohum": "3167"
    }
   }
  ]

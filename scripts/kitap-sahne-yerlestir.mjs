@@ -49,10 +49,12 @@ function bloklar(text) {
 const kok = s => s.toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9 ]/g, ' ').split(/\s+/).filter(w => w.length >= 4).map(w => w.slice(0, 5));
 const ELLE = new Set(['c034/3/F01', 'c043/3/F02', 'c042/3/F03', 'c065/7/F05', 'c095/3/F06']);
 
-const satirlar = readFileSync('scripts/data/kitap-sahne-plani.tsv', 'utf8').trim().split('\n').map(l => l.split('\t'));
+// Plan artı planın dışında sonradan bulunan yerler (ek dosya, aynı sütunlar).
+const satirlar = ['scripts/data/kitap-sahne-plani.tsv', 'scripts/data/kitap-sahne-ek.tsv']
+  .flatMap(f => readFileSync(f, 'utf8').trim().split('\n').map(l => l.split('\t')));
 const cikti = [];
 // Aynı bölümde aynı sahne iki kez çıkmasın: ilk geçtiği yerde kalır.
-const gorulen = new Set(['c034|c-ag-terimleri|', 'c043|c-bacak-od|', 'c042|c-kapi|', 'c065|c-turnaround|', 'c095|c-order-kayitlari|']);
+const gorulen = new Set(['c034|c-ag-terimleri', 'c043|c-bacak-od', 'c042|c-kapi', 'c065|c-turnaround', 'c095|c-order-kayitlari'].map(x => `${x}|||`));
 let tekrar = 0;
 const kullanilan = new Map();
 let atlanan = 0;
