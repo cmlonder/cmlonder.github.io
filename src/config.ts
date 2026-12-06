@@ -762,7 +762,7 @@ export const PAGE: Record<Locale, {
     archiveBlurb: 'Yayınladığım her şey, tarih sırasıyla.',
     nowTitle: 'Şu Sıralar',
     nowBlurb: 'Paylaşımlarım ve karalamalarım.',
-    nowIntro: 'Paylaşımlarım, karalamalarım.',
+    nowIntro: 'Paylaşımlarım, karalamalarım. Katılmadığın ya da eklemek istediğin bir yer olursa o kısmı işaretleyip yanına yazabilirsin, okuyanların ne düşündüğünü duymak isterim.',
     nowAll: 'Akışa dön',
     nowOlder: 'Önceki',
     nowNewer: 'Sonraki',
