@@ -33,6 +33,13 @@ const KAYIT: Record<string, () => Promise<unknown>> = {
   'c-paket': () => import('./paket'),
   'c-baglam': () => import('./baglam'),
   'c-koltuk-haritasi': () => import('./koltuk'),
+  'c-talep': () => import('./talep'),
+  'c-secim': () => import('./secim'),
+  'c-kpi': () => import('./kpi'),
+  'c-ag': () => import('./ag'),
+  'c-otel': () => import('./otel'),
+  'c-ajan': () => import('./ajan'),
+  'c-ml': () => import('./ml'),
 };
 
 for (const [etiket, yukle] of Object.entries(KAYIT)) {
