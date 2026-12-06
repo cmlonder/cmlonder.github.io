@@ -3,69 +3,469 @@
  * Hakkımda — kaydırdıkça bir sahneden ötekine yakınlaşarak geçen yolculuk.
  *
  * Teknik: "sonsuz yakınlaşma" (infinite zoom). Her sahne 1600×1000'lik bir
- * SVG; içinde 200×125'lik bir "kapı" var (ilan panosu, telefon ekranı,
- * monitör, kamyonet yan paneli, kafe camı). Bir sonraki sahne tam o kapının
- * içine 1/8 ölçekle oturuyor. Kaydırma ilerledikçe kamera kapıya doğru
- * üstel olarak yakınlaşıyor; kapı ekranı doldurduğu an bir sonraki sahne
- * zaten tam boyda. Tıklayıp geçmek yok, oraya gidiyormuş gibi bir süreklilik.
+ * SVG çizimi; içinde 200×125'lik bir "kapı" var (pano, maskotun telefonu,
+ * Dortmunder U'nun ekranı, tramvay camı, ilan panosu, kafe camı). Bir sonraki
+ * sahne tam o kapının içine 1/8 ölçekle oturuyor. Kaydırma ilerledikçe kamera
+ * kapıya doğru üstel olarak yakınlaşıyor; kapı ekranı doldurduğu an bir
+ * sonraki sahne zaten tam boyda.
  *
- * Kamera matematiği benzerlik dönüşümleriyle (ölçek + öteleme) yapılıyor;
- * ayrıntı aşağıdaki script'te. JS yoksa ya da hareket azaltma açıksa
- * sahneler alt alta duran kartlara dönüşüyor.
+ * Renkler yalnızca token: sahneler temadan bağımsız dursun diye token'lar
+ * `white`/`black` ile karıştırılıyor (koyu temada da gündüz gökyüzü).
+ * JS yoksa ya da hareket azaltma açıksa sahneler alt alta kartlara dönüşüyor.
  */
-import { getImage } from 'astro:assets';
 import { logolar } from '../../lib/logolar';
-import fYtu from '../../assets/hakkimda/foto/ytu.jpg';
-import fIstanbul from '../../assets/hakkimda/foto/istanbul.jpg';
-import fOfis from '../../assets/hakkimda/foto/ofis.jpg';
-import fKurye from '../../assets/hakkimda/foto/kurye.jpg';
-import fParis from '../../assets/hakkimda/foto/paris.jpg';
-import fUcak from '../../assets/hakkimda/foto/ucak.jpg';
 
-export interface Durak { yil: string; yer: string; not: string; foto: ImageMetadata; kredi: string; kapi?: [number, number] }
-// kapi: fotoğrafta bir sonraki durağın açıldığı 200×125'lik pencerenin sol
-// üst köşesi (1600×1000 kırpılmış kare üzerinde). Gerçek bir nesneye denk
-// gelsin diye elle seçildi: bina cephesi, Galata Kulesi, uzaktaki monitörler,
-// kurye kutusu, vitrin camı.
+export interface Durak { yil: string; yer: string; sehir: string; not: string; kapi?: [number, number] }
 const DURAKLAR: Durak[] = [
-  { yil: '2015', yer: 'Yıldız Teknik Üniversitesi', not: 'Bilgisayar mühendisliğini burada bitirdim; yüksek lisansın tez aşaması da yine burada sürüyor.', foto: fYtu, kredi: 'Chapultepec, kamu malı', kapi: [520, 368] },
-  { yil: '2016 – 2018', yer: 'Turkcell · İstanbul', not: 'İlk işim buradaydı, milyonlarca kişinin kullandığı BiP’in arka tarafında API yazıyordum.', foto: fIstanbul, kredi: 'Yair Haklai, CC BY-SA 4.0', kapi: [580, 236] },
-  { yil: '2018 – 2021', yer: 'Adesso ve Easy Software', not: 'İki yazılım evinde hem sıfırdan kurulan projelerde hem de ekiplerin ortak kullandığı altyapı servislerinde çalıştım.', foto: fOfis, kredi: 'Mojmir Churavy, CC0', kapi: [1322, 268] },
-  { yil: '2021 – 2022 · 2024 – 2025', yer: 'Trendyol', not: 'E-ticaretin en yoğun tarafındaydım; milyonlarca ürünü, aramayı ve kampanya zirvelerini taşıyan servisler. Paris’ten sonra bir yıllığına geri döndüm.', foto: fKurye, kredi: 'Fons Heijnsbroek, CC0', kapi: [1090, 300] },
-  { yil: '2022 – 2024', yer: 'Heetch · Paris', not: 'Avrupa ve Afrika’da çalışan bir çağrılı taşımacılık şirketinde, yeni ülkelere açılırken sürücü tarafında çalıştım.', foto: fParis, kredi: 'GillyBerlin, CC BY 2.0', kapi: [1040, 178] },
-  { yil: '2025 –', yer: 'Turkish Technology', not: 'Şimdi havayolunun teklif ve sipariş sistemlerinin mimarisi üzerinde çalışıyorum.', foto: fUcak, kredi: 'Alan Wilson, CC BY-SA 2.0' },
+  { yil: '2015', yer: 'Yıldız Teknik Üniversitesi', sehir: 'İstanbul', not: 'Bilgisayar mühendisliğini burada bitirdim; yüksek lisansın tez aşaması da yine burada sürüyor.', kapi: [860, 560] },
+  { yil: '2016 – 2018', yer: 'Turkcell', sehir: 'İstanbul', not: 'İlk işim buradaydı, milyonlarca kişinin kullandığı BiP’in arka tarafında API yazıyordum.', kapi: [700, 452] },
+  { yil: '2018 – 2019', yer: 'Adesso', sehir: 'Dortmund', not: 'Merkezi Dortmund’da olan bu yazılım evinde sıfırdan kurulan projelerde çalıştım.', kapi: [700, 360] },
+  { yil: '2019 – 2021', yer: 'Easy Software', sehir: 'Leipzig', not: 'Merkezi Leipzig’de olan bu şirkette ekiplerin ortak kullandığı altyapı servislerinde çalıştım.', kapi: [690, 556] },
+  { yil: '2021 – 2022 · 2024 – 2025', yer: 'Trendyol', sehir: 'İstanbul', not: 'E-ticaretin en yoğun tarafındaydım; milyonlarca ürünü, aramayı ve kampanya zirvelerini taşıyan servisler. Paris’ten sonra bir yıllığına geri döndüm.', kapi: [1100, 330] },
+  { yil: '2022 – 2024', yer: 'Heetch', sehir: 'Paris', not: 'Avrupa ve Afrika’da çalışan bir çağrılı taşımacılık şirketinde, yeni ülkelere açılırken sürücü tarafında çalıştım.', kapi: [420, 560] },
+  { yil: '2025 –', yer: 'Turkish Technology', sehir: 'İstanbul', not: 'Şimdi havayolunun teklif ve sipariş sistemlerinin mimarisi üzerinde çalışıyorum.' },
 ];
-const gorseller = await Promise.all(DURAKLAR.map((d) => getImage({ src: d.foto, width: 2000, format: 'webp', quality: 76 })));
+const K = (i: number) => DURAKLAR[i].kapi!;
+const R = (n: number, f: (i: number) => any) => Array.from({ length: n }, (_, i) => f(i));
 ---
 
 <section class="yolculuk" data-yolculuk data-kapilar={JSON.stringify(DURAKLAR.map((d) => d.kapi ?? null))} aria-label="Nerelerde çalıştım">
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <pattern id="yl-kafes" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0 L14 14 M14 0 L0 14" class="kafes-cizgi" /></pattern>
+      <pattern id="yl-tugla" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" class="tugla-zemin" /><path d="M0 11.5 H24 M12 0 V6 M0 6 H24 M6 6 V12 M18 6 V12" class="tugla-derz" /></pattern>
+      <pattern id="yl-tas" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" class="tas-zemin" /><path d="M0 19.5 H40 M20 0 V10 M0 10 H40 M10 10 V20 M30 10 V20" class="tas-derz" /></pattern>
+      <radialGradient id="yl-hale" cx=".5" cy=".5" r=".5"><stop offset="0" class="hale-ic" /><stop offset="1" class="hale-dis" /></radialGradient>
+    </defs>
+  </svg>
   <div class="sabit">
     <div class="sahne-alani">
-      {DURAKLAR.map((d, i) => (
-        <svg class="sahne" data-i={i} viewBox="0 0 1600 1000" aria-hidden="true">
-          <image href={gorseller[i].src} width="1600" height="1000" preserveAspectRatio="xMidYMid slice" class:list={['foto', i === DURAKLAR.length - 1 && 'son']} />
-          {i === 1 && (
-            <g class="martilar">
-              <path class="marti m1" d="M0 0 q14 -12 28 0 q14 -12 28 0" />
-              <path class="marti m2" d="M0 0 q10 -9 20 0 q10 -9 20 0" />
-              <path class="marti m3" d="M0 0 q12 -10 24 0 q12 -10 24 0" />
-            </g>
-          )}
-          {i === 4 && (
-            <g class="yagmur">
-              {Array.from({ length: 46 }, (_, n) => (
-                <line x1={(n * 137) % 1600} y1="0" x2={((n * 137) % 1600) - 14} y2="46" style={`--g:${(n % 9) * 0.13}s;--h:${0.7 + (n % 4) * 0.12}s`} />
-              ))}
-            </g>
-          )}
-          {d.kapi && (
-            <g class="kapi">
-              <rect class="kapi-golge" x={d.kapi[0] - 6} y={d.kapi[1] - 6} width="212" height="137" rx="4" />
-              <rect class="kapi-cerceve" x={d.kapi[0] - 2} y={d.kapi[1] - 2} width="204" height="129" rx="2" />
-            </g>
-          )}
-        </svg>
-      ))}
+
+      <!-- 0 · YTÜ Yıldız kampüsü, sabah: saat kuleli tarihi bina, çınarlar, öğrenciler, havaya atılan kepler. Kapı: kariyer günleri panosu -->
+      <svg class="sahne" data-i="0" viewBox="0 0 1600 1000" aria-hidden="true">
+        <defs>
+          <linearGradient id="g0-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s0-gok1" /><stop offset="1" class="s0-gok2" /></linearGradient>
+          <linearGradient id="g0-cimen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s0-cim1" /><stop offset="1" class="s0-cim2" /></linearGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#g0-gok)" />
+        <circle cx="1330" cy="170" r="150" fill="url(#yl-hale)" />
+        <circle class="gunes" cx="1330" cy="170" r="62" />
+        <g class="bulut b-yavas"><ellipse cx="300" cy="170" rx="120" ry="34" /><ellipse cx="370" cy="148" rx="80" ry="40" /><ellipse cx="240" cy="160" rx="60" ry="26" /></g>
+        <g class="bulut b-hizli"><ellipse cx="980" cy="120" rx="90" ry="26" /><ellipse cx="1030" cy="104" rx="56" ry="30" /></g>
+        <!-- uzak tepeler ve boğaz -->
+        <path class="uzak1" d="M0 520 Q200 470 420 500 T840 480 T1240 470 T1600 490 V620 H0 Z" />
+        <rect class="s0-deniz" y="560" width="1600" height="40" />
+        <path class="uzak2" d="M0 590 Q300 560 600 585 T1200 570 T1600 585 V700 H0 Z" />
+        <!-- tarihi bina: rektörlük -->
+        <g class="bina0">
+          <rect class="tas-acik" x="140" y="400" width="620" height="300" />
+          <rect class="tas-golge" x="140" y="400" width="620" height="18" />
+          <rect class="tas-koyu" x="120" y="380" width="660" height="26" />
+          <path class="cati0" d="M120 382 L170 340 H730 L780 382 Z" />
+          <!-- orta risalit ve alınlık -->
+          <rect class="tas-acik" x="370" y="330" width="160" height="370" />
+          <path class="tas-koyu" d="M356 334 L450 278 L544 334 Z" />
+          <circle class="tas-golge" cx="450" cy="314" r="14" />
+          {R(4, (n) => <rect class="sutun" x={384 + n * 40} y="480" width="14" height="210" />)}
+          <rect class="tas-koyu" x="372" y="470" width="156" height="14" />
+          <!-- saat kulesi -->
+          <rect class="tas-acik" x="410" y="170" width="80" height="170" />
+          <rect class="tas-golge" x="410" y="170" width="80" height="10" />
+          <path class="cati0" d="M402 172 L450 96 L498 172 Z" />
+          <rect class="altin" x="447" y="70" width="6" height="30" />
+          <circle class="saat-kadran" cx="450" cy="236" r="28" />
+          {R(12, (n) => <line class="saat-cizik" x1={450 + 22 * Math.cos((n * Math.PI) / 6)} y1={236 + 22 * Math.sin((n * Math.PI) / 6)} x2={450 + 26 * Math.cos((n * Math.PI) / 6)} y2={236 + 26 * Math.sin((n * Math.PI) / 6)} />)}
+          <line class="akrep" x1="450" y1="236" x2="450" y2="220" /><line class="yelkovan" x1="450" y1="236" x2="470" y2="236" />
+          <rect class="pencere0" x="432" y="286" width="36" height="40" rx="18" />
+          <!-- pencereler -->
+          {R(2, (r) => R(4, (c) => <g><rect class="pencere0" x={170 + c * 50} y={430 + r * 130} width="30" height="70" rx="15" /><rect class="pervaz" x={166 + c * 50} y={500 + r * 130} width="38" height="6" /></g>))}
+          {R(2, (r) => R(4, (c) => <g><rect class="pencere0" x={560 + c * 50} y={430 + r * 130} width="30" height="70" rx="15" /><rect class="pervaz" x={556 + c * 50} y={500 + r * 130} width="38" height="6" /></g>))}
+          <rect class="kapi0" x="425" y="600" width="50" height="100" rx="25" />
+          <path class="merdiven0" d="M380 700 H520 L540 716 H360 Z" />
+        </g>
+        <!-- çınarlar: iki tonlu yaprak kümeleri -->
+        {[[1180, 520, 1], [1430, 560, .8], [70, 560, .85]].map(([x, y, s]) => (
+          <g class="agac0" transform={`translate(${x} ${y}) scale(${s})`}>
+            <path class="govde0" d="M-14 180 Q-8 60 -4 0 H8 Q10 60 18 180 Z" />
+            <circle class="yaprak-k" cx="0" cy="-30" r="90" /><circle class="yaprak-k" cx="-70" cy="20" r="64" /><circle class="yaprak-k" cx="70" cy="16" r="70" />
+            <circle class="yaprak-a" cx="-20" cy="-60" r="56" /><circle class="yaprak-a" cx="44" cy="-20" r="46" /><circle class="yaprak-a" cx="-60" cy="0" r="36" />
+          </g>
+        ))}
+        <rect y="700" width="1600" height="300" fill="url(#g0-cimen)" />
+        {R(8, (n) => <rect class="cim-serit" x={n * 220 - 60} y="700" width="110" height="300" transform={`skewX(-24)`} />)}
+        <path class="yol0" d="M450 716 L560 716 L760 1000 L240 1000 Z" />
+        <!-- pano -->
+        <rect class="direk" x="880" y="690" width="12" height="120" /><rect class="direk" x="1028" y="690" width="12" height="120" />
+        <rect class="pano0" x={K(0)[0] - 18} y={K(0)[1] - 18} width="236" height="161" rx="6" />
+        <rect class="pano-baslik" x={K(0)[0] + 20} y={K(0)[1] - 52} width="160" height="30" rx="4" />
+        <text class="pano-yazi" x={K(0)[0] + 100} y={K(0)[1] - 31} text-anchor="middle">KARİYER GÜNLERİ</text>
+        <!-- öğrenciler -->
+        {[[620, 0], [700, 1], [1290, 2]].map(([x, n]) => (
+          <g class:list={['ogrenci', `og${n}`]} transform={`translate(${x} 760)`}>
+            <rect class="og-bacak" x="-12" y="40" width="10" height="56" rx="4" /><rect class="og-bacak" x="2" y="40" width="10" height="56" rx="4" />
+            <path class:list={['og-govde', `ogr${n}`]} d="M-20 0 Q0 -14 20 0 L16 48 H-16 Z" />
+            <circle class="og-bas" cx="0" cy="-22" r="16" />
+            <path class="kep-s" d="M-26 -34 L0 -44 L26 -34 L0 -24 Z" />
+          </g>
+        ))}
+        <!-- uçan kepler -->
+        {R(4, (n) => <g class:list={['kep', `k${n}`]}><path d="M0 0 l40 -12 l40 12 l-40 12 Z" /><rect x="30" y="4" width="20" height="14" /><line class="puskul" x1="40" y1="0" x2="60" y2="22" /></g>)}
+        <rect class="kapi-isik" x={K(0)[0] - 3} y={K(0)[1] - 3} width="206" height="131" rx="3" />
+      </svg>
+
+      <!-- 1 · Turkcell, İstanbul akşamı: Kız Kulesi, boğaz; antenli maskot elinde telefonla, sinyal halkaları, BiP balonları. Kapı: telefon ekranı -->
+      <svg class="sahne" data-i="1" viewBox="0 0 1600 1000" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1-gok1" /><stop offset=".55" class="s1-gok2" /><stop offset="1" class="s1-gok3" /></linearGradient>
+          <linearGradient id="g1-deniz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1-den1" /><stop offset="1" class="s1-den2" /></linearGradient>
+          <radialGradient id="g1-govde" cx=".38" cy=".32" r=".75"><stop offset="0" class="mk-isik" /><stop offset=".6" class="mk-ana" /><stop offset="1" class="mk-golge" /></radialGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#g1-gok)" />
+        {R(24, (n) => <circle class="yildiz" cx={(n * 263) % 1600} cy={(n * 97) % 300 + 20} r={n % 3 === 0 ? 2.6 : 1.6} style={`--g:${(n % 7) * .4}s`} />)}
+        <circle class="s1-gunes" cx="1240" cy="560" r="80" />
+        <!-- anadolu yakası silüeti -->
+        <path class="s1-siluet1" d="M0 560 H60 V520 H90 V500 L104 470 L118 500 V520 H180 Q230 470 280 520 H340 V540 H420 V510 H460 V540 H560 Q610 500 660 540 H740 V560 H1600 V620 H0 Z" />
+        {[[104, 380], [610, 420]].map(([x, y]) => <g class="s1-siluet1"><rect x={x - 5} y={y} width="10" height={520 - y} /><path d={`M${x - 7} ${y} L${x} ${y - 36} L${x + 7} ${y} Z`} /></g>)}
+        <rect y="600" width="1600" height="400" fill="url(#g1-deniz)" />
+        {R(6, (n) => <rect class="s1-isilti" x={1150 + (n % 3) * 30 - n * 6} y={612 + n * 20} width={160 - n * 18} height="4" rx="2" style={`--g:${n * .3}s`} />)}
+        <!-- Kız Kulesi -->
+        <g class="kiz-kulesi">
+          <path class="s1-kaya" d="M1320 640 Q1380 600 1460 640 Z" />
+          <rect class="s1-kule" x="1350" y="560" width="80" height="80" />
+          <rect class="s1-kule" x="1372" y="496" width="36" height="70" />
+          <path class="s1-kule-cati" d="M1366 500 L1390 448 L1414 500 Z" />
+          <rect class="s1-fener" x="1384" y="510" width="12" height="14" />
+          <circle class="s1-fener-isik" cx="1390" cy="517" r="18" />
+        </g>
+        <g class="vapur1"><path class="vapur-govde" d="M0 0 h170 l-22 30 h-130 Z" /><rect class="vapur-ust" x="28" y="-30" width="114" height="30" /><rect class="vapur-baca" x="76" y="-56" width="16" height="26" />{R(5, (n) => <rect class="vapur-cam" x={36 + n * 20} y="-22" width="12" height="12" />)}</g>
+        <!-- sinyal halkaları: antenlerden yayılıyor -->
+        {R(3, (n) => <circle class="sinyal" cx="700" cy="70" r="30" style={`--g:${n * .8}s`} />)}
+        {R(3, (n) => <circle class="sinyal" cx="900" cy="70" r="30" style={`--g:${n * .8 + .4}s`} />)}
+        <!-- maskot: antenli, yuvarlak, sevimli; Turkcell renklerinde -->
+        <g class="maskot">
+          <g class="anten a-sol"><path class="anten-sap" d="M740 220 Q720 140 700 80" /><circle class="anten-top" cx="700" cy="72" r="18" /></g>
+          <g class="anten a-sag"><path class="anten-sap" d="M860 220 Q880 140 900 80" /><circle class="anten-top" cx="900" cy="72" r="18" /></g>
+          <ellipse class="mk-ayak" cx="730" cy="880" rx="60" ry="24" /><ellipse class="mk-ayak" cx="870" cy="880" rx="60" ry="24" />
+          <ellipse cx="800" cy="650" rx="210" ry="240" fill="url(#g1-govde)" />
+          <ellipse class="mk-gobek" cx="800" cy="720" rx="120" ry="130" />
+          <ellipse cx="800" cy="330" rx="170" ry="150" fill="url(#g1-govde)" />
+          <g class="mk-goz">
+            <ellipse class="goz-ak" cx="738" cy="320" rx="40" ry="50" /><ellipse class="goz-ak" cx="862" cy="320" rx="40" ry="50" />
+            <circle class="goz-bebek" cx="746" cy="330" r="20" /><circle class="goz-bebek" cx="854" cy="330" r="20" />
+            <circle class="goz-parilti" cx="754" cy="320" r="7" /><circle class="goz-parilti" cx="862" cy="320" r="7" />
+          </g>
+          <ellipse class="yanak" cx="690" cy="390" rx="22" ry="12" /><ellipse class="yanak" cx="910" cy="390" rx="22" ry="12" />
+          <path class="mk-agiz" d="M770 400 Q800 430 830 400" />
+        </g>
+        <!-- telefon: maskot iki eliyle tutuyor -->
+        <rect class="telefon1" x={K(1)[0] - 26} y={K(1)[1] - 16} width="252" height="157" rx="24" />
+        <circle class="telefon-kamera" cx={K(1)[0] - 13} cy={K(1)[1] + 62} r="5" />
+        <ellipse class="mk-el" cx={K(1)[0] - 34} cy={K(1)[1] + 80} rx="36" ry="44" />
+        <ellipse class="mk-el" cx={K(1)[0] + 234} cy={K(1)[1] + 80} rx="36" ry="44" />
+        <!-- BiP balonları -->
+        <g class="balon bl1"><rect x="230" y="250" width="230" height="62" rx="31" /><text x="345" y="290" text-anchor="middle">Merhaba!</text></g>
+        <g class="balon bl2 sag"><rect x="1080" y="230" width="200" height="62" rx="31" /><text x="1180" y="270" text-anchor="middle">nasılsın?</text></g>
+        <g class="balon bl3"><rect x="1110" y="320" width="130" height="54" rx="27" /><circle cx="1145" cy="347" r="8" class="nokta n1" /><circle cx="1175" cy="347" r="8" class="nokta n2" /><circle cx="1205" cy="347" r="8" class="nokta n3" /></g>
+        <rect class="kapi-isik" x={K(1)[0] - 3} y={K(1)[1] - 3} width="206" height="131" rx="3" />
+      </svg>
+
+      <!-- 2 · Dortmund akşamı: Dortmunder U (tuğla kule, tepede altın U, ekran cephe), Florianturm, stadyum direkleri, tramvay. Kapı: U'nun ekranı -->
+      <svg class="sahne" data-i="2" viewBox="0 0 1600 1000" aria-hidden="true">
+        <defs>
+          <linearGradient id="g2-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s2-gok1" /><stop offset="1" class="s2-gok2" /></linearGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#g2-gok)" />
+        {R(30, (n) => <circle class="yildiz" cx={(n * 211) % 1600} cy={(n * 71) % 360 + 10} r={n % 4 === 0 ? 2.4 : 1.4} style={`--g:${(n % 5) * .5}s`} />)}
+        <circle class="s2-ay" cx="1380" cy="150" r="46" /><circle class="s2-ay-golge" cx="1400" cy="138" r="40" />
+        <!-- Florianturm -->
+        <g class="florian">
+          <rect class="s2-uzak" x="1236" y="180" width="14" height="560" />
+          <path class="s2-uzak" d="M1206 330 h74 l-10 40 h-54 Z" /><rect class="s2-uzak" x="1214" y="318" width="58" height="14" rx="4" />
+          <rect class="s2-uzak" x="1241" y="110" width="4" height="72" />
+          <circle class="kirmizi-isik" cx="1243" cy="106" r="6" />
+          {R(5, (n) => <rect class="s2-pencere-sari" x={1216 + n * 11} y="344" width="6" height="12" />)}
+        </g>
+        <!-- stadyum: sarı pilonlar -->
+        <g class="stadyum">
+          <path class="s2-uzak2" d="M40 720 Q260 640 480 720 Z" />
+          {[90, 200, 320, 430].map((x) => <g><rect class="pilon" x={x} y="560" width="12" height="160" /><path class="pilon" d={`M${x - 20} 560 h52 l-20 -30 h-12 Z`} /></g>)}
+          {R(6, (n) => <circle class="projektor" cx={110 + n * 64} cy="600" r="4" style={`--g:${n * .2}s`} />)}
+        </g>
+        <!-- şehir siluetleri -->
+        <path class="s2-sehir" d="M0 740 V660 H70 V620 H130 V680 H200 V640 H260 V700 H320 V650 H400 V690 H520 V600 H580 V680 H1000 V640 H1060 V600 H1130 V660 H1190 V700 H1300 V630 H1380 V680 H1460 V610 H1520 V700 H1600 V740 Z" />
+        {R(40, (n) => <rect class="s2-pencere-sari" x={(n * 157) % 1580 + 10} y={(n * 53) % 90 + 650} width="8" height="10" style={`--g:${(n % 9) * .6}s`} />)}
+        <!-- Dortmunder U -->
+        <g class="dortmunder-u">
+          <rect x="620" y="250" width="360" height="560" fill="url(#yl-tugla)" />
+          <rect class="tugla-golge" x="620" y="250" width="40" height="560" />
+          <rect class="tugla-kenar" x="610" y="240" width="380" height="18" />
+          <!-- ekran cephe: kapının çevresinde piksel ışıklar -->
+          <rect class="ekran-cerceve" x={K(2)[0] - 40} y={K(2)[1] - 30} width="280" height="185" />
+          {R(14, (n) => <rect class="led" x={K(2)[0] - 32 + n * 19.5} y={K(2)[1] - 22} width="12" height="10" style={`--g:${(n % 7) * .15}s`} />)}
+          {R(14, (n) => <rect class="led" x={K(2)[0] - 32 + n * 19.5} y={K(2)[1] + 137} width="12" height="10" style={`--g:${(n % 5) * .2 + .3}s`} />)}
+          {R(3, (r) => R(5, (c) => <rect class="s2-tugla-pencere" x={652 + c * 66} y={560 + r * 76} width="36" height="50" rx="3" />))}
+          <!-- tepe iskelet ve altın U -->
+          <path class="iskele" d="M680 240 V150 H920 V240 M680 150 L760 240 M840 150 L920 240 M760 150 L680 240 M920 150 L840 240" />
+          <path class="altin-u" d="M720 70 H770 V160 Q770 192 800 192 Q830 192 830 160 V70 H880 V160 Q880 236 800 236 Q720 236 720 160 Z" />
+          <path class="altin-u-isik" d="M720 70 H770 V160 Q770 192 800 192 Q830 192 830 160 V70 H880 V160 Q880 236 800 236 Q720 236 720 160 Z" />
+          <rect class="tugla-kenar" x="660" y="800" width="280" height="12" />
+          <rect class="s2-kapi" x="770" y="720" width="60" height="90" />
+        </g>
+        <rect class="s2-yol" y="810" width="1600" height="190" />
+        {R(9, (n) => <rect class="serit-c" x={n * 190 + 20} y="900" width="100" height="8" rx="4" />)}
+        <!-- tramvay geçiyor -->
+        <g class="tramvay2">
+          <rect class="tram-govde" x="0" y="0" width="420" height="110" rx="16" />
+          <rect class="tram-serit" x="0" y="74" width="420" height="12" />
+          {R(6, (n) => <rect class="tram-cam" x={20 + n * 66} y="16" width="52" height="44" rx="6" />)}
+          <path class="tram-pantograf" d="M180 0 L210 -40 L240 0 M200 -40 H230" />
+          <circle class="teker-c" cx="70" cy="114" r="16" /><circle class="teker-c" cx="350" cy="114" r="16" />
+        </g>
+        <rect class="kapi-isik" x={K(2)[0] - 3} y={K(2)[1] - 3} width="206" height="131" rx="3" />
+      </svg>
+
+      <!-- 3 · Leipzig, sonbahar: Uni-Riese (açık kitap biçimli kule), Völkerschlachtdenkmal, eski belediye; durakta tramvay. Kapı: tramvay camı -->
+      <svg class="sahne" data-i="3" viewBox="0 0 1600 1000" aria-hidden="true">
+        <defs>
+          <linearGradient id="g3-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s3-gok1" /><stop offset="1" class="s3-gok2" /></linearGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#g3-gok)" />
+        <g class="bulut b-yavas"><ellipse cx="1200" cy="140" rx="130" ry="34" /><ellipse cx="1270" cy="120" rx="80" ry="38" /></g>
+        <!-- Völkerschlachtdenkmal: uzakta, taş anıt -->
+        <g class="vsd">
+          <rect class="s3-havuz" x="20" y="524" width="380" height="14" />
+          <rect class="s3-uzak-koyu" x="40" y="496" width="340" height="30" />
+          <path class="s3-uzak" d="M80 498 L118 360 H302 L340 498 Z" />
+          <path class="s3-uzak-koyu" d="M150 498 V420 Q210 380 270 420 V498 Z" />
+          <path class="s3-uzak" d="M126 364 Q132 250 210 222 Q288 250 294 364 Z" />
+          {R(8, (n) => <rect class="s3-uzak-koyu" x={140 + n * 18} y="300" width="10" height="56" rx="5" />)}
+          <rect class="s3-uzak-koyu" x="122" y="356" width="176" height="10" />
+          <path class="s3-uzak-koyu" d="M186 228 Q210 196 234 228 Z" />
+        </g>
+        <!-- Uni-Riese: açık kitap biçimli kule -->
+        <g class="uniriese">
+          <path class="s3-cam" d="M1190 600 V150 Q1250 110 1310 150 V600 Z" />
+          {R(22, (n) => <line class="s3-kat" x1="1190" y1={170 + n * 20} x2="1310" y2={170 + n * 20} />)}
+          <path class="s3-cam-isik" d="M1250 128 V600 H1310 V150 Q1280 128 1250 128 Z" />
+          <rect class="s3-anten" x="1247" y="70" width="6" height="62" />
+          <circle class="kirmizi-isik" cx="1250" cy="66" r="6" />
+          <text class="s3-mdr" x="1250" y="196" text-anchor="middle">⌂</text>
+        </g>
+        <!-- Altes Rathaus: Rönesans cephe, kule -->
+        <g class="rathaus">
+          <rect class="s3-cephe" x="380" y="360" width="760" height="300" />
+          <path class="s3-cati" d="M370 362 L420 300 H1100 L1150 362 Z" />
+          {R(6, (n) => <path class="s3-cati" d={`M${450 + n * 110} 300 v-30 h40 l20 -26 l20 26 h0 v30 Z`} />)}
+          <rect class="s3-cephe" x="700" y="200" width="70" height="170" />
+          <path class="s3-kule-cati" d="M690 204 Q735 120 780 204 Z" /><rect class="altin" x="732" y="96" width="6" height="40" />
+          <circle class="saat-kadran" cx="735" cy="248" r="20" />
+          {R(13, (n) => <rect class="s3-kemer" x={392 + n * 57} y="560" width="40" height="100" rx="20" />)}
+          {R(12, (n) => <rect class="s3-pencere" x={400 + n * 62} y="400" width="26" height="54" />)}
+          {R(12, (n) => <rect class="s3-pencere" x={400 + n * 62} y="478" width="26" height="54" />)}
+        </g>
+        <!-- sonbahar ağaçları -->
+        {[[110, 600, 1], [1450, 610, 1.1], [300, 640, .7]].map(([x, y, s]) => (
+          <g class="agac3" transform={`translate(${x} ${y}) scale(${s})`}>
+            <path class="govde0" d="M-12 160 Q-6 50 -3 0 H7 Q9 50 15 160 Z" />
+            <circle class="sb-k" cx="0" cy="-20" r="80" /><circle class="sb-k" cx="-60" cy="20" r="56" /><circle class="sb-k" cx="62" cy="18" r="60" />
+            <circle class="sb-a" cx="-18" cy="-50" r="48" /><circle class="sb-a" cx="40" cy="-14" r="40" />
+          </g>
+        ))}
+        {R(10, (n) => <path class="dusen-yaprak" d="M0 0 q8 -10 16 0 q-8 10 -16 0 Z" style={`--x:${(n * 173) % 1600}px;--g:${n * .9}s;--h:${7 + (n % 4)}s`} />)}
+        <rect class="s3-kaldirim" y="660" width="1600" height="70" />
+        <rect class="s3-yol" y="730" width="1600" height="270" />
+        <rect class="ray" y="900" width="1600" height="6" /><rect class="ray" y="930" width="1600" height="6" />
+        <!-- havai hat -->
+        <line class="havai" x1="0" y1="500" x2="1600" y2="500" />
+        {[180, 1500].map((x) => <rect class="havai-direk" x={x} y="490" width="10" height="240" />)}
+        <!-- tramvay durakta -->
+        <g class="tramvay3">
+          <rect class="tram3-govde" x="300" y="520" width="1100" height="320" rx="34" />
+          <rect class="tram3-alt" x="300" y="760" width="1100" height="60" />
+          <rect class="tram3-serit" x="300" y="720" width="1100" height="18" />
+          {[360, 520, 960, 1120, 1280].map((x) => <rect class="tram3-cam" x={x} y={K(3)[1]} width="120" height="125" rx="10" />)}
+          {[360, 520, 960, 1120, 1280].map((x) => <rect class="tram3-yolcu" x={x + 30} y={K(3)[1] + 50} width="34" height="75" rx="17" />)}
+          <rect class="tram3-kapi" x={K(3)[0] - 14} y={K(3)[1] - 14} width="228" height="153" rx="10" />
+          <path class="tram-pantograf" d="M800 520 L840 470 L880 520 M820 470 H870 L860 500" />
+          <circle class="kivilcim" cx="850" cy="500" r="8" />
+          <rect class="tram3-hat" x="1290" y="534" width="90" height="30" rx="6" /><text class="tram3-no" x="1335" y="557" text-anchor="middle">16</text>
+          {R(4, (n) => <circle class="teker-c" cx={400 + n * 280} cy="844" r="24" />)}
+        </g>
+        <!-- bisikletli geçiyor -->
+        <g class="bisiklet">
+          <circle class="bis-teker" cx="0" cy="0" r="26" /><circle class="bis-teker" cx="80" cy="0" r="26" />
+          <path class="bis-kadro" d="M0 0 L30 -40 H70 L80 0 M30 -40 L40 0 L0 0 M66 -48 l8 -10" />
+          <path class="bis-insan" d="M36 -46 L50 -100 L66 -58" /><circle class="og-bas" cx="52" cy="-116" r="14" />
+        </g>
+        <rect class="kapi-isik" x={K(3)[0] - 3} y={K(3)[1] - 3} width="206" height="131" rx="3" />
+      </svg>
+
+      <!-- 4 · Trendyol, İstanbul altın saat: Süleymaniye, Galata, köprü, vapur; sahil yolunda turuncu moto kurye. Kapı: sahildeki ilan panosu -->
+      <svg class="sahne" data-i="4" viewBox="0 0 1600 1000" aria-hidden="true">
+        <defs>
+          <linearGradient id="g4-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s4-gok1" /><stop offset=".6" class="s4-gok2" /><stop offset="1" class="s4-gok3" /></linearGradient>
+          <linearGradient id="g4-deniz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s4-den1" /><stop offset="1" class="s4-den2" /></linearGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#g4-gok)" />
+        <circle cx="300" cy="470" r="240" fill="url(#yl-hale)" />
+        <circle class="s4-gunes" cx="300" cy="470" r="70" />
+        <!-- tarihi yarımada: Süleymaniye kubbeleri ve minareler -->
+        <g class="s4-siluet">
+          <path d="M0 560 V500 Q60 470 120 500 V480 H200 V500 Q260 460 320 470 Q350 400 420 380 Q490 400 520 470 Q560 460 600 480 V500 H660 V560 Z" />
+          <path d="M380 420 Q420 360 460 420 Z" /><path d="M330 470 Q350 440 370 470 Z" /><path d="M470 470 Q490 440 510 470 Z" />
+          {[[300, 330], [340, 300], [500, 300], [540, 330]].map(([x, y]) => <g><rect x={x - 5} y={y} width="10" height={500 - y} /><path d={`M${x - 7} ${y} L${x} ${y - 44} L${x + 7} ${y} Z`} /><rect x={x - 8} y={y + 40} width="16" height="6" /></g>)}
+        </g>
+        <!-- Galata ve Beyoğlu -->
+        <g class="s4-siluet2">
+          <path d="M760 580 V520 H820 V500 H880 V530 H960 V490 H1020 V520 H1100 V470 H1160 V510 H1260 V540 H1340 V500 H1420 V560 H1600 V580 Z" />
+          <rect x="960" y="360" width="64" height="150" /><path d="M952 364 L992 270 L1032 364 Z" /><rect x="954" y="400" width="76" height="10" />
+          {R(4, (n) => <rect class="s4-pencere" x={968 + n * 14} y="420" width="6" height="14" />)}
+        </g>
+        <!-- köprü -->
+        <g class="s4-kopru">
+          <rect x="1180" y="400" width="14" height="190" /><rect x="1500" y="400" width="14" height="190" />
+          <path d="M1060 560 Q1187 420 1187 404 Q1347 600 1507 404 Q1507 420 1600 500" fill="none" />
+          <rect x="1040" y="556" width="560" height="8" />
+          {R(14, (n) => <line x1={1200 + n * 22} y1="564" x2={1200 + n * 22} y2={440 + Math.abs(n - 7) * 15} />)}
+        </g>
+        <rect y="580" width="1600" height="420" fill="url(#g4-deniz)" />
+        {R(7, (n) => <rect class="s4-isilti" x={200 + n * 26 - (n % 2) * 40} y={600 + n * 18} width={200 - n * 20} height="4" rx="2" style={`--g:${n * .25}s`} />)}
+        <g class="vapur4"><path class="vapur-govde" d="M0 0 h200 l-26 34 h-150 Z" /><rect class="vapur-ust" x="30" y="-34" width="140" height="34" /><rect class="vapur-baca" x="90" y="-62" width="18" height="28" />{R(6, (n) => <rect class="vapur-cam" x={40 + n * 21} y="-26" width="13" height="13" />)}</g>
+        {R(3, (n) => <path class:list={['marti', `m${n}`]} d="M0 0 q14 -12 28 0 q14 -12 28 0" />)}
+        <!-- sahil: korkuluk, yol -->
+        <rect class="s4-sahil" y="700" width="1600" height="40" />
+        {R(40, (n) => <rect class="korkuluk" x={n * 40} y="660" width="4" height="44" />)}
+        <rect class="korkuluk" y="656" width="1600" height="6" />
+        <rect class="s4-yol" y="740" width="1600" height="260" />
+        {R(9, (n) => <rect class="serit-c" x={n * 190 + 40} y="860" width="100" height="10" rx="5" />)}
+        <!-- ilan panosu -->
+        <rect class="direk4" x={K(4)[0] + 92} y={K(4)[1] + 150} width="16" height="270" />
+        <rect class="pano4" x={K(4)[0] - 20} y={K(4)[1] - 20} width="240" height="165" rx="8" />
+        <rect class="pano4-alt" x={K(4)[0] - 20} y={K(4)[1] + 125} width="240" height="20" />
+        <!-- moto kurye: turuncu kutu, dönen tekerler, hız çizgileri -->
+        <g class="kurye4">
+          <g class="hiz">{R(4, (n) => <rect x={-120 - n * 30} y={-70 + n * 22} width={80 - n * 10} height="5" rx="2.5" />)}</g>
+          <circle class="teker4" cx="0" cy="0" r="38" /><circle class="teker4" cx="200" cy="0" r="38" />
+          <g class="jant"><line x1="-30" y1="0" x2="30" y2="0" /><line x1="0" y1="-30" x2="0" y2="30" /></g>
+          <g class="jant j2"><line x1="170" y1="0" x2="230" y2="0" /><line x1="200" y1="-30" x2="200" y2="30" /></g>
+          <path class="moto-govde" d="M0 0 L50 -60 H150 L200 0 L180 -10 H40 Z" />
+          <path class="moto-on" d="M150 -60 L190 -110 L206 -106" />
+          <rect class="kurye-kutu4" x="-40" y="-150" width="110" height="94" rx="10" />
+          <rect class="kurye-kutu4-serit" x="-40" y="-118" width="110" height="10" />
+          <path class="kurye-govde4" d="M80 -70 L104 -160 H140 L150 -70 Z" />
+          <path class="kurye-kol" d="M136 -150 L186 -110" />
+          <circle class="kask4" cx="124" cy="-186" r="30" /><path class="vizor" d="M134 -196 h22 v18 h-22 Z" />
+        </g>
+        <rect class="kapi-isik" x={K(4)[0] - 3} y={K(4)[1] - 3} width="206" height="131" rx="3" />
+      </svg>
+
+      <!-- 5 · Paris: ayrıntılı Eyfel, Haussmann cepheleri, Morris sütunu, kafe; Heetch arabası gelip duruyor. Kapı: kafe camı -->
+      <svg class="sahne" data-i="5" viewBox="0 0 1600 1000" aria-hidden="true">
+        <defs>
+          <linearGradient id="g5-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s5-gok1" /><stop offset="1" class="s5-gok2" /></linearGradient>
+          <linearGradient id="g5-araba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hc-ust" /><stop offset="1" class="hc-alt" /></linearGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#g5-gok)" />
+        <g class="bulut b-yavas"><ellipse cx="380" cy="130" rx="120" ry="30" /><ellipse cx="440" cy="112" rx="70" ry="32" /></g>
+        <!-- Eyfel: kavisli bacaklar, üç kat, kafes doku, ışıklar -->
+        <g class="eyfel">
+          <path class="eyfel-dolgu" d="M1000 720 Q1050 610 1060 520 L1120 360 L1162 160 L1172 104 L1176 60 L1180 104 L1190 160 L1232 360 L1292 520 Q1302 610 1352 720 L1290 720 Q1250 610 1176 590 Q1102 610 1062 720 Z" />
+          <path fill="url(#yl-kafes)" d="M1000 720 Q1050 610 1060 520 L1120 360 L1162 160 L1172 104 L1176 60 L1180 104 L1190 160 L1232 360 L1292 520 Q1302 610 1352 720 L1290 720 Q1250 610 1176 590 Q1102 610 1062 720 Z" />
+          <path class="eyfel-hat" d="M1000 720 Q1050 610 1060 520 L1120 360 L1162 160 L1172 104 L1176 60 L1180 104 L1190 160 L1232 360 L1292 520 Q1302 610 1352 720 M1062 720 Q1102 610 1176 590 Q1250 610 1290 720" />
+          <path class="eyfel-hat" d="M1086 520 Q1176 470 1266 520" />
+          <rect class="eyfel-kat" x="1044" y="512" width="264" height="16" rx="2" />
+          <rect class="eyfel-kat" x="1110" y="352" width="132" height="12" rx="2" />
+          <rect class="eyfel-kat" x="1156" y="152" width="40" height="10" rx="2" />
+          <rect class="eyfel-hat-dolu" x="1173" y="40" width="6" height="22" />
+          {R(14, (n) => <circle class="eyfel-isik" cx={1068 + ((n * 37) % 216)} cy={360 + ((n * 53) % 330)} r="3" style={`--g:${(n % 7) * .17}s`} />)}
+          <circle class="eyfel-fener" cx="1176" cy="40" r="10" />
+        </g>
+        <!-- sol cephe: Haussmann, çinko mansard, balkonlar -->
+        <g class="cephe5">
+          <rect class="s5-tas" x="0" y="220" width="640" height="540" />
+          <path class="s5-mansart" d="M-10 222 L30 140 H600 L650 222 Z" />
+          {R(4, (c) => <rect class="s5-catipencere" x={80 + c * 140} y="160" width="40" height="46" rx="20" />)}
+          {[300, 360, 440].map((y) => <rect class="s5-baca" x={y} y="110" width="30" height="40" />)}
+          {R(3, (r) => R(5, (c) => <g><rect class="s5-pencere" x={40 + c * 120} y={250 + r * 120} width="58" height="86" /><rect class="s5-perde" x={40 + c * 120} y={250 + r * 120} width="58" height="22" /></g>))}
+          {R(3, (r) => <g><rect class="s5-balkon" x="24" y={338 + r * 120} width="600" height="6" />{R(60, (n) => <rect class="s5-balkon" x={24 + n * 10} y={318 + r * 120} width="2" height="20" />)}</g>)}
+        </g>
+        <!-- kafe: tente, cam, masalar -->
+        <rect class="s5-kafe" x="0" y="600" width="660" height="160" />
+        <path class="s5-tente" d="M-10 560 H670 L640 620 H20 Z" />
+        {R(12, (n) => <rect class="s5-tente-serit" x={0 + n * 56} y="562" width="28" height="56" />)}
+        <text class="s5-kafe-yazi" x="560" y="600" text-anchor="middle">CAFÉ</text>
+        <rect class="s5-kafe-cerceve" x={K(5)[0] - 12} y={K(5)[1] - 12} width="224" height="149" />
+        <rect class="s5-kafe-cam" x="40" y="640" width="180" height="110" />
+        <!-- Morris sütunu -->
+        <g class="morris">
+          <rect class="morris-govde" x="800" y="520" width="90" height="240" rx="6" />
+          <path class="morris-kubbe" d="M790 524 Q845 450 900 524 Z" /><circle class="morris-govde" cx="845" cy="460" r="8" />
+          <rect class="morris-afis a1" x="810" y="560" width="70" height="80" /><rect class="morris-afis a2" x="810" y="650" width="70" height="90" />
+          <rect class="morris-bant" x="796" y="540" width="98" height="10" />
+        </g>
+        <!-- fener -->
+        <g class="fener5"><rect class="fener-direk" x="960" y="480" width="10" height="290" /><path class="fener-direk" d="M944 480 h42 l-8 -46 h-26 Z" /><circle class="fener-isik5" cx="965" cy="456" r="30" /></g>
+        <!-- ağaç sırası -->
+        {[1420, 1540].map((x) => <g transform={`translate(${x} 620)`}><path class="govde0" d="M-8 140 V0 H8 V140 Z" /><circle class="yaprak-k" cx="0" cy="-30" r="70" /><circle class="yaprak-a" cx="-20" cy="-50" r="40" /></g>)}
+        <rect class="s5-kaldirim" y="760" width="1600" height="70" />
+        <rect class="s5-yol" y="830" width="1600" height="170" />
+        {R(40, (n) => <rect class="arnavut" x={(n * 41) % 1600} y={850 + (n % 4) * 36} width="34" height="14" rx="4" />)}
+        <!-- Heetch arabası: soldan gelip kafenin önünde duruyor, yolcu biniyor, gidiyor -->
+        <g class="heetch">
+          <path class="hc-golge" d="M-10 30 H300 Q300 44 140 44 Q-10 44 -10 30 Z" />
+          <path fill="url(#g5-araba)" d="M0 20 Q0 -20 30 -24 L70 -30 L110 -78 Q120 -88 140 -88 H210 Q230 -88 244 -72 L272 -30 Q296 -26 296 0 V20 Z" />
+          <path class="hc-cam" d="M118 -74 Q124 -80 140 -80 H170 V-34 H82 Z" /><path class="hc-cam" d="M180 -80 H208 Q224 -80 234 -68 L256 -34 H180 Z" />
+          <rect class="hc-tepe" x="146" y="-104" width="56" height="18" rx="6" /><text class="hc-tepe-yazi" x="174" y="-90" text-anchor="middle">heetch</text>
+          <text class="hc-yazi" x="150" y="0" text-anchor="middle">heetch</text>
+          <circle class="hc-far" cx="288" cy="-12" r="7" />
+          <g class="hc-teker"><circle cx="64" cy="22" r="26" /><line x1="48" y1="22" x2="80" y2="22" /></g>
+          <g class="hc-teker"><circle cx="234" cy="22" r="26" /><line x1="218" y1="22" x2="250" y2="22" /></g>
+        </g>
+        <rect class="kapi-isik" x={K(5)[0] - 3} y={K(5)[1] - 3} width="206" height="131" rx="3" />
+      </svg>
+
+      <!-- 6 · İstanbul Havalimanı: kule, terminal camları, körük; THY uçağı, kalkan uçak, kuyrukta kuş -->
+      <svg class="sahne" data-i="6" viewBox="0 0 1600 1000" aria-hidden="true">
+        <defs>
+          <linearGradient id="g6-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s6-gok1" /><stop offset="1" class="s6-gok2" /></linearGradient>
+          <linearGradient id="g6-govde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ucak-ust" /><stop offset=".55" class="ucak-orta" /><stop offset="1" class="ucak-alt" /></linearGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#g6-gok)" />
+        <g class="bulut b-yavas"><ellipse cx="260" cy="160" rx="140" ry="36" /><ellipse cx="330" cy="138" rx="90" ry="40" /></g>
+        <g class="bulut b-hizli"><ellipse cx="1240" cy="230" rx="110" ry="30" /><ellipse cx="1290" cy="214" rx="70" ry="32" /></g>
+        <g class="kalkan"><path d="M0 0 h110 l26 -12 h-24 l-36 -30 h-16 l16 30 h-50 l-16 -16 h-10 l8 28 Z" /></g>
+        <!-- terminal -->
+        <path class="terminal" d="M0 640 V520 Q400 440 800 520 Q1200 440 1600 520 V640 Z" />
+        {R(30, (n) => <rect class="terminal-cam" x={20 + n * 53} y="540" width="40" height="80" />)}
+        <g class="kule6"><rect class="kule-govde" x="1380" y="300" width="56" height="340" /><path class="kule-govde" d="M1340 300 h136 l-22 -72 h-92 Z" /><rect class="kule-cam" x="1356" y="244" width="104" height="44" /><circle class="kule-isik" cx="1408" cy="214" r="8" /></g>
+        <rect class="apron6" y="640" width="1600" height="360" />
+        {R(9, (n) => <rect class="pist-cizgi" x={n * 190 + 30} y="920" width="110" height="10" rx="5" />)}
+        <path class="sari-hat" d="M0 820 Q600 780 1600 830" />
+        <!-- körük -->
+        <path class="koruk" d="M1500 560 H1300 L1250 600 V640 H1290 V610 L1320 590 H1500 Z" />
+        <!-- uçak -->
+        <g class="ucak6">
+          <path class="ucak-golge" d="M200 760 Q700 740 1300 760 Q700 790 200 760 Z" />
+          <path class="kanat-arka" d="M820 600 l230 -40 l30 10 l-200 50 Z" />
+          <path fill="url(#g6-govde)" d="M170 610 Q170 530 290 528 H1080 Q1170 528 1230 566 L1286 598 Q1306 612 1286 626 Q1244 650 1160 652 H300 Q170 650 170 610 Z" />
+          <path class="ucak-kuyruk" d="M300 532 L230 330 H310 L420 532 Z" />
+          <circle class="kus-zemin" cx="300" cy="440" r="34" />
+          <path class="kus" d="M282 452 Q294 420 324 424 Q306 430 304 446 Q318 444 322 456 Q300 448 282 452 Z" />
+          <path class="ucak-yatay" d="M196 566 L120 586 H170 L300 576 Z" />
+          <path class="kanat" d="M590 628 L910 628 L800 700 H700 Z" />
+          <rect class="motor6" x="660" y="664" width="150" height="58" rx="29" /><rect class="motor6-ic" x="790" y="671" width="22" height="44" rx="11" /><path class="motor6-ic" d="M660 680 h-10 v26 h10 Z" />
+          {R(26, (n) => <rect class="ucak-cam" x={360 + n * 30} y="566" width="15" height="20" rx="7" />)}
+          <rect class="ucak-kapi" x="1100" y="560" width="30" height="60" rx="6" />
+          <path class="kokpit" d="M1196 556 Q1236 562 1258 584 H1190 Z" />
+          <rect class="ucak-serit" x="240" y="604" width="980" height="8" />
+          <text class="ucak-yazi" x="740" y="550" text-anchor="middle">TURKISH AIRLINES</text>
+          <rect class="iniş" x="430" y="650" width="8" height="40" /><circle class="teker6" cx="434" cy="700" r="18" />
+          <rect class="iniş" x="1080" y="650" width="8" height="40" /><circle class="teker6" cx="1084" cy="700" r="18" />
+          <circle class="flas" cx="232" cy="338" r="7" /><circle class="flas yesil" cx="1050" cy="566" r="6" />
+        </g>
+        <!-- apron aracı -->
+        <g class="apron-arac"><rect x="0" y="0" width="110" height="46" rx="8" class="arac-govde" /><rect x="70" y="8" width="30" height="20" rx="4" class="kule-cam" /><circle cx="24" cy="50" r="12" class="teker6" /><circle cx="86" cy="50" r="12" class="teker6" /><rect x="40" y="-14" width="22" height="14" class="tepe-isik6" /></g>
+      </svg>
     </div>
 
     <ol class="altyazi">
@@ -77,7 +477,6 @@ const gorseller = await Promise.all(DURAKLAR.map((d) => getImage({ src: d.foto, 
             <b>{d.yer}</b>
           </span>
           <span class="not">{d.not}</span>
-          <span class="kredi">Fotoğraf: {d.kredi}</span>
         </li>
       ))}
     </ol>
@@ -140,9 +539,9 @@ const gorseller = await Promise.all(DURAKLAR.map((d) => getImage({ src: d.foto, 
       // kaydırma, iki durak arasında yumuşakça birinden ötekine geçiyor.
       const pay = Math.max(0, (alan.clientWidth - innerWidth) / 2);
       const ortala = (j: number) => {
-        const kp = kapilar[j];
-        if (!kp) return 0;
-        return Math.max(-pay, Math.min(pay, alan.clientWidth / 2 - (kp[0] + 100) * px));
+        // Son durakta kapı yok; kadraj uçağın ortasına (x≈730) bakıyor.
+        const x = kapilar[j] ? kapilar[j]![0] + 100 : 730;
+        return Math.max(-pay, Math.min(pay, alan.clientWidth / 2 - x * px));
       };
       const yum = f * f * (3 - 2 * f);
       const dx = k < N - 1 ? ortala(k) + (ortala(k + 1) - ortala(k)) * yum : ortala(k);
@@ -150,6 +549,8 @@ const gorseller = await Promise.all(DURAKLAR.map((d) => getImage({ src: d.foto, 
         const A = bile(Fi, M[j]);
         const gor = A.s < Z * 1.25 && A.s > 1 / (Z * Z * 1.1);
         el.style.visibility = gor ? 'visible' : 'hidden';
+        // Görünmeyen sahnenin animasyonları dursun: pil ve işlemci.
+        el.classList.toggle('uyu', !gor);
         if (gor) el.style.transform = `translate(${A.x * px + dx}px, ${A.y * px}px) scale(${A.s})`;
       });
       const aktif = Math.round(t);
@@ -174,11 +575,22 @@ const gorseller = await Promise.all(DURAKLAR.map((d) => getImage({ src: d.foto, 
 
 <style>
   :global(html) { overflow-x: clip; }
+  .defs { position: absolute; inline-size: 0; block-size: 0; }
   /* ── Statik hali (JS yok / hareket azaltma): kartlar alt alta ── */
-  .yolculuk { margin-block: var(--s-l) var(--s-xl); }
+  .yolculuk {
+    margin-block: var(--s-l) var(--s-xl);
+    /* Sahne paleti: token'lar beyaz/siyahla karışıyor, tema değişse de çizim aynı kalıyor. */
+    --mavi: var(--c-s1); --turuncu: var(--c-s2); --yesil: var(--c-s3); --sari: var(--c-s4); --pembe: var(--c-s5);
+    --murekkep: color-mix(in srgb, var(--c-s1) 14%, black);
+    --kirmizi: color-mix(in srgb, color-mix(in srgb, var(--c-s2) 40%, var(--c-s5)) 78%, black);
+    --tas: color-mix(in srgb, var(--c-s4) 14%, white);
+    --tas-g: color-mix(in srgb, var(--c-s4) 22%, color-mix(in srgb, white 70%, black));
+    --yaprak: color-mix(in srgb, var(--c-s3) 62%, black);
+    --yaprak-a: color-mix(in srgb, color-mix(in srgb, var(--c-s3) 70%, var(--c-s4)) 85%, white);
+  }
   .sabit { position: relative; }
   .sahne-alani { display: grid; gap: var(--s-s); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
-  .sahne { inline-size: 100%; block-size: auto; border-radius: 16px; display: block; }
+  .sahne { inline-size: 100%; block-size: auto; border-radius: 16px; display: block; background: var(--murekkep); }
   .altyazi { list-style: none; margin: var(--s-s) 0 0; padding: 0; display: grid; gap: var(--s-xs); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
   .altyazi li { display: grid; gap: .15em; }
   .yil { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--c-muted); }
@@ -188,12 +600,13 @@ const gorseller = await Promise.all(DURAKLAR.map((d) => getImage({ src: d.foto, 
 
   /* ── Canlı: yapışık sahne, kaydırma uzunluğu durak sayısıyla ── */
   .yolculuk.canli { block-size: calc(var(--n) * 110vh); margin-inline: calc(50% - 50vw); inline-size: 100vw; }
-  .canli .sabit { position: sticky; inset-block-start: 0; block-size: 100vh; overflow: hidden; background: var(--c-text); }
+  .canli .sabit { position: sticky; inset-block-start: 0; block-size: 100vh; overflow: hidden; background: var(--murekkep); }
   .canli .sahne-alani {
     position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
     inline-size: max(100vw, 160vh); aspect-ratio: 16 / 10; translate: -50% -50%; display: block;
   }
   .canli .sahne { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border-radius: 0; transform-origin: 0 0; }
+  .sahne.uyu * { animation-play-state: paused !important; }
 
   .canli .altyazi {
     position: absolute; inset-inline-start: clamp(1rem, 5vw, 4rem); inset-block-end: clamp(1.2rem, 6vh, 4rem);
@@ -203,7 +616,7 @@ const gorseller = await Promise.all(DURAKLAR.map((d) => getImage({ src: d.foto, 
     position: absolute; inset-block-end: 0; inset-inline-start: 0; inline-size: min(30rem, calc(100vw - 2rem));
     padding: 1rem 1.2rem 1.1rem; border-radius: 18px;
     background: color-mix(in srgb, var(--c-bg) 86%, transparent); backdrop-filter: blur(10px) saturate(1.3);
-    box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--c-text) 50%, transparent);
+    box-shadow: 0 18px 40px -16px color-mix(in srgb, black 50%, transparent);
     opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .45s ease, transform .55s cubic-bezier(.3, 1.3, .5, 1);
     pointer-events: none;
   }
@@ -211,51 +624,258 @@ const gorseller = await Promise.all(DURAKLAR.map((d) => getImage({ src: d.foto, 
   .canli .yil { color: var(--c-accent); font-size: var(--t-sm); }
   .canli .altyazi b { font-size: var(--t-lg); }
   .canli .not { color: var(--c-text); font-size: var(--t-sm); line-height: 1.5; }
+  .baslik { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+  .plaka { display: inline-grid; place-items: center; block-size: 1.9rem; padding: .3rem .55rem; border-radius: 8px; background: white;
+    box-shadow: 0 0 0 1px color-mix(in srgb, black 12%, transparent); }
+  .plaka img { block-size: 100%; inline-size: auto; max-inline-size: 7.5rem; display: block; }
+  .altyazi li.aktif .plaka { animation: plaka-gel .6s cubic-bezier(.3, 1.5, .5, 1) both; }
+  @keyframes plaka-gel { from { opacity: 0; transform: translateY(8px) rotate(-6deg) scale(.85); } }
 
   .canli .duraklar { display: flex; flex-direction: column; gap: .6rem; position: absolute; inset-inline-end: clamp(.8rem, 3vw, 2rem); inset-block-start: 50%; translate: 0 -50%; }
   .duraklar button { inline-size: 1.4rem; block-size: 1.4rem; display: grid; place-items: center; background: none; border: 0; cursor: pointer; padding: 0; }
-  .duraklar span { inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: color-mix(in srgb, var(--c-bg) 70%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-text) 30%, transparent); transition: transform .25s ease, background-color .25s ease; }
+  .duraklar span { inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: color-mix(in srgb, white 70%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, black 30%, transparent); transition: transform .25s ease, background-color .25s ease; }
   .duraklar button[aria-current='true'] span { background: var(--c-accent); transform: scale(1.6); }
   .duraklar button:hover span { transform: scale(1.4); }
   .canli .ipucu {
     display: block; position: absolute; inset-block-start: 1.2rem; inset-inline: 0; text-align: center; margin: 0;
-    font-family: var(--f-mono); font-size: var(--t-xs); color: var(--c-bg); opacity: calc(1 - var(--ilerleme, 0) * 8);
-    text-shadow: 0 1px 6px color-mix(in srgb, var(--c-text) 60%, transparent);
+    font-family: var(--f-mono); font-size: var(--t-xs); color: white; opacity: calc(1 - var(--ilerleme, 0) * 8);
+    text-shadow: 0 1px 6px color-mix(in srgb, black 60%, transparent);
   }
 
-  /* ── Fotoğraf sahneleri ── */
-  .sahne { background: var(--c-text); }
-  /* Kapı: bir sonraki durağın açıldığı pencere. Beyaz ince çerçeve ve hafif
-     gölge, fotoğrafın içine iliştirilmiş bir kartpostal gibi dursun; nabız
-     gibi parlayıp "buradan içeri" diyor. */
-  .kapi-golge { fill: none; stroke: black; stroke-opacity: .35; stroke-width: 10; filter: blur(4px); }
-  .kapi-cerceve { fill: none; stroke: white; stroke-width: 4; }
-  .canli .kapi-cerceve { animation: kapi-nabiz 2.4s ease-in-out infinite; }
-  @keyframes kapi-nabiz { 50% { stroke-width: 7; stroke-opacity: .75; } }
+  /* ── Ortak boyalar ── */
+  .kafes-cizgi { stroke: color-mix(in srgb, var(--murekkep) 75%, var(--c-s1)); stroke-width: 1.4; }
+  .tugla-zemin { fill: color-mix(in srgb, var(--c-s2) 52%, color-mix(in srgb, black 40%, var(--c-s5))); }
+  .tugla-derz { stroke: color-mix(in srgb, var(--c-s2) 30%, black); stroke-width: 1.2; fill: none; }
+  .tas-zemin { fill: var(--tas); } .tas-derz { stroke: var(--tas-g); stroke-width: 1; fill: none; }
+  .hale-ic { stop-color: color-mix(in srgb, var(--c-s4) 55%, white); stop-opacity: .8; } .hale-dis { stop-color: var(--c-s4); stop-opacity: 0; }
+  .kapi-isik { fill: none; stroke: white; stroke-width: 4; stroke-opacity: .5; animation: kapi-nabiz 2.4s ease-in-out infinite; }
+  @keyframes kapi-nabiz { 50% { stroke-width: 9; stroke-opacity: .9; } }
+  .bulut { fill: white; opacity: .92; }
+  .b-yavas { animation: suzul 40s linear infinite alternate; } .b-hizli { animation: suzul 24s linear infinite alternate-reverse; }
+  @keyframes suzul { to { transform: translateX(160px); } }
+  .yildiz { fill: white; animation: parilda 3s ease-in-out infinite var(--g); }
+  @keyframes parilda { 50% { opacity: .2; } }
+  .altin { fill: var(--sari); }
+  .govde0 { fill: color-mix(in srgb, var(--c-s2) 35%, black); }
+  .yaprak-k { fill: var(--yaprak); } .yaprak-a { fill: var(--yaprak-a); }
+  .direk { fill: color-mix(in srgb, var(--murekkep) 80%, white); }
+  .og-bas { fill: color-mix(in srgb, var(--c-s2) 40%, white); }
+  .teker-c, .teker4, .teker6 { fill: var(--murekkep); stroke: color-mix(in srgb, var(--murekkep) 50%, white); stroke-width: 6; }
+  .serit-c { fill: white; opacity: .75; }
+  .kirmizi-isik { fill: var(--kirmizi); animation: yanson 1.6s steps(1) infinite; }
+  @keyframes yanson { 50% { opacity: .15; } }
+  .saat-kadran { fill: white; stroke: var(--tas-g); stroke-width: 4; }
+  .saat-cizik { stroke: var(--murekkep); stroke-width: 2; }
+  .akrep, .yelkovan { stroke: var(--murekkep); stroke-width: 4; stroke-linecap: round; }
+  .yelkovan { transform-origin: 450px 236px; animation: tur 8s linear infinite; }
+  @keyframes tur { to { rotate: 360deg; } }
+  .vapur-govde { fill: white; stroke: var(--murekkep); stroke-width: 3; } .vapur-ust { fill: white; stroke: var(--murekkep); stroke-width: 2; }
+  .vapur-baca { fill: var(--murekkep); } .vapur-cam { fill: color-mix(in srgb, var(--c-s1) 40%, black); }
+  .marti { fill: none; stroke: var(--murekkep); stroke-width: 4; stroke-linecap: round; }
+  .m0 { animation: marti 14s linear infinite; } .m1 { animation: marti 18s linear infinite -6s; --y: 70px; } .m2 { animation: marti 16s linear infinite -11s; --y: 140px; }
+  @keyframes marti { from { transform: translate(-80px, calc(140px + var(--y, 0px))) scaleY(1); } 50% { transform: translate(800px, calc(100px + var(--y, 0px))) scaleY(.5); } to { transform: translate(1700px, calc(130px + var(--y, 0px))) scaleY(1); } }
 
-  /* İstanbul: Boğaz'ın üstünden geçen martılar. */
-  .marti { fill: none; stroke: color-mix(in srgb, var(--c-text) 85%, black); stroke-width: 3.5; stroke-linecap: round; }
-  .m1 { animation: marti 14s linear infinite; } .m2 { animation: marti 18s linear infinite -6s; } .m3 { animation: marti 16s linear infinite -11s; }
-  .m2 { --y: 70px; } .m3 { --y: 140px; }
-  @keyframes marti { from { transform: translate(-80px, calc(120px + var(--y, 0px))) scaleY(1); } 50% { transform: translate(800px, calc(80px + var(--y, 0px))) scaleY(.6); } to { transform: translate(1700px, calc(110px + var(--y, 0px))) scaleY(1); } }
+  /* 0 · YTÜ */
+  .s0-gok1 { stop-color: color-mix(in srgb, var(--c-s1) 55%, white); } .s0-gok2 { stop-color: color-mix(in srgb, var(--c-s4) 18%, white); }
+  .gunes { fill: color-mix(in srgb, var(--c-s4) 70%, white); }
+  .uzak1 { fill: color-mix(in srgb, var(--c-s1) 22%, white); } .uzak2 { fill: color-mix(in srgb, var(--c-s3) 30%, white); }
+  .s0-deniz { fill: color-mix(in srgb, var(--c-s1) 45%, white); }
+  .s0-cim1 { stop-color: color-mix(in srgb, var(--c-s3) 70%, var(--c-s4)); } .s0-cim2 { stop-color: color-mix(in srgb, var(--c-s3) 60%, black); }
+  .cim-serit { fill: white; opacity: .06; }
+  .tas-acik { fill: var(--tas); } .tas-golge { fill: var(--tas-g); } .tas-koyu { fill: color-mix(in srgb, var(--c-s4) 25%, color-mix(in srgb, white 45%, black)); }
+  .cati0 { fill: color-mix(in srgb, var(--c-s2) 55%, black); }
+  .sutun { fill: white; stroke: var(--tas-g); stroke-width: 2; }
+  .pencere0 { fill: color-mix(in srgb, var(--c-s1) 55%, black); } .pervaz { fill: var(--tas-g); }
+  .kapi0 { fill: color-mix(in srgb, var(--c-s2) 40%, black); }
+  .merdiven0 { fill: var(--tas-g); }
+  .yol0 { fill: color-mix(in srgb, var(--c-s4) 25%, white); }
+  .pano0 { fill: var(--murekkep); } .pano-baslik { fill: var(--kirmizi); }
+  .pano-yazi { font: 700 17px var(--f-sans); fill: white; letter-spacing: .08em; }
+  .og-bacak { fill: var(--murekkep); } .og-govde { fill: var(--c-s1); } .ogr1 { fill: var(--kirmizi); } .ogr2 { fill: var(--c-s3); }
+  .kep-s { fill: var(--murekkep); }
+  .ogrenci { animation: yuru 16s linear infinite; } .og1 { animation-duration: 20s; animation-delay: -6s; } .og2 { animation-direction: reverse; animation-duration: 22s; }
+  @keyframes yuru { from { translate: -500px 0; } to { translate: 500px 0; } }
+  .kep { fill: var(--murekkep); } .puskul { stroke: var(--sari); stroke-width: 3; }
+  .k0 { --x: 560px; } .k1 { --x: 720px; animation-delay: .5s !important; } .k2 { --x: 1240px; animation-delay: 1.1s !important; } .k3 { --x: 1340px; animation-delay: 1.6s !important; }
+  .kep { animation: kep 5s ease-in-out infinite; }
+  @keyframes kep { 0%, 100% { transform: translate(var(--x), 760px) rotate(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(calc(var(--x) + 40px), 200px) rotate(320deg); opacity: 1; } 90% { opacity: 1; } }
 
-  /* Paris: fotoğraf yağmurlu bir günden; ince yağmur çizgileri. */
-  .yagmur line { stroke: white; stroke-opacity: .35; stroke-width: 1.6; animation: yagmur var(--h) linear infinite var(--g); }
-  @keyframes yagmur { from { transform: translateY(-60px); } to { transform: translateY(1040px); } }
+  /* 1 · Turkcell */
+  .s1-gok1 { stop-color: color-mix(in srgb, var(--c-s1) 60%, black); } .s1-gok2 { stop-color: color-mix(in srgb, var(--c-s5) 55%, var(--c-s1)); } .s1-gok3 { stop-color: color-mix(in srgb, var(--c-s4) 60%, var(--c-s2)); }
+  .s1-gunes { fill: color-mix(in srgb, var(--c-s4) 70%, white); }
+  .s1-siluet1 { fill: color-mix(in srgb, var(--c-s1) 30%, black); }
+  .s1-den1 { stop-color: color-mix(in srgb, var(--c-s1) 50%, var(--c-s5)); } .s1-den2 { stop-color: color-mix(in srgb, var(--c-s1) 40%, black); }
+  .s1-isilti { fill: color-mix(in srgb, var(--c-s4) 70%, white); animation: parilda 2.6s ease-in-out infinite var(--g); }
+  .s1-kaya { fill: color-mix(in srgb, var(--c-s1) 25%, black); } .s1-kule { fill: color-mix(in srgb, var(--c-s4) 20%, white); } .s1-kule-cati { fill: color-mix(in srgb, var(--c-s1) 40%, black); }
+  .s1-fener { fill: var(--sari); } .s1-fener-isik { fill: var(--sari); opacity: .4; animation: parilda 2s ease-in-out infinite; }
+  .vapur1 { animation: vapur1 30s linear infinite; }
+  @keyframes vapur1 { from { transform: translate(1700px, 700px) scaleX(-1); } to { transform: translate(-260px, 700px) scaleX(-1); } }
+  .sinyal { fill: none; stroke: var(--sari); stroke-width: 4; transform-box: fill-box; transform-origin: center; animation: sinyal 2.4s ease-out infinite var(--g); }
+  @keyframes sinyal { from { transform: scale(.6); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+  .mk-isik { stop-color: color-mix(in srgb, var(--c-s4) 55%, white); } .mk-ana { stop-color: var(--c-s4); } .mk-golge { stop-color: color-mix(in srgb, var(--c-s4) 60%, var(--c-s2)); }
+  .mk-gobek { fill: color-mix(in srgb, var(--c-s4) 30%, white); }
+  .mk-ayak, .mk-el { fill: color-mix(in srgb, var(--c-s4) 70%, var(--c-s2)); }
+  .anten-sap { fill: none; stroke: var(--c-s1); stroke-width: 12; stroke-linecap: round; }
+  .anten-top { fill: var(--c-s1); stroke: white; stroke-width: 4; }
+  .anten { transform-origin: 800px 230px; animation: anten 2.2s ease-in-out infinite; } .a-sag { animation-delay: -1.1s; }
+  @keyframes anten { 50% { rotate: 4deg; } }
+  .goz-ak { fill: white; } .goz-bebek { fill: var(--murekkep); } .goz-parilti { fill: white; }
+  .mk-goz { transform-origin: 800px 320px; animation: goz 5s infinite; }
+  @keyframes goz { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+  .yanak { fill: var(--c-s5); opacity: .55; }
+  .mk-agiz { fill: none; stroke: var(--murekkep); stroke-width: 7; stroke-linecap: round; }
+  .maskot { animation: zipla-m 3s ease-in-out infinite; }
+  @keyframes zipla-m { 50% { transform: translateY(-10px); } }
+  .telefon1 { fill: var(--murekkep); } .telefon-kamera { fill: color-mix(in srgb, var(--murekkep) 60%, white); }
+  .balon rect { fill: white; } .balon text { font: 600 26px var(--f-sans); fill: var(--murekkep); }
+  .balon.sag rect { fill: var(--c-s1); } .balon.sag text { fill: white; }
+  .bl1 { animation: balon 6s ease-in-out infinite; } .bl2 { animation: balon 6s ease-in-out infinite 1.5s; } .bl3 { animation: balon 6s ease-in-out infinite 3s; }
+  @keyframes balon { 0%, 100% { opacity: 0; transform: translateY(16px); } 15%, 70% { opacity: 1; transform: none; } }
+  .nokta { fill: color-mix(in srgb, var(--murekkep) 50%, white); animation: nokta 1.2s ease-in-out infinite; } .n2 { animation-delay: .2s; } .n3 { animation-delay: .4s; }
+  @keyframes nokta { 50% { transform: translateY(-6px); } }
 
-  /* Son durak: uçak yavaşça tırmanmaya devam ediyor. */
-  .foto.son { transform-origin: 50% 50%; animation: tirman 14s ease-in-out infinite alternate; }
-  @keyframes tirman { from { transform: scale(1.02) translate(-6px, 6px); } to { transform: scale(1.07) translate(14px, -14px); } }
+  /* 2 · Dortmund */
+  .s2-gok1 { stop-color: color-mix(in srgb, var(--c-s1) 40%, black); } .s2-gok2 { stop-color: color-mix(in srgb, var(--c-s5) 40%, color-mix(in srgb, var(--c-s1) 50%, black)); }
+  .s2-ay { fill: color-mix(in srgb, var(--c-s4) 25%, white); } .s2-ay-golge { fill: color-mix(in srgb, var(--c-s1) 40%, black); }
+  .s2-uzak { fill: color-mix(in srgb, var(--c-s1) 25%, color-mix(in srgb, white 30%, black)); }
+  .s2-uzak2 { fill: color-mix(in srgb, var(--c-s1) 25%, black); }
+  .pilon { fill: var(--sari); }
+  .projektor { fill: white; animation: parilda 1.8s ease-in-out infinite var(--g); }
+  .s2-sehir { fill: color-mix(in srgb, var(--c-s1) 20%, black); }
+  .s2-pencere-sari { fill: color-mix(in srgb, var(--c-s4) 70%, white); animation: parilda 5s steps(1) infinite var(--g); }
+  .tugla-golge { fill: black; opacity: .22; } .tugla-kenar { fill: color-mix(in srgb, var(--c-s2) 30%, black); }
+  .ekran-cerceve { fill: var(--murekkep); }
+  .led { fill: var(--sari); animation: led 1.4s steps(2) infinite var(--g); }
+  @keyframes led { 50% { fill: var(--c-s5); } }
+  .s2-tugla-pencere { fill: color-mix(in srgb, var(--c-s4) 60%, var(--c-s2)); opacity: .85; }
+  .iskele { fill: none; stroke: color-mix(in srgb, var(--murekkep) 60%, white); stroke-width: 6; }
+  .altin-u { fill: var(--sari); }
+  .altin-u-isik { fill: none; stroke: color-mix(in srgb, var(--c-s4) 40%, white); stroke-width: 10; opacity: .5; animation: u-parla 3s ease-in-out infinite; }
+  @keyframes u-parla { 50% { opacity: 0; stroke-width: 26; } }
+  .s2-kapi { fill: color-mix(in srgb, var(--c-s4) 40%, white); }
+  .s2-yol { fill: color-mix(in srgb, var(--c-s1) 15%, black); }
+  .tramvay2 { animation: tram2 11s linear infinite; }
+  @keyframes tram2 { from { transform: translate(-460px, 760px); } to { transform: translate(1660px, 760px); } }
+  .tram-govde { fill: color-mix(in srgb, var(--c-s4) 10%, white); } .tram-serit { fill: var(--kirmizi); }
+  .tram-cam { fill: color-mix(in srgb, var(--c-s4) 60%, white); } .tram-pantograf { fill: none; stroke: var(--murekkep); stroke-width: 4; }
 
-  /* Altyazıdaki logo plakası: marka rengi koyu temada da okunsun. */
-  .baslik { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
-  .plaka { display: inline-grid; place-items: center; block-size: 1.9rem; padding: .3rem .55rem; border-radius: 8px; background: white;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-text) 12%, transparent); }
-  .plaka img { block-size: 100%; inline-size: auto; max-inline-size: 7.5rem; display: block; }
-  .altyazi li.aktif .plaka { animation: plaka-gel .6s cubic-bezier(.3, 1.5, .5, 1) both; }
-  .altyazi li.aktif .plaka + .plaka { animation-delay: .08s; }
-  @keyframes plaka-gel { from { opacity: 0; transform: translateY(8px) rotate(-6deg) scale(.85); } }
-  .kredi { font-family: var(--f-mono); font-size: .68rem; color: var(--c-muted); opacity: .8; }
+  /* 3 · Leipzig */
+  .s3-gok1 { stop-color: color-mix(in srgb, var(--c-s1) 40%, white); } .s3-gok2 { stop-color: color-mix(in srgb, var(--c-s2) 22%, white); }
+  .s3-uzak { fill: color-mix(in srgb, var(--c-s1) 15%, color-mix(in srgb, white 70%, black)); } .s3-uzak-koyu { fill: color-mix(in srgb, var(--c-s1) 15%, color-mix(in srgb, white 55%, black)); }
+  .s3-havuz { fill: color-mix(in srgb, var(--c-s1) 40%, white); }
+  .s3-cam { fill: color-mix(in srgb, var(--c-s1) 30%, color-mix(in srgb, white 60%, black)); } .s3-cam-isik { fill: white; opacity: .18; }
+  .s3-kat { stroke: color-mix(in srgb, var(--c-s1) 25%, black); stroke-width: 2; opacity: .5; }
+  .s3-anten { fill: var(--murekkep); } .s3-mdr { font: 700 26px var(--f-sans); fill: white; }
+  .s3-cephe { fill: url(#yl-tas); } .s3-cati { fill: color-mix(in srgb, var(--c-s2) 50%, black); }
+  .s3-kule-cati { fill: color-mix(in srgb, var(--c-s3) 45%, black); }
+  .s3-kemer { fill: color-mix(in srgb, var(--c-s4) 20%, color-mix(in srgb, white 45%, black)); }
+  .s3-pencere { fill: color-mix(in srgb, var(--c-s1) 40%, black); }
+  .sb-k { fill: color-mix(in srgb, var(--c-s2) 70%, black); } .sb-a { fill: color-mix(in srgb, var(--c-s4) 80%, var(--c-s2)); }
+  .dusen-yaprak { fill: var(--c-s2); animation: dus var(--h) linear infinite var(--g); }
+  @keyframes dus { from { transform: translate(var(--x), 480px) rotate(0); opacity: 0; } 10% { opacity: 1; } to { transform: translate(calc(var(--x) + 120px), 760px) rotate(540deg); opacity: 0; } }
+  .s3-kaldirim { fill: color-mix(in srgb, var(--c-s4) 12%, color-mix(in srgb, white 75%, black)); }
+  .s3-yol { fill: color-mix(in srgb, var(--c-s1) 10%, color-mix(in srgb, white 30%, black)); }
+  .ray { fill: color-mix(in srgb, white 60%, black); }
+  .havai { stroke: var(--murekkep); stroke-width: 2; } .havai-direk { fill: color-mix(in srgb, var(--murekkep) 70%, white); }
+  .tram3-govde { fill: color-mix(in srgb, var(--c-s4) 8%, white); stroke: color-mix(in srgb, var(--murekkep) 30%, white); stroke-width: 4; }
+  .tram3-alt { fill: color-mix(in srgb, var(--c-s1) 55%, black); } .tram3-serit { fill: var(--c-s1); }
+  .tram3-cam { fill: color-mix(in srgb, var(--c-s1) 35%, black); } .tram3-yolcu { fill: color-mix(in srgb, var(--c-s1) 20%, black); }
+  .tram3-kapi { fill: var(--murekkep); }
+  .tram3-hat { fill: var(--murekkep); } .tram3-no { font: 700 22px var(--f-mono); fill: var(--sari); }
+  .kivilcim { fill: color-mix(in srgb, var(--c-s1) 30%, white); animation: kivilcim 2.6s steps(1) infinite; }
+  @keyframes kivilcim { 0%, 80% { opacity: 0; } 82%, 90% { opacity: 1; } 86% { opacity: .2; } }
+  .bisiklet { animation: bisiklet 9s linear infinite; }
+  @keyframes bisiklet { from { transform: translate(-140px, 965px); } to { transform: translate(1700px, 965px); } }
+  .bis-teker { fill: none; stroke: var(--murekkep); stroke-width: 5; } .bis-kadro { fill: none; stroke: var(--kirmizi); stroke-width: 5; stroke-linejoin: round; }
+  .bis-insan { fill: none; stroke: var(--murekkep); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 4 · Trendyol, İstanbul */
+  .s4-gok1 { stop-color: color-mix(in srgb, var(--c-s1) 45%, white); } .s4-gok2 { stop-color: color-mix(in srgb, var(--c-s4) 40%, white); } .s4-gok3 { stop-color: color-mix(in srgb, var(--c-s2) 55%, white); }
+  .s4-gunes { fill: color-mix(in srgb, var(--c-s4) 60%, white); }
+  .s4-siluet { fill: color-mix(in srgb, var(--c-s2) 25%, color-mix(in srgb, var(--c-s1) 35%, black)); }
+  .s4-siluet2 { fill: color-mix(in srgb, var(--c-s1) 35%, black); }
+  .s4-pencere { fill: var(--sari); }
+  .s4-kopru rect, .s4-kopru line, .s4-kopru path { fill: color-mix(in srgb, var(--c-s1) 30%, black); stroke: color-mix(in srgb, var(--c-s1) 30%, black); stroke-width: 2.5; }
+  .s4-kopru path { fill: none; stroke-width: 6; }
+  .s4-den1 { stop-color: color-mix(in srgb, var(--c-s1) 55%, var(--c-s4)); } .s4-den2 { stop-color: color-mix(in srgb, var(--c-s1) 55%, black); }
+  .s4-isilti { fill: color-mix(in srgb, var(--c-s4) 60%, white); animation: parilda 2.4s ease-in-out infinite var(--g); }
+  .vapur4 { animation: vapur4 26s linear infinite; }
+  @keyframes vapur4 { from { transform: translate(-260px, 640px); } to { transform: translate(1700px, 640px); } }
+  .s4-sahil { fill: color-mix(in srgb, var(--c-s4) 15%, color-mix(in srgb, white 70%, black)); }
+  .korkuluk { fill: color-mix(in srgb, var(--c-s1) 30%, black); }
+  .s4-yol { fill: color-mix(in srgb, var(--c-s1) 12%, color-mix(in srgb, white 25%, black)); }
+  .direk4 { fill: color-mix(in srgb, white 30%, black); }
+  .pano4 { fill: var(--turuncu); } .pano4-alt { fill: color-mix(in srgb, var(--c-s2) 60%, black); }
+  .kurye4 { animation: kurye4 6.5s cubic-bezier(.45, .1, .55, .9) infinite; }
+  @keyframes kurye4 { from { transform: translate(-320px, 930px); } to { transform: translate(1800px, 930px); } }
+  .hiz rect { fill: white; opacity: .7; }
+  .jant { stroke: white; stroke-width: 4; transform-origin: 0 0; animation: tur .4s linear infinite; } .j2 { transform-origin: 200px 0; }
+  .moto-govde { fill: var(--turuncu); } .moto-on { fill: none; stroke: var(--murekkep); stroke-width: 8; stroke-linecap: round; }
+  .kurye-kutu4 { fill: var(--turuncu); stroke: color-mix(in srgb, var(--c-s2) 60%, black); stroke-width: 4; } .kurye-kutu4-serit { fill: white; }
+  .kurye-govde4 { fill: color-mix(in srgb, var(--c-s2) 70%, black); } .kurye-kol { stroke: color-mix(in srgb, var(--c-s2) 70%, black); stroke-width: 16; stroke-linecap: round; }
+  .kask4 { fill: var(--turuncu); stroke: color-mix(in srgb, var(--c-s2) 60%, black); stroke-width: 4; } .vizor { fill: var(--murekkep); }
+
+  /* 5 · Paris */
+  .s5-gok1 { stop-color: color-mix(in srgb, var(--c-s1) 35%, white); } .s5-gok2 { stop-color: color-mix(in srgb, var(--c-s5) 25%, white); }
+  .eyfel-dolgu { fill: color-mix(in srgb, var(--c-s2) 25%, color-mix(in srgb, white 50%, black)); opacity: .55; }
+  .eyfel-hat { fill: none; stroke: color-mix(in srgb, var(--c-s2) 25%, color-mix(in srgb, white 30%, black)); stroke-width: 4; stroke-linejoin: round; }
+  .eyfel-kat, .eyfel-hat-dolu { fill: color-mix(in srgb, var(--c-s2) 25%, color-mix(in srgb, white 30%, black)); }
+  .eyfel-isik { fill: color-mix(in srgb, var(--c-s4) 40%, white); animation: parilda .9s steps(1) infinite var(--g); }
+  .eyfel-fener { fill: color-mix(in srgb, var(--c-s4) 60%, white); opacity: .6; animation: parilda 2s ease-in-out infinite; }
+  .s5-tas { fill: url(#yl-tas); } .s5-mansart { fill: color-mix(in srgb, var(--c-s1) 22%, color-mix(in srgb, white 55%, black)); }
+  .s5-catipencere { fill: color-mix(in srgb, var(--c-s1) 30%, black); } .s5-baca { fill: color-mix(in srgb, var(--c-s2) 50%, black); }
+  .s5-pencere { fill: color-mix(in srgb, var(--c-s1) 40%, black); } .s5-perde { fill: white; opacity: .5; }
+  .s5-balkon { fill: var(--murekkep); }
+  .s5-kafe { fill: color-mix(in srgb, var(--c-s3) 40%, black); }
+  .s5-tente { fill: var(--kirmizi); } .s5-tente-serit { fill: white; opacity: .9; }
+  .s5-kafe-yazi { font: 700 32px var(--f-serif); fill: var(--sari); letter-spacing: .2em; }
+  .s5-kafe-cerceve { fill: var(--sari); } .s5-kafe-cam { fill: color-mix(in srgb, var(--c-s4) 50%, white); opacity: .7; }
+  .morris-govde { fill: color-mix(in srgb, var(--c-s3) 50%, black); } .morris-kubbe { fill: color-mix(in srgb, var(--c-s3) 50%, black); }
+  .morris-afis { fill: color-mix(in srgb, var(--c-s4) 25%, white); } .a2 { fill: color-mix(in srgb, var(--c-s5) 45%, white); } .morris-bant { fill: color-mix(in srgb, var(--c-s3) 35%, black); }
+  .fener-direk { fill: var(--murekkep); } .fener-isik5 { fill: color-mix(in srgb, var(--c-s4) 55%, white); opacity: .7; animation: parilda 3s ease-in-out infinite; }
+  .s5-kaldirim { fill: color-mix(in srgb, var(--c-s4) 10%, color-mix(in srgb, white 75%, black)); }
+  .s5-yol { fill: color-mix(in srgb, var(--c-s1) 10%, color-mix(in srgb, white 35%, black)); }
+  .arnavut { fill: color-mix(in srgb, var(--c-s1) 10%, color-mix(in srgb, white 45%, black)); }
+  .heetch { animation: heetch 12s cubic-bezier(.5, 0, .5, 1) infinite; }
+  @keyframes heetch { 0% { transform: translate(-340px, 900px); } 35%, 62% { transform: translate(420px, 900px); } 100% { transform: translate(1700px, 900px); } }
+  .hc-ust { stop-color: color-mix(in srgb, var(--c-s5) 75%, white); } .hc-alt { stop-color: color-mix(in srgb, var(--c-s5) 80%, black); }
+  .hc-golge { fill: black; opacity: .3; }
+  .hc-cam { fill: color-mix(in srgb, var(--c-s1) 30%, black); }
+  .hc-tepe { fill: white; } .hc-tepe-yazi { font: 800 13px var(--f-sans); fill: var(--pembe); }
+  .hc-yazi { font: 800 26px var(--f-sans); fill: white; letter-spacing: .02em; }
+  .hc-far { fill: color-mix(in srgb, var(--c-s4) 40%, white); }
+  .hc-teker circle { fill: var(--murekkep); stroke: color-mix(in srgb, var(--murekkep) 50%, white); stroke-width: 6; }
+  .hc-teker line { stroke: white; stroke-width: 3; }
+  .hc-teker { transform-box: fill-box; transform-origin: center; animation: hc-teker 12s cubic-bezier(.5, 0, .5, 1) infinite; }
+  @keyframes hc-teker { 0% { rotate: 0deg; } 35%, 62% { rotate: 900deg; } 100% { rotate: 2400deg; } }
+
+  /* 6 · Havalimanı */
+  .s6-gok1 { stop-color: color-mix(in srgb, var(--c-s1) 65%, white); } .s6-gok2 { stop-color: color-mix(in srgb, var(--c-s1) 18%, white); }
+  .kalkan { fill: color-mix(in srgb, white 45%, black); animation: kalkis 14s linear infinite; }
+  @keyframes kalkis { from { transform: translate(-200px, 460px) rotate(-12deg); } to { transform: translate(1800px, 40px) rotate(-12deg); } }
+  .terminal { fill: color-mix(in srgb, var(--c-s1) 15%, color-mix(in srgb, white 75%, black)); }
+  .terminal-cam { fill: color-mix(in srgb, var(--c-s1) 45%, black); opacity: .7; }
+  .kule-govde { fill: color-mix(in srgb, white 82%, black); } .kule-cam { fill: color-mix(in srgb, var(--c-s1) 45%, black); }
+  .kule-isik { fill: var(--kirmizi); animation: yanson 1.6s steps(1) infinite; }
+  .apron6 { fill: color-mix(in srgb, var(--c-s1) 8%, color-mix(in srgb, white 72%, black)); }
+  .pist-cizgi { fill: white; } .sari-hat { fill: none; stroke: var(--sari); stroke-width: 6; }
+  .koruk { fill: color-mix(in srgb, white 70%, black); }
+  .ucak-golge { fill: black; opacity: .18; }
+  .ucak-ust { stop-color: white; } .ucak-orta { stop-color: color-mix(in srgb, white 94%, var(--c-s1)); } .ucak-alt { stop-color: color-mix(in srgb, white 75%, black); }
+  .ucak-kuyruk, .ucak-yatay { fill: var(--kirmizi); } .kus-zemin { fill: white; } .kus { fill: var(--kirmizi); }
+  .kanat, .kanat-arka { fill: color-mix(in srgb, white 85%, black); stroke: color-mix(in srgb, white 60%, black); stroke-width: 2; }
+  .motor6 { fill: color-mix(in srgb, white 90%, black); stroke: color-mix(in srgb, white 60%, black); stroke-width: 2; } .motor6-ic { fill: var(--murekkep); }
+  .ucak-cam { fill: color-mix(in srgb, var(--c-s1) 40%, black); }
+  .ucak-kapi { fill: none; stroke: color-mix(in srgb, white 60%, black); stroke-width: 2; }
+  .kokpit { fill: var(--murekkep); } .ucak-serit { fill: var(--kirmizi); }
+  .ucak-yazi { font: 800 30px var(--f-sans); fill: var(--murekkep); letter-spacing: .12em; }
+  .iniş { fill: color-mix(in srgb, white 45%, black); }
+  .flas { fill: var(--kirmizi); animation: yanson 1.2s steps(1) infinite; } .flas.yesil { fill: var(--c-s3); animation-delay: .6s; }
+  .ucak6 { animation: rolanti 4s ease-in-out infinite; }
+  @keyframes rolanti { 50% { transform: translateY(-2px); } }
+  .apron-arac { animation: arac 16s linear infinite; }
+  @keyframes arac { from { transform: translate(1700px, 860px) scaleX(-1); } to { transform: translate(-200px, 860px) scaleX(-1); } }
+  .arac-govde { fill: var(--sari); } .tepe-isik6 { fill: var(--turuncu); animation: yanson .8s steps(1) infinite; }
 
   @media (prefers-reduced-motion: reduce) {
     .sahne *, .plaka { animation: none !important; }
