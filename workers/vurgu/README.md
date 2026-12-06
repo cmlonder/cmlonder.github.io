@@ -20,7 +20,14 @@ GitHub'da gizlemek (Hide) yeterli, worker gizlenen yorumu göstermiyor.
    npx wrangler deploy        # çıktıdaki https://vurgu.<hesap>.workers.dev adresi
    ```
 
-2. GitHub App aç: https://github.com/settings/apps/new
+2. Kısa yol: `node kur.mjs https://vurgu.<hesap>.workers.dev`. Tarayıcıda hazır
+   doldurulmuş GitHub App formu açılıyor, "Create" ve ardından depoyu seçip
+   "Install" demek yetiyor; dört değer doğrudan worker'a secret olarak gidiyor.
+   Bu yolla açılan uygulamada okur token'ı 8 saatte doluyor, worker 401 dönünce
+   istemci okuru yeniden giriş penceresine gönderiyor. 3. ve 4. adımlar elle
+   yapmak isteyen için.
+
+   Elle: GitHub App aç: https://github.com/settings/apps/new
    - GitHub App name: boşta olan herhangi bir ad (giriş ekranında okur bunu görüyor)
    - Homepage URL: `https://cmlonder.com`
    - Callback URL: `https://vurgu.<hesap>.workers.dev/v1/geri`
