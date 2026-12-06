@@ -168,7 +168,8 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
       {ikonlu ? (
         <ul class="karolar">
           {p.bilgi.map((b, i) => (
-            <li class="karo" data-reveal style={`--i:${i};--gec:${(i % 3) * 0.12}s;--renk:var(--c-s${(i % 5) + 1})`}>
+            <li class="karo" data-reveal style={`--i:${i};--gec:${(i % 3) * 0.12}s`}>
+              <span class="karo-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span class="karo-ikon">{b.ikon && <HakkimdaIkon ad={b.ikon} />}</span>
               <h3>{b.grup}</h3>
               {b.ozet && <p class="karo-ozet">{b.ozet}</p>}
@@ -380,43 +381,51 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
   .rol-donem { font-family: var(--f-mono); font-size: var(--t-xs) !important; color: var(--c-muted); }
   @media (prefers-reduced-motion: reduce) { .rol-izgara li:first-child .rol-nokta { animation: none; } }
 
-  /* — Üzerine çalıştıklarım: ikonlu karolar — */
-  .karolar { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-s); grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+  /* — Üzerine çalıştıklarım: ikonlu karolar —
+     Renk tek: metin rengi + vurgu. Gradyan, renkli zemin, gölge yok;
+     karolar ince çizgilerle bölünmüş tek bir yüzey (DESIGN.md). */
+  .karolar {
+    list-style: none; margin: 0; padding: 0; display: grid; gap: 0;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    background: var(--c-bg); border: 1px solid var(--c-border); border-radius: 14px; overflow: hidden;
+  }
   .karo {
-    position: relative; padding: var(--s-m); border-radius: 22px; overflow: hidden;
-    background: color-mix(in srgb, var(--renk) 7%, var(--c-surface));
-    border: 1px solid color-mix(in srgb, var(--renk) 22%, var(--c-border));
-    transition: transform .35s cubic-bezier(.3, 1.3, .5, 1), box-shadow .35s ease, border-color .25s ease;
+    --renk: var(--c-accent);
+    position: relative; padding: var(--s-m); background: var(--c-bg);
+    box-shadow: 1px 1px 0 0 var(--c-border);
+    transition: background-color .25s ease;
   }
-  .karo::after {
-    content: ''; position: absolute; inset-inline-end: -3rem; inset-block-start: -3rem; inline-size: 9rem; block-size: 9rem; border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--renk) 26%, transparent), transparent 70%);
-    transition: transform .6s ease; pointer-events: none;
+  .karo::before {
+    content: ''; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 2px;
+    background: var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .8, .2, 1);
   }
-  .karo:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 34px color-mix(in srgb, var(--renk) 22%, transparent); border-color: color-mix(in srgb, var(--renk) 55%, var(--c-border)); }
-  .karo:hover::after { transform: scale(1.5); }
-  .karo-ikon { display: inline-grid; place-items: center; inline-size: 3.6rem; block-size: 3.6rem; border-radius: 16px; margin-block-end: var(--s-s);
-    color: var(--renk); background: color-mix(in srgb, var(--renk) 13%, var(--c-bg)); }
+  .karo:hover { background: var(--c-surface); }
+  .karo:hover::before { transform: scaleX(1); }
+  .karo-no { position: absolute; inset-inline-end: var(--s-m); inset-block-start: var(--s-m); font-family: var(--f-mono, ui-monospace, monospace); font-size: var(--t-xs); color: var(--c-muted); letter-spacing: .05em; }
+  .karo-ikon { display: inline-grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 10px; margin-block-end: var(--s-s);
+    color: var(--c-text); border: 1px solid var(--c-border); transition: color .25s ease, border-color .25s ease; }
+  .karo:hover .karo-ikon { color: var(--c-accent); border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-border)); }
   .karo h3 { font-family: var(--f-serif); font-size: var(--t-lg); font-weight: 400; margin-block-end: .3em; }
   .karo-ozet { font-size: var(--t-sm); color: var(--c-muted); margin-block-end: var(--s-s); line-height: 1.45; }
   .cipler { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
   .cipler li {
     font-family: var(--f-sans); font-size: var(--t-xs); padding: .2em .65em; border-radius: 999px;
-    background: var(--c-bg); color: var(--c-text); border: 1px solid color-mix(in srgb, var(--renk) 20%, var(--c-border));
+    background: transparent; color: var(--c-text); border: 1px solid var(--c-border);
   }
   .cipler li.marka { display: inline-flex; align-items: center; gap: .35em; }
   .cipler svg { inline-size: .95em; block-size: .95em; fill: currentColor; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), color .2s ease; }
   .cipler li { cursor: default; transition: background-color .2s ease, border-color .2s ease; }
-  .cipler li:hover { border-color: var(--renk); background: color-mix(in srgb, var(--renk) 12%, var(--c-bg)); }
-  .cipler li:hover svg { transform: rotate(-12deg) scale(1.35); color: var(--renk); }
+  .cipler svg { color: var(--c-muted); }
+  .cipler li:hover { border-color: var(--c-text); }
+  .cipler li:hover svg { transform: rotate(-12deg) scale(1.3); color: var(--c-text); }
   /* Karonun üzerine gelince çipler sırayla zıplıyor: dalga. */
-  .karo:hover .cipler li { animation: dalga .5s cubic-bezier(.3, 1.6, .5, 1) calc(var(--j) * .04s); }
-  @keyframes dalga { 40% { transform: translateY(-5px); } }
+  .karo:hover .cipler li { animation: dalga .45s cubic-bezier(.3, 1.4, .5, 1) calc(var(--j) * .035s); }
+  @keyframes dalga { 40% { transform: translateY(-3px); } }
   .karo:not(.gorunur) .cipler li { opacity: 0; transform: translateY(6px) scale(.96); }
   .karo.gorunur .cipler li { transition: opacity .35s ease calc(.35s + var(--j) * .045s), transform .35s ease calc(.35s + var(--j) * .045s); }
-  .karo.gorunur { transition: opacity .5s ease var(--gec), transform .35s cubic-bezier(.3, 1.3, .5, 1), box-shadow .35s ease, border-color .25s ease; }
+  .karo.gorunur { transition: opacity .5s ease var(--gec), background-color .25s ease; }
   @media (prefers-reduced-motion: reduce) {
-    .karo, .karo::after, .dilim, .cipler li { transition: none !important; transform: none !important; opacity: 1 !important; }
+    .karo, .karo::before, .dilim, .cipler li { transition: none !important; transform: none !important; opacity: 1 !important; }
   }
 
   .know { display: grid; gap: var(--s-2xs) var(--s-l); margin: 0; max-inline-size: 52rem; }

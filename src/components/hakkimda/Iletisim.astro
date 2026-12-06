@@ -5,6 +5,7 @@
  * yeni bir zarf yerine geliyor. Sosyal bağlantılar pul gibi.
  */
 import { CONTACT } from '../../config';
+import { siGithub } from 'simple-icons';
 interface Props { baslik: string; metin: string }
 const { baslik, metin } = Astro.props;
 ---
@@ -23,11 +24,19 @@ const { baslik, metin } = Astro.props;
       <svg class="ucak" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 30 L62 4 L44 58 L30 38 Z" /><path d="M30 38 L62 4 L24 34 Z" class="ucak-ic" /></svg>
     </div>
     <div class="eylemler">
-      <a class="yaz" href={`mailto:${CONTACT.email}`} data-yaz data-adres={CONTACT.email}>E-posta gönder <span aria-hidden="true">✈</span></a>
+      <a class="yaz" href={`mailto:${CONTACT.email}`} data-yaz data-adres={CONTACT.email}><svg class="zarf-ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3 6.5l9 6.5 9-6.5" /></svg>E-posta gönder <span aria-hidden="true">✈</span></a>
       <button type="button" class="kopyala" data-kopyala-adres={CONTACT.email}>Adresi kopyala</button>
       <p class="pullar">
-        <a class="pul p1" href={CONTACT.linkedin} rel="me">LinkedIn</a>
-        <a class="pul p2" href={CONTACT.github} rel="me">GitHub</a>
+        <a class="pul p1" href={CONTACT.linkedin} rel="me">
+          <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" class="zemin" /><rect x="5" y="9.5" width="3" height="9" class="harf" /><circle cx="6.5" cy="6.3" r="1.8" class="harf" /><path class="harf" d="M10.5 9.5h2.9v1.3c.5-.9 1.7-1.6 3.2-1.6 2.6 0 3.4 1.7 3.4 4.2v5.1h-3v-4.6c0-1.2-.3-2.1-1.5-2.1s-2 .9-2 2.2v4.5h-3z" /></svg>
+          <span>LinkedIn</span>
+          <svg class="damga" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" /><circle cx="50" cy="50" r="36" /><path d="M-4 40q13-9 26 0t26 0 26 0 26 0 26 0M-4 60q13-9 26 0t26 0 26 0 26 0 26 0" /></svg>
+        </a>
+        <a class="pul p2" href={CONTACT.github} rel="me">
+          <svg class="logo gh" viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg>
+          <span>GitHub</span>
+          <svg class="damga" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" /><circle cx="50" cy="50" r="36" /><path d="M-4 40q13-9 26 0t26 0 26 0 26 0 26 0M-4 60q13-9 26 0t26 0 26 0 26 0 26 0" /></svg>
+        </a>
       </p>
     </div>
   </div>
@@ -87,13 +96,28 @@ const { baslik, metin } = Astro.props;
   .kopyala { font: inherit; font-family: var(--f-sans); font-size: var(--t-sm); background: none; border: 0; padding: 0; color: var(--c-accent); cursor: pointer; text-decoration: underline; text-underline-offset: .3em; }
   .pullar { display: flex; gap: var(--s-s); margin: var(--s-2xs) 0 0; }
   .pul {
-    position: relative; display: grid; place-items: center; inline-size: 6.4rem; block-size: 4.4rem; font-family: var(--f-serif); font-size: var(--t-sm); color: var(--c-text); text-decoration: none;
-    background: var(--c-surface);
+    position: relative; display: grid; place-items: center; align-content: center; gap: .35rem; inline-size: 6.6rem; block-size: 5.4rem; font-family: var(--f-serif); font-size: var(--t-xs); color: var(--c-text); text-decoration: none;
+    background: var(--c-surface); overflow: visible;
     border: 2px solid var(--renk); outline: 6px dotted var(--c-bg); outline-offset: -3px;
     box-shadow: 0 0 0 6px var(--c-surface), 0 0 0 7px color-mix(in srgb, var(--c-text) 15%, transparent);
     transition: transform .3s cubic-bezier(.3, 1.5, .5, 1);
   }
-  .p1 { --renk: var(--c-s1); rotate: -4deg; } .p2 { --renk: var(--c-s3); rotate: 3deg; }
-  .pul:hover { transform: translateY(-4px) rotate(4deg) scale(1.05); }
-  @media (prefers-reduced-motion: reduce) { .mektup, .kapak, .yaz, .pul { transition: none; } .uctu *, .yaz:hover span { animation: none !important; } }
+  .p1 { --renk: var(--c-s1); rotate: -4deg; } .p2 { --renk: var(--c-text); rotate: 3deg; }
+  .logo { inline-size: 2rem; block-size: 2rem; transition: transform .45s cubic-bezier(.3, 1.8, .5, 1); }
+  .logo .zemin { fill: var(--c-s1); } .logo .harf { fill: var(--c-surface); }
+  .logo.gh { fill: var(--c-text); transform-origin: 50% 90%; }
+  /* Üzerine gelince pul kalkıyor, üstüne posta damgası iniyor; LinkedIn
+     ikonu zıplıyor, GitHub kedisi kuyruk sallar gibi sağa sola yalpalıyor. */
+  .damga { position: absolute; inset: -18% -30% auto auto; inline-size: 4.6rem; fill: none; stroke: color-mix(in srgb, var(--c-accent) 70%, transparent); stroke-width: 3;
+    opacity: 0; transform: scale(1.8) rotate(-30deg); pointer-events: none; transition: opacity .2s ease, transform .35s cubic-bezier(.2, 1.4, .4, 1); }
+  .pul:hover, .pul:focus-visible { transform: translateY(-5px) rotate(4deg) scale(1.05); }
+  .pul:hover .damga, .pul:focus-visible .damga { opacity: 1; transform: scale(1) rotate(-12deg); }
+  .p1:hover .logo { animation: zipla .6s cubic-bezier(.3, 1.6, .5, 1); }
+  .p2:hover .logo { animation: yalpa .9s ease-in-out; }
+  @keyframes zipla { 40% { transform: translateY(-8px) scale(1.12); } 70% { transform: translateY(1px) scale(.96, 1.04); } }
+  @keyframes yalpa { 20% { transform: rotate(-14deg); } 45% { transform: rotate(11deg); } 70% { transform: rotate(-6deg); } }
+  .zarf-ik { inline-size: 1.15em; block-size: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .yaz:hover .zarf-ik path { animation: kapak-ac .5s ease both; transform-origin: 50% 27%; transform-box: view-box; }
+  @keyframes kapak-ac { to { transform: scaleY(-1); } }
+  @media (prefers-reduced-motion: reduce) { .mektup, .kapak, .yaz, .pul { transition: none; } .uctu *, .yaz:hover span, .pul:hover .logo, .yaz:hover .zarf-ik path { animation: none !important; } .damga { transition: none; } }
 </style>

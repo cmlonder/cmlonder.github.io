@@ -93,6 +93,13 @@ Projeler sayfasının yaklaşımı bütün "ne yaptım" içeriği için kural:
   `color-mix()` kullanıyor, ham hex yazmıyor. Açık ve koyu tema ikisi birden.
 - Sıralı veri (kitabın kısımları gibi) iki token arasında `color-mix` ile ton
   rampası; kategorik veri `--c-s1..5`.
+- AI kokan renk ve yüzey yok. Kartın köşesinde bulanık radial gradyan, her
+  karta ayrı pastel zemin, renkli gölge, gökkuşağı gibi dönen seri renkleri
+  Cemal'in gözünde hemen "AI yapmış" diye okunuyor. Kartlar nötr zemin, ince
+  `--c-border` çizgi ve tek vurgu rengiyle (`--c-accent`) kuruluyor; renk
+  yalnızca bir şeyi ayırt etmek gerektiğinde (seri, durum, marka) giriyor.
+  Hareket rengi değil biçimi canlandırıyor: çizgi uzar, ikon çizilir, çip zıplar.
+  Örnek: Hakkımda'daki "Üzerine çalıştıklarım" ızgarası.
 
 ## 6. Metin
 
