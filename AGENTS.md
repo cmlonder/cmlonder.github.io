@@ -195,7 +195,9 @@ Ortak sözleşme (dosya adı, frontmatter, gövde, kaynak, görülmüş hatalar)
 Bülten görseli fotoğraf değil, içerikten çizilen SVG sahne: `RadarGorsel.astro`
 (seri başına sahne; konu, repo, arXiv, gelir `lib/radar.ts`'ten). Indie Oyun
 Bülteni'nde görsel `RadarOyun.astro` + `scripts/radar-oyun.ts`: bültenin piksel
-yaratığıyla oynanan beş seviyeli mini oyun. Hareketler yalnızca opacity/transform,
+yaratığıyla oynanan beş seviyeli mini oyun. **Oyun yalnızca `/radar` anasayfasında**
+(`RadarKart oyun`); bülten ve seri sayfasında oyun yazıya aitmiş gibi okunuyordu,
+orada fotoğraf ya da durağan sahne var (Cemal, 6 Ara). Hareketler yalnızca opacity/transform,
 ekrana girince başlar, `prefers-reduced-motion`'da durur. Cemal bu tür etkileşimi
 uygun her yerde istiyor.
 

@@ -67,7 +67,7 @@ const digerleri = series
       <section class="on" aria-labelledby="on-baslik">
         <div class="manset">
           <h2 id="on-baslik" class="bolum-adi">En yeni sayı</h2>
-          <RadarKart entry={manset} boy="manset" />
+          <RadarKart entry={manset} boy="manset" oyun />
         </div>
         {digerleri.length > 0 && (
           <aside class="yan" aria-labelledby="yan-baslik">
@@ -93,7 +93,7 @@ const digerleri = series
           </p>
         </header>
         <div class="icerik">
-          <RadarKart entry={s.entries[0]} boy="kart" seriGoster={false} />
+          <RadarKart entry={s.entries[0]} boy="kart" seriGoster={false} oyun />
           <div class="liste">
             {s.entries.slice(1, 5).map((e) => <RadarKart entry={e} seriGoster={false} />)}
           </div>
