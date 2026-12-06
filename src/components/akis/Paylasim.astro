@@ -11,19 +11,19 @@
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import { SITE } from '../../config';
+import Tweet from './Tweet.astro';
 
 interface Props { entry: CollectionEntry<'now'>; href: string; tek?: boolean }
 const { entry, href, tek = false } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const tur = d.url ? 'link' : 'not';
 const alan = d.url ? new URL(d.url).hostname.replace(/^www\./, '') : '';
 const saat = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(d.date);
 const uzun = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Istanbul' }).format(d.date);
 const tam = new URL(href, SITE.url).toString();
 ---
 
-<article class:list={['kayit', tek && 'tek', d.pinned && 'sabit']} data-tur={tur} id={entry.id.split('/').pop()}>
+<article class:list={['kayit', tek && 'tek', d.pinned && 'sabit']} id={entry.id.split('/').pop()}>
   <p class="saat">
     {tek
       ? <time datetime={d.date.toISOString()} title={uzun}>{saat}</time>
@@ -34,6 +34,8 @@ const tam = new URL(href, SITE.url).toString();
   <div class="icerik">
     {d.title && <h2 class="baslik">{d.title}</h2>}
     <div class="metin"><Content /></div>
+
+    {d.tweet && <Tweet {...d.tweet} />}
 
     {d.url && (
       <a class="baglanti" href={d.url} rel="noopener">
