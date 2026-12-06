@@ -210,16 +210,17 @@ en son üretilmiş görsel. Kadın görünen, müstehcen ya da AI kokan görsel 
 `scripts/data/radar-foto-red.json`'da, tekrar önerilmez. Fotoğrafı olmayan bülten eski SVG
 sahnesinde kalır.
 
-Günlük iş `.github/workflows/radar-foto.yml`: her gün 10:00 (İstanbul) o güne kadar
-gelen bültenler için aday toplar, Claude'a (`sec`, claude-opus-5-5, görsel girdi) yukarıdaki
-kurallarla seçtirir, yerleştirir, build edip deploy eder. `ANTHROPIC_API_KEY` sırrı yoksa
-hiçbir görsel konmaz. Uygun görsel çıkmayan bülten manifest'e boş liste olarak yazılır,
-ertesi gün yeniden denenmez; tekrar denemek için o satırı sil.
+Günlük iş Cemal'in Mac'inde, Multica'da zamanlanmış bir ajan (Claude): her gün 10:00
+(İstanbul) o güne kadar gelen bültenler için aday toplar, kontak sayfalarına bakıp yukarıdaki
+kurallarla seçer, yerleştirir, build edip `main`'e iter (deploy push'la başlar). Talimatı
+[`scripts/radar-foto-ajan.md`](./scripts/radar-foto-ajan.md). GitHub Actions'ta değil, çünkü
+Cemal işin kendi makinesindeki ajanında koşmasını istiyor. Uygun görsel çıkmayan bülten
+manifest'e boş liste olarak yazılır, ertesi gün yeniden denenmez; tekrar denemek için o satırı sil.
 
 ```bash
 node scripts/radar-foto.mjs hazirla --eksik   # manifest'te kaydı olmayan bültenler
-node scripts/radar-foto.mjs topla             # ağ ister: GitHub runner'da ya da Mac'te (bulut sandbox'ta değil)
-node scripts/radar-foto.mjs sec               # Claude seçer -> .radar-foto/karar.json (ANTHROPIC_API_KEY)
+node scripts/radar-foto.mjs topla             # ağ ister: Mac'te (bulut sandbox'ta değil)
+node scripts/radar-foto.mjs sec               # isteğe bağlı: API ile seçim (ANTHROPIC_API_KEY); ajan bunu kendisi yapıyor
 node scripts/radar-foto.mjs yerlestir
 node scripts/radar-foto.mjs kontakt           # elle bakmak için numaralı temas kâğıtları
 node scripts/radar-foto.mjs eksik

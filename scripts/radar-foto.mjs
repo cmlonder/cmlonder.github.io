@@ -378,6 +378,8 @@ async function yerlestir([hedef = join(KOK, 'aday'), kararYolu = join(KOK, 'kara
       });
     }
     if (kayit.length) { manifest[id] = kayit; yeni++; }
+    // Boş seçim = denendi, uygun görsel yok; ertesi gün yeniden denenmez.
+    else if (!manifest[id]) manifest[id] = [];
   }
   const sirali = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
   yaz(MANIFEST, sirali);
