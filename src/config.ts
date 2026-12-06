@@ -492,7 +492,7 @@ export const COMMENTS = {
  * Kurulum: workers/vurgu/README.md.
  */
 export const VURGU = {
-  api: '',                  // https://vurgu.<hesap>.workers.dev
+  api: 'https://vurgu.cemalonder1.workers.dev',                  // https://vurgu.<hesap>.workers.dev
 };
 
 /**
