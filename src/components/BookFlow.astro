@@ -1,7 +1,8 @@
 ---
 import BookReportText from './BookReportText.astro';
 import type { InteractiveChapter } from '../lib/interactive-books';
-const { chapter } = Astro.props as { chapter: InteractiveChapter };
+import { sahneler } from '../data/kitap-sahneleri';
+const { chapter, bookId = '' } = Astro.props as { chapter: InteractiveChapter; bookId?: string };
 const { sections, slides } = chapter;
 const chapterHasSlides = slides.length > 0;
 const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
@@ -37,7 +38,7 @@ const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
       {sections.map(section => (
         <section id={section.id} class="reading-step" data-reading-step={section.id}>
           <h2>{section.title}</h2>
-          <BookReportText text={section.text} />
+          <BookReportText text={section.text} sahneler={sahneler(bookId, chapter.id, section.id)} yer={`${bookId}/${chapter.id}/${section.id}`} />
         </section>
       ))}
     </div>

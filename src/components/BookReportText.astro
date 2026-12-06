@@ -1,5 +1,6 @@
 ---
-const { text } = Astro.props as { text: string };
+import type { Sahne } from '../data/kitap-sahneleri';
+const { text, sahneler = [], yer = '' } = Astro.props as { text: string; sahneler?: Sahne[]; yer?: string };
 type Block =
   | { kind: 'paragraph'; text: string }
   | { kind: 'list'; ordered: boolean; items: string[] }
@@ -44,23 +45,43 @@ for (let index = 0; index < lines.length;) {
   }
   blocks.push({ kind: 'paragraph', text: paragraph.join(' ') });
 }
+
+// Sahneler bir bloğun başına çapalanıyor; bulunamayan çapa build'i durdurur.
+const bas = (block: Block) => block.kind === 'paragraph' ? block.text
+  : block.kind === 'list' ? block.items.join(' ') : block.header.join(' | ');
+const sahneAt = new Map<number, Sahne[]>();
+for (const sahne of sahneler) {
+  const at = blocks.findIndex(block => bas(block).trim().startsWith(sahne.capa));
+  if (at < 0) throw new Error(`Kitap sahnesi çapası bulunamadı: ${yer} ${sahne.etiket} "${sahne.capa}"`);
+  sahneAt.set(at, [...(sahneAt.get(at) ?? []), sahne]);
+}
 ---
 <div class="report-text">
-  {blocks.map(block => {
-    if (block.kind === 'paragraph') return <p>{block.text}</p>;
-    if (block.kind === 'list') {
-      const Tag = block.ordered ? 'ol' : 'ul';
-      return <Tag>{block.items.map(item => <li>{item}</li>)}</Tag>;
-    }
-    return (
-      <div class="report-table" tabindex="0" aria-label="Rapor tablosu">
-        <table>
-          <thead><tr>{block.header.map(label => <th scope="col">{label}</th>)}</tr></thead>
-          <tbody>{block.rows.map(row => <tr>{block.header.map((_, index) => <td>{row[index] ?? ''}</td>)}</tr>)}</tbody>
-        </table>
-      </div>
-    );
-  })}
+  {blocks.map((block, at) => (
+    <>
+      {block.kind === 'paragraph' && <p>{block.text}</p>}
+      {block.kind === 'list' && (block.ordered
+        ? <ol>{block.items.map(item => <li>{item}</li>)}</ol>
+        : <ul>{block.items.map(item => <li>{item}</li>)}</ul>)}
+      {block.kind === 'table' && (
+        <div class="report-table" tabindex="0" aria-label="Rapor tablosu">
+          <table>
+            <thead><tr>{block.header.map(label => <th scope="col">{label}</th>)}</tr></thead>
+            <tbody>{block.rows.map(row => <tr>{block.header.map((_, index) => <td>{row[index] ?? ''}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      )}
+      {(sahneAt.get(at) ?? []).map(sahne => {
+        // Custom element adı; Astro bunu düz HTML etiketi olarak basıyor.
+        const Etiket: any = sahne.etiket;
+        return (
+          <figure class="ks" data-kitap-sahne>
+            <Etiket description={sahne.aciklama}><p class="ks-yedek">{sahne.aciklama}</p></Etiket>
+          </figure>
+        );
+      })}
+    </>
+  ))}
 </div>
 
 <style>

@@ -3,6 +3,7 @@ import Base from '../../../../../layouts/Base.astro';
 import BookFlow from '../../../../../components/BookFlow.astro';
 import BookStudy from '../../../../../components/BookStudy.astro';
 import SavedStudy from '../../../../../components/SavedStudy.astro';
+import '../../../../../styles/kitap-sahne.css';
 import { books, bookHref, type InteractiveBook, type InteractiveChapter } from '../../../../../lib/interactive-books';
 
 export function getStaticPaths() {
@@ -26,7 +27,7 @@ const next = book.chapters[index + 1];
       <p class="intro">{chapter.summary}</p>
     </header>
     <SavedStudy bookId={book.id} chapterTitles={{ [chapter.id]: chapter.title }} />
-    <BookFlow chapter={chapter} />
+    <BookFlow chapter={chapter} bookId={book.id} />
     {(chapter.quiz.length > 0 || chapter.writtenQuiz.length > 0 || chapter.cards.length > 0) && (
       <BookStudy chapter={chapter} />
     )}
@@ -46,6 +47,7 @@ const next = book.chapters[index + 1];
 <script>
   import '../../../../../scripts/interactive-book';
   import '../../../../../scripts/okuma-izi';
+  import '../../../../../scripts/kitap-sahne/boot';
 </script>
 
 <style>

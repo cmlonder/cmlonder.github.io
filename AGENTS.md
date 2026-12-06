@@ -350,6 +350,15 @@ bir sonraki gerçek yazıda kullanılmak üzere duruyor.
 Bir NotebookLM defterini kitaplıkta yeni kitaba dönüştürmek için
 [İnteraktif Kitaplar rehberini](./docs/interactive-books.md) izle.
 
+**Metin içi sahneler (6 Ara 2026).** Bölüm metninin arasına giren animasyon ve
+etkileşimler JSON'a yazılmıyor (import onu baştan üretiyor): yerleşim
+`src/data/kitap-sahneleri.ts` içinde bölüm, alt başlık, çapa ve etiket olarak
+duruyor. Çapa bir paragrafın, listenin ya da tablo başlığının ilk kelimeleri;
+bulunamazsa build durur. Sahneler `src/scripts/kitap-sahne/` altında DOM/SVG
+custom element (`ortak.ts` tabanı, `boot.ts` kaydı), stil
+`src/styles/kitap-sahne.css`. Bölüm bölüm öneri planı (738 öneri, 34 aile):
+https://claude.ai/artifact/DmiGYuphbF5Z8cNLjrMKHF
+
 ## Sunum slaytları
 
 NotebookLM gibi araçlardan çıkan sunumlar **ayrı bir sayfa değil**: slaytlar
