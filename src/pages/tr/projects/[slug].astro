@@ -62,8 +62,29 @@ const slug = entry.id.split('/').pop()!;
     {d.ekranlar.length > 0 && <ProjeEkranlar slug={slug} ekranlar={d.ekranlar} />}
 
     <div class="prose"><Content /></div>
+    <dialog class="ekran-buyuk" data-ekran-dlg>
+      <form method="dialog"><button aria-label="Kapat">×</button></form>
+      <img alt="" />
+    </dialog>
   </article>
 </Base>
+
+<script>
+  // Yazının içindeki ekran görüntüsüne dokununca büyük hali. JS yoksa bağlantı görsele gider.
+  const dlg = document.querySelector<HTMLDialogElement>('[data-ekran-dlg]');
+  if (dlg?.showModal) {
+    const img = dlg.querySelector('img')!;
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-ekran-buyut]');
+      if (!a) return;
+      e.preventDefault();
+      img.src = a.href;
+      img.alt = a.querySelector('img')?.alt ?? '';
+      dlg.showModal();
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>
 
 <style>
   .kapak-yer { margin-block: var(--s-m) var(--s-s); }

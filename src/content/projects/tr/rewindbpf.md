@@ -18,7 +18,7 @@ metrics:
     value: "213"
   - label: "Tam zorlanan platform"
     value: "1 / 3"
-order: 4
+order: 7
 ---
 
 OpenAI Build Week için altı günde, 213 commit'le yaptığım bir prototip. Ürüne dönüşmedi ama fikri o haftadan sonra da aklımda kaldı.
@@ -32,6 +32,16 @@ Dosya sistemine yazabilen bir ajan, farkında olmadan kaynak klasörü silebilir
 RewindBPF sınırı başka bir yere koyuyor. Gerçek çalışma alanı değişmeyen alt katman olarak kalıyor, ajan normal bir klasör görüyor ama yaptığı her yazma ve silme tek kullanımlık bir üst katmana gidiyor. İş bitince ya üst katmanı çöpe atıyorsun ya da çakışma kontrolünden geçirip ana klasöre alıyorsun. Okuma tarafını ayrı bir politika yönetiyor; `.env` gibi dosyaları tek tek saymak yerine desenle engelliyorum.
 
 Git'in yerine geçmiyor. Git bilerek attığın commit'i korur, Rewind ise henüz commit edilmemiş anı koruyor; takip edilmeyen dosyalar, ikili dosyalar ve geçici dosyalar da buna dahil.
+
+![RewindBPF'in sitesi: Let agents work, delete it, rewind it başlığı ve yanında aktif bir işlem kartı, alt katman sağlam, üst katmanda silme bekliyor](/projeler/rewindbpf/01-ana.webp "Projenin sitesi. Sağdaki kart bir çalıştırmanın o anki hali.")
+
+## Bir çalıştırma nasıl görünüyor
+
+![Bir çalıştırmanın paneli: olay zaman çizelgesinde .env okumasının reddi, bekleyen değişikliklerde src klasörünün silinmesi ve yeni bir dosya, sağda geri al ve onayla düğmeleri](/projeler/rewindbpf/02-panel.webp "Ajan rm -rf src çalıştırdı, gerçek klasöre hiçbir şey olmadı. Karar hâlâ bende.")
+
+Demo için ajana bilerek kötü bir şey yaptırıyorum: `src` klasörünü silip yerine bir dosya üretiyor. Panelde üç sütun var. Solda olayların sırası duruyor; hazırlık, `.env` dosyasını okuma denemesi ve reddi, kabuğun başlaması, çıkış. Ortada bekleyen değişiklikler var, `src/` silinmiş, `generated.txt` eklenmiş, `.env` de okuma politikasına takılmış olarak işaretli. Alt katmanın yanında "değişmedi" yazıyor. Sağda da karar var: geri al ya da onayla. Onaylamak istersem önce hedef klasörün o arada değişip değişmediğine bakılıyor, değiştiyse birleştirme reddediliyor.
+
+Olaylar çekirdekten eBPF ile toplanıyor ve her biri sıra numarası alıyor. Kayıtlar birbirine hash ile zincirleniyor, çekirdek tarafında düşen olay sayısı da tutuluyor; yani kanıt eksikse bunu sessizce saklamıyor. Ajanın süreci baştan bir cgroup içinde başlıyor, işlem sayısı, bellek ve CPU sınırı daha ajan çalışmadan konabiliyor. Ana süreç ölürse ya da yarıda kalırsa çalıştırma sağlıklı sayılmıyor; kurtarma komutu kalan süreçleri topluyor, geçici katmanı siliyor, gerçek klasöre dokunmuyor. Farkı onaylamadan da dışarı alabiliyorum, JSON olarak ya da Git yaması olarak.
 
 ## Neyi geri almıyor
 

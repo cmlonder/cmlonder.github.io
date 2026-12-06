@@ -396,6 +396,12 @@ metin katmanı yok, ekran okuyucu ve pagefind yalnızca alt metnini görüyor.
 **PDF repoya konmuyor**, indirme bağlantısı verilmiyor. 10 slayt WebP olarak
 1.6 MB; aynı PDF 10.9 MB.
 
+**Proje ekran görüntüleri** aynı eklentiden geçiyor (7 Ara 2026). Görsel
+`node scripts/proje-ekran.mjs <slug> <kaynak> <ad>` ile `public/projeler/<slug>/`
+altına iner (dikey 750 + @360, yatay 1200 + @640). Yazıda aynı paragrafa konan
+1-3 görsel yan yana bir satır olur, yatay ekran sütunu taşar; ölçü dosyadan
+okunur, alt metni boşsa build durur. Proje sayfasında dokununca büyüyor.
+
 Bölümü sıfırdan kurmak için `new-chapter` skill'i var: domain, başlık, PDF ve
 brifing verildiğinde slaytları üretip yazıya yerleştiriyor.
 

@@ -9,6 +9,9 @@ export const OYUNCAKLAR: Record<string, { tag: string; baslik: string }> = {
   aifall: { tag: 'c-aifall', baslik: 'Kelimeyi bilmeyen kim?' },
   okur: { tag: 'c-okur', baslik: 'Düz ezber mi, saray mı?' },
   esma: { tag: 'c-esma', baslik: 'Günün ismi ve zikirmatik' },
+  harita: { tag: 'c-harita', baslik: 'Çiz, para at, toprağı al' },
+  quotaboard: { tag: 'c-quota', baslik: 'Saati ileri sar, kim biter?' },
+  'notebooklm-chunker': { tag: 'c-chunker', baslik: 'PDF\'i kaynaklara böl' },
 };
 
 export const oyuncakVar = (slug: string) => slug in OYUNCAKLAR;

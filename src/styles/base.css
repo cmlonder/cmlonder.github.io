@@ -189,6 +189,43 @@ a:hover { color: var(--c-accent); text-decoration-color: var(--c-accent); }
   border-radius: var(--radius-lg);
   background: var(--c-surface);
 }
+/*
+ * Proje ekran görüntüleri yazının içinde (plugins/remark-slides.mjs).
+ * Telefon ekranları dar sütunlarda yan yana, masaüstü ekranı tek başına ve
+ * sütunu taşarak. Dokununca büyük hali açılıyor (projects/[slug].astro).
+ */
+.ekran-satir {
+  display: flex; justify-content: center; align-items: flex-start;
+  gap: var(--s-s); margin-block: var(--s-l);
+}
+.ekran { margin: 0; flex: 0 1 15rem; min-inline-size: 0; }
+.ekran-satir[data-n='1'] .ekran { flex-basis: 18rem; }
+.ekran.yatay { flex: 1 1 100%; }
+.ekran a { display: block; border-radius: 1.1rem; overflow: hidden;
+           border: 1px solid var(--c-border); background: var(--c-surface);
+           transition: transform .18s ease; }
+.ekran.yatay a { border-radius: var(--radius-lg); }
+.ekran a:hover { transform: translateY(-3px); }
+.ekran img { display: block; inline-size: 100%; block-size: auto; }
+.ekran figcaption {
+  margin-block-start: var(--s-2xs); font-family: var(--f-sans); font-size: var(--t-xs);
+  color: var(--c-muted); line-height: 1.45; text-wrap: pretty;
+}
+@media (max-width: 40rem) {
+  .ekran-satir { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory;
+                 padding-block-end: .3rem; }
+  .ekran-satir[data-n='2'] .ekran, .ekran-satir[data-n='3'] .ekran { flex: 0 0 62vw; scroll-snap-align: start; }
+  .ekran-satir[data-n='1'] .ekran:not(.yatay) { flex-basis: 72vw; }
+}
+@media (prefers-reduced-motion: reduce) { .ekran a { transition: none; } }
+.ekran-buyuk { padding: 0; border: 0; background: none; max-block-size: 92vh; max-inline-size: 94vw; }
+.ekran-buyuk::backdrop { background: color-mix(in srgb, var(--c-text) 72%, transparent); }
+.ekran-buyuk img { display: block; max-block-size: 92vh; max-inline-size: 94vw; inline-size: auto;
+                   border-radius: 1rem; }
+.ekran-buyuk button { position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem;
+  inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; border: 0; cursor: pointer;
+  font: 400 1.6rem/1 var(--f-sans); background: var(--c-surface); color: var(--c-text); }
+
 .slide figcaption {
   margin-block-start: var(--s-2xs);
   font-family: var(--f-sans);

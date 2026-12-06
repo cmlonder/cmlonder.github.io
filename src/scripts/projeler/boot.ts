@@ -9,6 +9,9 @@ const YUKLE: Record<string, () => Promise<unknown>> = {
   'c-aifall': () => import('./aifall'),
   'c-okur': () => import('./okur'),
   'c-esma': () => import('./esma'),
+  'c-harita': () => import('./harita'),
+  'c-quota': () => import('./quotaboard'),
+  'c-chunker': () => import('./chunker'),
 };
 const inen = new Set<string>();
 

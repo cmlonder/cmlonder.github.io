@@ -17,12 +17,16 @@ metrics:
     value: "24"
   - label: "Drift yüzünden çıkan level"
     value: "3"
-order: 5
+order: 8
 ---
 
 Reddit'in "Games with a Hook" hackathon'u için yaptığım, tek bir Reddit gönderisinin içinde çalışan günlük bir fizik bulmacası.
 
 Her gün engelleri ve hedefi belli yeni bir sahne geliyor. Oyuncu 11 parçadan bir düzenek kurup çalıştırıyor ve paylaşıyor, diğerleri de düzeneği donmuş halde görüp çalışır mı çöker mi diye tahmin ediyor. Tahminler toplandıktan sonra simülasyon başlıyor.
+
+![RIGGED'in ana ekranı: günün görevi, seri, puan ve sıra, Build a rig ve Call it düğmeleri, altında pratik, liderlik tablosu, topluluk ve zaman makinesi](/projeler/rigged/01-ana.webp "Reddit gönderisinin içinde açılan ana ekran. Günün görevi en üstte.") ![Düzenek kurma ekranı: hedef pimi devirmek, sahnede rampalar, alttaki parça şeridinde tahta, yay, konveyör, ağırlık ve domino, simüle et ve gönder düğmeleri](/projeler/rigged/02-kur.webp "Düzeneği kurup önce kendin simüle ediyorsun. Çalışıyorsa yayınlıyorsun.") ![Tahmin ekranı: başka bir oyuncunun donmuş düzeneği, bu düzenek hedefe ulaşır mı sorusu, çalışır ve çöker düğmeleri](/projeler/rigged/03-tahmin.webp "Başkasının düzeneği donmuş halde. Çalışır mı, çöker mi?")
+
+Ana ekranda iki büyük düğme var. Biri düzenek kurmak için, diğeri başkalarının düzeneklerini tahmin etmek için. Kurarken alttaki şeritten parça seçip sahneye koyuyorsun; tahta, yay, konveyör, ağırlık, domino, sabit rüzgâr veren bir fan ve diğerleri. Her parçanın yanında ne yaptığını anlatan küçük bir kart açılıyor. Gönderebilmek için düzeneğin önce senin elinde çalışması gerekiyor. Tahmin ederken düzeneği kimin kurduğunu ve hangi seviyeden geldiğini görüyorsun ama çalıştığını görmüyorsun. Seri, puan ve sıralama da ana ekranın üstünde duruyor. Kaçırdığın günleri sonradan zaman makinesinden oynayabiliyorsun, puan derdi olmadan denemek için de ayrı bir pratik modu var.
 
 Oyunu bulmacadan ayıran şey puanlama. Düzeneği kuran kişi, sahneyi çözdüğü kadar topluluğu ne kadar yanılttığına göre de puan alıyor; çalışmayacak gibi duran ama çalışan bir düzenek en çok puanı getiriyor.
 

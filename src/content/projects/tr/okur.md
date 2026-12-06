@@ -13,13 +13,6 @@ metrics:
     value: "911"
   - label: "Prototip"
     value: "26"
-ekranlar:
-  - dosya: "01-deney"
-    alt: "OKUR'un açılışı: önce küçük bir deney, on kelimeyi düz ve hafıza sarayıyla ezberleyip iki skoru karşılaştırma"
-  - dosya: "02-alan"
-    alt: "Alan seçimi: Hafıza, Dedektif, İnsan, Hesap, Dikkat ve Okuma"
-  - dosya: "03-hafiza"
-    alt: "Hafıza alanının ana sayfası: bugünün beş dakikası, ders ve pratik, altında kurslar"
 order: 2
 ---
 
@@ -29,7 +22,15 @@ OKUR'un çıkış noktası The Mentalist'teki Patrick Jane. Yaptıklarının ço
 
 Açılışta hesap ya da tanıtım ekranı yok, küçük bir deney var. On kelimeyi önce bildiğin gibi ezberliyorsun, sonra başka on kelimeyi evinin içinde bir yola dizerek. İki skor yan yana çıkıyor. Yukarıdaki demo bunun altı kelimelik hali. Bunu başa koymamın sebebi basit: hafıza sarayının işe yaradığını benden duymaktansa kendi sonucunda görmek daha ikna edici.
 
+![OKUR'un açılışı: önce küçük bir deney, on kelimeyi düz ezber ve hafıza sarayıyla ezberleyip iki skoru karşılaştırma](/projeler/okur/01-deney.webp "Açılış. Bir iki dakika sürüyor, hesap istemiyor.") ![Alan seçimi: Hafıza, Dedektif, İnsan, Hesap, Dikkat ve Okuma](/projeler/okur/02-alan.webp "Deneyden sonra önce hangi alanı geliştirmek istediğini seçiyorsun.")
+
 Bu yaklaşım bütün uygulamaya yayıldı. Her alanın bir ölçümü var, dört hafta sonra ilk günkü skorunla karşılaştırıyorsun. Kanıtı zayıf olan teknikler de öyle etiketleniyor, yani "bilimsel olarak kanıtlandı" diye bir cümle görmüyorsun, hangi kaynağa dayandığını görüyorsun.
+
+## Günde beş dakika
+
+![Hafıza alanının ana sayfası: bugünün beş dakikası, ders ve pratik, dört haftalık ölçüm, altında kurslar](/projeler/okur/03-hafiza.webp "Seçtiğin alan ana sayfan oluyor. Üstte o günün beş dakikası.")
+
+Seçtiğin alan ana sayfan oluyor, diğerlerine istediğin zaman geçiyorsun. Hafıza'yı seçtiysen saraylar, askılar ve kart desteleri orada. Her gün üstte "bugünün beş dakikası" duruyor; mesela bir ders ve bir pratik, ilk sarayı kurmak ve onunla bir liste ezberlemek. Altında ilk ölçümün var, dört hafta sonra aynı ölçümü tekrar yapıp ilk günle karşılaştırıyorsun. Kurslar da konuyu baştan sona sırayla öğreten daha uzun yollar. İlerlemen yalnızca cihazında kalıyor.
 
 ## Ne yazılmıyor
 

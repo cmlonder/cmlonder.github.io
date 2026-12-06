@@ -20,6 +20,7 @@
  * ödenmez. Dosya adı alışkanlıktan böyle.
  */
 import { readFileSync, existsSync } from 'node:fs';
+import { webpOlcu } from './webp-olcu.mjs';
 
 const KOK = '/decks/';
 const YOL = /^\/decks\/([a-z0-9-]+)\/(\d{2})\.webp$/;
@@ -40,6 +41,49 @@ function olculer(slug) {
   return bellek.get(slug);
 }
 
+/*
+ * Proje ekran görüntüleri: aynı paragraftaki 1-3 görsel yan yana bir satır.
+ *
+ *   ![alt](/projeler/esma/01-isim.webp "Altyazı") ![alt](/projeler/esma/02-vakit.webp "Altyazı")
+ *
+ * Dikey (telefon) ekranlar dar sütunlarda yan yana durur, yatay (masaüstü)
+ * ekran tek başına metin sütununu taşar. Ölçüler dosyanın kendisinden
+ * okunuyor; küçük kopya (@360 ya da @640) varsa srcset'e giriyor.
+ * Alt metni boşsa build durur, slaytlardaki gibi.
+ */
+const PROJE = '/projeler/';
+const PROJE_YOL = /^\/projeler\/([a-z0-9-]+)\/([a-z0-9-]+)\.webp$/;
+
+function projeEkranlari(gorseller) {
+  const parcalar = gorseller.map((img) => {
+    const m = PROJE_YOL.exec(img.url);
+    if (!m) throw new Error(`ekranlar: beklenmeyen yol "${img.url}"`);
+    if (!img.alt?.trim()) throw new Error(`ekranlar: ${img.url} için alt metni boş`);
+    const dosya = `public${img.url}`;
+    if (!existsSync(dosya)) throw new Error(`ekranlar: ${dosya} yok`);
+    const { w, h } = webpOlcu(dosya);
+    const yatay = w > h;
+    const kucuk = ['@360', '@640']
+      .map((k) => img.url.replace(/\.webp$/, `${k}.webp`))
+      .find((u) => existsSync(`public${u}`));
+    const kw = kucuk ? webpOlcu(`public${kucuk}`).w : 0;
+    const srcset = kucuk ? `${kucuk} ${kw}w, ${img.url} ${w}w` : `${img.url} ${w}w`;
+    const sizes = yatay ? '(max-width: 46rem) 92vw, 52rem'
+      : gorseller.length > 1 ? `(max-width: 40rem) ${Math.round(88 / gorseller.length)}vw, 15rem` : '(max-width: 40rem) 70vw, 18rem';
+    const altyazi = img.title?.trim();
+    return { yatay, html:
+      `<figure class="ekran${yatay ? ' yatay' : ''}">` +
+      `<a href="${img.url}" data-ekran-buyut>` +
+      `<img src="${kucuk ?? img.url}" srcset="${srcset}" sizes="${sizes}" ` +
+      `width="${w}" height="${h}" loading="lazy" decoding="async" alt="${kacir(img.alt.trim())}"></a>` +
+      (altyazi ? `<figcaption>${kacir(altyazi)}</figcaption>` : '') +
+      `</figure>` };
+  });
+  const yatay = parcalar.some((p) => p.yatay);
+  return `<div class="ekran-satir${yatay ? ' genis' : ''}" data-n="${parcalar.length}">` +
+    parcalar.map((p) => p.html).join('') + `</div>`;
+}
+
 const kacir = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -52,6 +96,9 @@ export const slaytlar = {
     // Paragrafta görselden başka bir şey varsa karışmıyoruz.
     const cocuk = (node.children ?? []).filter(
       (c) => c.type !== 'text' || c.value.trim());
+    if (cocuk.length && cocuk.every((c) => c.type === 'image' && c.url?.startsWith(PROJE))) {
+      return { mdxExpressions: false, raw: projeEkranlari(cocuk) };
+    }
     if (cocuk.length !== 1 || cocuk[0].type !== 'image') return;
 
     const img = cocuk[0];
