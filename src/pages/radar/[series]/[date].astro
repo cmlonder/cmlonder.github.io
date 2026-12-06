@@ -50,6 +50,9 @@ const { Content } = await render(entry);
 // ilk bölüm başlığının önüne, fotoğraflar sonraki bölümlerin önüne düşüyor.
 // "Kaynaklar" bölümüne görsel girmiyor. Kayıt yoksa sayfa eskisi gibi.
 const [kapakFoto, ...govdeFotolar] = fotolar(entry.id);
+// Indie bültenlerinde fotoğraf varken çizilmiş sahne araya girmiyor: piksel ekran
+// oyun gibi duruyor, yazıyla karışıyor. Fotoğraf yoksa kapakta sahne kalıyor.
+const sahneAraya = series !== 'indie-postmortem';
 const html = entry.rendered?.html ?? '';
 const bolumler = kapakFoto && html ? html.split(/(?=<h2[\s>])/) : [];
 const araya = new Map<number, number>(); // bölüm sırası -> govdeFotolar indeksi
@@ -98,12 +101,12 @@ const baslik = konu(entry) || entry.data.title;
       <div class="prose">
         {bolumler.map((b, i) => (
           <>
-            {i === 1 && <div class="cover sahne"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>}
+            {i === 1 && sahneAraya && <div class="cover sahne"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>}
             {araya.has(i) && <RadarFoto foto={govdeFotolar[araya.get(i)!]} boy="govde" />}
             <Fragment set:html={b} />
           </>
         ))}
-        {bolumler.length === 1 && <div class="cover sahne"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>}
+        {bolumler.length === 1 && sahneAraya && <div class="cover sahne"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>}
       </div>
     ) : (
       <div class="prose"><Content /></div>

@@ -21,8 +21,11 @@ interface Props {
   boy?: 'manset' | 'kart' | 'satir';
   seriGoster?: boolean;
   seviye?: 2 | 3;
+  /** Indie Oyun Bülteni'nde görsel yerine mini oyun. Yalnızca /radar anasayfası açar;
+      bülten ve seri sayfasında oyun yazıya aitmiş gibi okunuyordu (Cemal, 6 Ara 2026). */
+  oyun?: boolean;
 }
-const { entry: e, boy = 'satir', seriGoster = true, seviye = 3 } = Astro.props as Props;
+const { entry: e, boy = 'satir', seriGoster = true, seviye = 3, oyun = false } = Astro.props as Props;
 const seri = seriOf(e);
 const ad = RADAR_SERIES[seri]?.name ?? seri;
 const baslik = konu(e) || ad;
@@ -33,19 +36,20 @@ const puan = e.data.health_score != null
 // Manşet çizilmiş sahneyi (Indie'de mini oyunu) taşıyor; orta kart ve satır
 // bültenin fotoğrafını. Fotoğraf yoksa ikisi de eskisi gibi.
 const foto = fotolar(e.id)[0];
+const oyunla = oyun && seri === 'indie-postmortem' && boy !== 'satir';
 const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
 ---
 
 <article class:list={['rk', boy]} style={`--seri:${seriRenk(seri)}`}>
-  {boy === 'kart' && foto && (
+  {boy === 'kart' && foto && !oyunla && (
     <a class="gorsel" href={`/radar/${e.id}`} tabindex="-1" aria-hidden="true">
       <RadarFoto foto={foto} boy="kart" />
     </a>
   )}
-  {boy !== 'satir' && !(boy === 'kart' && foto) && seri === 'indie-postmortem' && (
+  {oyunla && (
     <RadarOyun entry={e} etiket={boy === 'manset' ? ad : undefined} />
   )}
-  {boy !== 'satir' && !(boy === 'kart' && foto) && seri !== 'indie-postmortem' && (
+  {boy !== 'satir' && !(boy === 'kart' && foto) && !oyunla && (
     <a class="gorsel" href={`/radar/${e.id}`} tabindex="-1" aria-hidden="true">
       <RadarGorsel entry={e} etiket={boy === 'manset' ? ad : undefined} />
     </a>
