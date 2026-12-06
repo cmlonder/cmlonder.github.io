@@ -220,6 +220,11 @@ const projects = defineCollection({
     event: z.object({ name: z.string(), url: z.string().url().optional() }).optional(),
     /** Ölçülebilir sonuç: "189 sayfa", "günde 1 bülten, insan yok". */
     metrics: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+    /**
+     * Gerçek ekran görüntüleri: public/projeler/<slug>/<dosya>.webp ve
+     * <dosya>@360.webp. Alt metni zorunlu, görüntünün içi piksel.
+     */
+    ekranlar: z.array(z.object({ dosya: z.string().regex(/^[a-z0-9-]+$/), alt: z.string().min(10) })).default([]),
     order: z.number().default(0),
     placeholder: z.boolean().default(false),
   }),

@@ -13,6 +13,7 @@ import Base from './Base.astro';
 import Isaret from '../components/Isaret.astro';
 import RafVitrin, { type VitrinOge } from '../components/RafVitrin.astro';
 import ProjeOyuncak from '../components/ProjeOyuncak.astro';
+import { oyuncakVar } from '../data/oyuncaklar';
 import RadarKart from '../components/RadarKart.astro';
 import YaziGorsel from '../components/YaziGorsel.astro';
 import Kitap3B from '../components/Kitap3B.astro';
@@ -63,7 +64,7 @@ const rafta = raflar.filter((r) => r.bitti.length > 0);
 const projeler = (await getCollection('projects'))
   .filter((e) => e.id.startsWith('tr/'))
   .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 2);
+  .filter((e) => oyuncakVar(e.id.split('/').pop()!));
 
 // Radar: Indie Oyun Bülteni'nin son sayısı mini oyunuyla, yanında öteki serilerin son sayıları.
 const radar = (await getCollection('radar')).filter((e) => !e.data.draft)
@@ -124,18 +125,34 @@ const B = {
       </section>
     )}
 
-    {projeler.map((p, n) => {
-      const slug = p.id.split('/').pop()!;
-      return (
-        <section class="kart proje" aria-labelledby={`h-proje-${slug}`}>
-          <h2 class="etiket" id={`h-proje-${slug}`}>
-            <a href={localePath(lang, PROJECTS.path, slug)}>{n === 0 && <Isaret tur="proje" boy="1.1em" />}{p.data.title}</a>
-            <span class="st">{PROJECT_STATUS[p.data.status][lang]}</span>
-          </h2>
-          <ProjeOyuncak slug={slug} />
-        </section>
-      );
-    })}
+    {projeler.length > 0 && (
+      <section class="kart proje" aria-labelledby="h-proje" data-proje-sekme>
+        <h2 class="etiket" id="h-proje"><a href={B.projeler.href}><Isaret tur="proje" boy="1.1em" />{B.projeler.ad}</a></h2>
+        <div class="sekmeler" role="tablist" aria-label="Projeler">
+          {projeler.map((p, n) => {
+            const slug = p.id.split('/').pop()!;
+            return (
+              <button type="button" role="tab" id={`t-proje-${slug}`} aria-controls={`p-proje-${slug}`}
+                      aria-selected={n === 0 ? 'true' : 'false'} tabindex={n === 0 ? 0 : -1} data-s={p.data.status}>
+                {p.data.title}
+              </button>
+            );
+          })}
+        </div>
+        {projeler.map((p, n) => {
+          const slug = p.id.split('/').pop()!;
+          return (
+            <div class="panel" role="tabpanel" id={`p-proje-${slug}`} aria-labelledby={`t-proje-${slug}`} hidden={n !== 0}>
+              <p class="soluk panel-ust">
+                <span>{PROJECT_STATUS[p.data.status][lang]} · {p.data.what}</span>
+                <a href={localePath(lang, PROJECTS.path, slug)}>Hikâyesi →</a>
+              </p>
+              <ProjeOyuncak slug={slug} />
+            </div>
+          );
+        })}
+      </section>
+    )}
 
     {radar.length > 0 && (
       <section class="kart radar" aria-labelledby="h-radar">
@@ -225,6 +242,32 @@ const B = {
 </Base>
 
 <script>
+  // Projeler kartı: sekme değişince oyuncağın modülü o an iniyor (boot.ts).
+  for (const kok of document.querySelectorAll<HTMLElement>('[data-proje-sekme]')) {
+    const sekmeler = [...kok.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const sec = (t: HTMLButtonElement, odak = false) => {
+      for (const s of sekmeler) {
+        const acik = s === t;
+        s.setAttribute('aria-selected', String(acik));
+        s.tabIndex = acik ? 0 : -1;
+        const panel = document.getElementById(s.getAttribute('aria-controls')!)!;
+        panel.hidden = !acik;
+        if (acik) panel.dispatchEvent(new CustomEvent('oyuncak:goster', { bubbles: true }));
+      }
+      if (odak) t.focus();
+    };
+    kok.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLButtonElement>('[role=tab]');
+      if (t) sec(t);
+    });
+    kok.addEventListener('keydown', (e) => {
+      const i = sekmeler.indexOf(document.activeElement as HTMLButtonElement);
+      if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      e.preventDefault();
+      sec(sekmeler[(i + (e.key === 'ArrowRight' ? 1 : -1) + sekmeler.length) % sekmeler.length], true);
+    });
+  }
+
   // Kitabın mini haritası: imleç karenin üstündeyken bölüm adı altta; zar bir
   // bölüm seçip haritada gezdiriyor, sonra açıyor. JS yoksa zar gizli kalıyor.
   for (const kok of document.querySelectorAll<HTMLElement>('[data-mini-harita]')) {
@@ -313,6 +356,30 @@ const B = {
   .proje :global(.rw-term) { min-block-size: 7.5rem; }
   .proje :global(.rw) { gap: var(--s-2xs); }
   .proje :global(.rg-soru) { font-size: var(--t-md); }
+  .proje { grid-column: span 2; }
+  .sekmeler { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; padding-block-end: .1rem; }
+  .sekmeler button {
+    flex: 0 0 auto; min-block-size: 2.4rem; padding-inline: .9em; border-radius: 999px; cursor: pointer;
+    font: 600 var(--t-xs)/1 var(--f-sans); color: var(--c-muted); background: none; border: 1px solid var(--c-border);
+    display: inline-flex; align-items: center; gap: .4em;
+  }
+  .sekmeler button::before { content: ''; inline-size: .45em; block-size: .45em; border-radius: 50%; background: var(--c-border); }
+  .sekmeler button[data-s='building']::before { background: var(--c-s4); }
+  .sekmeler button[data-s='live']::before, .sekmeler button[data-s='shipped']::before { background: var(--c-mark); }
+  .sekmeler button[aria-selected='true'] { color: var(--c-text); border-color: var(--c-text); }
+  .panel-ust { display: flex; justify-content: space-between; gap: var(--s-xs); margin: .2rem 0 .3rem; }
+  .panel-ust span { min-inline-size: 0; }
+  .panel-ust a { flex: 0 0 auto; color: var(--c-accent); text-decoration: none; font-weight: 600; }
+  .proje :global(.af-replik) { min-block-size: 7rem; }
+  .proje :global(.ok-sahne) { min-block-size: 10.5rem; }
+  .proje :global(.es-kart) { block-size: 9rem; }
+  .proje :global(.af-cevap) { font-size: var(--t-sm) !important; }
+  .proje :global(.af-pano button) { min-block-size: 1.9rem; padding-inline: .5em; }
+  @media (max-width: 40rem) {
+    .panel-ust span { display: none; }
+    .panel-ust { justify-content: flex-end; margin: 0; }
+    .proje :global(.af-masa span) { font-size: .7rem; }
+  }
 
   .radar :global(.kart) { gap: .3rem; }
   .radar :global(h3) { font-size: var(--t-md); }

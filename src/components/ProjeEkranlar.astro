@@ -1,0 +1,61 @@
+---
+/**
+ * Projenin gerçek ekran görüntüleri, telefon boyunda yan yana. Mobilde
+ * yatay kayan şerit. Görsele dokununca büyük hali <dialog> içinde açılıyor;
+ * JS yoksa bağlantı görselin kendisine gidiyor.
+ */
+interface Props { slug: string; ekranlar: { dosya: string; alt: string }[] }
+const { slug, ekranlar } = Astro.props;
+const yol = (d: string, k = '') => `/projeler/${slug}/${d}${k}.webp`;
+---
+<section class="ekranlar" aria-label="Ekran görüntüleri">
+  <ul>
+    {ekranlar.map((e) => (
+      <li>
+        <a href={yol(e.dosya)} data-buyut>
+          <img src={yol(e.dosya, '@360')} srcset={`${yol(e.dosya, '@360')} 360w, ${yol(e.dosya)} 750w`}
+               sizes="(max-width: 40rem) 62vw, 14rem" width="360" height="780" alt={e.alt} loading="lazy" decoding="async" />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <dialog class="buyuk" data-buyuk>
+    <form method="dialog"><button aria-label="Kapat">×</button></form>
+    <img alt="" />
+  </dialog>
+</section>
+
+<script>
+  for (const kok of document.querySelectorAll<HTMLElement>('.ekranlar')) {
+    const dlg = kok.querySelector<HTMLDialogElement>('[data-buyuk]')!;
+    const img = dlg.querySelector('img')!;
+    kok.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-buyut]');
+      if (!a || !dlg.showModal) return;
+      e.preventDefault();
+      img.src = a.href;
+      img.alt = a.querySelector('img')!.alt;
+      dlg.showModal();
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>
+
+<style>
+  .ekranlar { margin-block: var(--s-m); }
+  ul { list-style: none; margin: 0; padding: 0 0 .4rem; display: flex; gap: var(--s-s);
+       overflow-x: auto; scroll-snap-type: x mandatory; }
+  li { flex: 0 0 auto; inline-size: 14rem; scroll-snap-align: start; }
+  a { display: block; border-radius: 1.1rem; overflow: hidden; border: 1px solid var(--c-border);
+      transition: transform .18s ease; }
+  a:hover { transform: translateY(-3px); }
+  img { display: block; inline-size: 100%; block-size: auto; }
+  .buyuk { padding: 0; border: 0; background: none; max-block-size: 92vh; }
+  .buyuk::backdrop { background: color-mix(in srgb, var(--c-text) 70%, transparent); }
+  .buyuk img { max-block-size: 92vh; inline-size: auto; border-radius: 1.1rem; }
+  .buyuk form { position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem; }
+  .buyuk button { inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; border: 0; cursor: pointer;
+                  font: 400 1.6rem/1 var(--f-sans); background: var(--c-surface); color: var(--c-text); }
+  @media (max-width: 40rem) { li { inline-size: 62vw; } }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+</style>
