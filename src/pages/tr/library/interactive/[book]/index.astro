@@ -2,6 +2,8 @@
 import Base from '../../../../../layouts/Base.astro';
 import SavedStudy from '../../../../../components/SavedStudy.astro';
 import KitapHaritasi from '../../../../../components/KitapHaritasi.astro';
+import KitapKunye from '../../../../../components/KitapKunye.astro';
+import { KUNYE } from '../../../../../data/kitap-kunye';
 import { books, bookHref, interactiveRoot, type InteractiveBook } from '../../../../../lib/interactive-books';
 
 export function getStaticPaths() {
@@ -18,7 +20,8 @@ const { book } = Astro.props as { book: InteractiveBook };
     <p>{book.description}</p>
     {book.origin === 'example' && <p class="note">Giriş sürümü. Metinler ve alıştırmalar yapay zekâ ile hazırlanan örneklerdir.</p>}
     <SavedStudy bookId={book.id} chapterTitles={Object.fromEntries(book.chapters.map(chapter => [chapter.id, chapter.title]))} />
-    </article>
+    {KUNYE[book.id] && <KitapKunye book={book} kunye={KUNYE[book.id]} />}
+  </article>
   <div class="harita-genis"><KitapHaritasi book={book} /></div>
   <article class="book">
     <h2>İçindekiler</h2>

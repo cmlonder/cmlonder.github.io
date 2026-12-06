@@ -60,3 +60,7 @@ export const sahneler = (kitap: string, bolum: string, altBaslik: string): Sahne
   ...(URETILEN[kitap] ?? []).filter(s => s.bolum === bolum && s.altBaslik === altBaslik)
     .map(s => ({ bolum: s.altBaslik, capa: s.capa, etiket: s.etiket, aciklama: s.aciklama, kavram: s.kavram, ayar: s.ayar })),
 ];
+
+/** Kitaptaki toplam sahne sayısı (künyedeki sayaç için). */
+export const sahneSayisi = (kitap: string) =>
+  Object.values(SAHNELER[kitap] ?? {}).reduce((t, l) => t + l.length, 0) + (URETILEN[kitap]?.length ?? 0);

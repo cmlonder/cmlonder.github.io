@@ -1,0 +1,93 @@
+---
+/**
+ * Kitabın neye dayandığı ve nasıl yapıldığı: kaynaktan sayfaya giden hat,
+ * her istasyonda o adımın ürettiği şeyin sayısı, altında künye ve kaynaklar.
+ */
+import type { InteractiveBook } from '../lib/interactive-books';
+import type { Kunye } from '../data/kitap-kunye';
+import { sahneSayisi } from '../data/kitap-sahneleri';
+const { book, kunye } = Astro.props as { book: InteractiveBook; kunye: Kunye };
+const say = (n: number) => n.toLocaleString('tr-TR');
+const c = book.chapters;
+const slayt = c.reduce((t, b) => t + b.slides.length, 0);
+const soru = c.reduce((t, b) => t + b.quiz.length + b.writtenQuiz.length, 0);
+const kart = c.reduce((t, b) => t + b.cards.length, 0);
+const sahne = sahneSayisi(book.id);
+const duraklar = [
+  { ad: 'Kaynak', ne: kunye.temel.yazar, sayilar: [['1', 'temel kitap'], [String(kunye.kaynaklar.length), 'ek kaynak']] },
+  { ad: 'NotebookLM', ne: 'rapor, sunum, quiz, kart', sayilar: [[say(slayt), 'slayt'], [say(soru), 'soru'], [say(kart), 'kart']] },
+  { ad: 'Claude', ne: 'animasyon ve etkileşim', sayilar: [[say(sahne), 'sahne']] },
+  { ad: 'Bu site', ne: 'okunur ve çalışılır hali', sayilar: [[say(c.length), 'bölüm']] },
+];
+---
+<section class="kunye" aria-labelledby="kunye-baslik">
+  <h2 id="kunye-baslik">Bu kitap nasıl yapıldı</h2>
+  <ol class="hat" data-hat>
+    {duraklar.map((d, i) => (
+      <li style={`--i:${i}`}>
+        <span class="nokta" aria-hidden="true"></span>
+        <span class="ad">{d.ad}</span>
+        <span class="ne">{d.ne}</span>
+        <span class="sayilar">{d.sayilar.map(([n, e]) => <span><b>{n}</b> {e}</span>)}</span>
+      </li>
+    ))}
+  </ol>
+  {kunye.giris.map(p => <p>{p}</p>)}
+  <h3>Kaynaklar</h3>
+  <ul class="kaynaklar">
+    <li class="temel">
+      <span class="yazar">{kunye.temel.yazar}</span>
+      <cite>{kunye.temel.ad}</cite>
+      {(kunye.temel.not || kunye.temel.yil) && <span class="kunye-not">{[kunye.temel.not, kunye.temel.yil].filter(Boolean).join(', ')}</span>}
+      <span class="rozet">temel kitap</span>
+    </li>
+    {kunye.kaynaklar.map(k => (
+      <li>
+        <span class="yazar">{k.yazar}</span>
+        {k.url ? <a href={k.url}><cite>{k.ad}</cite></a> : <cite>{k.ad}</cite>}
+        {(k.not || k.yil) && <span class="kunye-not">{[k.not, k.yil].filter(Boolean).join(', ')}</span>}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  // Hat ekrana girince istasyonlar soldan sağa yanar.
+  for (const hat of document.querySelectorAll<HTMLElement>('[data-hat]')) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hat.dataset.yandi = ''; continue; }
+    hat.dataset.bekle = '';
+    new IntersectionObserver(([g], o) => {
+      if (!g.isIntersecting) return;
+      delete hat.dataset.bekle; hat.dataset.yandi = ''; o.disconnect();
+    }, { threshold: 0.4 }).observe(hat);
+  }
+</script>
+
+<style>
+  .kunye { margin-block: var(--s-l) 0; }
+  .kunye h2 { font: var(--t-xl)/1.2 var(--f-serif); margin-block: 0 var(--s-s); }
+  .kunye h3 { font: 650 var(--t-sm)/1.3 var(--f-sans); margin-block: var(--s-m) var(--s-xs); color: var(--c-muted); }
+  .hat { list-style: none; padding: 0; margin: 0 0 var(--s-m); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-xs); position: relative; }
+  .hat::before { content: ''; position: absolute; inset-inline: .45rem; inset-block-start: .45rem; block-size: 1px; background: var(--c-border); }
+  .hat::after { content: ''; position: absolute; inset-inline: .45rem; inset-block-start: .45rem; block-size: 1px; background: var(--c-accent); transform-origin: left; transform: scaleX(1); transition: transform 1.4s cubic-bezier(.3,.7,.2,1); }
+  .hat[data-bekle]::after { transform: scaleX(0); }
+  .hat li { position: relative; display: grid; gap: .15rem; align-content: start; padding-block-start: 1.4rem; transition: opacity .5s ease calc(var(--i) * .3s), transform .5s ease calc(var(--i) * .3s); }
+  .hat[data-bekle] li { opacity: .25; transform: translateY(4px); }
+  .nokta { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: .9rem; block-size: .9rem; border-radius: 50%; background: var(--c-bg); border: 2px solid var(--c-accent); }
+  .ad { font: 650 var(--t-sm)/1.2 var(--f-sans); }
+  .ne { font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); }
+  .sayilar { display: flex; flex-wrap: wrap; gap: .1rem .6rem; margin-block-start: .25rem; font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); }
+  .sayilar b { font: var(--t-lg)/1 var(--f-serif); color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kunye > p { margin-block: 0 var(--s-xs); }
+  .kaynaklar { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; font-size: var(--t-sm); }
+  .kaynaklar li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; padding-block-end: .5rem; border-block-end: 1px solid var(--c-border); }
+  .yazar { font-weight: 650; }
+  cite { font-style: italic; }
+  .kunye-not { color: var(--c-muted); }
+  .rozet { font: var(--t-xs)/1 var(--f-sans); color: var(--c-accent); border: 1px solid currentColor; border-radius: 99px; padding: .2rem .5rem; }
+  @media (max-width: 34rem) {
+    .hat { grid-template-columns: 1fr 1fr; row-gap: var(--s-s); }
+    .hat::before, .hat::after { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hat::after, .hat li { transition: none; } }
+</style>
