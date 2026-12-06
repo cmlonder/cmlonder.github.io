@@ -45,25 +45,64 @@ export abstract class Sahne extends HTMLElement {
   protected kok!: HTMLDivElement;
   protected gorunur = false;
   private kuruldu = false;
+  private sahnelendi = false;
   private gozcu?: IntersectionObserver;
   private raf = 0;
 
   connectedCallback() {
-    if (this.kuruldu) return;
-    this.kuruldu = true;
-    this.replaceChildren();
-    this.kok = el('div', { class: 'ks-kok', role: 'group', 'aria-label': this.getAttribute('description') ?? '' }, '', this);
-    this.kur();
+    // Kitap akışı (book-flow.ts) her slayt değişiminde bölümleri yeniden
+    // `append` ediyor: eleman sökülüp geri takılıyor. Kurulum bir kez, gözcü
+    // her bağlanışta yeniden; yoksa ilk taşımadan sonra sahne hiç başlamaz.
+    if (!this.kuruldu) {
+      this.kuruldu = true;
+      this.replaceChildren();
+      this.kok = el('div', { class: 'ks-kok', role: 'group', 'aria-label': this.getAttribute('description') ?? '' }, '', this);
+      this.kur();
+    }
+    this.gozcu?.disconnect();
+    this.gorunur = false;
     this.gozcu = new IntersectionObserver(([g]) => {
       const once = this.gorunur;
       this.gorunur = g.isIntersecting;
-      if (this.gorunur && !once) this.girdi();
+      if (this.gorunur && !once) {
+        if (!this.sahnelendi) { this.sahnelendi = true; this.sahneyeGir(); }
+        this.girdi();
+      }
       if (!this.gorunur) this.durdur();
     }, { threshold: 0.25 });
     this.gozcu.observe(this);
   }
 
   disconnectedCallback() { this.gozcu?.disconnect(); this.durdur(); }
+
+  /**
+   * İlk görünüşte bütün sahneler için ortak giriş. Sahne sayfa yüklenirken
+   * ekran dışında kuruluyor; CSS ile yazılmış açılış animasyonları okur oraya
+   * varmadan bitiyordu. Bitmiş olanlar baştan oynar, çizimin parçaları da sırayla
+   * belirir (yalnızca opacity, Web Animations; mevcut CSS animasyonunu ezmez).
+   */
+  private sahneyeGir() {
+    if (azHareket() || !this.kok.animate) return;
+    for (const a of this.kok.getAnimations({ subtree: true })) {
+      if (a.playState === 'finished') { a.currentTime = 0; a.play(); }
+    }
+    const bloklar = [...this.kok.children].filter(c => c.tagName.toLowerCase() !== 'svg');
+    bloklar.forEach((b, i) => b.animate(
+      [{ opacity: 0, transform: 'translateY(6px)', offset: 0 }],
+      { duration: 420, delay: 60 * i, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' },
+    ));
+    for (const s of this.kok.querySelectorAll<SVGSVGElement>('svg')) {
+      if (s.getBoundingClientRect().width < 80 || s.parentElement?.closest('svg')) continue;
+      let parca = [...s.children].filter(c => !/^(defs|style|title|desc)$/i.test(c.tagName));
+      if (parca.length < 6) parca = parca.flatMap(c => c.tagName.toLowerCase() === 'g' && c.children.length ? [...c.children] : [c]);
+      parca = parca.slice(0, 90);
+      const ara = Math.min(28, 760 / Math.max(parca.length, 1));
+      parca.forEach((p, i) => p.animate(
+        [{ opacity: 0, offset: 0 }],
+        { duration: 360, delay: 120 + ara * i, easing: 'ease-out', fill: 'backwards' },
+      ));
+    }
+  }
 
   /** Alt sınıf DOM'u kurar. */
   protected abstract kur(): void;

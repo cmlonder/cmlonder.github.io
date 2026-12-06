@@ -86,6 +86,7 @@ class MesajAkisi extends Sahne {
   private son() { this.adim = AKIS[this.mod].length; this.ciz(1); }
 
   protected girdi() {
+    if (!this.zarf) return; // bicim ve kanal varyantlarında akış yok
     this.dongu(dt => {
       this.t += dt / 1.3;
       if (this.t >= 1) { this.ciz(1); this.adim++; this.t = 0; if (this.adim >= AKIS[this.mod].length) return false; }

@@ -11,6 +11,20 @@ for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
   const frames = [...flow.querySelectorAll<HTMLElement>('[data-slide]')];
   const steps = [...flow.querySelectorAll<HTMLElement>('[data-reading-step]')];
   if (!stage || !count || !controls || !progress || !previous || !next || !frames.length) continue;
+  const pager = flow.querySelector<HTMLElement>('[data-flow-pager]');
+  const pq = <T extends HTMLElement>(sel: string) => pager?.querySelector<T>(sel) ?? null;
+  const pMeter = pq('[data-pager-meter]'), pCount = pq('[data-pager-count]'), pBar = pq('[data-pager-bar]');
+  const pPrev = pq<HTMLButtonElement>('[data-pager-prev]'), pNext = pq<HTMLButtonElement>('[data-pager-next]');
+  const pPrevTitle = pq('[data-pager-prev-title]'), pNextTitle = pq('[data-pager-next-title]');
+  const pNextImg = pq<HTMLImageElement>('[data-pager-next-img]');
+  const pChapPrev = pq('[data-pager-chapter-prev]'), pChapNext = pq('[data-pager-chapter-next]');
+  const baslik = (i: number) => {
+    // Slaytın kendi adı; komşu slaytlar çoğu zaman aynı metin bölümünü paylaşıyor.
+    const ad = frames[i]?.querySelector('figcaption')?.textContent?.trim();
+    const id = frames[i]?.dataset.section;
+    const h = id ? steps.find(step => step.id === id)?.querySelector('h2')?.textContent?.trim() : '';
+    return ad || h || 'Slayt ' + (i + 1);
+  };
   const linked = new Set(frames.map(frame => frame.dataset.section).filter(Boolean));
   let current = 0;
 
@@ -33,10 +47,31 @@ for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
     progress.value = index + 1;
     previous.disabled = index === 0;
     next.disabled = index === frames.length - 1;
+    if (pager) {
+      const ilk = index === 0, son = index === frames.length - 1;
+      if (pMeter) pMeter.hidden = false;
+      if (pCount) pCount.textContent = (index + 1) + ' / ' + frames.length;
+      pBar?.style.setProperty('--oran', String((index + 1) / frames.length));
+      if (pPrev) { pPrev.hidden = ilk; if (pPrevTitle) pPrevTitle.textContent = ilk ? '' : baslik(index - 1); }
+      if (pNext) { pNext.hidden = son; if (pNextTitle) pNextTitle.textContent = son ? '' : baslik(index + 1); }
+      const kucuk = frames[index + 1]?.querySelector('img');
+      if (pNextImg) { pNextImg.hidden = !kucuk || son; if (kucuk) pNextImg.src = kucuk.currentSrc || kucuk.src; }
+      if (pChapPrev) pChapPrev.hidden = !ilk;
+      if (pChapNext) pChapNext.hidden = !son;
+    }
     if (document.activeElement === previous && previous.disabled) next.focus({ preventScroll: true });
     if (document.activeElement === next && next.disabled) previous.focus({ preventScroll: true });
   };
 
+  // Alttaki kartlar: okur metnin sonunda ilerler, sayfa slaytın başına döner.
+  const altan = (yon: number) => {
+    show(current + yon);
+    const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stage.scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' });
+    stage.focus({ preventScroll: true });
+  };
+  pPrev?.addEventListener('click', () => altan(-1));
+  pNext?.addEventListener('click', () => altan(1));
   previous.addEventListener('click', () => show(current - 1));
   next.addEventListener('click', () => show(current + 1));
   stage.addEventListener('keydown', event => {

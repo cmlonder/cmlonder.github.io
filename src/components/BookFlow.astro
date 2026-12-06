@@ -2,7 +2,10 @@
 import BookReportText from './BookReportText.astro';
 import type { InteractiveChapter } from '../lib/interactive-books';
 import { sahneler } from '../data/kitap-sahneleri';
-const { chapter, bookId = '' } = Astro.props as { chapter: InteractiveChapter; bookId?: string };
+type Komsu = { href: string; title: string };
+const { chapter, bookId = '', onceki, sonraki } = Astro.props as {
+  chapter: InteractiveChapter; bookId?: string; onceki?: Komsu; sonraki?: Komsu;
+};
 const { sections, slides } = chapter;
 const chapterHasSlides = slides.length > 0;
 const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
@@ -43,11 +46,46 @@ const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
       ))}
     </div>
   </div>
+  <nav class="flow-pager" data-flow-pager aria-label="Okumaya devam et">
+    {chapterHasSlides && (
+      <div class="fp-ilerleme" data-pager-meter hidden>
+        <span data-pager-count>1 / {slides.length}</span>
+        <span class="fp-cizgi" aria-hidden="true"><i data-pager-bar></i></span>
+      </div>
+    )}
+    <div class="fp-kartlar">
+      {chapterHasSlides && (
+        <button type="button" class="fp-kart fp-geri" data-pager-prev hidden>
+          <span class="fp-yon"><span aria-hidden="true">←</span> Önceki slayt</span>
+          <span class="fp-ad" data-pager-prev-title></span>
+        </button>
+      )}
+      {onceki && (
+        <a class="fp-kart fp-geri" href={onceki.href} rel="prev" data-pager-chapter-prev>
+          <span class="fp-yon"><span aria-hidden="true">←</span> Önceki bölüm</span>
+          <span class="fp-ad">{onceki.title}</span>
+        </a>
+      )}
+      {chapterHasSlides && (
+        <button type="button" class="fp-kart fp-ileri" data-pager-next hidden>
+          <span class="fp-yon">Sıradaki slayt <span aria-hidden="true" class="fp-ok">→</span></span>
+          <span class="fp-ad" data-pager-next-title></span>
+          <img class="fp-kucuk" data-pager-next-img alt="" width="160" height="90" loading="lazy" hidden />
+        </button>
+      )}
+      {sonraki && (
+        <a class="fp-kart fp-ileri" href={sonraki.href} rel="next" data-pager-chapter-next>
+          <span class="fp-yon">Sonraki bölüm <span aria-hidden="true" class="fp-ok">→</span></span>
+          <span class="fp-ad">{sonraki.title}</span>
+        </a>
+      )}
+    </div>
+  </nav>
 </section>
 
 <style>
   .flow { max-inline-size: 60rem; margin-inline: auto; }
-  .stage { background: var(--book-stage-bg); color: var(--book-stage-ink); padding: clamp(.7rem, 2vw, 1.4rem); border-radius: .85rem; }
+  .stage { scroll-margin-block-start: 4.5rem; background: var(--book-stage-bg); color: var(--book-stage-ink); padding: clamp(.7rem, 2vw, 1.4rem); border-radius: .85rem; }
   .stage:focus-visible { outline: 2px solid var(--c-mark-ink); outline-offset: 4px; }
   .stage-top, .stage-controls { display: flex; justify-content: space-between; align-items: center; gap: var(--s-xs); font: var(--t-xs)/1.35 var(--f-sans); }
   .stage-top { margin-block-end: var(--s-xs); }
@@ -70,6 +108,25 @@ const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
   .reading-step { overflow-wrap: anywhere; }
   .reading-step h2 { margin: 0 0 var(--s-xs); font: var(--t-xl)/1.18 var(--f-serif); }
   .reading-step + .reading-step:not([hidden]) { margin-block-start: var(--s-m); }
+  .flow-pager { max-inline-size: 66ch; margin: var(--s-l) auto 0; padding-block-start: var(--s-s); border-block-start: 1px solid var(--c-border); }
+  .fp-ilerleme { display: flex; align-items: center; gap: var(--s-xs); margin-block-end: var(--s-xs); font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .fp-cizgi { flex: 1; block-size: 3px; background: var(--c-border); border-radius: 2px; overflow: hidden; }
+  .fp-cizgi i { display: block; block-size: 100%; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--oran, 0)); transition: transform .35s ease; }
+  .fp-kartlar { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs); }
+  .fp-kart { display: grid; gap: .2rem; align-content: start; min-block-size: 44px; padding: .7rem .9rem; border: 1px solid var(--c-border); border-radius: .6rem; background: var(--c-surface, transparent); color: var(--c-text); font: inherit; text-align: start; text-decoration: none; cursor: pointer; transition: border-color .2s, transform .2s; }
+  .fp-kart:hover { border-color: var(--c-accent); }
+  .fp-kart:active { transform: translateY(1px); }
+  .fp-kart:focus-visible { outline: 2px solid var(--c-mark-ink); outline-offset: 2px; }
+  .fp-ileri { grid-column: 2; text-align: end; }
+  .fp-geri { grid-column: 1; }
+  .fp-yon { font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); }
+  .fp-ad { font: var(--t-md)/1.25 var(--f-serif); overflow-wrap: anywhere; }
+  .fp-kucuk { justify-self: end; inline-size: min(9rem, 60%); aspect-ratio: 16 / 9; object-fit: contain; margin-block-start: .35rem; border-radius: .3rem; background: var(--book-stage-panel); border: 1px solid var(--c-border); transition: transform .25s; }
+  .fp-ileri:hover .fp-kucuk { transform: translateX(-3px) rotate(-1deg); }
+  .fp-ok { display: inline-block; transition: transform .2s; }
+  .fp-ileri:hover .fp-ok { transform: translateX(3px); }
+  @media (max-width: 34rem) { .fp-kartlar { grid-template-columns: 1fr; } .fp-ileri, .fp-geri { grid-column: 1; } .fp-ileri { order: -1; } }
+  @media (prefers-reduced-motion: reduce) { .fp-cizgi i, .fp-ok, .fp-kart, .fp-kucuk { transition: none; } }
   [hidden] { display: none !important; }
 </style>
 
