@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # kişisel araştırma notları — asla pushlanmaz
 /notes/
+
+# radar fotoğraf hattının ara dosyaları (adaylar, kontak sayfaları)
+/.radar-foto/

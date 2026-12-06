@@ -4,13 +4,13 @@ import Base from '../../../layouts/Base.astro';
 import AiMark from '../../../components/AiMark.astro';
 import { Image } from 'astro:assets';
 import RadarMeta from '../../../components/RadarMeta.astro';
-import RadarGorsel from '../../../components/RadarGorsel.astro';
-import RadarOyun from '../../../components/RadarOyun.astro';
+import RadarSahne from '../../../components/RadarSahne.astro';
+import RadarFoto from '../../../components/RadarFoto.astro';
 import AjanlaOku from '../../../components/AjanlaOku.astro';
 import Subscribe from '../../../components/Subscribe.astro';
 import { RADAR, RADAR_SERIES, RADAR_REVENUE_SOURCE, SITE, type Locale } from '../../../config';
 import { formatDate } from '../../../lib/content';
-import { konu, seriRenk } from '../../../lib/radar';
+import { konu, seriRenk, fotolar } from '../../../lib/radar';
 
 export async function getStaticPaths() {
   const all = (await getCollection('radar'))
@@ -44,6 +44,23 @@ const kapakYolu = Object.keys(kapaklar).find((k) =>
 const kapak = kapakYolu ? kapaklar[kapakYolu].default : null;
 const meta = RADAR_SERIES[series as keyof typeof RADAR_SERIES];
 const { Content } = await render(entry);
+
+// Fotoğraflar: ilki kapak, kalanlar gövdeye. Gövde, işlenmiş HTML'in
+// <h2> sınırlarından bölünüyor; çizilmiş sahne (ya da Indie'de mini oyun)
+// ilk bölüm başlığının önüne, fotoğraflar sonraki bölümlerin önüne düşüyor.
+// "Kaynaklar" bölümüne görsel girmiyor. Kayıt yoksa sayfa eskisi gibi.
+const [kapakFoto, ...govdeFotolar] = fotolar(entry.id);
+const html = entry.rendered?.html ?? '';
+const bolumler = kapakFoto && html ? html.split(/(?=<h2[\s>])/) : [];
+const araya = new Map<number, number>(); // bölüm sırası -> govdeFotolar indeksi
+if (bolumler.length) {
+  const uygun = bolumler.map((b, i) => i).filter((i) => i >= 2 && !/^<h2[^>]*>\s*Kaynaklar/i.test(bolumler[i]));
+  govdeFotolar.forEach((_, k) => {
+    // Kalan bölümlere eşit aralıkla yay.
+    const yer = uygun[Math.min(uygun.length - 1, Math.round(((k + 1) * uygun.length) / (govdeFotolar.length + 1)))];
+    if (yer != null && !araya.has(yer)) araya.set(yer, k);
+  });
+}
 // Başlık bültenin konusu; "SaaS Bülteni — 5 Aralık 2026" seri ve tarihi tekrar ediyordu.
 const baslik = konu(entry) || entry.data.title;
 
@@ -71,13 +88,26 @@ const baslik = konu(entry) || entry.data.title;
     {kapak ? (
       <Image class="cover" src={kapak} alt="" widths={[640, 960, 1280]}
              sizes="(max-width: 46rem) 100vw, 46rem" loading="eager" />
+    ) : kapakFoto ? (
+      <RadarFoto foto={kapakFoto} boy="kapak" />
     ) : (
-      <div class="cover">{series === 'indie-postmortem'
-        ? <RadarOyun entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} />
-        : <RadarGorsel entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} />}</div>
+      <div class="cover"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>
     )}
 
-    <div class="prose"><Content /></div>
+    {bolumler.length ? (
+      <div class="prose">
+        {bolumler.map((b, i) => (
+          <>
+            {i === 1 && <div class="cover sahne"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>}
+            {araya.has(i) && <RadarFoto foto={govdeFotolar[araya.get(i)!]} boy="govde" />}
+            <Fragment set:html={b} />
+          </>
+        ))}
+        {bolumler.length === 1 && <div class="cover sahne"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>}
+      </div>
+    ) : (
+      <div class="prose"><Content /></div>
+    )}
     {entry.data.revenue_source && (
       <p class="kaynak-notu">
         Ciro rakamlarının kaynağı:{' '}

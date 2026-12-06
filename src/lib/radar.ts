@@ -8,6 +8,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { RADAR_SERIES } from '../config';
+import fotoKayit from '../data/radar-foto.json';
 
 type Radar = CollectionEntry<'radar'>;
 
@@ -101,4 +102,36 @@ export function yaratikCiz(tohum: string): { x: number; y: number; k: 'govde' | 
     }
   }
   return out;
+}
+
+/**
+ * Bültenin fotoğrafları: scripts/radar-foto.mjs'in bulup gözle elenen,
+ * public/radar/foto/ altına WebP olarak yazdığı görseller. İlki kapak,
+ * kalanlar gövdeye serpiştiriliyor. Kayıt yoksa boş liste; sayfa o zaman
+ * yalnızca çizilmiş sahneyi gösteriyor.
+ */
+export interface RadarFoto {
+  src: string; w: number; h: number;
+  /** ekran, figur, readme, paylasim, kapak, logo, uretilmis */
+  tur: string;
+  alt: string;
+  /** Görselin alındığı sayfa. */
+  kaynak: string;
+  uretildi?: boolean;
+}
+
+export const fotolar = (id: string): RadarFoto[] =>
+  ((fotoKayit as Record<string, RadarFoto[]>)[id] ?? []);
+
+/** "@560" küçük kopya: kartlarda ve srcset'te. */
+export const kucuk = (src: string) => src.replace(/\.webp$/, '@560.webp');
+
+/** Kaynak sayfanın görünen adı: "store.steampowered.com" -> "Steam". */
+export function kaynakAdi(url: string): string {
+  let h = '';
+  try { h = new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
+  if (/steampowered|steamstatic/.test(h)) return 'Steam';
+  if (/arxiv/.test(h)) return 'arXiv';
+  if (/githubusercontent|github/.test(h)) return 'GitHub';
+  return h;
 }

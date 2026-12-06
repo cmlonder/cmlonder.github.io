@@ -1,0 +1,105 @@
+---
+/**
+ * Radar bülteninin gerçek fotoğrafı (scripts/radar-foto.mjs bulur).
+ *
+ *   kapak  sayfanın tepesinde, hemen yüklenir
+ *   govde  yazının içinde, bölüm aralarında
+ *   kart   liste kartının kapağı
+ *   kucuk  liste satırının yanındaki kare
+ *
+ * Hareket radar taraması: görsel soldan sağa açılır, üstünden seri renginde
+ * ince bir tarama çizgisi geçer. Bir kez oynar, üzerine gelince tarama
+ * tekrar geçer. prefers-reduced-motion'da her şey sabit.
+ *
+ * Logo ve uygulama ikonları kırpılmaz, renkli zemin üstünde ortalanır.
+ */
+import { kucuk, kaynakAdi, type RadarFoto } from '../lib/radar';
+
+interface Props { foto: RadarFoto; boy?: 'kapak' | 'govde' | 'kart' | 'kucuk'; altyazi?: boolean }
+const { foto: f, boy = 'govde', altyazi = boy === 'kapak' || boy === 'govde' } = Astro.props as Props;
+const logo = f.tur === 'logo' || (f.w <= 520 && Math.abs(f.w - f.h) < 40);
+const sizes = boy === 'kucuk' ? '6rem' : boy === 'kart' ? '(max-width: 46rem) 92vw, 22rem' : '(max-width: 46rem) 92vw, 46rem';
+const srcset = f.w > 560 ? `${kucuk(f.src)} 560w, ${f.src} ${f.w}w` : undefined;
+const ad = kaynakAdi(f.kaynak);
+const Etiket = altyazi ? 'figure' : 'div';
+---
+
+<Etiket class:list={['rf', boy, { logo }]}>
+  <span class="cerceve">
+    <img src={boy === 'kucuk' ? kucuk(f.src) : f.src} srcset={boy === 'kucuk' ? undefined : srcset} sizes={sizes}
+         width={f.w} height={f.h} alt={altyazi ? f.alt : ''}
+         loading={boy === 'kapak' ? 'eager' : 'lazy'} decoding="async"
+         fetchpriority={boy === 'kapak' ? 'high' : undefined} />
+  </span>
+  {altyazi && (
+    <figcaption>
+      {f.uretildi ? 'Yapay zekâyla üretilmiş görsel' : <>Görsel: <a href={f.kaynak} rel="noopener">{ad}</a></>}
+    </figcaption>
+  )}
+</Etiket>
+
+<style>
+  .rf { margin: 0; }
+  .cerceve {
+    position: relative; display: block; overflow: hidden;
+    border-radius: var(--radius); background: var(--c-tinted);
+    isolation: isolate;
+  }
+  img {
+    display: block; inline-size: 100%; block-size: auto;
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+  }
+  /* Tarama çizgisi: seri renginde ince bir parıltı, soldan sağa bir kez geçer. */
+  .cerceve::after {
+    content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 18%;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--seri, var(--c-accent)) 55%, transparent) 85%, var(--seri, var(--c-accent)) 98%, transparent);
+    mix-blend-mode: screen; opacity: 0; transform: translateX(-120%);
+    pointer-events: none; z-index: 1;
+  }
+
+  .kapak { margin-block: var(--s-m) var(--s-l); }
+  .kapak img { max-block-size: 70vh; object-fit: cover; }
+  .govde { margin-block: var(--s-l); }
+  .govde img { max-block-size: 60vh; object-fit: contain; margin-inline: auto; inline-size: auto; max-inline-size: 100%; }
+  .kart .cerceve { aspect-ratio: 1200 / 630; }
+  .kart img, .kucuk img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .kucuk .cerceve { inline-size: 100%; aspect-ratio: 1; border-radius: calc(var(--radius) * .7); }
+
+  .logo .cerceve { display: grid; place-items: center; background: color-mix(in oklab, var(--seri, var(--c-accent)) 14%, var(--c-tinted)); }
+  .logo img { object-fit: contain; inline-size: auto; max-inline-size: 60%; max-block-size: 60%; border-radius: 18%; }
+  .logo.kapak .cerceve, .logo.govde .cerceve { aspect-ratio: 1200 / 500; }
+  .logo.kapak img, .logo.govde img { max-block-size: 70%; }
+  .logo.kucuk img { max-inline-size: 72%; max-block-size: 72%; }
+
+  figcaption {
+    margin-block-start: var(--s-3xs);
+    font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted);
+  }
+  figcaption a { color: inherit; }
+  figcaption a:hover { color: var(--c-accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Kapak sayfa açılınca açılır. */
+    .kapak .cerceve { animation: rf-ac .9s cubic-bezier(.2, .7, .2, 1) both; }
+    .kapak .cerceve::after { animation: rf-tara 1.3s .35s ease-out both; }
+    /* Gövde ve kart görselleri ekrana girince. Desteklemeyen tarayıcıda sabit. */
+    @supports (animation-timeline: view()) {
+      .govde .cerceve, .kart .cerceve {
+        animation: rf-ac linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+      }
+    }
+    .rf:hover .cerceve::after, :global(.rk:hover) .rf .cerceve::after { animation: rf-tara 1s ease-out both; }
+    .rf:hover img, :global(.rk:hover) .rf img { transform: scale(1.035); }
+    .logo:hover img, :global(.rk:hover) .logo img { transform: scale(1.08) rotate(-3deg); }
+  }
+  @keyframes rf-ac {
+    from { clip-path: inset(0 100% 0 0 round var(--radius)); }
+    to { clip-path: inset(0 0 0 0 round var(--radius)); }
+  }
+  @keyframes rf-tara {
+    0% { opacity: 0; transform: translateX(-120%); }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(620%); }
+  }
+</style>

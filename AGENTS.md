@@ -199,6 +199,26 @@ yaratığıyla oynanan beş seviyeli mini oyun. Hareketler yalnızca opacity/tra
 ekrana girince başlar, `prefers-reduced-motion`'da durur. Cemal bu tür etkileşimi
 uygun her yerde istiyor.
 
+### Fotoğraflar (2026-12-07)
+
+Her bültenin üstünde, gövdesinde ve kartında gerçek görsel var: `src/data/radar-foto.json`
+(id -> görseller), dosyalar `public/radar/foto/<seri>/<tarih>/NN.webp` + `NN@560.webp`.
+Sıra: konunun kendi görseli (README, arXiv figürü, Steam ekranı, ürün sitesi), sonra logo,
+en son üretilmiş görsel. Kadın görünen, müstehcen ya da AI kokan görsel konmaz; elenenler
+`scripts/data/radar-foto-red.json`'da, tekrar önerilmez. Fotoğrafı olmayan bülten eski SVG
+sahnesinde kalır.
+
+Hat `scripts/radar-foto.mjs`, zamanlanmış iş için:
+
+```bash
+node scripts/radar-foto.mjs hazirla --eksik   # yalnızca görseli olmayan bültenler
+node scripts/radar-foto.mjs topla             # ağ ister: bulut sandbox'ta değil, Mac'te çalıştır
+node scripts/radar-foto.mjs kontakt           # .radar-foto/kontakt/*.jpg numaralı temas kâğıtları
+# her kâğıda bak, .radar-foto/karar.json yaz: {"seri/tarih": {"sec":["03","01"],"red":["05"],"alt":[...]}}
+node scripts/radar-foto.mjs yerlestir
+node scripts/radar-foto.mjs eksik
+```
+
 ### Yeni bülten ekleme
 
 ```bash

@@ -12,8 +12,9 @@
 import type { CollectionEntry } from 'astro:content';
 import RadarGorsel from './RadarGorsel.astro';
 import RadarOyun from './RadarOyun.astro';
+import RadarFoto from './RadarFoto.astro';
 import { RADAR_SERIES } from '../config';
-import { konu, seriOf, seriRenk, kisa, uzun, dakika } from '../lib/radar';
+import { konu, seriOf, seriRenk, kisa, uzun, dakika, fotolar } from '../lib/radar';
 
 interface Props {
   entry: CollectionEntry<'radar'>;
@@ -29,14 +30,22 @@ const H = seviye === 2 ? 'h2' : 'h3';
 const puan = e.data.health_score != null
   ? { ad: 'proje sağlığı', v: e.data.health_score }
   : e.data.readiness_score != null ? { ad: 'üretime hazırlık', v: e.data.readiness_score } : null;
+// Manşet çizilmiş sahneyi (Indie'de mini oyunu) taşıyor; orta kart ve satır
+// bültenin fotoğrafını. Fotoğraf yoksa ikisi de eskisi gibi.
+const foto = fotolar(e.id)[0];
 const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
 ---
 
 <article class:list={['rk', boy]} style={`--seri:${seriRenk(seri)}`}>
-  {boy !== 'satir' && seri === 'indie-postmortem' && (
+  {boy === 'kart' && foto && (
+    <a class="gorsel" href={`/radar/${e.id}`} tabindex="-1" aria-hidden="true">
+      <RadarFoto foto={foto} boy="kart" />
+    </a>
+  )}
+  {boy !== 'satir' && !(boy === 'kart' && foto) && seri === 'indie-postmortem' && (
     <RadarOyun entry={e} etiket={boy === 'manset' ? ad : undefined} />
   )}
-  {boy !== 'satir' && seri !== 'indie-postmortem' && (
+  {boy !== 'satir' && !(boy === 'kart' && foto) && seri !== 'indie-postmortem' && (
     <a class="gorsel" href={`/radar/${e.id}`} tabindex="-1" aria-hidden="true">
       <RadarGorsel entry={e} etiket={boy === 'manset' ? ad : undefined} />
     </a>
@@ -60,6 +69,9 @@ const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits:
       </p>
     )}
   </div>
+  {boy === 'satir' && foto && (
+    <span class="kucukfoto" aria-hidden="true"><RadarFoto foto={foto} boy="kucuk" /></span>
+  )}
 </article>
 
 <style>
@@ -109,11 +121,17 @@ const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits:
     padding-block: var(--s-xs); border-block-start: 1px solid var(--c-border);
   }
   .satir:has(.gun) { grid-template-columns: 4.2rem 1fr; }
+  .satir:has(.kucukfoto) { grid-template-columns: 1fr 5.5rem; }
+  .satir:has(.gun):has(.kucukfoto) { grid-template-columns: 4.2rem 1fr 5.5rem; }
+  .kucukfoto { align-self: start; padding-block-start: .25em; }
   .gun { font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); font-variant-numeric: tabular-nums; padding-block-start: .3em; }
   .satir .baslik { font-size: var(--t-md); }
   .satir .ozet { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   @media (max-width: 34rem) {
     .satir:has(.gun) { grid-template-columns: 1fr; gap: var(--s-3xs); }
+    .satir:has(.kucukfoto) { grid-template-columns: 1fr 4.5rem; }
+    .satir:has(.gun):has(.kucukfoto) { grid-template-columns: 1fr 4.5rem; }
+    .satir:has(.gun):has(.kucukfoto) .gun { grid-column: 1 / -1; }
     .manset .baslik { font-size: var(--t-2xl); }
     .manset .ozet { font-size: var(--t-md); }
   }

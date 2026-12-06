@@ -1,0 +1,13 @@
+---
+/** Bültenin çizilmiş sahnesi; Indie Oyun Bülteni'nde oynanabilir mini oyun. */
+import type { CollectionEntry } from 'astro:content';
+import RadarGorsel from './RadarGorsel.astro';
+import RadarOyun from './RadarOyun.astro';
+import { seriOf } from '../lib/radar';
+
+interface Props { entry: CollectionEntry<'radar'>; etiket?: string; alt?: string }
+const { entry, etiket, alt } = Astro.props as Props;
+---
+{seriOf(entry) === 'indie-postmortem'
+  ? <RadarOyun entry={entry} etiket={etiket} alt={alt} />
+  : <RadarGorsel entry={entry} etiket={etiket} alt={alt} />}

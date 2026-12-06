@@ -10,7 +10,8 @@
 import { getCollection } from 'astro:content';
 import { RADAR, RADAR_CATEGORY, type Locale } from '../config';
 import { formatDate } from '../lib/content';
-import { konu } from '../lib/radar';
+import { konu, fotolar } from '../lib/radar';
+import RadarFoto from './RadarFoto.astro';
 
 interface Props { lang: Locale; limit?: number }
 const { lang, limit = 3 } = Astro.props as Props;
@@ -38,6 +39,7 @@ const son = all.slice(0, limit);
           <a href={`/radar/${e.id}`}>
             <time datetime={e.data.date.toISOString()}>{formatDate(e.data.date, lang)}</time>
             <span class="sum">{konu(e) && <b>{konu(e)}: </b>}{e.data.summary}</span>
+            {fotolar(e.id)[0] && <span class="foto" aria-hidden="true"><RadarFoto foto={fotolar(e.id)[0]} boy="kucuk" /></span>}
           </a>
           {e.data.category && (
             <span class="chips">
@@ -66,12 +68,13 @@ const son = all.slice(0, limit);
   ul { list-style: none; padding: 0; margin-block-start: var(--s-s); }
   li { padding-block: var(--s-2xs); border-block-start: 1px solid var(--c-border); }
   li a {
-    display: grid; grid-template-columns: 8rem 1fr; gap: var(--s-xs);
+    display: grid; grid-template-columns: 8rem 1fr auto; gap: var(--s-xs);
     align-items: baseline; text-decoration: none;
     font-family: var(--f-sans); font-size: var(--t-sm);
   }
   li a time { color: var(--c-muted); font-size: var(--t-xs); }
   .sum { color: var(--c-text); }
+  .foto { inline-size: 4.5rem; align-self: start; }
   .chips { display: inline-flex; gap: var(--s-3xs); margin-inline-start: 8rem; }
   .chip {
     font-family: var(--f-sans); font-size: var(--t-xs);
@@ -79,7 +82,9 @@ const son = all.slice(0, limit);
     border-radius: 99px; color: var(--c-muted);
   }
   @media (max-width: 34rem) {
-    li a { grid-template-columns: 1fr; gap: var(--s-3xs); }
+    li a { grid-template-columns: 1fr 4rem; gap: var(--s-3xs) var(--s-xs); }
+    li a time { grid-column: 1 / -1; }
+    .foto { inline-size: 4rem; }
     .chips { margin-inline-start: 0; }
   }
 </style>
