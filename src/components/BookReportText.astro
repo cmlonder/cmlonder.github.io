@@ -76,7 +76,8 @@ for (const sahne of sahneler) {
         const Etiket: any = sahne.etiket;
         return (
           <figure class="ks" data-kitap-sahne>
-            <Etiket description={sahne.aciklama}><p class="ks-yedek">{sahne.aciklama}</p></Etiket>
+            {sahne.kavram && <figcaption class="ks-kavram">{sahne.kavram}</figcaption>}
+            <Etiket description={sahne.aciklama} {...(sahne.ayar ?? {})}><p class="ks-yedek">{sahne.aciklama}</p></Etiket>
           </figure>
         );
       })}

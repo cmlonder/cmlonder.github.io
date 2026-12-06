@@ -8,6 +8,17 @@ const KAYIT: Record<string, () => Promise<unknown>> = {
   'c-kapi': () => import('./kapi'),
   'c-turnaround': () => import('./turnaround'),
   'c-order-kayitlari': () => import('./order-kayitlari'),
+  'c-fazla-satis': () => import('./fazla-satis'),
+  'c-koruma': () => import('./koruma'),
+  'c-bid-price': () => import('./bid-price'),
+  'c-surekli-fiyat': () => import('./surekli-fiyat'),
+  'c-esneklik': () => import('./esneklik'),
+  'c-nesting': () => import('./nesting'),
+  'c-rbd-harf': () => import('./rbd-harf'),
+  'c-citler': () => import('./citler'),
+  'c-ucus-no': () => import('./ucus-no'),
+  'c-baglanti': () => import('./baglanti'),
+  'c-rotar': () => import('./rotar'),
 };
 
 for (const [etiket, yukle] of Object.entries(KAYIT)) {

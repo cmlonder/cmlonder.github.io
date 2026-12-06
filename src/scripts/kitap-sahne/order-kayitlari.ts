@@ -7,8 +7,8 @@
  * arası bildirim bir mesaj.
  */
 import { Sahne, el } from './ortak';
+import { pnrEkrani, biletKocani, emdFisi, orderFisi, ikon } from './belgeler';
 
-type Kayit = { ad: string; alt: string; ic?: boolean };
 type Islem = 'bagaj' | 'koltuk' | 'ucus' | 'lounge';
 
 class OrderKayitlari extends Sahne {
@@ -26,6 +26,7 @@ class OrderKayitlari extends Sahne {
   private eskiMesaj!: HTMLDivElement;
   private yeniMesaj!: HTMLDivElement;
   private metin!: HTMLParagraphElement;
+  private oncekiKalemler: string[] = [];
 
   protected kur() {
     const kontrol = el('div', { class: 'ks-kontrol' }, '', this.kok);
@@ -48,7 +49,7 @@ class OrderKayitlari extends Sahne {
     [this.eski, this.eskiSayac, this.eskiMesaj] = yan('PNR, e-bilet ve EMD');
     [this.yeni, this.yeniSayac, this.yeniMesaj] = yan('ONE Order');
     this.metin = el('p', { class: 'ks-metin-kutu', 'aria-live': 'polite' }, 'Bilet alındı: eski dünyada bir PNR ve bir e-bilet, Order dünyasında tek sipariş ve bir uçuş kalemi var. Bir işlem seç.', this.kok);
-    el('p', { class: 'ks-not' }, 'Her kare bir mesaj. Mavi olanlar havayolunun kendi sistemleri arasında kalıyor, diğer renk karşı taşıyıcıya gidiyor.', this.kok);
+    el('p', { class: 'ks-not' }, 'Her zarf bir mesaj. Mavi zarflar havayolunun kendi sistemleri arasında kalıyor, diğer renktekiler karşı taşıyıcıya gidiyor.', this.kok);
     this.sifirla();
   }
 
@@ -59,12 +60,15 @@ class OrderKayitlari extends Sahne {
     this.kalemler = ['Uçuş · IST-LHR'];
     this.sayac = { eskiKayit: 0, eskiMesaj: 0, yeniKayit: 0, yeniMesaj: 0 };
     this.eskiMesaj.replaceChildren(); this.yeniMesaj.replaceChildren();
+    this.eski.replaceChildren();
+    this.oncekiKalemler = [...this.kalemler];
     this.ciz([], []);
   }
 
   private mesaj(hedef: HTMLDivElement, n: number, ortak: boolean) {
     for (let i = 0; i < n; i++) {
-      const k = el('i', ortak ? { class: 'ko-ortak' } : {}, '', hedef);
+      const k = ikon('zarf', ortak ? 'b-ikon ko-ortak' : 'b-ikon');
+      hedef.append(k);
       k.style.animationDelay = `${i * 90}ms`;
     }
   }
@@ -106,28 +110,31 @@ class OrderKayitlari extends Sahne {
     this.ciz(eskiDokunan, yeniDokunan);
   }
 
-  private kart(hedef: HTMLElement, k: Kayit, dokundu: boolean, onceki: Set<string>) {
-    const d = el('div', { class: `ko-kayit${k.ic ? ' ko-ic' : ''}` }, '', hedef);
-    el('strong', {}, k.ad, d);
-    el('span', {}, k.alt, d);
-    if (dokundu) d.toggleAttribute('data-dokundu', true);
-    if (!onceki.has(k.ad)) d.toggleAttribute('data-yeni', true);
-  }
-
   private ciz(eskiDokunan: string[], yeniDokunan: string[]) {
-    const onceE = new Set([...this.eski.querySelectorAll('strong')].map(s => s.textContent ?? ''));
-    const onceY = new Set([...this.yeni.querySelectorAll('strong')].map(s => s.textContent ?? ''));
-    const ilk = onceE.size === 0;
+    const ilk = this.eski.childElementCount === 0;
     this.eski.replaceChildren(); this.yeni.replaceChildren();
-    const eski: Kayit[] = [
-      { ad: 'PNR', alt: `${this.ucus} · yolcu, iletişim${this.emdA.length + this.emdS.length ? `, ${this.emdA.length + this.emdS.length} hizmet satırı` : ''}` },
-      { ad: 'E-bilet', alt: `${this.biletNo}. düzenleme · ödeme, ücret, kuponlar` },
-      ...this.emdA.map(e => { const [ad, alt] = e.split('|'); return { ad, alt, ic: true }; }),
-      ...this.emdS.map(e => { const [ad, alt] = e.split('|'); return { ad, alt }; }),
-    ];
-    for (const k of eski) this.kart(this.eski, k, eskiDokunan.includes(k.ad), ilk ? new Set(eski.map(x => x.ad)) : onceE);
-    this.kart(this.yeni, { ad: 'Order', alt: `${this.kalemler.length} kalem · tek kayıt, tek ödeme` }, yeniDokunan.includes('Order'), ilk ? new Set(['Order']) : onceY);
-    for (const k of this.kalemler) this.kart(this.yeni, { ad: k, alt: 'Order kalemi', ic: true }, yeniDokunan.includes(k), ilk ? new Set(this.kalemler) : onceY);
+    const lhr = this.ucus.startsWith('IST-LHR');
+    const biletNo = `000-24${String(70000000 + this.biletNo * 4127).slice(0, 8)}`;
+    const satir = (metin: string, ad: string) => ({ metin, yeni: !ilk && eskiDokunan.includes(ad) });
+    const hizmet = [...this.emdA, ...this.emdS].map(e => e.split('|'));
+    pnrEkrani(this.eski, 'K7Q2MX', [
+      { metin: '1.1YOLCU/ORNEK MR' },
+      satir(` 1 XX${lhr ? '101' : '105'} Y 12MAR IST${lhr ? 'LHR' : 'LGW'} HK1`, 'E-bilet'),
+      ...hizmet.map(([no, ad]) => satir(` SSR ${ad.startsWith('Bagaj') ? 'XBAG 1PC' : ad.startsWith('Koltuk') ? 'SEAT 14A' : 'LNGE IST'} ${no}`, no)),
+      satir(` FA PAX ${biletNo}/ET`, 'E-bilet'),
+    ]);
+    biletKocani(this.eski, { no: biletNo, rota: lhr ? 'IST → LHR' : 'IST → LGW', kuponlar: [`${lhr ? 'LHR' : 'LGW'} ${this.biletNo > 1 ? 'yeniden' : 'OK'}`], yeni: !ilk && eskiDokunan.includes('E-bilet') });
+    const ikonAd = (ad: string) => ad.startsWith('Bagaj') ? 'bavul' : ad.startsWith('Koltuk') ? 'koltuk' : ad.startsWith('Lounge') ? 'fincan' : 'ucak';
+    for (const e of this.emdA) {
+      const [no, alt] = e.split('|');
+      emdFisi(this.eski, { tur: 'EMD-A', ad: `${no.replace('EMD-A ', '#')} ${alt.split(',')[0]}`, ikonAd: ikonAd(alt), bag: '↳ e-bilet kupon 1', yeni: eskiDokunan.includes(no) });
+    }
+    for (const e of this.emdS) {
+      const [no, alt] = e.split('|');
+      emdFisi(this.eski, { tur: 'EMD-S', ad: `${no.replace('EMD-S ', '#')} ${alt.split(',')[0]}`, ikonAd: 'fincan', bag: 'uçuşa bağlı değil', yeni: eskiDokunan.includes(no) });
+    }
+    orderFisi(this.yeni, 'OR-58K2', this.kalemler.map(k => ({ ad: k, ikonAd: ikonAd(k), yeni: !ilk && yeniDokunan.includes(k) && !this.oncekiKalemler.includes(k), dokundu: !ilk && yeniDokunan.includes(k) })));
+    this.oncekiKalemler = [...this.kalemler];
     const sayacYaz = (h: HTMLElement, kayit: number, mesaj: number) => {
       h.replaceChildren();
       for (const [ad, v] of [['dokunulan kayıt', kayit], ['mesaj', mesaj]] as const) {

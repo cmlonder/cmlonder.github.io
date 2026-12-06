@@ -126,3 +126,67 @@ export abstract class Sahne extends HTMLElement {
     return b;
   }
 }
+
+/** Nitelikten sayı oku. */
+export const sayiNit = (e: Element, ad: string, v: number) => {
+  const n = Number(e.getAttribute(ad));
+  return Number.isFinite(n) && e.hasAttribute(ad) ? n : v;
+};
+
+/**
+ * Basit eksenli çizim alanı. Ölçek değişince `olcek()` yeniden çağrılır,
+ * çizimler `katman` içine her seferinde baştan basılır.
+ */
+export function grafik(parent: Element, o: { w?: number; h?: number; sol?: number; alt?: number; etiket?: string }) {
+  const W = o.w ?? 620, H = o.h ?? 260, L = o.sol ?? 52, B = o.alt ?? 30, T = 14, R = 14;
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.etiket ?? '' }, parent);
+  const eksen = svg('g', {}, s);
+  const katman = svg('g', {}, s);
+  const ust = svg('g', {}, s);
+  let x0 = 0, x1 = 1, y0 = 0, y1 = 1;
+  const g = {
+    svg: s, katman, ust, W, H, L, B, T, R,
+    x: (v: number) => L + ((v - x0) / (x1 - x0 || 1)) * (W - L - R),
+    y: (v: number) => H - B - ((v - y0) / (y1 - y0 || 1)) * (H - B - T),
+    olcek(ax0: number, ax1: number, ay0: number, ay1: number, xAd = '', yAd = '', xBicim = (n: number) => String(Math.round(n)), yBicim = (n: number) => String(Math.round(n)), adim = 5) {
+      x0 = ax0; x1 = ax1; y0 = ay0; y1 = ay1;
+      eksen.replaceChildren();
+      svg('path', { d: `M${L} ${T} V${H - B} H${W - R}`, class: 'k-cizgi' }, eksen);
+      for (let i = 0; i <= adim; i++) {
+        const xv = x0 + (x1 - x0) * i / adim, yv = y0 + (y1 - y0) * i / adim;
+        svg('text', { x: g.x(xv), y: H - B + 16, 'text-anchor': 'middle', class: 'k-kucuk' }, eksen).textContent = xBicim(xv);
+        if (i) {
+          svg('text', { x: L - 6, y: g.y(yv) + 4, 'text-anchor': 'end', class: 'k-kucuk' }, eksen).textContent = yBicim(yv);
+          svg('line', { x1: L, x2: W - R, y1: g.y(yv), y2: g.y(yv), class: 'k-cizgi' }, eksen).style.opacity = '.45';
+        }
+      }
+      if (xAd) svg('text', { x: W - R, y: H - B - 6, 'text-anchor': 'end', class: 'k-kucuk' }, eksen).textContent = xAd;
+      if (yAd) svg('text', { x: L + 6, y: T + 4, class: 'k-kucuk' }, eksen).textContent = yAd;
+    },
+    /** Nokta dizisinden yol. */
+    yol(noktalar: [number, number][], sinif: string, kapali = false) {
+      const d = noktalar.map(([a, b], i) => `${i ? 'L' : 'M'}${g.x(a).toFixed(1)} ${g.y(b).toFixed(1)}`).join(' ');
+      const p = svg('path', { d: kapali ? `${d} L${g.x(noktalar[noktalar.length - 1][0])} ${g.y(y0)} L${g.x(noktalar[0][0])} ${g.y(y0)} Z` : d, class: sinif }, katman);
+      return p;
+    },
+    dikey(xv: number, sinif = 'k-vurgu', yazi = '') {
+      svg('line', { x1: g.x(xv), x2: g.x(xv), y1: T, y2: H - B, class: sinif }, katman);
+      if (yazi) svg('text', { x: g.x(xv) + 5, y: T + 12, class: 'k-vurgu-yazi' }, katman).textContent = yazi;
+    },
+  };
+  return g;
+}
+
+/** Standart normal birikimli dağılım (Abramowitz-Stegun). */
+export function normCdf(z: number) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+/** Standart normal ters dağılım (yaklaşık, Acklam'ın sadeleştirmesi). */
+export function normInv(p: number) {
+  let lo = -8, hi = 8;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (normCdf(m) < p) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}

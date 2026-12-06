@@ -1,0 +1,738 @@
+c001	2	F29	B	Hub-and-spoke ve noktadan noktaya	Aynı 6 şehir iki ağ olarak çizilir; FSC/LCC düğmesiyle uçak, aktarma ve O&D çifti sayısı değişir.
+c001	6	F18	B	Kayıp ve kazanç çerçevesi	"Bagaj dahil 215$" ile "200$ + 15$ bagaj" aynı teklif; okur hangisini adil bulduğunu işaretler, tepki ibresi kaybı büyük gösterir.
+c001	6	F34	C	Bagaj ücretinde vergi farkı	Bagaj geliri kaydırıcısı; aynı tutar bilet ücreti mi ek hizmet mi sayılırsa %7,5 FET farkı.
+c002	2	F06	A	PNR + e-bilet + EMD yerine tek Order	Bagaj ve koltuk eklendikçe ayrı EMD kayıtları çoğalır; "ONE Order'a geç" hepsini tek siparişe toplar.
+c002	2	F14	B	GDS akışı ile NDC akışı	İki mesaj akışı yan yana; fiyatı kimin hesapladığı adım adım vurgulanır.
+c002	3	F34	C	NDC sürüm x sağlayıcı çarpanı	Sürüm ve IT sağlayıcısı arttıkça test edilecek kombinasyon çarpılarak büyür.
+c002	4	F13	A	Çok kollu haydut ile paket testi	Üç paket, 1000 ziyaretçi; A/B ve haydut modunda biriken gelir farkı.
+c003	5	F19	B	Paket ve dinamik indirim	Taban fiyata bagaj, koltuk, lounge eklenir; tek tek toplam ile paket fiyatı ve sepet geliri.
+c003	7	F20	B	Stopover ile aktarma	2 saatlik aktarma ile 3 günlük stopover zaman çizelgesi; Cat 8 kuralı açık/kapalıyken fiyat.
+c004	2	F14	B	Basic Economy'nin GDS'ten çekilmesi	GDS ve havayolu sitesi yan yana; içerik kısıtlaması açılınca acentenin gördüğü seçenekler azalır.
+c005	3	F17	A	Bozulabilir envanter: tek fiyat ve sınıflı fiyat	100 koltuk, 30 gün; iş ve tatil yolcusu gelir; kalkışta boş koltuk sıfıra düşer, iki modun geliri.
+c005	6	F04	A	Overbooking ve no-show	Satış limiti 100-110; yüzlerce uçuşta boş koltuk ile kapıda kalan yolcu dengesi (mevcut c-overbooking).
+c005	7	F07	A	RBD açma/kapama ve iç içe sınıflar	Y/B/M/K blokları; ucuz sınıf kapanıp açılır, gelen talepler kabul/red, spill ve buy-down sayacı.
+c005	7	F02	A	Leg kontrolü ve O&D (bid price)	A-B-C ağında aktarmalı ve yerel yolcu aynı koltuğu ister; iki modda karar ve ağ geliri.
+c006	3	F10	B	İkili RBD, basamaklı, kesintisiz fiyat	Fiyat-talep eğrisinde üç mod; yakalanan ve kaçan gelir alanı.
+c006	4	F08	A	Nesting ve EMSR koruma seviyesi	İki sınıfın talep eğrisi; kapasite kaydırılır, kesişim koruma seviyesini verir.
+c006	4	F10	A	700$ ile 1000$ arasındaki kaçan gelir	24 basamaklı merdiven; 700$ kapanınca talep 1000$'a atlar, kesintisiz fiyat 830$ gibi ara değer üretir.
+c006	5	F14	A	Fiyatlama yetkisinin GDS'ten havayoluna geçişi	Klasik akışta GDS fiyatı birleştirir, NDC'de havayolunun DPE'si türetilmiş fiyat döner.
+c006	5	F20	B	Kurumsal Cat 25 fiyatı ve denetim izi	DPE baz fiyat, Cat 25 indirimi, denetim kaydı adım adım.
+c007	2	F07	A	Net, eşik ve sürekli nesting	Aynı koltuk tahsisi üç yöntemle; hangi sınıfın açık kaldığı.
+c007	2	F12	B	Kısıtsız fiyat ve buy-down	Hafta sonu ve ön satın alma kısıtları kalkınca iş yolcusu ucuz sınıfa kayar.
+c007	3	F19	B	Tam paket, alakart, hibrit	Üç model için sepet ve havayolu geliri.
+c007	3	F19	B	Alttan yukarı ve markalı satış	Basic/Main/Plus merdiveni; öncelik seçilince yolcunun doğrudan üste atlaması.
+c007	4	F13	A	Bağlamsal haydut ile paket testi	Geçmiş veri yok; iş ve tatil panelinde farklı kol kazanır.
+c007	5	F14	A	ATPCO/GDS akışından NDC teklif akışına	S5/S7 ile ek hizmet birleştirme ve NDC'de havayolu paketi, kim neyi hesaplıyor.
+c008	3	F18	B	Sahiplenme etkisi ve kayıptan kaçınma	Ücret eklenen ve kaldırılan senaryoda tepki ibresi; kayıp iki kat güçlü.
+c008	4	F34	C	MPP ve Hadoop paralel işleme	Tablo düğümlere bölünür; düğüm sayısıyla süre ve maliyet.
+c009	3	F02	B	Bacak anlık görüntüsü ve PNR güzergâhı	Aynı yolcular leg gözlüğüyle ve O&D gözlüğüyle; A-B-C yolculuğu bacak verisinde kaybolur.
+c009	4	F06	B	EMD-A ve EMD-S	Bagaj, koltuk, lounge, ceza kartları doğru kutuya sürüklenir.
+c009	7	F34	B	MIDT kör noktası	NDC payı arttıkça MIDT'nin gördüğü dilim küçülür, DDS halkası.
+c009	11	F34	B	DB1B uluslararası güzergâh kırpma	PVG-NRT-LAX-LAS güzergâhında gerçek köken pazarı kaybolur.
+c009	11	F34	C	DB1B %10 ve DB1C %40 örneklem	Örneklem oranıyla küçük pazarlardaki güven aralığı daralır.
+c010	2	F34	C	Batch ve streaming ETL	İki hat; GDS fiyat değişiminde OTA önbelleğinin ne kadar eski kaldığı.
+c011	1	F17	A	Ödeme istekliliği ve P=1-F(p)	Fiyat kaydırıcısı; satın alma olasılığı ve gelir eğrisi, optimum fiyat zirvede.
+c011	3	F11	C	RBD kodu havayoluna göre değişir	26 harflik klavye; iki havayolunda K sınıfının farklı kuralı.
+c011	4	F07	B	Ücret çakışması ve tersine dönme	Ücret merdiveninde aralıklar çakışınca uyarı ve sulanma sayacı.
+c011	5	F07	B	Markalı ürün için yukarıdan aşağı tahmin	Basic/Main/Plus talebi RBD'lere dağılır.
+c011	6	F34	C	Cüzdan payı	Üç havayoluna harcama; SOW yüzdesi.
+c011	7	F34	C	RFMVT skorlaması	Beş müşteri kartı, segment canlı değişir.
+c011	8	F34	C	Clumpiness	Aynı RFM'li iki müşterinin düzenli ve yığılmış alımı.
+c011	9	F21	A	Anonim aramadan seyahat bağlamı	Arama formu doldukça "iş seyahati %78" gibi tahmin ve teklif paketi.
+c012	4	F21	B	Gelirin %50'si yılda bir uçanlardan	Sıklığa göre yolcu sütunları; 1:1 kişiselleştirmenin kapsadığı gelir.
+c012	7	F07	B	Kapasite kontrolsüz indirim ve sulanma	Sadakat indirimi oranı ve tam fiyat verecek yolcu oranı; sulanma ile ek talep.
+c013	2	F34	C	DOT iade hakkı denetleyici	Uçuş tipi, gecikme ve ödeme yöntemiyle iade hakkı ve süre.
+c014	2	F16	B	MoR ve iade para akışı	Uçuş iptal olur; acente 7 günde iade etmek zorunda, havayolundan para gelmemiş, kasa eksiye düşer.
+c015	2	F29	A	Hub banka dalgaları ve depeaking	FSC'de uçuşlar dalga dalga hub'a iner; depeaking ile güne yayılır.
+c015	2	F19	B	ULCC sepeti	25$ taban bilete ek hizmetler; FSC biletiyle kesişme noktası.
+c015	3	F08	B	Ucuz koltuk kotası	Ucuz koltuk sayısı kaydırılır; tam fiyat yolcusu kalkışa yer bulamaz, gelir eğrisi.
+c016	3	F22	B	GDS içerik küratörlüğü	LCC, NDC ve EDIFACT teklifleri normalize edilip tek listeye akar.
+c016	4	F34	C	E-bilet, non-IATA bilet ve biletsiz	Üç yolda adım sayısı ve maliyet.
+c016	10	F28	C	Açık oturma ve atanmış koltuk	Rastgele biniş kuyruğu ve atanmış koltuk; ön sıra premium.
+c016	11	F15	B	Interline ve codeshare farkı	Hahnair üzerinden WN uçuşu; interline ve codeshare modunda pazarlayan/işleten.
+c017	2	F17	C	Yan hizmet fiyatı ve taban bilet istekliliği	Yan hizmet fiyatı arttıkça hem ek ürün hem bilet istekliliği düşer.
+c017	5	F14	B	Aracısızlaşma	Ajan kanalı payı arttıkça GDS/OTA komisyon kalemleri erir.
+c018	3	F34	B	Yan gelirin büyümesi 2010-2030	Yolcu başı ve toplam arasında geçişli çizgi grafik.
+c018	4	F34	C	Yan gelirde sadakat payı	AA, DL, UA için yığılmış çubuk.
+c019	1	F19	B	Unbundling	Her şey dahil ve alakart sekmeleri; yolcu tipine göre algılanan ucuzluk.
+c019	4	F27	B	Yan gelir payı ve yolcu başı yan gelir	8 havayolu dağılım grafiği; oran ile birim değer farkı.
+c020	2	F28	A	Koltuk haritası ve sınıfa göre koltuk ücreti	Koltuğa tıklanır; Basic/Standard/Flex seçildikçe açılan bölgeler ve ücret.
+c020	2	F28	B	PRS ve envanter senkronu	Koltuk seçimi ve iptalinde iki sistem arasında mesajlar.
+c020	2	F28	C	Koltuk odaklı arama	"3 yan yana boş" filtresiyle uçuşlar elenir.
+c020	3	F28	A	Satılan adede göre kademeli koltuk fiyatı	Acil çıkış koltukları satıldıkça 25$, 40$, 60$, 85$.
+c020	5	F34	B	Segment bazlı upgrade teklifi	LAX-JFK-LHR dört segment; her segmente ayrı teklif, 72 saat kilidi.
+c020	6	F28	C	Aynı orta koltuğun iki kez satılması	3x3 sırada iki yolcu da 299 SEK öder.
+c020	7	F28	B	Komşu koltuk satışı	Emirates sabit fiyatı ile kademeli indirim karşılaştırması.
+c021	6	F20	B	Değişiklik ücreti ve fiyat farkı	Ücret sıfır olsa da fiyat farkı hep ödenir.
+c021	9	F20	C	24 saat kuralı ve 7 gün eşiği	Satın alma anı sürüklenir, cezasız iptal penceresi yanar ya da söner.
+c023	3	F34	A	Fiyat sabitleme (Price Freeze)	Fiyat yolu, sabitleme süresi ve limit; kim neyi üstlenir.
+c023	3	F34	B	Al-bekle tavsiyesi ve fiyat düşüş garantisi	Fiyat serisinde tavsiye anı; garanti iadesi.
+c023	4	F34	B	Herhangi bir sebeple iptal (CFAR)	Bilet bedeli %80 krediye, sonra ücret kesintisine dönüşür.
+c023	7	F34	B	Tahmin hatasının maliyeti	İsabet oranı düştükçe kümülatif kâr zarara döner.
+c024	3	F33	A	Pazar yeri ödeme dağıtımı	Tek ödeme üç tedarikçiye farklı para birimlerinde bölünür.
+c024	4	F34	C	Kart sigortası limiti	10.000$ teminat sınırı üstünde açık.
+c025	2	F34	B	Mil ihracı ve banka satışı	100$ harcama 100 mil doğurur, banka mili nakitle alır.
+c026	2	F34	A	Ertelenmiş gelir ve breakage	İhraç edilen mil ve kullanım oranı; yükümlülük ve breakage geliri.
+c026	3	F34	B	Banka mil fiyatı	Bonus ve harcama milleri karışımıyla ortalama birim fiyat.
+c026	3	F34	C	Sabit ve dinamik ödül tablosu	Talep ve sezonla dinamik mil bedeli.
+c028	2	F18	A	Kahve kupası deneyi	Satıcı ve alıcı rolü; WTA ile WTP farkı.
+c028	3	F18	B	Kayıptan kaçınma katsayısı	%50/%50 bahiste kabul eşiği, λ kaydırıcısı.
+c028	4	F18	A	Beklenti teorisi S eğrisi	λ, α, β ile eğri; "bagaj hakkı kaldırıldı" kayıp bölgesine düşer.
+c028	5	F18	C	Miyopik kayıptan kaçınma	Portföyü kontrol sıklığı ile getiri.
+c029	3	F19	B	Unbundling: bagajlı ve bagajsız yolcu	Bagaj ücreti kaydırılır; iki yolcunun toplamı ve algılanan kayıp.
+c029	5	F34	C	Yan gelir 2007-2024	Dönüm noktaları işaretli çizgi grafik.
+c030	2	F01	A	Change of gauge	Tek uçuş numarası, aktarmada uçak değişir; uçuş numarası, bacak ve uçak tipi etiketleri eşleştirilir.
+c030	3	F28	A	Uçak değişince koltuk haritası	A380 haritasındaki ücretli koltuklar 777'ye yeniden dağılır, bir kısmı karşılıksız kalır.
+c031	5	F05	B	Turnaround ve kabin temizliği	Dönüş süresi kısaldıkça temizlik sıkışır, gecikme riski.
+c031	10	F04	A	Overbooking simülatörü	Satılan bilet ve no-show oranı; boş koltuk ve tazminat toplamında optimum.
+c032	5	F34	C	AB 261 tazminat hesabı	Gecikme ve olay türüne göre 250-600 €.
+c032	6	F28	C	Pencersiz pencere koltuğu	Kabin penceresi ile koltuk sırası üst üste.
+c033	2	F18	B	Damlama fiyatlandırma	Satın alma adımlarında tutar damla damla artar.
+c034	3	F01	A	Bacak, segment, O&D, pazar	LAX-DFW-LHR-BOS ağında aynı yolculuğun hangi parçası hangi terim.
+c034	5	F04	C	No-show, spoilage, oversale	100 koltuk; satış limiti ve iki sayaç.
+c034	6	F12	B	Bağımlı ve bağımsız talep	Kısıtsız fiyatta yolcular en ucuz açık sınıfa kayar.
+c035	5	F25	B	Trafik ve talep farkı, spill	Talep çanı üzerinde kapasite çizgisi; taşınamayan talep boyanır.
+c035	8	F27	A	LF, RPM, ASM, yield, RASM, CASM	Koltuk, mesafe, yolcu, bilet ve maliyet kaydırıcıları; kâr canlı hesaplanır.
+c035	8	F27	B	Bacak doluluğu ve sistem doluluğu	Üç farklı uzunlukta bacak; basit ortalama ile ağırlıklı LF ayrışır.
+c036	2	F27	B	Kâr = (RASM-CASM)xASM	Fark küçükken büyümenin zararı da büyüttüğü görülür.
+c036	3	F27	C	Tek metriğin yanıltıcılığı	Yield yükselir, doluluk düşer, kâr kırmızıya döner.
+c037	3	F17	A	Gelir = verim x hacim	Ortalama bilet fiyatı; doluluk düşer, gelir tepeli eğri.
+c037	3	F25	A	Rezervasyon zamanına göre iş ve tatil yolcusu	120 günden 0'a; ucuz koltuk erken dolarsa son dakika iş yolcusu geri çevrilir.
+c037	5	F08	A	Gazete satıcısı ve kritik kesir	1$ alış, 4$ satış; 0,75 kritik kesir ve 113 optimum.
+c037	6	F04	A	Overbooking yetki limiti ve show-up dağılımı	AU limiti; binlerce uçuş, maliyet eğrisinde minimum.
+c038	2	F08	A	Dilution ve spoilage	Çok koruyucu ve çok gevşek iki uçuş paralel oynar.
+c038	5	F08	A	Littlewood kuralı	Y için korunan koltuk; gelir eğrisinin tepesi R_Y·Pr(D_Y>x)=R_B.
+c038	7	F09	B	Dinamik programlama ve marjinal koltuk değeri	Kalan zaman x kalan kapasite tablosu sondan başa dolar.
+c039	3	F08	A	EMSR çok sınıflı koruma seviyeleri	Y, B, M, Q eğrileri ve iç içe koruma seviyeleri.
+c039	5	F02	A	Bacak ve O&D kontrolü	Son koltuk 120$ tek bacak mı, 90+90$ aktarmalı mı.
+c039	5	F07	B	Sanal yuvalama kovaları	O&D ücretleri sanal kovalara sürüklenir; kova içi varyans.
+c039	7	F09	A	Teklif fiyatı kontrolü	Uçuş doldukça eşik yükselir; ücret eşiğin altındaysa red.
+c040	2	F07	B	RM çıktısı sınıf müsaitliğidir	Y, B, M, Q açılıp kapanır, fiyatı fiyatlama motoru seçer.
+c040	3	F34	B	Flight Id ve kalkış penceresi	Kalkış 60 dakikalık pencereden çıkınca yeni kimlik doğar.
+c041	2	F25	A	Kısıtlanmamış talep ve sansürlü veri	Kapasite kaydırılınca gözlenen trafik tavanda kesilir.
+c041	4	F25	B	EM algoritması	Sansürlü noktalar iterasyonla tamamlanır.
+c041	6	F26	B	Logit uçuş seçimi	Üç uçuşun fiyatı ya da saati değişince olasılıklar dağılır.
+c042	3	F03	A	Kapıda biniş: go-show, standby, no-show	Onaylılar gelir, no-show düşer, go-show ve standby eklenir; PB formülü canlı.
+c042	5	F04	A	Deterministik limit 116, varyanslı limit 107	Show-up oranı ve sapma; iki limitle 1000 uçuş.
+c042	8	F04	C	Uçağa alınmama maliyeti doğrusal değil	Fazla yolcu arttıkça maliyet eğrisi; havalimanı tipi.
+c043	3	F02	A	Ucuz bacak yolcusunun gizli değeri	A-B-C zincirinde yerel yolcu aktarmalı yolcunun koltuğunu alır; kabul/red ve ağ geliri.
+c044	1	F07	C	Spill oranı hiyerarşisi	Alt sınıf yüksek olunca alarm.
+c044	3	F07	A	AUS-DFW gelir fırsatı	100 koltuk ilk gelen alır (7.200$), gerçekleşen (9.590$), mükemmel (12.270$).
+c044	6	F08	B	Seyrelme ve bozulma şelalesi	12.270$ fırsat; 9.590 kazanılan, 1.890 seyrelme, 790 bozulma.
+c045	2	F14	A	Dört rezervasyon yolu	EDIFACT ve NDC mesaj akışları zaman ekseninde.
+c045	3	F09	A	Yerel ücretlerin toplamı ve teklif fiyatı	GDS bacak ücretlerini birleştirip eşiğin altında bilet keser; NDC'de havayolu kontrol eder.
+c045	4	F09	A	Grup kayıtsızlık eğrisi	Grup ücreti bireysel satışın beklenen gelirinin üstünde mi.
+c047	4	F07	A	Eşik nesting ve net nesting	DFW-LAX Y=420'den Q=60'a; satış yapıldıkça iki tablo.
+c047	5	F07	B	Seri ve karma yuvalama	İç içe kutular; promosyon sınıfı ayrı dalda.
+c048	2	F02	A	Segment kapatma göstergesi (SCI)	DFW-JFK-LHR; V sınıfına SCI konunca yalnızca DFW-LHR geçer.
+c048	3	F02	B	Segment limiti ve SCI	Sayısal limit sınıfı kendiliğinden açar ve kapatır.
+c048	5	F07	C	Dual RBD ve erken upgrade	Premium koltuklar zaman çizelgesinde erir.
+c048	6	F07	B	Tam ve kısmi kabin paylaşımı	F-J-Y arasında koltuk akışı.
+c048	9	F07	A	Paylaşımlı kabin envanteri NRT-LAX	Business 44, Coach 420; paylaşımlı sayaç 8'den 0'a.
+c049	2	F07	A	Sanal yuvalama: statik ve dinamik	O&D sınıfları kovalara sürüklenir; sürekli yuvalama kovaları kaldırır.
+c049	3	F09	A	Net katkı kuralı	LAX-DFW 300$ + DFW-BOS 475$; ücret çubuğu sıfırı geçince onay.
+c049	4	F09	B	Doğrusal gradyan ve gerçek eğri	Satılan koltuk arttıkça tahmin hatası açılır.
+c049	5	F09	A	Teklif fiyatı vektörü	AUS-DFW; her rezervasyonda fiyat 160$, 163$, 168$ diye sıçrar.
+c049	8	F15	C	Vektör paylaşımı ve AVS	Ortak havayoluna açık/kapalı yerine vektör gider.
+c050	4	F20	B	Sorgu anında kontrol edilebilen kurallar	Tek bacak aranınca min/max kalış grileşir.
+c050	5	F09	B	Fiziksel ve finansal müsaitlik	Talep önce kapasite, sonra net katkı kapısından geçer.
+c050	6	F09	B	Teklif fiyatlarının toplanması	LAX-DFW bacağı üç bağlantıda yeniden kullanılır.
+c050	7	F09	A	O&D x sınıf açık/kapalı panosu	14 satır canlı; DFW-BOS 475$'tan 425$'a inince LAX-BOS B açılır.
+c050	8	F15	A	DCA ve AVS, zaman aşımında AVS'ye düşüş	Gecikme artınca GDS bacak bazlı AVS'ye döner.
+c050	10	F23	C	Salt okunur müsaitlik vekili	Aramalar vekilde biter, satış envantere gider.
+c051	4	F12	A	Çitler ve alt sınıfa kayma	Çitleri kaldır; iş yolcusu ucuz sınıfa kayar, gelir düşer.
+c051	4	F07	A	Eşik yuvalama ve net yuvalama	100 koltuk; eşikte kaç koltuğun boş uçtuğu.
+c052	1	F25	B	İş ve tatil yolcusunun zamanlaması	Kalkışa kalan gün ekseninde iki dalga.
+c052	2	F12	B	RBD merdiveni ve çitler	DFW-BOS Y'den Q'ya kartlar; profil seçilince uyan sınıflar yanar.
+c052	5	F10	C	Sınıfsız gelir yönetimi	Harfli merdiven ile kişiselleştirilmiş teklif yan yana.
+c052	8	F08	A	Littlewood: iki sınıf	Ortalama talep, belirsizlik ve fiyat oranı; koruma çizgisi kayar.
+c052	9	F25	A	Normal ve Gamma talep	Normal eğri negatif talebe taşar, Gamma taşmaz (metindeki "sola yatık" ifadesi düzeltilmeli).
+c053	3	F08	A	Koruma seviyesi orana bağlıdır	1000/800 ile 500/400 aynı çizgi; yalnızca oran değişince kayar.
+c053	4	F26	B	Upsell ve recapture akışı	Red, Y teklifi, alternatif uçuş; her dalın beklenen geliri.
+c053	5	F08	A	EMSR eğrisi ve belirsizlik	CV 0,20-0,80; koruma seviyesi düşer.
+c054	5	F07	A	EMSRa: yedi sınıf, yetkilendirme seviyeleri	100 koltuk çubuğu sınıf sınıf kapanır (100, 94, 86 ...).
+c054	7	F07	A	EMSRb: sınıfları birleştirme	Y ve B birleşir; 24 talep, 64,69 varyans, 441,67$ ağırlıklı ücret.
+c054	8	F07	B	EMSRa ve EMSRb yan yana	Alt sınıflarda erişimin daralması.
+c054	11	F09	A	Teklif fiyatı: son koltuğun fırsat maliyeti	Satılan koltukla marjinal değer eğrisi iner; ücret altındaysa red.
+c055	4	F25	B	Okuma ve optimizasyon günleri	342 günden 0'a; sistemin hangi gün tepki verdiği.
+c055	5	F08	C	Uyarlanabilir koruma seviyesi	Yüzlerce uçuşta p_i optimuma yaklaşır.
+c055	5	F25	C	NHPP talep geliş oranı	Geliş yoğunluğu eğrisi ve kabul eşiği.
+c056	2	F09	A	Ağ LP ve gölge fiyat	Bacak kapasitesi kısılır, gölge fiyat değişir, bağlı O&D'ler reddedilir.
+c056	5	F05	A	Geçerli bağlantı penceresi	Gelen ve giden uçuş sürüklenir; iç-iç 1-4, iç-dış 2-6, dış-dış 2-8 saat.
+c056	7	F34	B	Ağ matrisi ölçeği	350 destinasyondan 10 milyon sütuna sayaçlar.
+c056	10	F25	B	Zorunlu tahmin listesi ve pseudo-local	İlk %x O&D; kalanlar tek blokta.
+c057	2	F08	B	Gamma ile koruma seviyesi	Gölge fiyat arttıkça tahsis düşer.
+c057	3	F09	B	Lagrange gevşetmesi	Gölge fiyatlar iterasyonla yakınsar.
+c057	4	F07	B	Ayrık ve paylaşılan kapasite	Ayrık modelde boş koltuk varken talep reddedilir.
+c057	4	F02	B	CER ve displacement	Upline/downline maliyetleri ücretten düşülür.
+c057	5	F16	A	Bacak gelir paylaştırması	900$ iki bacağa mil, ücret ve teklif fiyatıyla bölünür.
+c058	6	F26	B	Sınıf kapanınca talep nereye gider	Upsell, recapture ve spill ayrı sayılır.
+c058	12	F08	B	Dilution ve spoilage	100 koltukta kapatma eşiği; iki kaybın takası.
+c058	14	F04	B	Replanement	Esnek yolcu teşvikle kaydırılır, son dakika talebine yer açılır.
+c060	5	F12	A	Geleneksel, kısıtsız ve hibrit tarife	Üç yapıda müşteri hangi sınıfa gider; sell-down ve sell-up.
+c060	11	F12	A	Priceable ve yieldable müşteri	Karışım kaydırıcısı; alt sınıf kapanınca kayıp ya da sell-up.
+c061	2	F10	A	Kısıtsız pazarda tek aktif fiyat	Fiyat 109$'dan 279$'a basamak basamak tırmanır.
+c061	3	F07	A	Elektronik perde	Yan yana iki yolcu, iki ayrı sınıf merdiveni, ikisi de Y'de birleşir.
+c062	2	F12	B	Bağımsız ve bağımlı talep	Alt sınıf kapanınca yolcular kaybolur ya da üste geçer.
+c062	3	F26	B	Spill ve recapture çift sayımı	Aynı yolcu iki kez sayılır, düzeltme açılınca bir kez.
+c062	5	F25	B	Sansürlü talep	Sınıf kapandığı gün eğri düzleşir, kesikli çizgi gerçek talep.
+c062	5	F12	C	Q-forecasting	Y, B, M rezervasyonları Q-eşdeğerine çevrilir.
+c062	6	F17	A	FRAT5 eğrisi	En düşük ücret ve FRAT5 ile sell-up olasılığı S eğrisi.
+c062	7	F26	B	MNL ve IIA	Alternatif kapanınca pay diğerlerine orantılı dağılır.
+c063	3	F12	A	Ücret ayarlama ve θ	Ayarlanmış ücret canlı; θ yükselince Y'ye daha çok koltuk korunur.
+c063	12	F26	B	Net spill ve recapture oranı	Kapasite ve alternatif uçuşla NSR hesaplanır (RFR tanımı c064 ile tutarsız, düzeltilmeli).
+c064	2	F26	A	Basic Attraction Model	Ürün kapanınca seçim olasılıkları yeniden ölçeklenir.
+c064	4	F14	B	TTY, EDIFACT ve NDC mesajları	Son koltuk senaryosunda çifte satış riski.
+c064	5	F02	C	Married segments	Bacak modunda anlamsız satış, evli modda sınıf birlikte hareket eder.
+c064	8	F09	C	Bacak ve teklif fiyatı müsaitlik hesabı	Bacak sayısı artınca hesap maliyeti.
+c064	9	F20	C	Satış ekranına giden yol	Müsaitlik, kural, ek ücret, vergi; ücret çubuğu büyür.
+c065	2	F14	B	GDS akışı ve NDC akışı	Fiyatlama yetkisi kimde.
+c065	7	F05	A	Turnaround ve kayıtlı bagaj oranı	Yerde kalış çizelgesi; bagaj oranı kritik yolu ve günlük sefer sayısını değiştirir.
+c066	2	F02	A	O&D ve leg kontrolü	Yerel ve uzun bağlantılı yolcu aynı bacakta yarışır.
+c066	2	F07	A	Nesting ve bid price	Net, eşik ve sürekli nesting eşik çizgisi.
+c066	4	F10	B	Dinamik müsaitlik	Sınıflar açılıp kapanır, fiyatlar sabit; basamak arası boşluk.
+c066	5	F10	A	Ayrık tarifeden sürekli fiyata	Kaçan gelir alanı küçülür.
+c066	7	F28	C	Koltuk bazlı fiyatlandırma	Koltuk tiplerine fiyat; manuel ve talebe göre.
+c066	9	F19	B	Bagaj ücreti ve paketleme ikilemi	Kabin bagajlı iş yolcusu ucuz bileti alır.
+c066	12	F29	B	Wing-tip iptali ve D3	20 dakika arayla iki uçuş birleşir, boşalan uçak başka rotaya.
+c066	16	F13	A	Çok kollu haydut	A/B ile haydut; biriken gelir.
+c067	4	F14	A	Hibrit dönem ve GDS'in boruya dönüşmesi	Üç yol; ATPCO akışı kurur.
+c067	5	F20	B	Satış ücreti hesabı	Ücret, kural, dipnot, rotalama, RBD; sınıf kapanınca akış durur.
+c067	6	F10	B	Filed fare referans	Statik ücret çizgisi etrafında NDC fiyatları.
+c067	8	F11	A	26 harf sınırı	13 fiyat seviyesi x 4 marka = 52; harf ızgarası taşar.
+c067	9	F25	B	Unconstraining	Kapanış gününden sonra görünmeyen talep.
+c067	10	F07	B	Düzeltilmiş ücret ve yan gelir	Yan gelir sıralamayı değiştirir.
+c068	1	F04	B	Overbooking, no-show, spoilage	150 koltuk; en iyi nokta.
+c068	6	F31	B	Vekâlet problemi ve emniyet çiti	Ödül fonksiyonuna tutundurma ağırlığı ve tavan.
+c069	2	F13	A	A/B ve haydut yan yana	Aynı gizli oranlarla iki simülasyon.
+c069	2	F13	B	Epsilon-greedy, UCB, Thompson	Algoritma seçimi ve keşif payı.
+c069	3	F13	B	Bağlamsal haydut	İş ve tatil için ayrı kazanan.
+c069	4	F19	A	Paket kombinasyon patlaması 2^n-1	1'den 10 ürüne: 1, 3, 7 ... 1.023 paket.
+c069	5	F21	C	Segment-then-price	Gürültü artınca segment sınırları kayar.
+c069	6	F21	B	Mikro segmentasyon ve veri seyrekliği	Segment sayısı arttıkça gözlem düşer.
+c069	7	F19	A	Verimli sınır	Bütçe çizgisi sürüklenir; baskın paketler grileşir.
+c071	3	F21	B	Müşteri niyeti çıkarımı	Doğal dil isteği niyet etiketlerine ayrılır.
+c072	2	F14	B	GDS ve NDC'de teklif kontrolü	Aracının teklifi kopyalayamadığı görülür.
+c072	3	F18	A	Yem fiyatlandırma	Basic ve Flex; yem eklenince seçim Flex'e kayar.
+c072	4	F06	A	PNR, e-bilet, EMD ve Order	Uçuş değişikliği ve iadede üç kayıt kopar, tek Order güncellenir.
+c072	4	F06	B	OOSD yaşam döngüsü	Offer, Order, Settle, Deliver adımları.
+c073	2	F17	A	Fiyat esnekliği ve gelir	Esneklik 0 ile -2; -1 sınırında gelir yön değiştirir.
+c073	4	F17	B	İş ve tatil duyarlılığı	Aynı fiyat artışında iki kitle.
+c074	2	F17	A	Endojenlik	Naif regresyon "fiyat artınca talep artıyor" der; talep şoku kontrol edilince gerçek eğri.
+c074	6	F17	A	Segmente göre esneklik (Brons)	-0,27'de gelir artar, -1,52'de düşer.
+c074	7	F17	C	Veblen ürünü	Normal ve Veblen talep eğrisi.
+c075	4	F17	A	Çapraz fiyat esnekliği	İkame, tamamlayıcı, ilişkisiz ürün çiftleri.
+c075	6	F19	B	Tamamlayıcılık ve paket indirimi	Derece yükseldikçe önerilen indirim büyür.
+c075	9	F27	B	Doluluk ve yield dengesi	Fiyat yükselince doluluk düşer, gelir tepesi.
+c075	10	F17	B	Satın alma sonrası ödeme istekliliği	Rezervasyondan uçuş gününe yan ürün istekliliği artar.
+c076	1	F17	B	Tek fiyat noktasıyla esneklik ölçülemez	Fiyat noktası 1'den 5'e; doğru ancak sonra belirir.
+c076	4	F17	A	Seçim tabanlı conjoint	Birkaç tur seçimden ağırlıklar ve WTP.
+c076	5	F25	C	Hierarchical Bayes	Az gözlemli tahminler grup ortalamasına büzülür.
+c076	7	F19	B	Öznitelik WTP (McKinsey)	Bagaj 112, koltuk 57, esneklik 54; paket kurulur.
+c076	8	F17	C	Bagaj WTP'si bilet fiyatına oranı	150-400$ baz fiyatta %28-%74.
+c076	9	F13	A	Öncüllü haydut	CBC tahmini başlangıç inancı olur.
+c077	3	F34	A	Support, confidence, lift	100 rezervasyon karosu; lift canlı.
+c077	8	F34	B	Apriori budaması	Destek eşiği alt kümeleri budar.
+c078	4	F21	C	Bağlama göre birlikte alınan yan hizmetler	Yolcu tipine göre önerilen sepet.
+c078	5	F10	A	Dosyalı ücret ve sürekli fiyat	Kalan koltuk azalınca sağdaki fiyat kayar, soldaki atlar.
+c078	7	F17	B	Eksik ve aşırı fiyatlandırma	Değere göre fiyat; dilution ve pazar payı kaybı alanları.
+c079	2	F21	A	Arama parametrelerinden bağlam	O&D, kalış, grup ve gün; bağlam etiketi.
+c079	2	F21	C	Tek yolcu, birden çok persona	Beş bağlam düğmesi.
+c079	6	F21	A	TPS matrisi ve MECE	Tek satır yanar, çakışan girişte uyarı.
+c080	2	F21	C	Seyrek uçan yolcu oranı	100 ikon, %85'i yılda bir.
+c080	3	F21	A	P2 tek yolcu kuralı	Yolcu sayısı 1, 2, >2; segment ve fiyat değişir.
+c080	4	F19	C	Paket ve tekil toplam	Paket indirimi ve seçen yolcu oranı.
+c081	4	F21	A	Anonim kullanıcıdan seyahat bağlamı	Arama formu değiştikçe segment ve paket.
+c082	1	F18	A	Yem: asimetrik baskınlık	Yem eklenip fiyatı oynatılınca seçim hedef pakete kayar.
+c082	2	F21	B	3'lü teklif ve hata koruması	Güven skoru düşünce genel popüler teklif gelir.
+c082	3	F19	B	Markalı bilet ile tekil yan ürün	Ucuz markaya ek ürün bazen daha ucuz.
+c082	4	F17	A	Hiperbolik miktar indirimi	Maksimum indirim ve sabit; eğri tavana yaklaşır.
+c082	4	F10	C	İndirim sürekli fiyata mı tabana mı	Çifte indirim tabanın altına iner.
+c082	5	F13	C	Sıcak başlangıç	Sıfırdan ve EMD verisiyle başlayan öğrenici.
+c083	2	F10	B	Ayrık ücret noktaları arası boşluk	Dinamik fiyat boşluğu indirimle doldurur.
+c083	3	F17	B	Michaelis-Menten indirim eğrisi	c082 ile aynı bileşen.
+c083	4	F29	A	Ağ etkileri 1., 2., 3. derece	SEA-DFW promosyonu ağı yeniden şekillendirir.
+c083	4	F09	B	Bid price	Kalan koltuk azalınca eşik yükselir.
+c083	5	F09	B	Açgözlü pazar fiyatı ve ağ optimumu	Ortak bacağı paylaşan iki pazar.
+c083	6	F13	B	Takviyeli öğrenme döngüsü	Durum, eylem, ödül adım adım.
+c084	3	F13	A	A/B testi ve MAB trafik tahsisi	1000 yolcu; kaçırılan fırsat sayacı.
+c084	4	F13	A	Keşif ve istismar	Üç kol elle ve otomatik; ε kaydırıcısı.
+c084	5	F13	B	Pişmanlık eğrisi	Naive, ε-greedy, UCB ayrı renkte.
+c084	7	F13	B	Naive greedy'nin erken yanlışı	Farklı tohumlarda yanlış kol seçilir.
+c084	8	F13	B	ε-greedy ve değişen tercih	ε=0 yeni duruma uyamaz.
+c084	10	F13	A	UCB güven aralığı	0,60±0,10, 0,24±0,14, 0,55±0,18; üst sınırı yüksek kol seçilir.
+c085	1	F13	C	A/B ile MAB	c084 bileşeninin yeniden kullanımı.
+c085	2	F13	A	Thompson örneklemesi	Beta eğrileri her turda daralır.
+c085	3	F13	C	Soğuk başlangıç	İşbirlikçi filtre boş, bağlamsal haydut öneri verir.
+c085	5	F13	A	Bağlamsal haydut: kazanan teklif	Bağlam değişince kazanma olasılıkları yer değiştirir.
+c086	4	F34	B	Seyahat grafiği kurulumu	Ann, Judy, Ross ve oteller adım adım.
+c086	5	F34	A	Çıkarılan kenarlar	Kesikli oklar belirir, Judy'nin oteli önerilir.
+c087	2	F34	B	Özne-ilişki-nesne üçlüleri	Cümle grafiğe dönüşür.
+c087	3	F34	C	GDPR silme talebi	Yolcu düğümüne bağlı kayıtlar vurgulanır.
+c087	7	F31	B	GraphRAG ve guardrail	Düz RAG tökezler, uydurulan fiyat filtrede kırmızı.
+c088	6	F21	B	Gelir yoğunlaşması	%13-15'lik grup ve kapsanan gelir.
+c088	9	F21	B	Seyahat amacı segmentasyonu	Bağlam seçilince paket değişir.
+c088	10	F21	B	Çoklu yolcu paradoksu	Gold üye, yeni üye, çocuk; teklif kime göre.
+c089	2	F22	A	İçerik kürasyon katmanı	IST-FRA ham teklifleri: kopyalar elenir, fayda puanıyla sıralanır.
+c089	3	F05	A	Minimum bağlantı süresi (MCT)	Giden uçuş sürüklenir, MCT altında güzergâh kırmızı.
+c089	4	F20	C	ATPCO S5, S6, S7	Ek bagaj sorgusu kayıtlardan geçer.
+c089	6	F22	C	Zenginleştirilmiş içerik	Düz metin ve Routehappy görünümü.
+c089	8	F22	B	Tek tarife ve çoklu marka vitrini	Markaya tıklayınca upsell farkı.
+c090	3	F22	A	Raflar	Satır havayolu, sütun ürün; özellik değişince ürün raf değiştirir.
+c090	4	F22	B	Çekmeceler	Her bacak için açılan çekmece.
+c090	5	F22	B	1-6 yıldız	Ürüne özellik eklendikçe yıldız.
+c090	8	F22	B	Acente filtresi	Persona ile aynı teklif kümesinden farklı ekran.
+c090	9	F22	C	Kurumsal politika ve upsell	Politika dışı raflar kırmızı.
+c091	2	F22	A	Ürün normalizasyonu	Özellik ağırlıklarıyla değer puanı ve raf sırası.
+c091	3	F17	B	CBC ve WTP	Birkaç tur seçimden özellik faydası.
+c092	3	F28	A	Koltuk haritası ve PRS	Koltuk satılıp iptal edildikçe tip sayaçları senkron.
+c092	4	F19	A	Atomik katalog	Ürün sayısı arttıkça hazır paket satırları patlar, katalog doğrusal.
+c093	2	F21	B	Segmente göre sıralama	8 uçuş segment seçilince yeniden sıralanır.
+c093	3	F14	B	Doğrudan ve dolaylı teklif akışı	EDIFACT modunda orkestrasyon kaybolur.
+c093	5	F21	B	Dokuz parametreyle puanlama	Ağırlık kaydırıcılarıyla liste sıralanır.
+c093	6	F21	A	Kalkış zaman dilimi baskınlığı	Segment seçilince günün 7 dilimi histogramı değişir.
+c094	2	F23	A	Look-to-book oranı	TMC 10:1-20:1, OTA 300:1-2.000:1; ajan eklenince maliyet.
+c094	3	F23	A	P-Cache ve TTL	Kısa TTL maliyet, uzun TTL bayat fiyat; kişiye özel teklifte önbellek çalışmaz.
+c094	4	F06	B	PNR kaydı	Kayıt kodu yazılır, bileşenler tıklanarak açılır.
+c094	6	F06	C	Zorunlu PNR alanları	Beş alan dolmadan kayıt olmaz.
+c094	9	F06	B	PNR, e-bilet ve EMD ilişkisi	Yan ürün eklenince hangi belge kesilir.
+c095	2	F06	C	E-bilet numarası	13 hane: 3 havayolu kodu ve 10 seri.
+c095	3	F06	A	PNR, e-bilet, EMD ve tek Order	Bagaj, koltuk, değişiklik; iki modelde dokunulan kayıt ve mesaj sayısı.
+c095	3	F15	A	Validating ve operating carrier mesajları	Associate/disassociate, proration ve fulfillment şeritlerde.
+c095	4	F06	B	ONE Order'ın 6 bileşeni	Her bileşenin eski belgedeki karşılığı.
+c095	5	F06	B	Dinamik sipariş yaşam döngüsü	Uçuş değişikliğinde üç kayıt uyumsuz kalır.
+c096	3	F06	B	ASVC SSR ve EMD-A	Onay gelmezse belge çıkmaz.
+c096	3	F06	C	RFIC kodları	Ürün kartları doğru harfe sürüklenir.
+c096	4	F06	C	Tek kayıt ve hızlı takas	Satışın muhasebeye ulaşma süresi.
+c097	1	F06	B	PNR parçalı kayıt ve tek sipariş	Değişiklikte güncellenecek kayıt sayısı.
+c097	3	F06	B	Kalem bazında ödeme ve ifa	Her kalemin durumu bağımsız değişir.
+c098	1	F06	B	Teklif sipariş olur	Teklif kalemlere bölünüp sistemlere dağılır.
+c098	2	F06	C	PNR ve sipariş birlikte yaşar	Geçiş yüzdesi ve çevirici katman.
+c098	3	F06	C	Host ve DCS ortak sipariş	Satış noktaları aynı kayda yazar.
+c098	4	F06	A	Order Change Notification	Rötar olayında kayıtlı acenteye OCN ulaşır.
+c098	4	F06	B	Record locator ve Order ID	Kalemler tek kod altında.
+c099	2	F06	A	Super Order	Uçak, tren, otobüs alt siparişleri ana siparişe bildirir.
+c099	3	F06	A	PGTL ve PTL zaman çizelgesi	Teklif fiyatı ve ödeme süresi dolunca ne olur.
+c099	3	F34	B	Revenue integrity: anında ve ertelenmiş ödeme	Sahte rezervasyon ertelenmiş modelde koltuğu tutar.
+c100	2	F14	C	Type B, EDIFACT, XML	Aynı talep üç biçimde.
+c100	3	F06	B	IROPS: reissue ve NDC waiver	Waiver tanımlı değilse işlem reddedilir.
+c101	5	F34	B	CUTE ortak check-in	Masa her yolcuda havayolu uygulamasına döner.
+c104	2	F17	B	Tamamlayıcı ürünlerde negatif çapraz esneklik	Uçuş ucuzlayınca otel ve araç satışı artar.
+c104	3	F19	B	Upsell ve cross-sell	Akışta önce premium, sonra sigorta/otel; AOV sayacı.
+c104	4	F18	A	Fiyat çapalaması	Önce otel ya da önce uçak; algılanan fiyat.
+c104	5	F19	B	JCB toptan bilet ve paket	Komisyon kaydırıcısıyla paket fiyatı.
+c105	2	F15	A	Sanal interline	Tek bilet ve iki ayrı bilet; gecikmede bağlantı ve bagaj kimin sorumluluğunda.
+c105	4	F05	B	Self-transfer	Bagajını alıp yeniden check-in yapan yolcu ve otomatik aktarım.
+c105	7	F21	C	Zamana yayılmış rezervasyon	Uçak, otel, araç farklı günlerde alınır.
+c106	1	F27	B	Fiyat kaldıracı	Fiyat, maliyet, hacim; kâra etkisi (örnek P&L gerekir).
+c106	2	F17	C	Fiyatı oluşturan etkenler	O&D, tarih, kabin seçicileriyle fiyat.
+c106	3	F19	B	FSC paketi ve LCC ayrıştırılmış fiyat	Kesişim noktası.
+c106	5	F13	A	Yan hizmet fiyatında test-öğren	Fiyat noktaları denenir, en iyiye yakınsar.
+c107	3	F17	B	Rakip fiyatını eşleme	En iyi yanıtla fiyatlar dengeye.
+c108	2	F17	A	Nash dengesi	2x2 ödeme tablosu; tek taraflı artış kazandırmaz.
+c108	3	F20	B	ATPCO dosyalama penceresi	Değişikliğin acente ekranına düştüğü an.
+c108	3	F20	C	Pazarların uzun kuyruğu	Her pazar talepten bağımsız kural ve vergi kaydı ister.
+c108	5	F10	B	Hibrit dönem ve saf NDC	NDC payıyla ATPCO'ya dosyalanan fiyatlar azalır.
+c109	2	F20	A	Fiyatın 6 bağımsız boyutu	Fare basis kaydından kural, dipnot, routing, RBD kayıtlarına referanslar açılır.
+c109	3	F11	A	RBD kovaları ve B5/B0	Satış yaptıkça sayaç düşer, B0'da sınıf kapanır.
+c109	3	F11	C	RBD ile fare class	Bilet doğru sütuna sürüklenir.
+c109	6	F20	A	Fare basis çözücü (KL14RTNR)	Harfler tıklanınca anlamı açılır, okur kendi kodunu kurar.
+c109	8	F22	B	Public, private, web, opak fiyat	Alıcı seçildikçe görünen fiyat kategorileri.
+c110	2	F20	B	CAT 1 kim alır, CAT 15/35 kim satar	İki filtre geçilirse fiyat görünür.
+c110	3	F20	A	CAT 25 indirimi ve CAT 35 markup	1.000$ kamu fiyatı, 900$, 945$; şelale.
+c110	4	F16	B	Net/net	Brüt ücretten komisyon ve indirimler düşer.
+c110	5	F14	A	GDS ve NDC akışı	GDS önbellekli fiyat ile havayolunun ürettiği fiyat.
+c110	5	F10	B	Kesintisiz fiyat ve 26 harf	CAT 25 basamakları ile sürekli eğri.
+c111	3	F19	B	JCB ve ADT eşzamanlı sorgu	Paket için ucuz olan seçilir.
+c111	4	F22	B	NDC kanal kontrolü	Kanal başına görünen fiyat; Basic'in GDS'ten çekilmesi.
+c111	6	F10	B	26 basamak ve ATPCO güncelleme periyodu	Talep artsa bile fiyat sonraki pencereye kadar sabit.
+c111	7	F10	A	200$ ile 250$ arasında 225$	Talep ve kalan koltukla fiyat iki basamak arasında kayar.
+c111	8	F20	C	Rota haritası	Dolambaçlı rota reddedilir.
+c112	1	F20	C	Fiyatın katmanları	Taban, vergi, surcharge, yan hizmet açılıp kapanır.
+c112	3	F20	A	Circuity, TPM/MPM ve mesafe aşımı	Rota dolambaçlılaştıkça %5-%25 ek ücret.
+c112	3	F01	B	Direct ve nonstop	Aynı uçuş numarası, biri ara iniş yapar.
+c112	6	F12	A	Fence'ler ve segmentasyon	Çitler kapalıyken iş yolcusu ucuz bilete geçer.
+c112	8	F10	B	Yayınlanmış fiyat etrafında sapma	Talep ve rakip fiyatla sapma.
+c113	9	F20	B	Gönüllü ve gönülsüz değişiklik	Yolcu istedi / havayolu iptal etti; ek maliyet ve haklar.
+c113	12	F03	C	Standby kapı kuyruğu	Uçuş kapanırken boşalan koltuğa sıradaki standby girer (c042 kapı sahnesi).
+c113	12	F20	B	Stopover ve bağlantı	Aktarma süresi uzayınca mola olur.
+c113	14	F20	B	Bilet fiyatı bileşenleri	Baz, YQ/YR, vergi; başlangıç fiyatı ile toplam arasındaki makas.
+c113	15	F19	C	Upsell ve upgrade	İki farklı satış anı.
+c114	2	F20	C	Tek yön yarım gidiş-dönüş değildir	İki çubuk (örnek sayı gerekir).
+c114	3	F20	A	RT, circle, open jaw sınıflandırıcı	Şehirler ve ücret kodu; sistem yolculuk tipini etiketler.
+c114	4	F20	B	End-on-end fare break	A-B-C-B-A iki ayrı RT; 2016 kuralı.
+c114	5	F20	C	Dünya turu kural denetleyicisi	Rota kurulunca kurallar yeşil/kırmızı.
+c114	6	F20	A	Open jaw mil kuralı	Yüzey etabı uzayınca bilet iki tek yöne düşer.
+c114	7	F20	B	ARNK	İki uçuş arasında süreklilik kopar.
+c115	3	F20	C	Yolcu tipi kodu	PTC seçilince ücret ailesi.
+c115	5	F20	B	Sezon, blackout, gün/saat takvimi	Kalkış tarihi tıklanır, engelleyen kategori görünür.
+c115	7	F20	B	Erken satın alma kuşakları	21/14/7/3 gün eşiklerinde ucuz kovalar kapanır.
+c115	8	F20	A	Min/max kalış gün sayımı	Kalkış günü sıfır; doğru ve yanlış hesap yan yana.
+c115	9	F20	A	Stopover mı bağlantı mı (4 saat / 24 saat)	Bekleme süresiyle yolculuk moladan bağlantıya döner.
+c115	13	F20	A	En kısıtlayıcı koşul	İki ücret birleşince her kural en sert değere kilitlenir.
+c115	14	F02	A	Through fare ve sum of locals	A-B rakip fiyatı düştükçe motor ucuz olanı seçer.
+c116	4	F20	B	Cat 31/33 yoksa ücretsiz	Kayıt yokken değişiklik ve iade cezasız.
+c116	9	F20	B	Fare by Rule	Baz ücret ve indirim kuralıyla türetilmiş ücret.
+c116	10	F20	B	HIP koruması	Pahalı ara nokta fiyatı yukarı çeker.
+c116	13	F20	B	Fare rule routing'i ezer	Rota iki katmandan geçer.
+c116	14	F20	B	MPM	Uçulan mil ile MPM çubuğu yarışır.
+c117	4	F20	A	Ücret kaydı arama zinciri	Record 1, 2, 3, 0; eşleşme yoksa genel kurala düşer.
+c117	5	F20	C	Record 7 HIP kontrolü	Ara nokta çiftleri karşılaştırılır.
+c117	8	F20	B	Kural doğrulama kontrol listesi	Tarih değişince bozulan kural.
+c117	9	F20	B	Air shopping kombinasyon patlaması	Aday rota sayısı binlerden milyonlara; budama.
+c118	3	F20	C	Bilet fiyatı bileşenleri	Kalemler tek tek açılıp kapanır.
+c118	5	F20	A	Bilet = PU = FC = uçuş	Segmentler ücret bileşenlerine, bileşenler fiyatlama birimlerine sürüklenir.
+c118	6	F20	A	Fiyatlama kombinasyon patlaması	ORD/DFW dört uçuşta bölme noktaları açılıp kapanır.
+c119	3	F20	C	MPM ve fare construction	c116 bileşeninin GDS bakışı.
+c119	4	F20	B	IATA TC1/TC2/TC3	İki şehir seçilince konferans kodu.
+c120	3	F20	B	S1/S2 YQ/YR ve interline onayı	Onay yoksa YQ/YR bilete girmez.
+c120	4	F20	A	YQ/YR, komisyon ve mil	YQ payı artınca komisyon ve mil düşer.
+c120	4	F20	A	YQ/YR alt sınırla budama	Naif arama ile LB'li arama hesap sayısı.
+c120	6	F20	B	Constructed fare	HKT-BKK add-on ile BKK-LHR gateway birleşir.
+c121	2	F06	B	S5/S6/S7 ve EMD-A/EMD-S	Kayıtlı bagaj seçilince kartlar sırayla açılır.
+c121	3	F19	A	Markalı ücret karşılaştırma	İhtiyaçlar işaretlenince en ucuz toplam öne çıkar.
+c121	7	F20	B	YQ/YR, OB, OC kim için	Her kalemin taşıyıcısı ve EMD'si.
+c122	2	F22	B	Nitelik tabanlı arama	Wi-Fi, diz mesafesi, bagaj filtreleri.
+c122	7	F20	C	Mini rules	Beş rozet yeşil/kırmızı.
+c123	1	F06	B	EMD-A düzenleme akışı	Ödeme, EMD-A, PNR'a bağlama, muhasebe.
+c123	2	F10	B	Sabit ve dinamik ek hizmet fiyatı	Lounge doluluğu ve çıkış sırası satışıyla fiyat.
+c123	3	F17	C	van Westendorp	Dört eğri ve kabul edilebilir aralık.
+c123	4	F13	A	Haydut: dört fiyat kolu	20$, 25$, 30$, 40$; sabit 25$ politikayla yarış.
+c124	2	F21	C	Bagaj ödeme eğilimi profili	Profil seçilince ikinci bagaj olasılığı.
+c124	3	F19	A	Fiyat bağlantı kısıtı	Bagaj 20$ iken koltuk 80$'a çekilince bant dışı uyarı.
+c124	4	F18	A	Yem etkisi	Üçüncü seçenek açılınca hedef seçeneğe kayış.
+c124	5	F18	B	Tercih tersinmesi	Seçim ile fiyat sırası çelişir.
+c125	4	F21	A	P2: yolcu sayısı 1'den 2'ye	ORD-PIA 269$ ile kişi başı 181$; gizlenen RBD'ler.
+c125	4	F11	C	Dual RBD doğrulama	İki RBD'de aynı anda koltuk aranır.
+c125	7	F18	A	Çıpalama: BM çarkı	Çark 10 ya da 65; tahmin ortalamaları %25 ve %45.
+c125	8	F18	B	Yüksek taban fiyat ve ucuz görünen yan hizmet	Aynı 35$ yüksek çıpada makul görünür.
+c125	10	F07	A	Gelir seyrelmesi ve RBD hizalaması	Hizalama bozukken yüksek WTP'li yolcu ucuz sınıftan alır.
+c126	2	F20	B	Rakip toplam fiyatı ayrıştırma	Taban, vergi, YQ/YR, CAT 12 yığılmış çubuk.
+c126	5	F13	B	Bağlamsal haydut	Segment anahtarıyla en iyi kol değişir.
+c126	6	F21	A	Yolcu segmenti sınıflandırıcı	Kalkış günü, kalış, AP ve cumartesi kuralıyla segment.
+c126	9	F10	B	Dosyalanmış fiyat ve anlık teklif	Sabit fiyat ızgarası ile arama anı teklifi.
+c127	5	F14	C	Dağıtım kanalı haritası	Beş kanal ve uğranan sistemler.
+c127	6	F14	B	AIRIMP, EDIFACT, XML	Aynı istek üç biçimde.
+c128	3	F22	A	FCA aç/kapat	Kapatınca özel fiyat yalnızca direkt kanalda.
+c128	4	F24	C	MFN	Bir havayoluna verilen şart diğerine yansır.
+c128	5	F14	A	GDS ve NDC akışı	Her adımda kaybolan ve gelen veri.
+c128	5	F06	A	PNR, e-bilet, EMD tek Order'a	Üç belge tek karta sürüklenir.
+c128	6	F34	C	NDC sürüm uyumluluk matrisi	Dönüşüm katmanı gereken çiftler.
+c129	3	F14	C	EDIFACT, XML, JSON boyutu	Bayt sayacı ve istek hızı.
+c130	2	F29	B	SSM ve ASM	ASM tek günü, SSM bütün seriyi değiştirir.
+c130	3	F20	B	ATPCO iletim saatleri	Dosyalama saati sürüklenir, GDS'te görünme anı.
+c130	4	F14	B	GDS arama ve müsaitlik sorgusu	Fiyat GDS'te, host'a yalnızca sınıf müsaitliği sorulur.
+c130	4	F23	C	Tepe TPS	25.487 TPS ve 3 saniye sınırı.
+c130	5	F06	B	PNR sahipliği ve görünürlük	GDS tam kaydı, host yalnızca kendi segmentini görür.
+c130	6	F16	A	Geleneksel acente para akışı	100 birim bilet bedeli havayolu hesabına akar.
+c130	7	F16	A	Merchant of Record ve BSP	Para önce acentede, takas sonunda havayolunda.
+c131	3	F14	A	PAOREQ/PAORES ile NDC shopping	Fiyat hesabının kimde olduğu renkle.
+c131	4	F14	A	GDS pass-through, direct connect, aggregator	Mesajın uğradığı duraklar.
+c131	5	F06	A	NDC order create beş adım	Pasif segmentte değişiklik havayoluna düşer.
+c132	3	F22	B	Kanal ve POS'a göre teklif	Seçim değiştikçe teklif içeriği.
+c132	6	F16	B	MoR ve kart verisi sorumluluğu	Veri ihlalinde sorumluluk kayar.
+c132	7	F06	A	PNR + ETKT + EMD birleşip Order olur	Bagaj eklemede değişen kayıt sayısı.
+c133	2	F06	A	Birleşik bilet ve 4 kupon sınırı	Segment 4'ü aşınca ikinci bilet numarası.
+c133	3	F06	A	Tek Order ID ve değişiklik	Dokunulan kayıt sayısı karşılaştırılır.
+c133	5	F06	C	Bilet ile rezervasyon mutabakatı	Eşleşmeyen satırlar kırmızı.
+c134	1	F14	C	NDC payının büyümesi	%7'den %21'e.
+c134	3	F23	A	Look-to-book ve altyapı maliyeti	Sunucu maliyeti ve GDS tasarrufu başa baş noktası.
+c134	6	F34	B	NDC sürümleri ve adaptör sayısı	11 sürüm; üç sürüm sınırıyla adaptör düşer.
+c134	8	F34	C	NDC sertifikasyon seviyeleri	API'ler açılınca seviye etiketi.
+c135	3	F06	B	Shop, Order, Pay, Settle, Account, Setup	Sipariş altı kategoriden geçer.
+c136	2	F22	B	Aynı alan, farklı havayolu biçimi	Terminal A, Ter-A, A; sıralama bozulur.
+c136	3	F22	A	Kural motoruyla normalizasyon	Kurallar açılıp kapanınca liste düzene girer.
+c136	4	F14	B	EDIFACT ile XML aynı rezervasyon	Karşılık gelen alan vurgulanır.
+c136	5	F14	B	XML'in 10-20 kat boyutu	Bant genişliği ve CPU çubukları.
+c136	6	F06	A	Atomik güncelleme ve monolitik mesaj	Telefon eklemek bütün siparişi yeniden doğrular.
+c137	3	F14	C	Üç kanal karşılaştırma	İhtiyaçlara göre skor.
+c138	1	F15	B	Operatör ve pazarlamacı taşıyıcı	Tek uçak, iki uçuş numarası.
+c138	2	F15	A	Hard block, soft block, free sale	Satılmayan koltuğun riski kimde.
+c138	4	F05	C	DEI 010/050 ve MCT	Bağlantı süresiyle geçerlilik.
+c138	6	F15	A	AVS gecikmesi ve stop-sell	Pazarlamacıda sınıf açık görünür, satış sızar.
+c138	7	F15	A	True, cascading ve bid price availability	Sorgunun kaç sistemden geçtiği.
+c138	7	F09	B	Bid price exchange	İki bacağın bid price'ı toplanır.
+c139	3	F15	B	ORA/OPA teklif akışı	Hard/soft block ve free sale için akış.
+c139	4	F15	C	NDC anlık teklif ve AVS sızıntısı	İki paralel zaman çizelgesi.
+c139	6	F16	B	BSP takası ve Order Receipt	Gün gün satış ve takas.
+c139	7	F16	B	ICH ve settlement kodu	Uçuştan sonra ödeme istemi.
+c139	9	F05	C	IRROPS ping-pong	Yolcu iki havayolu arasında seker.
+c140	2	F16	B	Interline biletleme ve ödeme talebi	600$ validating carrier'da, operatörler talep eder.
+c140	3	F06	B	Interline PNR görünürlüğü	Her havayolu yalnızca kendi segmentini görür.
+c140	4	F16	A	Prorate yöntemleri	Sabit, mil, karekök mil, yerel ücret; paylar yan yana.
+c141	2	F24	B	Segment ücretinin bilet içindeki payı	Ucuz bilette pay yükselir.
+c141	3	F24	A	Ek ücret ve arama sıralaması	EDIFACT ek ücreti artınca liste sırası kayar.
+c141	5	F24	B	Lufthansa DCC kanal seçici	GDS ve kanal seçilince ek ücret.
+c141	5	F24	B	DCC 2015-2026	Üç GDS çizgi grafiği.
+c142	4	F22	B	En ucuz sınıfın EDIFACT'ten çekilmesi	Kanal anahtarıyla XS, S, Light belirir.
+c142	7	F24	B	Havayolu ek ücret karşılaştırıcı	Altı havayolunun toplam maliyeti.
+c143	3	F24	A	Ücret bileşeni ve Q ücreti	Ücret oluşturma noktaları sürüklenir.
+c143	4	F24	C	LATAM iç ve dış hat	Sabit ücretin bilete oranı.
+c143	6	F24	C	Qantas kanal ve POS matrisi	Hücre vurgulanır.
+c144	8	F24	A	Ek ücret birimi: segment, bilet, bileşen	Aynı yolculukta dört havayolunun ek ücreti.
+c145	2	F24	C	Sürşarj ve düşük fiyat sıralaması	A, B'nin altına düşer.
+c145	3	F22	B	Deduping	EDIFACT ve NDC fiyatı; OBT'nin seçimi.
+c146	4	F16	B	Özel kanal para akışı	Dört aktör, DTC ek ücreti kimde.
+c147	8	F24	B	GDS segment ücreti ve agregatör ücreti	LCC payıyla maliyet eğrileri.
+c147	9	F06	B	Pasif rezervasyon	Elle her adım maliyet sayacını artırır.
+c148	2	F23	A	Arama kombinasyon hunisi	1000x1000 rotasyon; eleme ve ekran limiti.
+c148	2	F23	B	Arama parametresi ince ayarı	Düşük connect time bir havayolunu yok eder.
+c148	3	F23	C	Bileşik puan ve permütasyon	Parametre kombinasyonları denenir.
+c148	4	F13	A	Çok kollu haydut	Dört arama profili; pişmanlık grafiği.
+c148	4	F13	B	Bayes optimizasyonu	Aktarma süresi ekseninde güven bandı daralır.
+c148	6	F14	B	Fiyatı kim üretir	ATPCO/OAG ve PSS şeritleri.
+c149	2	F22	A	Ürün normalizasyonu ve kürasyon	Mükerrerler elenir, fayda puanıyla sıralanır.
+c149	5	F22	C	GDS ve agregatör kapsamı	Kesişim ve fark.
+c149	7	F34	B	Duty of care görünürlüğü	Kriz anında TMC'nin görmediği yolcular gri.
+c150	4	F14	C	Sertifikalı havayolu oranı	340 noktadan 75'i renkli.
+c151	3	F22	C	FCA paritesi	Web fiyatı GDS'ten düşük olamaz.
+c151	6	F24	C	DCR ve alt sınıflar	Yalnızca en düşük sınıflar ücret öder.
+c151	11	F10	B	Sürekli fiyat	Basamaklı ve akıcı fiyat.
+c152	2	F24	B	Segment ücreti ve acente teşviki	%56'ya varan teşvik; NDC payıyla küçülür.
+c156	7	F24	C	EDIFACT ve NDC segment geliri	Teşvik havuzu küçülür.
+c157	3	F34	B	Hold ve anında biletleme	Onay süresiyle iki yol.
+c157	4	F33	C	Kurumsal kart ve CVV	CVV saklanamadığı için akış durur.
+c157	5	F23	B	Bacak bazlı alışveriş	Paket ve serbest kombinasyon.
+c157	6	F34	C	OfferPrice bacak dökümü	Harcama raporu dolar ya da boş kalır.
+c157	7	F06	B	Kullanılmamış bilet kredisi	Kredi türü NDC'ye uygulanır mı.
+c157	8	F06	B	NDC siparişi ve PCC hiyerarşisi	Ofisler arası erişim.
+c157	9	F20	C	İstenmeyen değişiklik ve waiver	Waiver kodu cezayı sıfırlar.
+c157	10	F34	C	Doğrudan rezervasyon görünürlüğü	c149 sahnesinin KOBİ varyantı.
+c158	2	F22	B	Tek istek ile çoklu API	Kaynak sayısı arttıkça çağrı ve format çoğalır.
+c158	3	F31	B	Ajan, MCP ve havayolu	Birkaç havayoluna ayrı çağrı.
+c158	6	F34	B	Dijital cüzdan ve seçici paylaşım	Alan başına izin.
+c159	3	F30	B	Kanal karması ve net gelir	Doğrudan, GDS, OTA, bed bank payları.
+c159	4	F30	B	Özellik bazlı oda fiyatı	Manzara, kat, yatak.
+c160	3	F30	C	Sadakat puanı kanalı	Kanal seçilince puan kazanılır mı.
+c160	4	F30	B	Bed bank akışı	Toplu oda dağıtımı.
+c160	9	F30	C	Sponsorlu listeleme	Teklif ve sıra.
+c161	1	F30	B	PPC, CPA, CPS	İptal oranıyla risk kimde.
+c161	3	F30	B	Agency para akışı	c161/4 bileşeniyle ortak.
+c161	4	F16	A	Agency ve Merchant para akışı ve float	Merchant'ta para konaklamaya kadar OTA'da bekler.
+c161	7	F30	A	Komisyon, VCC, sınır ötesi kesinti şelalesi	100$ odanın net tutarı.
+c161	8	F30	B	Allotment ve cut-off	Satılamayan odanın riski.
+c162	3	F30	C	GBV kademesi	Komisyon %3,5-%13.
+c162	7	F30	B	Kanal başına edinme maliyeti	100$ rezervasyonun kanallarda bıraktığı.
+c163	4	F34	C	AI sesli robot maliyeti	0,17$/dk ve 1,75$/çağrı eşitlenmesi.
+c163	7	F30	B	GDS sabit ücret ve OTA yüzdesi	Fiyat arttıkça fark açılır.
+c163	8	F16	B	Yatak bankası MoR	Tahsilat ve marj kimde.
+c163	10	F30	A	Kanal başına net gelir şelalesi	Brüt en çok satan kanal en çok kazandırmaz.
+c163	12	F30	B	Meta arama modelleri ve iptal	Aynı 100 tıkta ödenen tutar.
+c163	14	F30	B	Meta arama açık artırması	Otel teklifiyle doğrudan pay.
+c164	3	F30	C	Pazarlama bütçesi ölçeği	Milyar dolardan 200$'a yakınlaşma.
+c164	6	F30	A	Otel adı arama sonucu simülatörü	Marka kelimesine reklamla resmi site üste çıkar.
+c164	7	F30	B	Brandjacking hunisi	100 adayın adım adım kaybı.
+c165	4	F09	A	Eşik oranı (hurdle rate)	Son odanın değeri kalan kapasiteye göre değişir.
+c165	5	F09	A	Çok geceli talepte net katkı	Tek pahalı gece uzun kalışı reddettirir.
+c165	6	F30	B	Talebe göre vitrin sıralaması	Eşik ya da net katkıya göre sıralama.
+c165	10	F30	B	Çoklu şehir rota sırası	24 sıradan en ucuz.
+c165	11	F30	A	Split stay	Geçiş gecesi ve min LOS kısıtları.
+c165	11	F30	B	Kombinasyon sayısı	m otel ve n gece için permütasyon.
+c166	2	F30	C	Kanal bazlı efektif maliyet	PAC, Merchant, doğrudan.
+c166	3	F30	B	Billboard etkisi	Efektif komisyon tek haneye iner mi.
+c166	4	F30	B	OTA kanal verimliliği	Balon grafikte net oda fiyatı.
+c166	5	F34	C	Sıfır tıklamalı arama	100 aramanın 65'i tıklamasız biter.
+c167	6	F30	A	Nitelik tabanlı oda yapılandırıcısı	Odayı okur kurar, OTA'da seçenekler gri kalır.
+c167	11	F30	B	Opak kanal	Açık BAR ile gizli acente oranı.
+c167	14	F15	A	Kanal yöneticisi ve ARI gecikmesi	Son oda iki kez satılır.
+c168	2	F31	B	MCP mesaj akışı	Ajan, MCP sunucusu, CRS/PMS.
+c168	3	F31	C	Tek tek entegrasyon ve OTA paketi	Bağlantı sayısı karşılaştırması.
+c168	8	F16	B	Sohbet içi ödeme	Para doğrudan otelin hesabına.
+c169	2	F11	B	RBD kaldırılırsa ne kırılır	Envanter, PNR, fiyatlama kutuları kırmızıya döner.
+c169	3	F14	B	GDS availability ve NDC teklif	Kim fiyatı belirliyor.
+c169	4	F21	B	Yolcu sayısından bağlam (P2)	Yolcu sayısıyla bağlam olasılığı ve fiyat çarpanı.
+c170	2	F14	B	Uzun kuyruk	348 havayolu, 600.000 acente; NDC'ye hazır olanlar yeşile döner.
+c170	3	F11	A	26 RBD slotuna çoktan-bire eşleme	30 segment 26 kovaya; karışan segmentler.
+c170	4	F15	A	Codeshare teklif akışı ORA/OPA	AVS/cascading ile yan yana.
+c171	1	F11	C	INM'den IND'ye, 331 gün	26 slotun zincirleme bağımlılığı.
+c171	2	F11	B	Gece mutabakatı	PNI'dan sayılan koltuklar IND'ye yazılır.
+c171	5	F15	A	DCA/DCS ile AVS/AVN sapması	Son koltuk satılır, ekran eski sayıyı gösterir.
+c171	8	F25	A	Segment sayısı arttıkça tahmin hatası	Talep 3'ten 40 parçaya; oransal sapma büyür.
+c171	9	F25	B	Hiyerarşik Bayes	Küçük segmentler üst ortalamaya çekilir.
+c171	10	F20	B	Ücret birleştirilebilirliği	Rota çizilince Cat 10 alt kategorisi.
+c172	2	F20	C	Kategori 10 kombinasyon kontrolü	Record 6 eksikse fiyat teklifi başarısız.
+c172	4	F11	B	Dual RBD Value B ve D	Table 999 kapısı.
+c172	5	F15	B	Chart 1 ve Chart 2	İşletici bir RBD'yi kapatır, bilet kabul edilmez.
+c173	3	F11	A	Dual RBD: 8 harf, 20 ücret seviyesi	Birincil ve ikincil harf çiftleri.
+c173	5	F07	A	Basic Economy R sınıfı	K 309$, R açıksa 279$; R kapalıysa satış yok.
+c173	6	F10	C	LCC karşısında X sınıfı	Açık kaldığı sürece seyrelme sayacı.
+c174	2	F28	B	RBD'ye göre koltuk haritası	Sınıf seçilince seçilebilir koltuklar.
+c174	3	F20	C	FBR ile kurumsal indirim	Yalnızca üst RBD'ler.
+c174	5	F15	A	Codeshare RBD eşleme ve SPA	AA kodu BA'nın L'sine; gelir bölüşümü.
+c174	6	F34	B	Mil ve sadakat puanı	Bonus mil yalnızca bakiyeye.
+c175	2	F34	B	Kabin ve harcamaya göre puan	Eski ve yeni kazanım.
+c175	3	F17	A	Gelir tepe noktası ve guardrail	p·d(p) eğrisi, sınır bandı.
+c175	4	F07	A	EMSRb iç içe koruma seviyeleri	Talepler kabul/red, kovalar kapanır.
+c175	4	F02	B	Ağ bid price ve displacement	A-B ve B-C bacakları.
+c176	1	F10	A	Basamaklı ve sürekli fiyat	300$'dan 400$'a sıçrama, 350$ ara değer.
+c176	1	F17	C	Sızma ve sıyırma	İki fiyat stratejisi zaman çizelgesi.
+c176	2	F09	A	Bid price eşiği ve indirim aralığı	%5 eşiği içinde indirim yok.
+c176	3	F09	B	True net contribution	Net katkı negatife çekilemez.
+c176	4	F17	A	WTP logit S eğrisi	a ve b parametreleri.
+c176	5	F12	B	WTP ve buy-down engelleme	İndirim yalnızca düşük WTP'liye.
+c176	5	F17	C	A/B fiyat deneyi ve karıştırıcı	Seçmeli atamada tahmin sapar.
+c177	1	F27	B	Fiyat kaldıracı	%1 fiyat 11,0, maliyet 7,8, hacim 3,3, sabit 2,3.
+c177	3	F19	B	Paket sayısı 2^n-1	10.000 yolcu 31 pakete dağılır.
+c177	8	F10	A	RBD basamakları ve sürekli fiyat	Basamak boşluğu kaçan gelir alanı.
+c178	3	F13	A	A/B testi ve çok kollu haydut	Test süresince ödenen bedel.
+c178	4	F13	B	Epsilon, UCB, Thompson	Beta dağılımları daralır.
+c178	5	F13	B	Bağlamsal haydut: segmente göre indirim	Tek ortalama indirim iki segmentte de kaybettirir.
+c179	1	F09	A	Bid price	100 koltuk; altındaki ücret kırmızıyla reddedilir.
+c179	2	F29	A	Ağ etkileri SEA-DFW	Üç derece etki kademe kademe.
+c179	3	F09	B	Açgözlü pazar fiyatı ve ağ geliri	Yerel optimum ağ optimumu değil.
+c180	1	F10	A	Kapalı seviye, açık seviye, bid price	Teklif fiyatı iki seviye arasında kayar, bid price altına inmez.
+c180	2	F17	C	Reaktif fare matching	ATPCO eşleme zinciri.
+c180	3	F10	B	Talep eğrisindeki boşluklar	Kesikli sistemde yolcu para bırakır.
+c180	4	F15	A	Codeshare AVS gecikmesi ve sızıntı	Gecikme ve satış hızıyla kaybedilen gelir.
+c180	6	F20	A	Sıra dışı rezervasyon	LON-BOM ve BOM-LHR segment sırası fiyatı değiştirir.
+c181	2	F11	B	RBD harf sınırı ve marka matrisi	3x12=36 hücre, 26'yı aşan kırmızı.
+c181	3	F10	B	Referans ve türetilmiş marka ücreti	Basic sürüklenince Standard ve Premium.
+c181	4	F07	A	Senkronize nesting	Q kapanınca Q..3/Q..2/Q..1 birlikte kapanır.
+c181	5	F07	B	Çapraz örtüşme	B Premium 695$, Y Basic 700$'ı aşınca uyarı.
+c181	6	F02	B	Married segment boşluğu	GDS'te ortada kopukluk, NDC'de tek bağ.
+c181	9	F23	A	TTL churn ve teklif süresi	GDS'te koltuk günlerce kilitli, NDC'de teklif biter.
+c182	5	F08	B	Displacement ve spoilage	Kurumsal indirim ve koltuk sayısıyla başabaş.
+c183	2	F31	C	Gece 02:00 iptal senaryosu	Ajan politika limiti içinde alternatif seçer.
+c183	6	F34	B	Fiyat takibi ve cancel-rebook	Eşik ve ceza tasarrufu sıfırlar.
+c184	2	F22	B	İçerik parçalanması	Kanal kapanınca sonuçlar kaybolur.
+c185	5	F34	C	Harcama eşiği	İndirim mi komisyon mu.
+c185	6	F34	C	Pazar payı taahhüdü ve MIDT	%70 hedefin altında indirim düşer.
+c187	3	F22	C	Tie-goes-to-NDC	Eşit fiyatta NDC üste çıkar.
+c187	6	F08	A	Kurumsal indirim, spill ve başabaş	Katman indirimleri ve kurumsal oda.
+c188	8	F21	B	P2: tek ve iki yolcu	269$'dan kişi başı 181$'a.
+c188	9	F07	A	Tek PNR'da tek RBD kuralı	B 400$ (7), M 300$ (1); iki yolcu B'ye itilir.
+c189	2	F12	B	Segmentasyon çitleri	Cumartesi gecesi, erken alım, Basic Economy.
+c190	5	F33	C	ISO 8583 ve ISO 20022	Yeni alan eklemek.
+c191	2	F33	B	Sanal kredi kartı	Limit ve süreyle reddedilen çekim.
+c191	3	F33	B	IATA Financial Gateway	Tek bağlantıdan çok yöntem.
+c191	8	F33	B	Tokenization	Sızan token başka yerde kullanılamaz.
+c192	3	F33	B	Kart ve A2A / IATA Pay	Kesinti ve takas zaman çizelgesi.
+c193	4	F16	A	Ödeme aracısı ve aktarıcısı	BSP, GDS kart onayı, NDC pass-through; para kimde durur.
+c193	7	F06	A	Bölünmüş ödeme: PNR sınırı ve Order	Dördüncü ödemede EMD/MCO duvarı; Order'da sınırsız satır.
+c194	3	F06	A	Parçalı ödemede EMD/MCO akışı	Acentenin adımları ve Order'daki tek adım.
+c194	4	F06	B	Kalem bazında ödeyen	Bilet şirket kartına, lounge kişisel karta.
+c194	5	F16	B	BSP haftalık mahsuplaşma	Üç acentenin satışları tek net tutara.
+c194	9	F17	A	Ödül-ceza öğrenen fiyat botları	Bir bot fiyat kırar, öbürü cezalandırır, fiyat rekabet üstünde dengelenir.
+c195	2	F17	B	İş/tatil bileşimi ve gelir	En uygun karışımı okur arar.
+c195	3	F17	B	Rekabetçi fiyat verisinin envantere akışı	Rakip fiyatı oynatınca envanter kararı kayar.
+c195	5	F27	A	Yield ve toplam gelir	Yield artarken gelir tepe yapıp geriler.
+c196	2	F17	C	Algoritmik uyum	c194 simülasyonunun tekrarı.
+c197	4	F34	C	Hub-and-spoke komplo kriterleri	Üç anahtarın kombinasyonu.
+c198	2	F27	A	Dolu birim başına gelir ve toplam gelir	100 daireli bina; boş daire neden kârlı görünür.
+c199	3	F34	B	Kamusal ve gizli veri havuzu	Gizli veri girince fiyatlar hizalanır.
+c200	7	F10	B	Sürekli fiyatlama ve dosyalanmış nokta	Kademeli ve sürekli teklif.
+c201	3	F02	A	Leg, nesting ve bid price	A-B, B-C, A-C talepleri; kontrol moduna göre kabul ve gelir.
+c201	4	F12	A	Kısıtsız fiyat ve buy-down	Kısıtlar kalkınca ortalama ücret düşer.
+c201	5	F19	B	Paket kurma	Baz ücrete bagaj, koltuk, otel, araç.
+c202	3	F05	B	IROPS: rötar yayılımı	İlk uçuşa rötar; uçak değişikliği ya da iptal zinciri keser.
+c202	9	F06	B	Çeviri katmanı PNR ile Order	Alanlar eşleşirken kaybolan bilgi.
+c203	3	F34	B	Evrensel profil ve izinli veri	Alan başına açma/kapama.
+c204	3	F28	B	Kapasite kontrollü ek ürünler	Bassinet ve çıkış sırası biterse teklif düşer.
+c204	4	F22	B	Kanal bazında fiyat farkı	Kanal karışımına göre marj.
+c204	5	F06	B	Sipariş yaşam döngüsü	Ödeme, mutabakat, ifa.
+c205	10	F34	B	Test-öğren ve anket yanlılığı	"Satın alırım" oranı ile gerçek satış.
+c207	5	F17	B	Ek ürün fiyat esnekliği	Bagaj ücretiyle satış ve gelir tepesi.
+c207	7	F17	B	Ödeme istekliliği ve kademeli teklif	Paket kademeleri eklenince gelir artar.
+c208	4	F34	C	Ortak markalı kart gelir akışı	Harcama bankaya, havayoluna, tüccara bölünür.
+c208	5	F08	B	Mil koltuğu ve displacement	Ödül koltuğu arttıkça son dakika yolcusu kaybedilir.
+c209	3	F25	A	Hisset ve tepki ver	Tahmin ve gerçekleşen rezervasyon eğrisine şok.
+c209	4	F27	A	KPI ısı haritası ve kök neden	Kırmızı bacak tıklanır, kaldıraç seçilir.
+c210	3	F14	C	Aracısızlaşma	Halka sayısıyla havayoluna kalan net.
+c211	4	F29	C	Planlama zinciri	Bir uçuş değişince bakım ve mürettebat kırılır.
+c211	5	F04	A	Overbooking	180 koltuk; boş koltuk ve red maliyeti.
+c211	5	F18	A	Yem fiyatı	Sanal 100 yolcunun tercihi kayar.
+c211	5	F09	B	Bid price ve O&D değeri	Aktarmalı talep bid price'a göre kabul/red.
+c211	6	F05	A	Yolcu kurtarma	İptal uçuşun yolcuları alternatiflere sürüklenir, optimumla kıyas.
+c212	2	F32	B	Perceptron	Ağırlık ve eşik; doğrusal ayrılamaz veri.
+c213	4	F32	C	SVM marjı	Doğru sürüklenir, marj hesaplanır.
+c213	5	F32	C	Karar ağacı	Rezervasyon tablosu elle bölünür.
+c213	7	F32	B	Geri yayılım	Hata çıkıştan girişe akar.
+c214	5	F32	B	Kaybolan gradyan	30 adımlık dizide gradyan erir ya da patlar.
+c214	6	F34	A	MRZ'siz pasaportta ad/soyad	Ülkeye göre bölünme kuralı; PNR ile eşleşmezse kiosk hata verir.
+c215	3	F32	B	Q-tablosu ve Bellman	Hücreler adım adım güncellenir.
+c215	4	F34	A	Al mı bekle mi	60 günlük fiyat yolunda okur ve ajan; OTA ve kurumsal mod.
+c215	7	F32	C	Minimax ve alfa-beta	Budanan düğüm sayısı.
+c215	9	F32	B	Gradyan artırma	Ağaçlar artıkları düzeltir.
+c215	11	F05	A	Rötar zinciri ve turnaround tamponu	Dört bacak; ilk uçuş 30 dk gecikir, tampon emer ya da yayar.
+c215	11	F32	B	Sınıf dengesizliği	%15 rötar; eşik ve F1.
+c215	12	F16	C	Komisyon ve ADM	Bileşen başına komisyon farkı ADM doğurur.
+c216	2	F32	C	Rastgele orman	Ağaç sayısıyla varyans azalır.
+c217	3	F32	B	Öz-dikkat	Bagaj cümlesinde dikkat çizgileri.
+c218	9	F31	C	MCP ve A2A	İki protokolde mesaj akışı.
+c219	8	F32	B	XOR	Tek doğru yetmez, gizli katman ayırır.
+c220	5	F30	C	OTA komisyonu ve doğrudan rezervasyon	Doğrudan pay arttıkça net gelir.
+c221	2	F34	C	Kısır döngü	Sıfır tıklama arttıkça veri havuzu kurur.
+c221	5	F14	C	Ajanla aracı atlama	Komisyon payı havayoluna kalır.
+c222	3	F08	B	Tahmin ve karar kalitesi	Asimetrik kayıpta en iyi karar farklı yere düşer.
+c222	5	F29	B	NP-zor ve dallan-sınırla	Uçuş ve mürettebat arttıkça atama sayısı üstel.
+c222	5	F09	C	Tahminsiz envanter kontrolü	Ajanın kabul eşiği oturur.
+c223	3	F14	A	NDC yayınla-abone ol	Tek AirShopping isteğine her havayolu kendi teklifini döner.
+c223	4	F34	A	Kamçı etkisi	Talepte %5 oynama üst kademelerde büyür.
+c223	5	F25	C	Tahmin doğruluğu ve gelir	%10 iyileşme, %0,5 gelir.
+c224	2	F32	B	MSE ve MAE	Aykırı nokta MSE'yi çok etkiler.
+c224	3	F32	B	Karşı olgusal analiz	Öneri hangi noktada "açık tut"a döner.
+c224	4	F32	A	SHAP ve LIME	Şelale grafiği; LIME sıçrar, SHAP tutarlı.
+c224	5	F32	B	Dikkat ısı haritası	Yolcu mesajında ağırlıklar.
+c226	2	F31	B	Asistan ve ajan döngüsü	Aynı görev iki şeritte.
+c227	12	F31	B	Zincirleme hata	Küçük yanlış varsayım halkalarda büyür.
+c228	8	F31	C	Orkestratör ve uzman ajanlar	Politika korkuluğu ihlal edeni eler.
+c229	6	F31	B	A2A	Merkezi aracı ve doğrudan mod.
+c229	7	F31	B	MCP evrensel çevirmen	Farklı yanıtlar tek biçime.
+c230	3	F31	B	Görev yaşam döngüsü	Kartlar sütunlar arasında kayar.
+c230	4	F31	C	Ajan kartı	Yeteneği olmayan ajan eşleşmez.
+c230	9	F31	A	Bileşik hata	%95'lik beş adım toplamda %77.
+c231	2	F31	C	Çapraz doğrulama	Uydurulan fiyat nerede yakalanır.
+c231	3	F27	B	OLAP küpü	Drill-down ve roll-up.
+c231	4	F31	B	Kimlik ve yetki sırası	Ajanın izinleri daraltılır.
+c232	5	F14	C	Ajan POS	Katmanlar atlanır.
+c233	1	F14	B	GDS, aggregator, direct connect	Katman sayısı ve işlem maliyeti.
+c233	2	F21	B	Evrensel profil ve paket	Segment-of-one paket fiyatı.
+c234	2	F31	C	Otonomi merdiveni	Altı düzey.
+c234	3	F20	B	Ücret dosyalama akışı	ATPCO-GDS hattı ve doğrudan hat.
+c235	5	F31	B	Fayda fonksiyonu	Fiyat, süre, konfor ağırlıklarıyla sıralama.
+c235	6	F13	A	Keşif ve sömürü	Üç fiyat basamağı, ε.
+c236	3	F31	B	MCP: EDIFACT'ten JSON'a	Alanların iki biçimde karşılığı.
+c236	5	F22	C	İçerik açığı	GDS ve doğrudan NDC'de teklif sayısı.
+c236	6	F06	A	PNR/Order kuyruğu ve biletleme yetkisi	Ajan bilet kesemez, kayıt TMC kuyruğuna düşer.
+c236	7	F23	B	Keşif sorgularını emen katman	Katman kapanınca havayolu yükü fırlar.
+c237	2	F23	A	Look-to-book patlaması	Ajan sayısıyla sorgu ve yük.
+c237	3	F23	C	İki katmanlı MCP	Nitelikli talepler süzülür.
+c237	4	F23	A	Shopping cache ve fiyat tazeliği	İsabet oranı arttıkça bayat fiyat farkı.
+c238	4	F34	C	Huni daralması	Dört aşama tek adıma çöker.
+c239	1	F06	C	Koltuk envanteri ve teklif-sipariş	Yan hizmette ayrı EMD.
+c240	2	F29	B	Planlama ufku	18+ ay, 6-18 ay, 6-9 ay kararları.
+c240	8	F05	A	Tek uçuşu kaydır: kartopu	Turnaround yetmezse sonraki uçuşlar ve bağlantılar kırmızı.
+c240	9	F29	A	QSI, pazar payı, spill ve recapture	Kalkış saati sürüklenir, pay ve taşan yolcu.
+c240	10	F29	A	D3: talebe göre uçak tipi	150 koltuk 180'e ya da 120'ye; yakın tarihte maliyet geliri aşar.
+c241	8	F12	B	Bağımsız ve fiyata koşullu talep	En düşük fiyat açılınca üst sınıf çöker.
+c241	10	F11	A	26 sınıf sınırı ve seçici eşleme	13x4=52; seçici eşlemeyle 26'ya sığar.
+c241	12	F06	A	PNR + e-bilet + EMD'den tek Order	Bagaj eklemede tutarsızlık uyarısı.
+c241	12	F10	A	Dosyalanmış ücret çapası	Fiyat çapa etrafında sapar, eskisi 26 basamağa oturur.
+c242	3	F23	C	Takvimde lead price	Altı ay ısı haritası, bütçe kutusu.
+c242	4	F23	A	p-cache, TTL ve UC riski	Teklif ömrü ve kişiselleştirme oranı; isabet ve UC oranı.
+c242	5	F23	B	Look-to-book ve ajan yükü	Ajan payıyla arama sayısı.
+c243	4	F15	C	ATI JV, CPM ve sanal interline	Gecikmede yolcunun korunduğu senaryo.
+c243	5	F34	C	Kazanma ve elde tutma maliyeti	5-25 kat çarpan.
+c245	3	F21	C	Kanal değişince bağlam kaybı	Sepet sıfırlanır ya da korunur.
+c246	3	F23	A	LOS bazlı genişletilmiş takvim	DFW-MCO aylık en düşük fiyatlar, günlük takvim.
+c246	5	F23	B	Tema ve bütçe araması	Destinasyonlar toplam fiyata göre.
+c246	6	F23	C	Mil takvimi	Doluluk arttıkça ödül günleri azalır.
+c247	2	F28	A	Koltuk odaklı alışveriş ve PRS	Filtreyle uçuş listesi daralır, başkası koltuğu alınca uçuş düşer.
+c248	12	F17	B	Kural tabanlı eşleme ve ML	Fiyatlar aşağı spirallenir ya da fark korunur.
+c249	3	F26	B	Fiyat farkından satış olasılığı	Seçim modeli ve beklenen gelir.
+c249	11	F21	B	Anonim ziyaretçiden tek kişilik segmente	Giriş yapınca teklif bireyselleşir.
+c250	2	F21	C	TPS	Aynı arama farklı bağlamla.
+c250	3	F21	B	Gelirin %50'si seyrek uçanlardan	Yatırım hangi gruba.
+c250	6	F34	C	Kimlik modelleri ve veri ihlali	Merkezi, federe, merkeziyetsiz.
+c251	3	F21	C	CDP: yedi kaynak	Kaynak kapanınca teklif zayıflar.
+c251	6	F34	C	Kübit ve 2^n	Durum sayısı büyür.
+c252	4	F29	B	Rüzgârlı en kısa rota	Rüzgâr değişince rota yeniden çizilir.
+c252	7	F34	B	QUBO terim patlaması	11.000 değişken, terim sayısı.
+c253	4	F24	C	TMC gelir yığını	GDS teşviki ve komisyon dilimleri.
+c254	2	F34	C	TMC ücret modelleri	İşlem başı, tek ücret, abonelik.
+c254	3	F34	A	Blokzincir hash bağı	Bir blok düzenlenince sonrakiler kırmızı.
+c254	4	F34	B	Seçici kimlik paylaşımı	Sınır, otel, havayolu farklı alan görür.
+c255	2	F16	B	Akıllı sözleşmeyle interline mutabakatı	Manuel clearing ile anında bölüşüm.
+c255	4	F34	C	eVTOL kapıdan kapıya süre	Trafikle karayolu uzar.
+c255	6	F17	B	eVTOL dinamik fiyat	Talep, doluluk, zaman tasarrufu.
+c256	3	F06	B	Sipariş yaşam döngüsü ve ifa	IROPS tetiklenince bir kalem ifa edilemez.

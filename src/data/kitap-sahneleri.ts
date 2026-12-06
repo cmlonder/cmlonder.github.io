@@ -9,6 +9,8 @@
  *
  * Plan: https://claude.ai/artifact/DmiGYuphbF5Z8cNLjrMKHF
  */
+import uretilen from './kitap-sahneleri.json';
+
 export type Sahne = {
   /** Alt başlık kimliği, ör. `konu-3`. */
   bolum: string;
@@ -18,6 +20,10 @@ export type Sahne = {
   etiket: string;
   /** Ekran okuyucu ve JS gelmeden görünen tek cümle. */
   aciklama: string;
+  /** Sahnenin üstünde görünen kavram adı (plandan). */
+  kavram?: string;
+  /** Custom element nitelikleri: varyant, tohum, sayılar. */
+  ayar?: Record<string, string>;
 };
 
 export const SAHNELER: Record<string, Record<string, Sahne[]>> = {
@@ -45,5 +51,12 @@ export const SAHNELER: Record<string, Record<string, Sahne[]>> = {
   },
 };
 
-export const sahneler = (kitap: string, bolum: string, altBaslik: string) =>
-  (SAHNELER[kitap]?.[bolum] ?? []).filter(s => s.bolum === altBaslik);
+type Uretilen = { bolum: string; altBaslik: string; capa: string; etiket: string; kavram: string; aciklama: string; ayar: Record<string, string> };
+const URETILEN = uretilen as unknown as Record<string, Uretilen[]>;
+
+/** Elle yerleştirilenler artı plandan üretilenler (`scripts/kitap-sahne-yerlestir.mjs`). */
+export const sahneler = (kitap: string, bolum: string, altBaslik: string): Sahne[] => [
+  ...(SAHNELER[kitap]?.[bolum] ?? []).filter(s => s.bolum === altBaslik),
+  ...(URETILEN[kitap] ?? []).filter(s => s.bolum === bolum && s.altBaslik === altBaslik)
+    .map(s => ({ bolum: s.altBaslik, capa: s.capa, etiket: s.etiket, aciklama: s.aciklama, kavram: s.kavram, ayar: s.ayar })),
+];
