@@ -1,4 +1,11 @@
 ---
+/**
+ * Kök adres. Tek dil modunda Türkçe anasayfayı doğrudan basıyor (canonical
+ * /tr/), yönlendirme ekranı yok. Bayrak açılınca İngilizce anasayfa geri gelir.
+ */
 import HomePage from '../layouts/HomePage.astro';
+import AnaSayfa from '../layouts/AnaSayfa.astro';
+import { SITE } from '../config';
+const tekDil = SITE.liveLocale === 'tr';
 ---
-<HomePage lang="en" />
+{tekDil ? <AnaSayfa canonicalPath="/tr/" /> : <HomePage lang="en" />}

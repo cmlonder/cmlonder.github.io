@@ -49,7 +49,7 @@ Kapatma şunları yapıyor:
 | Nerede | Ne |
 |---|---|
 | `SiteHeader.astro` | dil anahtarı hiç basılmıyor (`LANG_SWITCH`) |
-| `astro.config.mjs` | `/` → `/tr/` yönlendirmesi; ön kapı Türkçe |
+| `src/pages/index.astro` | kök adres Türkçe anasayfayı doğrudan basıyor (canonical `/tr/`); yönlendirme yok |
 | `Base.astro` | kapalı dilin sayfaları `noindex` ve `data-pagefind-ignore` |
 | sitemap | yalnızca `/tr/` + dil bağımsız `/radar` |
 
@@ -59,9 +59,9 @@ yayındaydı, hâlâ açılıyor — sadece hiçbir yerden bağlanmıyor. Bu yü
 prefix'siz, Türkçe `/tr/` altında), gösterilen dili değil. İkisini karıştırıp
 `defaultLocale`'i çevirmek yayındaki her Türkçe adresi kırar.
 
-`src/pages/index.astro` (İngilizce anasayfa) tek dil modunda ölü: yönlendirme
-dosya route'unu geçiyor. Bilerek duruyor, bayrak geri açılınca tekrar yayına
-giriyor. `llms.txt` ve `/llms-full.txt` hâlâ İngilizce indeks üretiyor — makine
+`src/pages/index.astro` tek dil modunda `AnaSayfa`'yı basıyor; meta refresh
+yönlendirmesi bir an "Redirecting" ekranı gösterdiği için kaldırıldı (6 Ara
+2026). İngilizce `HomePage` bayrak geri açılınca tekrar yayına giriyor. `llms.txt` ve `/llms-full.txt` hâlâ İngilizce indeks üretiyor — makine
 tarafı kasten dokunulmadı, ajanlara İngilizce konuşmaya devam ediyor.
 
 **Renk sadece `src/styles/tokens.css` içinde tanımlanır.** Başka hiçbir dosyada

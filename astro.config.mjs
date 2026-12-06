@@ -140,9 +140,9 @@ export default defineConfig({
   site: SITE_URL,
 
   redirects: {
-    // Tek dil modu: ön kapı Türkçe. İngilizce anasayfa kalkmıyor, /tr/'ye
-    // yöneliyor — statik çıktıda meta refresh + canonical sayfası olarak.
-    ...(TEK_DIL ? { '/': '/tr/' } : {}),
+    // Tek dil modunda kök adres yönlendirmiyor: src/pages/index.astro Türkçe
+    // anasayfayı doğrudan basıyor, canonical /tr/. (Meta refresh bir an
+    // "Redirecting" ekranı gösteriyordu.)
     // /work /about ile birleşti (19 Eyl 2026): eski adres gitmesin.
     '/work': '/about',
     // Giriş örneğinin adreslerini kapsamlı kitabın ilgili bölümlerine bağla.

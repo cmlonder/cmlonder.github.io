@@ -28,6 +28,8 @@ import { logolar } from '../lib/logolar';
 import { DURAKLAR } from '../data/duraklar';
 
 const lang = 'tr' as const;
+/** Kök adreste basılınca canonical /tr/'yi göstersin diye. */
+const { canonicalPath } = Astro.props as { canonicalPath?: string };
 const hero = HERO[lang];
 const tarih = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' });
 const kisalt = (t: string, n: number) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
@@ -100,7 +102,7 @@ const B = {
 ---
 
 <Base title={`${SITE.author} — ${hero.role}`} description={hero.rest.replace(/^\.\s*/, '').trim()} lang={lang}
-      altLocale={{ lang: 'en', href: localePath('en', '') }}>
+      altLocale={{ lang: 'en', href: localePath('en', '') }} canonicalPath={canonicalPath}>
   <h1 class="sr-only">{hero.name}</h1>
 
   <div class="wrap pano">

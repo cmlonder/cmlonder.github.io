@@ -22,9 +22,11 @@ interface Props {
   ai?: 'generated' | 'assisted';
   /** Boş liste sayfaları: arama motoruna gösterme (5 Ara 2026). */
   noindex?: boolean;
+  /** Aynı sayfa iki adreste basılıyorsa asıl adres (kök -> /tr/). */
+  canonicalPath?: string;
 }
 
-const { title, description, lang, altLocale = null, structured, ogImage, ai, noindex = false } = Astro.props;
+const { title, description, lang, altLocale = null, structured, ogImage, ai, noindex = false, canonicalPath } = Astro.props;
 
 // Paylaşım görseli: sayfa > koleksiyon > varsayılan
 const ogCandidates = ['essays', 'notes', 'playbooks', 'signals', 'library'];
@@ -32,7 +34,7 @@ const fromPath = ogCandidates.find((c) => Astro.url.pathname.includes(`/${c}`));
 const ogPath = ogImage ?? `/og/${structured?.collection ?? fromPath ?? 'default'}.png`;
 const ogUrl = new URL(ogPath, SITE.url).href;
 
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).href;
 const home = localePath(lang, '');
 
 /*
