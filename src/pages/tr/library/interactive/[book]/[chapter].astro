@@ -53,9 +53,12 @@ const next = book.chapters[index + 1];
 </script>
 
 <style>
-  .reader { overflow-wrap: anywhere; max-inline-size: 76rem; margin-inline: auto; }
-  h1 { margin-block: var(--s-m) var(--s-xs); }
-  .intro { max-inline-size: 60ch; font: var(--t-md)/1.4 var(--f-serif); color: var(--c-muted); margin-block: 0; }
+  /* Tek eksen: her blok okuma sütununda ortalı, sunum iki yana eşit taşar. */
+  .reader { --okuma: 40rem; overflow-wrap: anywhere; max-inline-size: 76rem; margin-inline: auto; }
+  .reader > :global(*) { max-inline-size: var(--okuma); margin-inline: auto; }
+  .reader > :global(.flow) { max-inline-size: 60rem; }
+  h1 { margin-block: var(--s-m) var(--s-xs); line-height: 1.12; text-wrap: balance; }
+  .intro { font: var(--t-md)/1.4 var(--f-serif); color: var(--c-muted); margin-block: 0; }
   .chapter-links { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-m); }
   .sources { margin-block: var(--s-xl); max-inline-size: 65ch; }
   .sources h2 { font-family: var(--f-serif); font-size: var(--t-xl); }

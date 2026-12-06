@@ -69,8 +69,9 @@ const { book } = Astro.props as { book: InteractiveBook };
   .note, li p { color: var(--c-muted); }
   .note { font-size: var(--t-sm); }
   h2 { margin-block-start: var(--s-xl); }
-  ol { padding-inline-start: var(--s-m); }
-  li { margin-block: var(--s-s); padding-inline-start: var(--s-xs); }
+  ol { padding-inline-start: 3.25rem; }
+  li::marker { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  li { margin-block: var(--s-s); padding-inline-start: .35rem; }
   li p { margin: 0; }
   .chapter-search { display: grid; gap: .35rem; margin-block: var(--s-s); font: var(--t-sm)/1.4 var(--f-sans); }
   .chapter-search input { font: inherit; padding: .55rem .7rem; color: var(--c-text); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: .4rem; }
