@@ -40,6 +40,7 @@ const KAYIT: Record<string, () => Promise<unknown>> = {
   'c-otel': () => import('./otel'),
   'c-ajan': () => import('./ajan'),
   'c-ml': () => import('./ml'),
+  'c-tekil': () => import('./tekil'),
 };
 
 for (const [etiket, yukle] of Object.entries(KAYIT)) {

@@ -25,6 +25,18 @@
    }
   },
   {
+   "bolum": "c001",
+   "altBaslik": "konu-6",
+   "capa": "Vergi Avantajı ve Federa",
+   "etiket": "c-tekil",
+   "kavram": "Bagaj ücretinde vergi farkı",
+   "aciklama": "Bagaj geliri kaydırıcısı; aynı tutar bilet ücreti mi ek hizmet mi sayılırsa %7,5 FET farkı.",
+   "ayar": {
+    "varyant": "vergi",
+    "tohum": "37"
+   }
+  },
+  {
    "bolum": "c002",
    "altBaslik": "konu-2",
    "capa": "Teknolojik Standart | De",
@@ -45,6 +57,19 @@
    "ayar": {
     "varyant": "akis",
     "tohum": "64"
+   }
+  },
+  {
+   "bolum": "c002",
+   "altBaslik": "konu-3",
+   "capa": "Versiyon Kontrolü ve Yön",
+   "etiket": "c-tekil",
+   "kavram": "NDC sürüm x sağlayıcı çarpanı",
+   "aciklama": "Sürüm ve IT sağlayıcısı arttıkça test edilecek kombinasyon çarpılarak büyür.",
+   "ayar": {
+    "varyant": "kombinasyon",
+    "formul": "surum",
+    "tohum": "65"
    }
   },
   {
@@ -258,6 +283,18 @@
    }
   },
   {
+   "bolum": "c008",
+   "altBaslik": "konu-4",
+   "capa": "2000'lerin Başı (Gelenek",
+   "etiket": "c-tekil",
+   "kavram": "MPP ve Hadoop paralel işleme",
+   "aciklama": "Tablo düğümlere bölünür; düğüm sayısıyla süre ve maliyet.",
+   "ayar": {
+    "varyant": "paralel",
+    "tohum": "252"
+   }
+  },
+  {
    "bolum": "c009",
    "altBaslik": "konu-3",
    "capa": "Bacak/Segment (Leg/Segme",
@@ -278,6 +315,55 @@
    "ayar": {
     "varyant": "emd",
     "tohum": "283"
+   }
+  },
+  {
+   "bolum": "c009",
+   "altBaslik": "konu-7",
+   "capa": "Özellikleri: Veriler bil",
+   "etiket": "c-tekil",
+   "kavram": "MIDT kör noktası",
+   "aciklama": "NDC payı arttıkça MIDT'nin gördüğü dilim küçülür, DDS halkası.",
+   "ayar": {
+    "varyant": "gorunurluk",
+    "konu": "midt",
+    "tohum": "286"
+   }
+  },
+  {
+   "bolum": "c009",
+   "altBaslik": "konu-11",
+   "capa": "DB1A - DB1B Dönüşümü (20",
+   "etiket": "c-tekil",
+   "kavram": "DB1B uluslararası güzergâh kırpma",
+   "aciklama": "PVG-NRT-LAX-LAS güzergâhında gerçek köken pazarı kaybolur.",
+   "ayar": {
+    "varyant": "kirpma",
+    "tohum": "290"
+   }
+  },
+  {
+   "bolum": "c009",
+   "altBaslik": "konu-11",
+   "capa": "Özellik | DB1B | DB1C (T",
+   "etiket": "c-tekil",
+   "kavram": "DB1B %10 ve DB1C %40 örneklem",
+   "aciklama": "Örneklem oranıyla küçük pazarlardaki güven aralığı daralır.",
+   "ayar": {
+    "varyant": "orneklem",
+    "tohum": "290"
+   }
+  },
+  {
+   "bolum": "c010",
+   "altBaslik": "konu-2",
+   "capa": "Toplu (Batch) ETL | Akış",
+   "etiket": "c-tekil",
+   "kavram": "Batch ve streaming ETL",
+   "aciklama": "İki hat; GDS fiyat değişiminde OTA önbelleğinin ne kadar eski kaldığı.",
+   "ayar": {
+    "varyant": "etl",
+    "tohum": "312"
    }
   },
   {
@@ -316,6 +402,42 @@
   },
   {
    "bolum": "c011",
+   "altBaslik": "konu-6",
+   "capa": "Cüzdan Payı (SOW) Mantığ",
+   "etiket": "c-tekil",
+   "kavram": "Cüzdan payı",
+   "aciklama": "Üç havayoluna harcama; SOW yüzdesi.",
+   "ayar": {
+    "varyant": "cuzdan",
+    "tohum": "347"
+   }
+  },
+  {
+   "bolum": "c011",
+   "altBaslik": "konu-7",
+   "capa": "Ölçüt | Tanım",
+   "etiket": "c-tekil",
+   "kavram": "RFMVT skorlaması",
+   "aciklama": "Beş müşteri kartı, segment canlı değişir.",
+   "ayar": {
+    "varyant": "rfm",
+    "tohum": "348"
+   }
+  },
+  {
+   "bolum": "c011",
+   "altBaslik": "konu-8",
+   "capa": "RFM tabanlı segmentasyon",
+   "etiket": "c-tekil",
+   "kavram": "Clumpiness",
+   "aciklama": "Aynı RFM'li iki müşterinin düzenli ve yığılmış alımı.",
+   "ayar": {
+    "varyant": "clump",
+    "tohum": "349"
+   }
+  },
+  {
+   "bolum": "c011",
    "altBaslik": "konu-9",
    "capa": "Anonim Kullanıcı Aşaması",
    "etiket": "c-baglam",
@@ -347,6 +469,18 @@
    "aciklama": "Sadakat indirimi oranı ve tam fiyat verecek yolcu oranı; sulanma ile ek talep.",
    "ayar": {
     "tohum": "379"
+   }
+  },
+  {
+   "bolum": "c013",
+   "altBaslik": "konu-2",
+   "capa": "İade Hakkı Doğan Durum /",
+   "etiket": "c-tekil",
+   "kavram": "DOT iade hakkı denetleyici",
+   "aciklama": "Uçuş tipi, gecikme ve ödeme yöntemiyle iade hakkı ve süre.",
+   "ayar": {
+    "varyant": "iade",
+    "tohum": "405"
    }
   },
   {
@@ -407,6 +541,18 @@
    "ayar": {
     "varyant": "raf",
     "tohum": "499"
+   }
+  },
+  {
+   "bolum": "c016",
+   "altBaslik": "konu-4",
+   "capa": "Amadeus: Navitaire rezer",
+   "etiket": "c-tekil",
+   "kavram": "E-bilet, non-IATA bilet ve biletsiz",
+   "aciklama": "Üç yolda adım sayısı ve maliyet.",
+   "ayar": {
+    "varyant": "biletyolu",
+    "tohum": "500"
    }
   },
   {
@@ -517,6 +663,18 @@
    }
   },
   {
+   "bolum": "c020",
+   "altBaslik": "konu-5",
+   "capa": "E-Bilet Zorunluluğu: Açı",
+   "etiket": "c-tekil",
+   "kavram": "Segment bazlı upgrade teklifi",
+   "aciklama": "LAX-JFK-LHR dört segment; her segmente ayrı teklif, 72 saat kilidi.",
+   "ayar": {
+    "varyant": "upgrade",
+    "tohum": "625"
+   }
+  },
+  {
    "bolum": "c021",
    "altBaslik": "konu-6",
    "capa": "Bilet değişiklik ücretle",
@@ -529,6 +687,54 @@
    }
   },
   {
+   "bolum": "c023",
+   "altBaslik": "konu-3",
+   "capa": "BUY and WAIT (Al ve Bekl",
+   "etiket": "c-tekil",
+   "kavram": "Fiyat sabitleme (Price Freeze)",
+   "aciklama": "Fiyat yolu, sabitleme süresi ve limit; kim neyi üstlenir.",
+   "ayar": {
+    "varyant": "freeze",
+    "tohum": "716"
+   }
+  },
+  {
+   "bolum": "c023",
+   "altBaslik": "konu-3",
+   "capa": "BUY and WAIT (Al ve Bekl",
+   "etiket": "c-tekil",
+   "kavram": "Al-bekle tavsiyesi ve fiyat düşüş garantisi",
+   "aciklama": "Fiyat serisinde tavsiye anı; garanti iadesi.",
+   "ayar": {
+    "varyant": "albekle",
+    "tohum": "716"
+   }
+  },
+  {
+   "bolum": "c023",
+   "altBaslik": "konu-4",
+   "capa": "Herhangi Bir Sebeple İpt",
+   "etiket": "c-tekil",
+   "kavram": "Herhangi bir sebeple iptal (CFAR)",
+   "aciklama": "Bilet bedeli %80 krediye, sonra ücret kesintisine dönüşür.",
+   "ayar": {
+    "varyant": "cfar",
+    "tohum": "717"
+   }
+  },
+  {
+   "bolum": "c023",
+   "altBaslik": "konu-7",
+   "capa": "Ancak bu model aracı kur",
+   "etiket": "c-tekil",
+   "kavram": "Tahmin hatasının maliyeti",
+   "aciklama": "İsabet oranı düştükçe kümülatif kâr zarara döner.",
+   "ayar": {
+    "varyant": "isabet",
+    "tohum": "720"
+   }
+  },
+  {
    "bolum": "c024",
    "altBaslik": "konu-3",
    "capa": "Çoklu Ödeme Yöntemleri v",
@@ -538,6 +744,54 @@
    "ayar": {
     "varyant": "pazar",
     "tohum": "747"
+   }
+  },
+  {
+   "bolum": "c024",
+   "altBaslik": "konu-4",
+   "capa": "Kredi Kartı Seyahat Sigo",
+   "etiket": "c-tekil",
+   "kavram": "Kart sigortası limiti",
+   "aciklama": "10.000$ teminat sınırı üstünde açık.",
+   "ayar": {
+    "varyant": "sigorta",
+    "tohum": "748"
+   }
+  },
+  {
+   "bolum": "c025",
+   "altBaslik": "konu-2",
+   "capa": "Havayolu sadakat program",
+   "etiket": "c-tekil",
+   "kavram": "Mil ihracı ve banka satışı",
+   "aciklama": "100$ harcama 100 mil doğurur, banka mili nakitle alır.",
+   "ayar": {
+    "varyant": "mil",
+    "tohum": "777"
+   }
+  },
+  {
+   "bolum": "c026",
+   "altBaslik": "konu-2",
+   "capa": "Puan Üretimi ve Harcama ",
+   "etiket": "c-tekil",
+   "kavram": "Ertelenmiş gelir ve breakage",
+   "aciklama": "İhraç edilen mil ve kullanım oranı; yükümlülük ve breakage geliri.",
+   "ayar": {
+    "varyant": "mil",
+    "tohum": "808"
+   }
+  },
+  {
+   "bolum": "c026",
+   "altBaslik": "konu-3",
+   "capa": "Havayolu şirketlerinin ç",
+   "etiket": "c-tekil",
+   "kavram": "Sabit ve dinamik ödül tablosu",
+   "aciklama": "Talep ve sezonla dinamik mil bedeli.",
+   "ayar": {
+    "varyant": "odul",
+    "tohum": "809"
    }
   },
   {
@@ -609,6 +863,18 @@
    "ayar": {
     "varyant": "artan",
     "tohum": "971"
+   }
+  },
+  {
+   "bolum": "c032",
+   "altBaslik": "konu-5",
+   "capa": "Nakit Tazminat Hakkı: Uç",
+   "etiket": "c-tekil",
+   "kavram": "AB 261 tazminat hesabı",
+   "aciklama": "Gecikme ve olay türüne göre 250-600 €.",
+   "ayar": {
+    "varyant": "tazminat",
+    "tohum": "997"
    }
   },
   {
@@ -846,6 +1112,18 @@
    "aciklama": "Y, B, M, Q açılıp kapanır, fiyatı fiyatlama motoru seçer.",
    "ayar": {
     "tohum": "1242"
+   }
+  },
+  {
+   "bolum": "c040",
+   "altBaslik": "konu-3",
+   "capa": "Kalkış noktasındaki yere",
+   "etiket": "c-tekil",
+   "kavram": "Flight Id ve kalkış penceresi",
+   "aciklama": "Kalkış 60 dakikalık pencereden çıkınca yeni kimlik doğar.",
+   "ayar": {
+    "varyant": "flightid",
+    "tohum": "1243"
    }
   },
   {
@@ -1271,6 +1549,19 @@
    "ayar": {
     "varyant": "normal",
     "tohum": "1741"
+   }
+  },
+  {
+   "bolum": "c056",
+   "altBaslik": "konu-7",
+   "capa": "Destinasyon ve Pazar Say",
+   "etiket": "c-tekil",
+   "kavram": "Ağ matrisi ölçeği",
+   "aciklama": "350 destinasyondan 10 milyon sütuna sayaçlar.",
+   "ayar": {
+    "varyant": "kombinasyon",
+    "formul": "matris",
+    "tohum": "1743"
    }
   },
   {
@@ -1964,6 +2255,30 @@
    }
   },
   {
+   "bolum": "c077",
+   "altBaslik": "konu-3",
+   "capa": "Havacılık perakendeciliğ",
+   "etiket": "c-tekil",
+   "kavram": "Support, confidence, lift",
+   "aciklama": "100 rezervasyon karosu; lift canlı.",
+   "ayar": {
+    "varyant": "lift",
+    "tohum": "2390"
+   }
+  },
+  {
+   "bolum": "c077",
+   "altBaslik": "konu-8",
+   "capa": "Pazar sepeti analizinde ",
+   "etiket": "c-tekil",
+   "kavram": "Apriori budaması",
+   "aciklama": "Destek eşiği alt kümeleri budar.",
+   "ayar": {
+    "varyant": "apriori",
+    "tohum": "2395"
+   }
+  },
+  {
    "bolum": "c078",
    "altBaslik": "konu-4",
    "capa": "Rezervasyon sırasında se",
@@ -2271,6 +2586,42 @@
    }
   },
   {
+   "bolum": "c086",
+   "altBaslik": "konu-4",
+   "capa": "Sosyal Ağ Bağlantıları v",
+   "etiket": "c-tekil",
+   "kavram": "Seyahat grafiği kurulumu",
+   "aciklama": "Ann, Judy, Ross ve oteller adım adım.",
+   "ayar": {
+    "varyant": "graf",
+    "tohum": "2670"
+   }
+  },
+  {
+   "bolum": "c087",
+   "altBaslik": "konu-2",
+   "capa": "Düğümler (Nodes): Kişile",
+   "etiket": "c-tekil",
+   "kavram": "Özne-ilişki-nesne üçlüleri",
+   "aciklama": "Cümle grafiğe dönüşür.",
+   "ayar": {
+    "varyant": "uclu",
+    "tohum": "2699"
+   }
+  },
+  {
+   "bolum": "c087",
+   "altBaslik": "konu-3",
+   "capa": "Uyum İhtiyacı / Zorluk |",
+   "etiket": "c-tekil",
+   "kavram": "GDPR silme talebi",
+   "aciklama": "Yolcu düğümüne bağlı kayıtlar vurgulanır.",
+   "ayar": {
+    "varyant": "graf",
+    "tohum": "2700"
+   }
+  },
+  {
    "bolum": "c087",
    "altBaslik": "konu-7",
    "capa": "RAG (Retrieval-Augmented",
@@ -2498,6 +2849,17 @@
   },
   {
    "bolum": "c095",
+   "altBaslik": "konu-4",
+   "capa": "IATA, 2012 yılında Yeni ",
+   "etiket": "c-order-kayitlari",
+   "kavram": "ONE Order'ın 6 bileşeni",
+   "aciklama": "Her bileşenin eski belgedeki karşılığı.",
+   "ayar": {
+    "tohum": "2949"
+   }
+  },
+  {
+   "bolum": "c095",
    "altBaslik": "konu-5",
    "capa": "Dinamik Sipariş Yaşam Dö",
    "etiket": "c-siparis",
@@ -2590,6 +2952,18 @@
    }
   },
   {
+   "bolum": "c099",
+   "altBaslik": "konu-3",
+   "capa": "Karşılaştırma Kriteri | ",
+   "etiket": "c-tekil",
+   "kavram": "Revenue integrity: anında ve ertelenmiş ödeme",
+   "aciklama": "Sahte rezervasyon ertelenmiş modelde koltuğu tutar.",
+   "ayar": {
+    "varyant": "integrity",
+    "tohum": "3072"
+   }
+  },
+  {
    "bolum": "c100",
    "altBaslik": "konu-2",
    "capa": "Mevcut havayolu rezervas",
@@ -2611,6 +2985,18 @@
    "ayar": {
     "varyant": "yasam",
     "tohum": "3103"
+   }
+  },
+  {
+   "bolum": "c101",
+   "altBaslik": "konu-5",
+   "capa": "CUTE (Common Use Termina",
+   "etiket": "c-tekil",
+   "kavram": "CUTE ortak check-in",
+   "aciklama": "Masa her yolcuda havayolu uygulamasına döner.",
+   "ayar": {
+    "varyant": "cute",
+    "tohum": "3136"
    }
   },
   {
@@ -3558,6 +3944,19 @@
    }
   },
   {
+   "bolum": "c128",
+   "altBaslik": "konu-6",
+   "capa": "İnovasyon Eksikliği ve T",
+   "etiket": "c-tekil",
+   "kavram": "NDC sürüm uyumluluk matrisi",
+   "aciklama": "Dönüşüm katmanı gereken çiftler.",
+   "ayar": {
+    "varyant": "kombinasyon",
+    "formul": "adaptor",
+    "tohum": "3974"
+   }
+  },
+  {
    "bolum": "c129",
    "altBaslik": "konu-3",
    "capa": "Özellik | XML | JSON",
@@ -3567,6 +3966,18 @@
    "ayar": {
     "varyant": "bicim",
     "tohum": "4002"
+   }
+  },
+  {
+   "bolum": "c130",
+   "altBaslik": "konu-2",
+   "capa": "Bu süreçte havayollarını",
+   "etiket": "c-tekil",
+   "kavram": "SSM ve ASM",
+   "aciklama": "ASM tek günü, SSM bütün seriyi değiştirir.",
+   "ayar": {
+    "varyant": "ssm",
+    "tohum": "4032"
    }
   },
   {
@@ -3756,6 +4167,19 @@
    "ayar": {
     "varyant": "l2b",
     "tohum": "4157"
+   }
+  },
+  {
+   "bolum": "c134",
+   "altBaslik": "konu-6",
+   "capa": "Bu sürüm enflasyonu, öze",
+   "etiket": "c-tekil",
+   "kavram": "NDC sürümleri ve adaptör sayısı",
+   "aciklama": "11 sürüm; üç sürüm sınırıyla adaptör düşer.",
+   "ayar": {
+    "varyant": "kombinasyon",
+    "formul": "adaptor",
+    "tohum": "4160"
    }
   },
   {
@@ -4164,6 +4588,19 @@
    }
   },
   {
+   "bolum": "c149",
+   "altBaslik": "konu-7",
+   "capa": "> Dikkat: Görev Sorumlul",
+   "etiket": "c-tekil",
+   "kavram": "Duty of care görünürlüğü",
+   "aciklama": "Kriz anında TMC'nin görmediği yolcular gri.",
+   "ayar": {
+    "varyant": "gorunurluk",
+    "konu": "duty",
+    "tohum": "4626"
+   }
+  },
+  {
    "bolum": "c150",
    "altBaslik": "konu-4",
    "capa": "> Hibrit Durum İstatisti",
@@ -4236,6 +4673,18 @@
   },
   {
    "bolum": "c157",
+   "altBaslik": "konu-3",
+   "capa": "Kurumsal seyahat yönetim",
+   "etiket": "c-tekil",
+   "kavram": "Hold ve anında biletleme",
+   "aciklama": "Onay süresiyle iki yol.",
+   "ayar": {
+    "varyant": "hold",
+    "tohum": "4870"
+   }
+  },
+  {
+   "bolum": "c157",
    "altBaslik": "konu-4",
    "capa": "TMC'ler tarafından kurum",
    "etiket": "c-odeme",
@@ -4294,6 +4743,19 @@
    }
   },
   {
+   "bolum": "c157",
+   "altBaslik": "konu-10",
+   "capa": "Özellikle küçük ve orta ",
+   "etiket": "c-tekil",
+   "kavram": "Doğrudan rezervasyon görünürlüğü",
+   "aciklama": "c149 sahnesinin KOBİ varyantı.",
+   "ayar": {
+    "varyant": "gorunurluk",
+    "konu": "duty",
+    "tohum": "4877"
+   }
+  },
+  {
    "bolum": "c158",
    "altBaslik": "konu-2",
    "capa": "İçerik karmaşası (*conte",
@@ -4315,6 +4777,18 @@
    "ayar": {
     "varyant": "entegrasyon",
     "tohum": "4901"
+   }
+  },
+  {
+   "bolum": "c158",
+   "altBaslik": "konu-6",
+   "capa": "Yolunun mülkiyetinde ve ",
+   "etiket": "c-tekil",
+   "kavram": "Dijital cüzdan ve seçici paylaşım",
+   "aciklama": "Alan başına izin.",
+   "ayar": {
+    "varyant": "paylasim",
+    "tohum": "4904"
    }
   },
   {
@@ -4411,6 +4885,18 @@
    "ayar": {
     "varyant": "selale",
     "tohum": "5025"
+   }
+  },
+  {
+   "bolum": "c163",
+   "altBaslik": "konu-4",
+   "capa": "Yapay Zeka Destekli Sesl",
+   "etiket": "c-tekil",
+   "kavram": "AI sesli robot maliyeti",
+   "aciklama": "0,17$/dk ve 1,75$/çağrı eşitlenmesi.",
+   "ayar": {
+    "varyant": "robot",
+    "tohum": "5057"
    }
   },
   {
@@ -4512,6 +4998,32 @@
    }
   },
   {
+   "bolum": "c165",
+   "altBaslik": "konu-10",
+   "capa": "Birden fazla şehri kapsa",
+   "etiket": "c-tekil",
+   "kavram": "Çoklu şehir rota sırası",
+   "aciklama": "24 sıradan en ucuz.",
+   "ayar": {
+    "varyant": "kombinasyon",
+    "formul": "rota",
+    "tohum": "5125"
+   }
+  },
+  {
+   "bolum": "c165",
+   "altBaslik": "konu-11",
+   "capa": "Tatilciler, GELİR yöneti",
+   "etiket": "c-tekil",
+   "kavram": "Split stay",
+   "aciklama": "Geçiş gecesi ve min LOS kısıtları.",
+   "ayar": {
+    "varyant": "kombinasyon",
+    "formul": "otel",
+    "tohum": "5126"
+   }
+  },
+  {
    "bolum": "c166",
    "altBaslik": "konu-2",
    "capa": "Dağıtım Kanalı / Çalışma",
@@ -4521,6 +5033,19 @@
    "ayar": {
     "varyant": "selale",
     "tohum": "5148"
+   }
+  },
+  {
+   "bolum": "c166",
+   "altBaslik": "konu-5",
+   "capa": "Üretken Motor Optimizasy",
+   "etiket": "c-tekil",
+   "kavram": "Sıfır tıklamalı arama",
+   "aciklama": "100 aramanın 65'i tıklamasız biter.",
+   "ayar": {
+    "varyant": "gorunurluk",
+    "konu": "sifir",
+    "tohum": "5151"
    }
   },
   {
@@ -4819,6 +5344,30 @@
    "ayar": {
     "varyant": "avs",
     "tohum": "5399"
+   }
+  },
+  {
+   "bolum": "c174",
+   "altBaslik": "konu-6",
+   "capa": "Miller (Miles): Ödül bil",
+   "etiket": "c-tekil",
+   "kavram": "Mil ve sadakat puanı",
+   "aciklama": "Bonus mil yalnızca bakiyeye.",
+   "ayar": {
+    "varyant": "puan",
+    "tohum": "5400"
+   }
+  },
+  {
+   "bolum": "c175",
+   "altBaslik": "konu-2",
+   "capa": "Fiyatlandırma modellerin",
+   "etiket": "c-tekil",
+   "kavram": "Kabin ve harcamaya göre puan",
+   "aciklama": "Eski ve yeni kazanım.",
+   "ayar": {
+    "varyant": "puan",
+    "tohum": "5427"
    }
   },
   {
@@ -5150,6 +5699,18 @@
    }
   },
   {
+   "bolum": "c183",
+   "altBaslik": "konu-6",
+   "capa": "İşte burada devreye Q-Le",
+   "etiket": "c-tekil",
+   "kavram": "Fiyat takibi ve cancel-rebook",
+   "aciklama": "Eşik ve ceza tasarrufu sıfırlar.",
+   "ayar": {
+    "varyant": "rebook",
+    "tohum": "5679"
+   }
+  },
+  {
    "bolum": "c184",
    "altBaslik": "konu-2",
    "capa": "Kurumsal Seyahat Yönetic",
@@ -5159,6 +5720,18 @@
    "ayar": {
     "varyant": "kanal",
     "tohum": "5706"
+   }
+  },
+  {
+   "bolum": "c185",
+   "altBaslik": "konu-5",
+   "capa": "500.000 ABD Doları Taban",
+   "etiket": "c-tekil",
+   "kavram": "Harcama eşiği",
+   "aciklama": "İndirim mi komisyon mu.",
+   "ayar": {
+    "varyant": "esik",
+    "tohum": "5740"
    }
   },
   {
@@ -5453,6 +6026,18 @@
    }
   },
   {
+   "bolum": "c203",
+   "altBaslik": "konu-3",
+   "capa": "Evrensel Veri Değişimi (",
+   "etiket": "c-tekil",
+   "kavram": "Evrensel profil ve izinli veri",
+   "aciklama": "Alan başına açma/kapama.",
+   "ayar": {
+    "varyant": "paylasim",
+    "tohum": "6296"
+   }
+  },
+  {
    "bolum": "c204",
    "altBaslik": "konu-3",
    "capa": "Geleneksel havayolu enva",
@@ -5489,6 +6074,18 @@
    }
   },
   {
+   "bolum": "c205",
+   "altBaslik": "konu-10",
+   "capa": "Müşteri içgörüleri elde ",
+   "etiket": "c-tekil",
+   "kavram": "Test-öğren ve anket yanlılığı",
+   "aciklama": "\"Satın alırım\" oranı ile gerçek satış.",
+   "ayar": {
+    "varyant": "anket",
+    "tohum": "6365"
+   }
+  },
+  {
    "bolum": "c207",
    "altBaslik": "konu-5",
    "capa": "Bu fonksiyon, dinamik bi",
@@ -5497,6 +6094,18 @@
    "aciklama": "Bagaj ücretiyle satış ve gelir tepesi.",
    "ayar": {
     "tohum": "6422"
+   }
+  },
+  {
+   "bolum": "c208",
+   "altBaslik": "konu-4",
+   "capa": "Yolculara Sunulan Avanta",
+   "etiket": "c-tekil",
+   "kavram": "Ortak markalı kart gelir akışı",
+   "aciklama": "Harcama bankaya, havayoluna, tüccara bölünür.",
+   "ayar": {
+    "varyant": "kartgelir",
+    "tohum": "6452"
    }
   },
   {
@@ -5643,6 +6252,18 @@
    }
   },
   {
+   "bolum": "c213",
+   "altBaslik": "konu-7",
+   "capa": "Uzman sistemler iş dünya",
+   "etiket": "c-tekil",
+   "kavram": "Geri yayılım",
+   "aciklama": "Hata çıkıştan girişe akar.",
+   "ayar": {
+    "varyant": "geriyayilim",
+    "tohum": "6610"
+   }
+  },
+  {
    "bolum": "c214",
    "altBaslik": "konu-5",
    "capa": "Bu durumun temel sebebi ",
@@ -5652,6 +6273,66 @@
    "ayar": {
     "varyant": "gradyan",
     "tohum": "6639"
+   }
+  },
+  {
+   "bolum": "c214",
+   "altBaslik": "konu-6",
+   "capa": "Sektörel Problem: Dünyad",
+   "etiket": "c-tekil",
+   "kavram": "MRZ'siz pasaportta ad/soyad",
+   "aciklama": "Ülkeye göre bölünme kuralı; PNR ile eşleşmezse kiosk hata verir.",
+   "ayar": {
+    "varyant": "mrz",
+    "tohum": "6640"
+   }
+  },
+  {
+   "bolum": "c215",
+   "altBaslik": "konu-3",
+   "capa": "Çalışma Mantığı: Algorit",
+   "etiket": "c-tekil",
+   "kavram": "Q-tablosu ve Bellman",
+   "aciklama": "Hücreler adım adım güncellenir.",
+   "ayar": {
+    "varyant": "qtablo",
+    "tohum": "6668"
+   }
+  },
+  {
+   "bolum": "c215",
+   "altBaslik": "konu-4",
+   "capa": "Çevrim İçi Seyahat Acent",
+   "etiket": "c-tekil",
+   "kavram": "Al mı bekle mi",
+   "aciklama": "60 günlük fiyat yolunda okur ve ajan; OTA ve kurumsal mod.",
+   "ayar": {
+    "varyant": "albekle",
+    "tohum": "6669"
+   }
+  },
+  {
+   "bolum": "c215",
+   "altBaslik": "konu-7",
+   "capa": "Minimax Algoritması: İki",
+   "etiket": "c-tekil",
+   "kavram": "Minimax ve alfa-beta",
+   "aciklama": "Budanan düğüm sayısı.",
+   "ayar": {
+    "varyant": "minimax",
+    "tohum": "6672"
+   }
+  },
+  {
+   "bolum": "c215",
+   "altBaslik": "konu-9",
+   "capa": "Tarihsel Gelişim ve Mant",
+   "etiket": "c-tekil",
+   "kavram": "Gradyan artırma",
+   "aciklama": "Ağaçlar artıkları düzeltir.",
+   "ayar": {
+    "varyant": "artirma",
+    "tohum": "6674"
    }
   },
   {
@@ -5751,6 +6432,19 @@
   },
   {
    "bolum": "c221",
+   "altBaslik": "konu-2",
+   "capa": "En Çok Alıntı Yapılan Pl",
+   "etiket": "c-tekil",
+   "kavram": "Kısır döngü",
+   "aciklama": "Sıfır tıklama arttıkça veri havuzu kurur.",
+   "ayar": {
+    "varyant": "gorunurluk",
+    "konu": "sifir",
+    "tohum": "6853"
+   }
+  },
+  {
+   "bolum": "c221",
    "altBaslik": "konu-5",
    "capa": "Seyahat araştırma, karma",
    "etiket": "c-mesaj-akisi",
@@ -5812,6 +6506,18 @@
   },
   {
    "bolum": "c223",
+   "altBaslik": "konu-4",
+   "capa": "Tedarik zinciri yönetimi",
+   "etiket": "c-tekil",
+   "kavram": "Kamçı etkisi",
+   "aciklama": "Talepte %5 oynama üst kademelerde büyür.",
+   "ayar": {
+    "varyant": "kamci",
+    "tohum": "6917"
+   }
+  },
+  {
+   "bolum": "c223",
    "altBaslik": "konu-5",
    "capa": "> Stratejik İstatistik: ",
    "etiket": "c-talep",
@@ -5832,6 +6538,18 @@
    "ayar": {
     "varyant": "hata",
     "tohum": "6946"
+   }
+  },
+  {
+   "bolum": "c224",
+   "altBaslik": "konu-3",
+   "capa": "XAI, sunduğu şeffaflık m",
+   "etiket": "c-tekil",
+   "kavram": "Karşı olgusal analiz",
+   "aciklama": "Öneri hangi noktada \"açık tut\"a döner.",
+   "ayar": {
+    "varyant": "karsiolgu",
+    "tohum": "6947"
    }
   },
   {
@@ -5952,6 +6670,18 @@
    "ayar": {
     "varyant": "korkuluk",
     "tohum": "7163"
+   }
+  },
+  {
+   "bolum": "c231",
+   "altBaslik": "konu-3",
+   "capa": "OLAP (OnLine Analytical ",
+   "etiket": "c-tekil",
+   "kavram": "OLAP küpü",
+   "aciklama": "Drill-down ve roll-up.",
+   "ayar": {
+    "varyant": "olap",
+    "tohum": "7164"
    }
   },
   {
@@ -6111,6 +6841,18 @@
    }
   },
   {
+   "bolum": "c238",
+   "altBaslik": "konu-4",
+   "capa": "Küresel Dağıtım Sistemle",
+   "etiket": "c-tekil",
+   "kavram": "Huni daralması",
+   "aciklama": "Dört aşama tek adıma çöker.",
+   "ayar": {
+    "varyant": "huni",
+    "tohum": "7382"
+   }
+  },
+  {
    "bolum": "c239",
    "altBaslik": "konu-1",
    "capa": "Havacılık sektörü, gelen",
@@ -6119,6 +6861,18 @@
    "aciklama": "Yan hizmette ayrı EMD.",
    "ayar": {
     "tohum": "7410"
+   }
+  },
+  {
+   "bolum": "c240",
+   "altBaslik": "konu-2",
+   "capa": "Kârlı bir uçuş programın",
+   "etiket": "c-tekil",
+   "kavram": "Planlama ufku",
+   "aciklama": "18+ ay, 6-18 ay, 6-9 ay kararları.",
+   "ayar": {
+    "varyant": "ufuk",
+    "tohum": "7442"
    }
   },
   {
@@ -6251,6 +7005,18 @@
    }
   },
   {
+   "bolum": "c243",
+   "altBaslik": "konu-5",
+   "capa": "Çeşitli araştırmalar, ye",
+   "etiket": "c-tekil",
+   "kavram": "Kazanma ve elde tutma maliyeti",
+   "aciklama": "5-25 kat çarpan.",
+   "ayar": {
+    "varyant": "edinme",
+    "tohum": "7538"
+   }
+  },
+  {
    "bolum": "c245",
    "altBaslik": "konu-3",
    "capa": "Birbirinden kopuk uygula",
@@ -6346,6 +7112,18 @@
    }
   },
   {
+   "bolum": "c250",
+   "altBaslik": "konu-6",
+   "capa": "Kimlik Modeli | Mimari Ç",
+   "etiket": "c-tekil",
+   "kavram": "Kimlik modelleri ve veri ihlali",
+   "aciklama": "Merkezi, federe, merkeziyetsiz.",
+   "ayar": {
+    "varyant": "paylasim",
+    "tohum": "7756"
+   }
+  },
+  {
    "bolum": "c251",
    "altBaslik": "konu-3",
    "capa": "Aşağıdaki tablo, bir Müş",
@@ -6355,6 +7133,44 @@
    "ayar": {
     "varyant": "arama",
     "tohum": "7784"
+   }
+  },
+  {
+   "bolum": "c251",
+   "altBaslik": "konu-6",
+   "capa": "Süperpozisyon (Superposi",
+   "etiket": "c-tekil",
+   "kavram": "Kübit ve 2^n",
+   "aciklama": "Durum sayısı büyür.",
+   "ayar": {
+    "varyant": "kombinasyon",
+    "formul": "kubit",
+    "tohum": "7787"
+   }
+  },
+  {
+   "bolum": "c252",
+   "altBaslik": "konu-4",
+   "capa": "Klasik Yöntemlerin Sınır",
+   "etiket": "c-tekil",
+   "kavram": "Rüzgârlı en kısa rota",
+   "aciklama": "Rüzgâr değişince rota yeniden çizilir.",
+   "ayar": {
+    "varyant": "ruzgar",
+    "tohum": "7816"
+   }
+  },
+  {
+   "bolum": "c252",
+   "altBaslik": "konu-7",
+   "capa": "Youngbum Hur (2018) tara",
+   "etiket": "c-tekil",
+   "kavram": "QUBO terim patlaması",
+   "aciklama": "11.000 değişken, terim sayısı.",
+   "ayar": {
+    "varyant": "kombinasyon",
+    "formul": "qubo",
+    "tohum": "7819"
    }
   },
   {
@@ -6370,6 +7186,42 @@
    }
   },
   {
+   "bolum": "c254",
+   "altBaslik": "konu-2",
+   "capa": "Geleneksel TMC Ücret Mod",
+   "etiket": "c-tekil",
+   "kavram": "TMC ücret modelleri",
+   "aciklama": "İşlem başı, tek ücret, abonelik.",
+   "ayar": {
+    "varyant": "tmc",
+    "tohum": "7876"
+   }
+  },
+  {
+   "bolum": "c254",
+   "altBaslik": "konu-3",
+   "capa": "Her blok; kendisine ait ",
+   "etiket": "c-tekil",
+   "kavram": "Blokzincir hash bağı",
+   "aciklama": "Bir blok düzenlenince sonrakiler kırmızı.",
+   "ayar": {
+    "varyant": "blok",
+    "tohum": "7877"
+   }
+  },
+  {
+   "bolum": "c254",
+   "altBaslik": "konu-4",
+   "capa": "> İpucu: Gezgin Kimliğin",
+   "etiket": "c-tekil",
+   "kavram": "Seçici kimlik paylaşımı",
+   "aciklama": "Sınır, otel, havayolu farklı alan görür.",
+   "ayar": {
+    "varyant": "paylasim",
+    "tohum": "7878"
+   }
+  },
+  {
    "bolum": "c255",
    "altBaslik": "konu-2",
    "capa": "Akıllı Sözleşmeler ve Op",
@@ -6379,6 +7231,18 @@
    "ayar": {
     "varyant": "prorate",
     "tohum": "7907"
+   }
+  },
+  {
+   "bolum": "c255",
+   "altBaslik": "konu-4",
+   "capa": "Dijital perakendecilik, ",
+   "etiket": "c-tekil",
+   "kavram": "eVTOL kapıdan kapıya süre",
+   "aciklama": "Trafikle karayolu uzar.",
+   "ayar": {
+    "varyant": "evtol",
+    "tohum": "7909"
    }
   },
   {

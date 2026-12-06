@@ -61,7 +61,7 @@ for (const [bolum, no, aile, oncelik, kavram, oneri] of satirlar) {
   const kural = AILE[aile];
   const secim = kural?.(`${kavram} ${oneri}`, { bolum, no: Number(no), kavram, oneri });
   if (!secim) { atlanan++; continue; }
-  const imza = `${bolum}|${secim.etiket}|${secim.ayar?.varyant ?? ''}`;
+  const imza = `${bolum}|${secim.etiket}|${secim.ayar?.varyant ?? ''}|${secim.ayar?.formul ?? ''}|${secim.ayar?.konu ?? ''}`;
   if (gorulen.has(imza)) { tekrar++; continue; }
   gorulen.add(imza);
   const bolumVeri = bolumler[bolum];
