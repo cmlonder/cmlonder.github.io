@@ -52,5 +52,33 @@ export const AILE = {
   F22: m => ({ etiket: 'c-raf', ayar: { varyant: /kanal|FCA|POS|çekilmesi|parite|alıcı seçildikçe|tie-goes|kapsam|içerik açığı|parçalanma/i.test(m) ? 'kanal' : 'raf' } }),
   F23: m => ({ etiket: 'c-onbellek', ayar: { varyant: v(m, [[/takvim|lead price|tema ve bütçe|LOS/i, 'takvim'], [/huni|kombinasyon|permütasyon|parametre|bacak bazlı/i, 'huni'], [/look-to-book|ajan|TPS|keşif|MCP/i, 'l2b']], 'ttl') } }),
   F24: m => ({ etiket: 'c-kanal-maliyeti', ayar: { varyant: v(m, [[/payı|oranı|LATAM/i, 'pay'], [/teşvik|gelir yığını|segment geliri|agregatör ücreti/i, 'tesvik']], 'sira') } }),
+  F13: m => ({ etiket: 'c-haydut', ayar: { varyant: v(m, [
+    [/bağlam|segment|soğuk başlangıç|kazanan teklif/i, 'baglam'],
+    [/fiyat|20\$|indirim|basamak/i, 'fiyat'],
+    [/değişen|ε=0|ε = 0/i, 'degisen'],
+    [/epsilon|UCB|Thompson|pişmanlık|naive|keşif|algoritma|takviyeli|öncül|sıcak|Bayes/i, 'algoritma'],
+  ], 'ab') } }),
+  F18: m => ({ etiket: 'c-tuzak', ayar: { varyant: v(m, [
+    [/yem|decoy|tersinme/i, 'yem'],
+    [/çıpa|çapala|çark/i, 'cipa'],
+    [/damla/i, 'damla'],
+    [/S eğrisi|kupa|katsayı|miyopik|WTA/i, 'egri'],
+  ], 'cerceve') } }),
+  F19: m => ({ etiket: 'c-paket', ayar: { varyant: v(m, [
+    [/2\^n|patlama|atomik|31 paket/i, 'patlama'],
+    [/ULCC|LCC|unbundling|bagajlı ve bagajsız|bagaj ücreti/i, 'ulcc'],
+  ], 'sepet') } }),
+  F21: m => ({ etiket: 'c-baglam', ayar: { varyant: v(m, [
+    [/%50|yılda bir|seyrek uçan|yoğunlaş/i, 'yogunluk'],
+    [/sırala|puanlama|zaman dilimi/i, 'sirala'],
+  ], 'arama') } }),
+  F28: m => ({ etiket: 'c-koltuk-haritasi', ayar: { varyant: v(m, [
+    [/kademeli|satılan adede|komşu koltuk/i, 'kademe'],
+    [/PRS|senkron/i, 'prs'],
+    [/uçak değiş/i, 'degisim'],
+    [/pencer/i, 'pencere'],
+    [/koltuk odaklı|yan yana boş/i, 'ara'],
+    [/açık oturma/i, 'acik'],
+  ], 'harita') } }),
   F33: m => ({ etiket: 'c-odeme', ayar: { varyant: v(m, [[/token/i, 'token'], [/sanal kredi|CVV/i, 'sanal'], [/pazar yeri/i, 'pazar']], 'akis') } }),
 };
