@@ -145,6 +145,17 @@ const now = defineCollection({
     linkNote: z.string().optional(),
     /** Kaynaktan alıntı: kartın üstünde tırnak içinde. */
     quote: z.string().optional(),
+    /**
+     * Gömülü tweet. Metin burada da durur: sayfa X'e hiç bağlanmadan okunur,
+     * widgets.js yalnızca kayıt ekrana yaklaşınca yüklenip bunu karta çevirir.
+     */
+    tweet: z.object({
+      url: z.string().url().refine((u) => /^https:\/\/(x|twitter)\.com\/[^/]+\/status\/\d+/.test(u), 'x.com/<kullanıcı>/status/<id> biçiminde olmalı'),
+      author: z.string(),
+      handle: z.string(),
+      text: z.string(),
+      date: z.coerce.date(),
+    }).optional(),
     /** Akışın tepesinde sabit. */
     pinned: z.boolean().default(false),
     draft: z.boolean().default(false),

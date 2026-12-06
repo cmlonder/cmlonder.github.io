@@ -1,12 +1,11 @@
 ---
 import Isaret from '../../../components/Isaret.astro';
 /**
- * Şu Sıralar: kısa kayıtlar ve beğendiğim linkler.
+ * Şu Sıralar: kısa paylaşımlar, tek akış.
  *
  * Düzen bir defter: solda gün rayı (büyük gün numarası, ay, haftanın
  * günü; kaydırırken yapışık kalıyor), sağda o günün kayıtları. Sosyal
  * medya kalıbı (avatar, kullanıcı adı, profil bandı, dar tek sütun) yok.
- * Süzgeç JS ile çalışıyor; JS yoksa her şey görünüyor.
  */
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
@@ -19,7 +18,6 @@ const hepsi = (await getCollection('now'))
   .filter((e) => e.id.startsWith(`${lang}/`) && !e.data.draft)
   .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.valueOf() - a.data.date.valueOf());
 const slug = (e: (typeof hepsi)[number]) => e.id.split('/').pop()!;
-const linkSayisi = hepsi.filter((e) => e.data.url).length;
 
 const tz = 'Europe/Istanbul';
 const gunAnahtar = (d: Date) => new Intl.DateTimeFormat('sv-SE', { timeZone: tz }).format(d);
@@ -41,13 +39,8 @@ const yil = f({ year: 'numeric' });
   <div class="wrap defter">
     <header class="ust">
       <h1><Isaret tur="saat" boy=".8em" />{PAGE[lang].nowTitle}</h1>
-      <p class="giris">{PAGE[lang].nowIntro}</p>
       <div class="arac">
-        <div class="suz" role="group" aria-label="Süz" hidden>
-          <button type="button" data-suz="hepsi" aria-pressed="true">Hepsi <span>{hepsi.length}</span></button>
-          <button type="button" data-suz="not" aria-pressed="false">Notlar <span>{hepsi.length - linkSayisi}</span></button>
-          <button type="button" data-suz="link" aria-pressed="false">Linkler <span>{linkSayisi}</span></button>
-        </div>
+        <p class="giris">{PAGE[lang].nowIntro}</p>
         <a class="rss" href="/tr/now/rss.xml">RSS</a>
       </div>
     </header>
@@ -84,23 +77,12 @@ const yil = f({ year: 'numeric' });
   .ust { display: grid; gap: var(--s-xs); padding-block-end: var(--s-m); border-block-end: 1px solid var(--c-text); }
   h1 { font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-weight: 400; font-size: var(--t-3xl); line-height: var(--lh-tight); }
   .giris { max-inline-size: 52ch; font-family: var(--f-serif); font-size: var(--t-lg); font-weight: 300; line-height: var(--lh-snug); color: var(--c-muted); }
-  .arac { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-xs); margin-block-start: var(--s-xs); }
-  .suz { display: flex; gap: 1.4rem; }
-  .suz[hidden] { display: none; }
-  .suz button {
-    font: inherit; font-family: var(--f-sans); font-size: var(--t-sm); background: none; border: 0; padding: .2rem 0; cursor: pointer;
-    color: var(--c-muted); border-block-end: 2px solid transparent;
-    transition: color .15s ease, border-color .15s ease;
-  }
-  .suz button span { font-family: var(--f-mono); font-size: var(--t-xs); margin-inline-start: .25em; }
-  .suz button:hover { color: var(--c-text); }
-  .suz button[aria-pressed='true'] { color: var(--c-text); border-color: var(--c-accent); }
+  .arac { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; align-items: baseline; gap: var(--s-xs); }
   .rss { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--c-accent); text-decoration: none; }
   .rss:hover { text-decoration: underline; }
 
   .gunler { list-style: none; margin: 0; padding: 0; }
   .gun { display: grid; gap: 0 var(--s-l); padding-block: var(--s-s); border-block-end: 1px solid var(--c-border); }
-  .gun[hidden] { display: none; }
   .ray { margin: 0; padding-block-start: var(--s-m); }
   .ray time { display: flex; align-items: baseline; gap: .5em; font-family: var(--f-sans); color: var(--c-muted); font-size: var(--t-sm); }
   .ray .g { font-family: var(--f-serif); font-variation-settings: var(--axis-display); font-size: var(--t-xl); line-height: 1; color: var(--c-text); font-variant-numeric: lining-nums; }
@@ -113,5 +95,4 @@ const yil = f({ year: 'numeric' });
     .ray .g { font-size: var(--t-3xl); }
   }
   .bos { padding-block: var(--s-xl); font-family: var(--f-sans); color: var(--c-muted); }
-  @media (prefers-reduced-motion: reduce) { .suz button { transition: none; } }
 </style>

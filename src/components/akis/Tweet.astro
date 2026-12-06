@@ -1,0 +1,41 @@
+---
+/**
+ * Gömülü tweet. Sayfa önce düz bir alıntı basar (yazar, metin, tarih,
+ * tweet'in adresi); X'e hiçbir istek gitmez. `scripts/akis.ts` kayıt
+ * ekrana yaklaşınca widgets.js'i bir kez yükler ve alıntıyı X'in kartına
+ * çevirir (data-dnt: X kişiselleştirme için kullanmasın). JS yoksa ya da
+ * X engelliyse alıntı olduğu gibi kalır.
+ */
+interface Props { url: string; author: string; handle: string; text: string; date: Date }
+const { url, author, handle, text, date } = Astro.props;
+const h = handle.replace(/^@/, '');
+const gun = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' }).format(date);
+---
+
+<figure class="tweet" data-tweet>
+  <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none">
+    <p>{text}</p>
+    <footer>
+      <span class="kim">{author} <span class="h">@{h}</span></span>
+      <a href={url} rel="noopener"><time datetime={date.toISOString()}>{gun}</time> · x.com</a>
+    </footer>
+  </blockquote>
+</figure>
+
+<style>
+  .tweet { margin: var(--s-s) 0 0; max-inline-size: 34rem; }
+  /* widgets.js iframe'i blockquote'un yerine koyuyor; kenar boşluğunu biz verelim. */
+  .tweet :global(.twitter-tweet-rendered) { margin: 0 !important; }
+  .twitter-tweet {
+    margin: 0; padding: var(--s-s) var(--s-m);
+    border: 1px solid var(--c-border); border-radius: var(--radius-lg);
+    background: var(--c-surface, transparent);
+  }
+  .twitter-tweet p { margin: 0; font-family: var(--f-sans); font-size: var(--t-base); line-height: 1.45; color: var(--c-text); }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3em 1em; margin-block-start: var(--s-xs);
+    font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .kim { color: var(--c-text); font-weight: 600; }
+  .h { font-weight: 400; color: var(--c-muted); }
+  footer a { color: var(--c-muted); text-decoration: none; }
+  footer a:hover { color: var(--c-accent); text-decoration: underline; }
+</style>

@@ -1,4 +1,4 @@
-// Şu Sıralar: bağlantıyı kopyala, paylaş (destek varsa), tür süzgeci.
+// Şu Sıralar: bağlantıyı kopyala, paylaş (destek varsa), gömülü tweet.
 document.querySelectorAll<HTMLButtonElement>('[data-kopyala]').forEach((b) => {
   b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.kopyala!); } catch { return; }
@@ -13,19 +13,30 @@ if ('share' in navigator) {
     b.addEventListener('click', () => navigator.share({ url: b.dataset.paylas! }).catch(() => {}));
   });
 }
-const grup = document.querySelector<HTMLElement>('.suz');
-if (grup) {
-  grup.hidden = false;
-  const dugmeler = grup.querySelectorAll<HTMLButtonElement>('[data-suz]');
-  dugmeler.forEach((s) => s.addEventListener('click', () => {
-    const tur = s.dataset.suz!;
-    dugmeler.forEach((x) => x.setAttribute('aria-pressed', String(x === s)));
-    document.querySelectorAll<HTMLElement>('.kayit').forEach((p) => {
-      p.hidden = tur !== 'hepsi' && p.dataset.tur !== tur;
-    });
-    // Bütün kayıtları gizlenen gün de gizleniyor; boş tarih rayı kalmasın.
-    document.querySelectorAll<HTMLElement>('.gun').forEach((g) => {
-      g.hidden = !g.querySelector('.kayit:not([hidden])');
-    });
-  }));
+// Gömülü tweet'ler: widgets.js ancak bir tweet ekrana yaklaşınca, bir kez yükleniyor.
+// O ana kadar sayfa X'e hiç istek atmıyor; düz alıntı okunuyor.
+const tweetler = document.querySelectorAll<HTMLElement>('[data-tweet]');
+if (tweetler.length && 'IntersectionObserver' in window) {
+  type Twttr = { widgets?: { load: (el?: Element) => void } };
+  let yukleme: Promise<void> | null = null;
+  const yukle = () => yukleme ??= new Promise<void>((tamam, hata) => {
+    const s = document.createElement('script');
+    s.src = 'https://platform.twitter.com/widgets.js';
+    s.async = true; s.charset = 'utf-8';
+    s.onload = () => tamam(); s.onerror = () => hata();
+    document.head.append(s);
+  });
+  const koyu = () => {
+    const t = document.documentElement.dataset.theme;
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  };
+  const io = new IntersectionObserver((girdiler) => {
+    for (const g of girdiler) {
+      if (!g.isIntersecting) continue;
+      io.unobserve(g.target);
+      g.target.querySelector('.twitter-tweet')?.setAttribute('data-theme', koyu() ? 'dark' : 'light');
+      yukle().then(() => (window as unknown as { twttr?: Twttr }).twttr?.widgets?.load(g.target)).catch(() => {});
+    }
+  }, { rootMargin: '600px 0px' });
+  tweetler.forEach((t) => io.observe(t));
 }
