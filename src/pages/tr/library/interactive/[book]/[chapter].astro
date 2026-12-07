@@ -45,10 +45,6 @@ const next = book.chapters[index + 1];
       </section>
     )}
     <RotaSeridi book={book} chapter={chapter} yer="alt" />
-    <nav class="chapter-links" aria-label="Bölümler">
-      {previous && <a href={bookHref(book.id, previous.id)} rel="prev">Önceki · {previous.title}</a>}
-      {next && <a href={bookHref(book.id, next.id)} rel="next">Sonraki · {next.title}</a>}
-    </nav>
   </article>
 </Base>
 
@@ -65,7 +61,6 @@ const next = book.chapters[index + 1];
   .reader > :global(.flow) { max-inline-size: 60rem; }
   h1 { margin-block: var(--s-m) var(--s-xs); line-height: 1.12; text-wrap: balance; }
   .intro { font: var(--t-md)/1.4 var(--f-serif); color: var(--c-muted); margin-block: 0; }
-  .chapter-links { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-m); }
   .sources { margin-block: var(--s-xl); max-inline-size: 65ch; }
   .sources h2 { font-family: var(--f-serif); font-size: var(--t-xl); }
 </style>
