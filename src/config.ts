@@ -624,7 +624,11 @@ export const HERO: Record<Locale, { name: string; rest: string; role: string; no
  * `global: true` dil önekini almayan adres demek (Radar dil bağımsız).
  * Kullandıklarım, Arşiv ve abonelik altbilgide: FOOTER_LINKS.
  */
-export type NavItem = { label: string; href: string; global?: boolean };
+/** `isaret`: bölümün sayfa başlığındaki işaret (Isaret.astro); menüde de o oynuyor. */
+export type NavItem = {
+  label: string; href: string; global?: boolean;
+  isaret?: 'radar' | 'kitap' | 'kalem' | 'proje' | 'konum' | 'saat' | 'disk' | 'sayac';
+};
 export const NAV: Record<Locale, NavItem[]> = {
   en: [
     { label: 'Writing', href: '/workbench' },
@@ -634,13 +638,13 @@ export const NAV: Record<Locale, NavItem[]> = {
     { label: 'About', href: '/about' },
   ],
   tr: [
-    { label: 'Yazılar', href: '/workbench' },
-    { label: 'Kitaplar', href: '/library' },
-    { label: 'Raflar', href: '/shelves' },
-    { label: 'Şu Sıralar', href: '/now' },
-    { label: 'Radar', href: '/radar', global: true },
-    { label: 'Projeler', href: '/projects' },
-    { label: 'Hakkımda', href: '/about' },
+    { label: 'Yazılar', href: '/workbench', isaret: 'kalem' },
+    { label: 'Kitaplar', href: '/library', isaret: 'kitap' },
+    { label: 'Raflar', href: '/shelves', isaret: 'disk' },
+    { label: 'Şu Sıralar', href: '/now', isaret: 'saat' },
+    { label: 'Radar', href: '/radar', global: true, isaret: 'radar' },
+    { label: 'Projeler', href: '/projects', isaret: 'proje' },
+    { label: 'Hakkımda', href: '/about', isaret: 'konum' },
   ],
 };
 

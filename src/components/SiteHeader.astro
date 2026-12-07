@@ -1,7 +1,8 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import Search from './Search.astro';
-import { SITE, LANG_SWITCH, NAV, type Locale } from '../config';
+import Isaret from './Isaret.astro';
+import { SITE, LANG_SWITCH, NAV, FOOTER_LINKS, type Locale } from '../config';
 import { localePath, navHref } from '../lib/content';
 
 interface Props {
@@ -11,9 +12,21 @@ interface Props {
 const { lang, altLocale = null } = Astro.props;
 const menuLabel = lang === 'tr' ? 'Bölümler' : 'Sections';
 const current = Astro.url.pathname;
+const t = lang === 'tr'
+  ? { menu: 'Menü', kapat: 'Menüyü kapat', diger: 'Diğer sayfalar' }
+  : { menu: 'Menu', kapat: 'Close menu', diger: 'More pages' };
+const ogeler = NAV[lang].map((item) => {
+  const href = navHref(lang, item);
+  const here = current === href || (href !== '/' && current.startsWith(href.replace(/\/$/, '') + '/'));
+  return { ...item, href, here };
+});
+const ikincil = FOOTER_LINKS[lang].map((item) => ({ label: item.label, href: navHref(lang, item) }));
 ---
 
-<header class="site-header">
+{/* Kök öğe <header> değil: Isaret'in "üst başlığın üzerine gelince tekrar oyna"
+    kuralı `header:hover`'a bakıyor, şeritte fare gezinirken menüdeki her işaret
+    durmadan oynuyordu. Anlamı role="banner" taşıyor. */}
+<div class="site-header" role="banner">
   <div class="bar">
     <a class="wordmark" href={localePath(lang, '')}>
       <span class="leaf" aria-hidden="true">
@@ -25,13 +38,15 @@ const current = Astro.url.pathname;
       {SITE.author}
     </a>
 
-    <nav aria-label={menuLabel}>
-      {/* 2026-12-05: açılır "Bahçe" menüsü kalktı; beş düz bağlantı. */}
-      {NAV[lang].map((item) => {
-        const href = navHref(lang, item);
-        const here = current === href || (href !== '/' && current.startsWith(href.replace(/\/$/, '') + '/'));
-        return <a class="top" href={href} aria-current={here ? 'page' : undefined}>{item.label}</a>;
-      })}
+    {/* Geniş ekranda tek kapsül içinde düz bağlantılar. Bulunulan bölüm dolu
+        zeminli ve kendi işaretini oynatıyor. */}
+    <nav class="genis" aria-label={menuLabel}>
+      {ogeler.map((o) => (
+        <a class="top" href={o.href} aria-current={o.here ? 'page' : undefined}>
+          {o.here && o.isaret && <Isaret tur={o.isaret} boy="1.2em" />}
+          {o.label}
+        </a>
+      ))}
     </nav>
 
     <div class="controls">
@@ -51,68 +66,103 @@ const current = Astro.url.pathname;
         </a>
       )}
       <ThemeToggle />
+      {/* Dar ekranda menü bir kâğıt gibi açılıyor. Popover API: JS yok,
+          dışarı dokununca ve Esc ile kapanıyor, aria-expanded'ı tarayıcı tutuyor. */}
+      <button class="menu-ac" type="button" popovertarget="site-menu" aria-label={t.menu}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 8h16M4 16h10" />
+        </svg>
+        <span>{t.menu}</span>
+      </button>
     </div>
   </div>
-</header>
+
+  <div id="site-menu" class="kagit" popover aria-label={menuLabel}>
+    <div class="kagit-ust">
+      <span class="kagit-baslik">{menuLabel}</span>
+      <button class="kapat" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label={t.kapat}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+    <nav aria-label={menuLabel}>
+      <ul class="kapilar">
+        {ogeler.map((o, i) => (
+          <li style={`--i:${i}`}>
+            <a href={o.href} aria-current={o.here ? 'page' : undefined}>
+              {o.isaret && <span class="kutu"><Isaret tur={o.isaret} boy="1.5rem" /></span>}
+              <span class="ad">{o.label}</span>
+              <svg class="ok" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none"
+                   stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav class="ikincil" aria-label={t.diger}>
+      {ikincil.map((o) => <a href={o.href} aria-current={current === o.href ? 'page' : undefined}>{o.label}</a>)}
+    </nav>
+  </div>
+</div>
 
 <style>
-  .site-header { padding-block: var(--s-s); }
+  .site-header {
+    padding-block: var(--s-xs);
+    border-block-end: 1px solid var(--c-border);
+  }
 
-  /*
-   * Şerit içerikle AYNI kaba kilitliydi: 1920px'te kontroller sağ
-   * kenardan 384px içeride kalıyordu. Başlık bir kılıf, içerikse okuma
-   * ölçüsü — ikisinin aynı genişlikte olması gerekmiyor. Şerit kenara
-   * yaklaşıyor, gövde ölçüsünü koruyor.
-   */
+  /* Şerit içerik kabına kilitli değil: kenardan yalnızca akışkan bir
+     boşluk bırakıyor, kontroller her genişlikte sağ kenara yakın duruyor. */
   .bar {
-    /* Menü buna göre konumlanıyor: tetikleyiciye değil ŞERİDİN SAĞ
-       KENARINA yaslanıyor, yoksa geniş ekranda sağında boşluk kalıyor. */
-    position: relative;
-    /* Üst sınır yok: şerit ekranla birlikte genişliyor, kenardan
-       yalnızca akışkan bir boşluk bırakıyor. Kontroller böylece her
-       genişlikte sağ kenara yakın duruyor. */
+    display: flex; align-items: center; gap: var(--s-s);
     inline-size: 100%;
     padding-inline: clamp(var(--s-s), 3vw, var(--s-xl));
     box-sizing: border-box;
   }
 
-  .bar { display: flex; align-items: center; gap: var(--s-s); flex-wrap: wrap; }
-
-  /* Arama, dil ve tema düğmeleri. Bu kuralın yokluğu üçünü üst üste
-     diziyordu: .search blok seviyesinde, .controls varsayılan block.
-     Başlık şeridi her sayfada 145px'e şişiyordu. */
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: var(--s-2xs);
-    flex-shrink: 0;
-  }
-
   .wordmark {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 24px;
-    gap: var(--s-3xs);
+    display: inline-flex; align-items: center; gap: var(--s-3xs);
+    min-block-size: 2.75rem;
     font-family: var(--f-serif);
     font-variation-settings: var(--axis-display);
-    font-size: var(--t-sm);
-    font-weight: 700;
-    text-decoration: none;
+    font-size: var(--t-sm); font-weight: 700;
+    color: var(--c-text); text-decoration: none; white-space: nowrap;
     margin-inline-end: auto;
   }
-  .leaf { color: var(--c-mark); }
+  .wordmark:hover { color: var(--c-accent); }
+  .leaf { color: var(--c-mark); display: inline-flex; transition: rotate 300ms cubic-bezier(.3,1.6,.5,1); }
+  .wordmark:hover .leaf { rotate: -14deg; }
 
-  nav {
-    display: flex;
-    align-items: center;
-    gap: var(--s-s);
-    font-family: var(--f-sans);
-    font-size: var(--t-sm);
+  /* Geniş menü: tek kapsül, içinde yumuşak köşeli bağlantılar. */
+  .genis {
+    display: flex; align-items: center; gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--c-border); border-radius: 999px;
+    background: var(--c-surface);
+    font-family: var(--f-sans); font-size: var(--t-sm);
   }
-  /* WCAG 2.2 AA 2.5.8: en küçük hedef 24x24. Bağlantılar 23px'ti. */
-  /* WCAG 2.2 AA 2.5.8: dil anahtarı 25x21 idi. */
-  /* Dil: dünya simgesi + hedef dilin kodu. Arama ve tema düğmeleriyle aynı
-     yükseklik ve daire-pill dili; kod küçük, simge konuşuyor. */
+  .genis a.top {
+    display: inline-flex; align-items: center;
+    min-block-size: 2.25rem; padding-inline: .85em;
+    border-radius: 999px;
+    color: var(--c-muted); text-decoration: none; white-space: nowrap;
+    transition: color 140ms ease, background-color 140ms ease;
+  }
+  .genis a.top:hover { color: var(--c-text); background: var(--c-tinted); }
+  .genis a.top[aria-current] {
+    color: var(--c-accent); font-weight: 600;
+    background: color-mix(in srgb, var(--c-accent) 13%, var(--c-surface));
+    padding-inline-start: .7em;
+  }
+  .genis a.top:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+
+  .controls { display: flex; align-items: center; gap: var(--s-3xs); flex-shrink: 0; }
+
   .lang {
     display: inline-flex; align-items: center; gap: .3em;
     block-size: 2rem; padding-inline: .55em .7em;
@@ -123,26 +173,95 @@ const current = Astro.url.pathname;
   }
   .lang:hover { color: var(--c-accent); border-color: var(--c-border); }
   .lang .kod { line-height: 1; }
-  nav a.top { text-decoration: none; display: inline-flex; align-items: center; min-block-size: 24px; }
-  nav a.top { color: var(--c-text); }
-  nav a.top:hover, nav a.top[aria-current] { color: var(--c-accent); }
-  nav a.top[aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
 
-  @media (max-width: 40rem) {
-    /* 390px'te sözcük markası + dört bağlantı + üç düğme tek satıra
-       sığmıyordu; sayfa 402px'e taşıyordu. Gezinme ikinci satıra iniyor. */
-    .bar > nav { order: 3; flex-basis: 100%; justify-content: flex-start; gap: var(--s-s); }
-    .wordmark { margin-inline-end: auto; }
+  .menu-ac {
+    display: none; align-items: center; gap: .4em;
+    block-size: 2.5rem; padding-inline: .8em .95em; margin-inline-start: var(--s-3xs);
+    border: 1px solid var(--c-border); border-radius: 999px;
+    background: var(--c-surface); color: var(--c-text);
+    font-family: var(--f-sans); font-size: var(--t-sm); font-weight: 600;
+    cursor: pointer;
   }
-  @media (max-width: 34rem) {
-    /* Yedi kapı 390px'e sığmıyor: satır kırılmıyor, yana kayıyor. Sağ kenardaki
-       yarım kalan bağlantı devamı olduğunu söylüyor. */
-    .bar > nav {
-      gap: .9rem; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
-      scrollbar-width: none; margin-inline-end: calc(-1 * clamp(var(--s-s), 3vw, var(--s-xl)));
-      padding-inline-end: clamp(var(--s-s), 3vw, var(--s-xl));
+  .menu-ac:hover { border-color: var(--c-muted); }
+
+  /* Kâğıt: şeridin hemen altından inen menü. */
+  .kagit {
+    position: fixed; inset: var(--s-2xs) var(--s-2xs) auto auto;
+    inline-size: min(22rem, calc(100vw - 2 * var(--s-2xs)));
+    max-block-size: calc(100dvh - 2 * var(--s-2xs)); overflow-y: auto;
+    margin: 0; padding: var(--s-2xs);
+    border: 1px solid var(--c-border); border-radius: calc(var(--radius-lg) * 2);
+    background: var(--c-surface); color: var(--c-text);
+    box-shadow: 0 18px 50px -12px color-mix(in srgb, var(--c-text) 35%, transparent);
+    font-family: var(--f-sans);
+  }
+  .kagit::backdrop {
+    background: color-mix(in srgb, var(--c-bg) 55%, transparent);
+    backdrop-filter: blur(3px);
+  }
+  .kagit-ust { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3xs) var(--s-3xs) var(--s-2xs) var(--s-xs); }
+  .kagit-baslik { font-size: var(--t-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); }
+  .kapat {
+    display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem;
+    border: 0; border-radius: 999px; background: none; color: var(--c-muted); cursor: pointer;
+  }
+  .kapat:hover { color: var(--c-text); background: var(--c-tinted); }
+
+  .kapilar { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .kapilar a {
+    display: flex; align-items: center; gap: var(--s-xs);
+    min-block-size: 3.25rem; padding-inline: var(--s-2xs) var(--s-xs);
+    border-radius: var(--radius-lg);
+    color: var(--c-text); text-decoration: none;
+    font-size: var(--t-md); font-weight: 500;
+  }
+  .kapilar a:hover { background: var(--c-tinted); }
+  .kapilar a[aria-current] { background: color-mix(in srgb, var(--c-accent) 9%, var(--c-surface)); color: var(--c-accent); font-weight: 600; }
+  .kutu {
+    display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; flex: none;
+    border-radius: var(--radius-lg); background: var(--c-bg); border: 1px solid var(--c-border);
+  }
+  .kutu :global(.isaret) { margin: 0; }
+  .ad { flex: 1; }
+  .ok { color: var(--c-muted); opacity: .6; }
+  .kapilar a[aria-current] .ok { color: var(--c-accent); opacity: 1; }
+
+  .ikincil {
+    display: flex; flex-wrap: wrap; gap: var(--s-3xs);
+    margin-block-start: var(--s-2xs); padding: var(--s-xs) var(--s-2xs) var(--s-3xs);
+    border-block-start: 1px solid var(--c-border);
+  }
+  .ikincil a {
+    display: inline-flex; align-items: center; min-block-size: 2.25rem; padding-inline: .75em;
+    border: 1px solid var(--c-border); border-radius: 999px;
+    color: var(--c-muted); text-decoration: none; font-size: var(--t-sm);
+  }
+  .ikincil a:hover, .ikincil a[aria-current] { color: var(--c-accent); border-color: currentColor; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kagit {
+      opacity: 0; translate: 0 -10px; scale: .98; transform-origin: top right;
+      transition: opacity 180ms ease, translate 220ms cubic-bezier(.2,.8,.2,1), scale 220ms cubic-bezier(.2,.8,.2,1),
+                  overlay 220ms allow-discrete, display 220ms allow-discrete;
     }
-    .bar > nav::-webkit-scrollbar { display: none; }
-    .bar > nav a.top { white-space: nowrap; }
+    .kagit:popover-open { opacity: 1; translate: 0 0; scale: 1; }
+    @starting-style { .kagit:popover-open { opacity: 0; translate: 0 -10px; scale: .98; } }
+    .kagit::backdrop { opacity: 0; transition: opacity 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }
+    .kagit:popover-open::backdrop { opacity: 1; }
+    @starting-style { .kagit:popover-open::backdrop { opacity: 0; } }
+    /* Kapılar sırayla düşüyor. */
+    .kagit:popover-open .kapilar li { animation: kapi 320ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 30ms + 40ms); }
+    @keyframes kapi { from { opacity: 0; translate: 0 -6px; } }
+  }
+
+  /* Yedi bağlantı ve üç düğme tek satıra sığmayınca kapsül çekiliyor,
+     yerine Menü düğmesi geliyor. */
+  @media (max-width: 64rem) {
+    .genis { display: none; }
+    .menu-ac { display: inline-flex; }
+  }
+  @media (max-width: 24rem) {
+    .menu-ac span { display: none; }
+    .menu-ac { padding-inline: 0; inline-size: 2.5rem; justify-content: center; }
   }
 </style>
