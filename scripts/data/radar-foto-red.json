@@ -1383,5 +1383,70 @@
     "url": "https://launchrepo.dev/og/about-en.png?v=f14afb7b0c",
     "id": "solo-founder/2026-12-06",
     "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3966510/0517a1cede22f77be63d83f60a9c18a2eb69efe0/ss_0517a1cede22f77be63d83f60a9c18a2eb69efe0.1920x1080.jpg?t=1796377574",
+    "id": "indie-postmortem/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3966510/60c03358c13341592b81b4d38cd9ae10320d0d5d/ss_60c03358c13341592b81b4d38cd9ae10320d0d5d.1920x1080.jpg?t=1796377574",
+    "id": "indie-postmortem/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3966510/065f08fd7249c5402b539822b109afe7125a76e6/header.jpg?t=1796377574",
+    "id": "indie-postmortem/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://indieformer.com/images/scorchpot/presskit/og.jpg",
+    "id": "indie-postmortem/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/1910.02054v3/max_data_parallel_throughput.PNG",
+    "id": "paper-to-prod/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/1910.02054v3/turing_nlg_17B.PNG",
+    "id": "paper-to-prod/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/1910.02054v3/max_model_size.PNG",
+    "id": "paper-to-prod/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/1910.02054v3/cache_allocated.PNG",
+    "id": "paper-to-prod/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/1910.02054v3/tput_vs_config.PNG",
+    "id": "paper-to-prod/2026-12-06",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/657c8f6f3ca9b1f45c4ccf3e/65f1b1e7d7f0e0e236cf3994_OG_image%20(1).png",
+    "id": "saas/2026-12-07",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://rekomi.com/og?title=Everflow%20alternative&subtitle=Network%20machinery%20vs%20brand%20needs&eyebrow=compare",
+    "id": "saas/2026-12-07",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://dustinhowes.com/wp-content/uploads/2026/03/best-affiliate-platform.jpg",
+    "id": "saas/2026-12-07",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://tapfiliate.com/_astro/everflow.C2O49cAU_1nGEgS.png",
+    "id": "saas/2026-12-07",
+    "neden": "kontrolde elendi"
   }
 ]

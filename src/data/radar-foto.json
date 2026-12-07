@@ -1380,6 +1380,24 @@
       "kaynak": "https://github.com/microsoft/garnet/assets/18355833/8d89f719-f86b-4b1f-81d1-1ae7bd450001"
     }
   ],
+  "github-radar/2026-12-06": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-06/01.webp",
+      "w": 1200,
+      "h": 252,
+      "tur": "readme",
+      "alt": "Apache DataFusion'ın turuncu atom simgeli logosu",
+      "kaynak": "https://raw.githubusercontent.com/apache/datafusion/HEAD/docs/source/_static/images/2x_bgwhite_original.png"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-06/02.webp",
+      "w": 460,
+      "h": 460,
+      "tur": "logo",
+      "alt": "Apache Yazılım Vakfı'nın renkli meşe yaprağı logosu",
+      "kaynak": "https://github.com/apache.png?size=460"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3209,6 +3227,32 @@
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5386810/4f49ab414af674367c76208ff50d5094da497d86/ss_4f49ab414af674367c76208ff50d5094da497d86.1920x1080.jpg?t=1795966273"
     }
   ],
+  "indie-postmortem/2026-12-06": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-06/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Feed the Scorchpot'ta altıgen tarlaların yanında yanan kazanın başında bekleyen ejderha",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3966510/53b2dc423350ab6032c87feaf17991920908b50e/ss_53b2dc423350ab6032c87feaf17991920908b50e.1920x1080.jpg?t=1796377574"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-06/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Feed the Scorchpot'ta köylerle dolmuş altıgen adanın ve kaynak tablosunun göründüğü geç oyun ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3966510/476ae1f0710eea03c0740a2794b851712789784d/ss_476ae1f0710eea03c0740a2794b851712789784d.1920x1080.jpg?t=1796377574"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-06/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Feed the Scorchpot'ta yemek kartları ve zar tepsisinin altıgen haritanın yanında durduğu ekran",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3966510/e7010b77c426929dac439b3a7d9d59f320b44820/ss_e7010b77c426929dac439b3a7d9d59f320b44820.1920x1080.jpg?t=1796377574"
+    }
+  ],
   "paper-to-prod/2026-09-21": [
     {
       "src": "/radar/foto/paper-to-prod/2026-09-21/01.webp",
@@ -4951,6 +4995,50 @@
       "tur": "figur",
       "alt": "GraphRAG makalesinden, bilgi grafiğindeki toplulukları renklerle ayıran ağ görselleştirmesi",
       "kaynak": "https://arxiv.org/html/2404.16130v2/Level0Multihop.jpg"
+    }
+  ],
+  "paper-to-prod/2026-12-06": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-06/01.webp",
+      "w": 1200,
+      "h": 556,
+      "tur": "figur",
+      "alt": "ZeRO makalesinden, optimizer durumu, gradyan ve ağırlıkların GPU'lara bölümlenmesiyle bellek tüketiminin nasıl düştüğünü gösteren şema",
+      "kaynak": "https://arxiv.org/html/1910.02054v3/memory-consumption-v4.PNG"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-06/02.webp",
+      "w": 1200,
+      "h": 484,
+      "tur": "figur",
+      "alt": "ZeRO makalesinden, model boyutuna göre GPU başına işlem hızı ve hızlanmayı karşılaştıran grafik",
+      "kaynak": "https://arxiv.org/html/1910.02054v3/model_size_and_speedup.PNG"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-06/03.webp",
+      "w": 1200,
+      "h": 552,
+      "tur": "figur",
+      "alt": "ZeRO makalesinden, GPU sayısı arttıkça toplam performansın neredeyse doğrusal büyüdüğünü gösteren grafik",
+      "kaynak": "https://arxiv.org/html/1910.02054v3/hyperscale_60B_model_v2.PNG"
+    }
+  ],
+  "paper-to-prod/2026-12-07": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-07/01.webp",
+      "w": 1113,
+      "h": 888,
+      "tur": "readme",
+      "alt": "SPTAG deposundan, küme merkezlerini ağaç ve grafikle bağlayan vektör indeksi şeması",
+      "kaynak": "https://raw.githubusercontent.com/microsoft/sptag/HEAD/docs/img/sptag.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-07/02.webp",
+      "w": 1200,
+      "h": 607,
+      "tur": "paylasim",
+      "alt": "Milyar vektöre kadar indeksi RAM'de, yerel diskte ve uzak diskte tutmanın aylık maliyetini karşılaştıran grafik",
+      "kaynak": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/"
     }
   ],
   "saas/2026-09-20": [
@@ -6801,6 +6889,24 @@
       "tur": "paylasim",
       "alt": "Tilled'in kurucusu ve CEO'su Caleb Avery'nin yazılım ödemeleri üzerine konuşmasının kapağı",
       "kaynak": "https://www.youtube.com/watch?v=HR0LmgdUs4M"
+    }
+  ],
+  "saas/2026-12-07": [
+    {
+      "src": "/radar/foto/saas/2026-12-07/01.webp",
+      "w": 768,
+      "h": 402,
+      "tur": "paylasim",
+      "alt": "Everflow'un kurucusu Sam Darawish'in konuk olduğu SaaS Podcast bölümünün kapağı",
+      "kaynak": "https://saasclub.io/podcast/everflow-sam-darawish-459/"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-07/02.webp",
+      "w": 512,
+      "h": 512,
+      "tur": "logo",
+      "alt": "Everflow'un mor ve sarı çizgilerden oluşan logosu",
+      "kaynak": "https://cdn.prod.website-files.com/657c8f6f3ca9b1f45c4ccf3e/65ef1ebe2530498f6ccf2306_Frame%207.svg"
     }
   ],
   "solo-founder/2026-09-01": [
