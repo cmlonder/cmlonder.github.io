@@ -138,8 +138,36 @@ const veri = JSON.stringify({ kitap: book.id, kok: bookHref(book.id), kisimlar: 
       cipler.forEach((x) => x.setAttribute('aria-pressed', 'false'));
       c.setAttribute('aria-pressed', String(acik));
       izgara.dataset.suz = acik ? c.dataset.kisim : '';
+      if (acik) izgara.dataset.rota = '';
       if (acik) { const ilkK = kareler.find((a) => a.dataset.k === c.dataset.kisim); if (ilkK) { goster(+ilkK.dataset.i!); gitMetni(); } }
     });
+
+    // Okuma rotası (Rotalar.astro): rotadaki kareler öne çıkar, panel sıradakini gösterir.
+    type RotaDetay = { ad: string; bolumler: string[] } | null;
+    const iz = kok.querySelector<HTMLElement>('[data-iz]')!;
+    const izMetni = iz.textContent;
+    const rotaUygula = (r: RotaDetay, ilkKez = false) => {
+      const ids = new Set(r?.bolumler ?? []);
+      kareler.forEach((a) => a.classList.toggle('rotada', ids.has(v.bolumler[+a.dataset.i! - 1].id)));
+      izgara.dataset.rota = r ? '1' : '';
+      if (r) {
+        cipler.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+        izgara.dataset.suz = '';
+        const okundu = r.bolumler.filter((id) => okunan.has(id)).length;
+        iz.textContent = `${r.ad}: ${r.bolumler.length} bölümün ${okundu} tanesini açtın`;
+        iz.hidden = false;
+        const siradaki = r.bolumler.find((id) => !okunan.has(id)) ?? r.bolumler[0];
+        const i = v.bolumler.findIndex((b) => b.id === siradaki) + 1;
+        if (i > 0) { goster(i); $('git').innerHTML = `${okundu ? 'Rotada sıradaki' : 'Rotaya başla'} <span aria-hidden="true">→</span>`; }
+        if (!ilkKez && !azHareket) kareler.filter((a) => a.classList.contains('rotada')).forEach((a, n) =>
+          a.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.45)' }, { transform: 'scale(1)' }], { duration: 300, delay: n * 18, easing: 'ease-out' }));
+      } else {
+        iz.textContent = izMetni; iz.hidden = !okunan.size;
+      }
+    };
+    const ilkRota = (window as unknown as { kitapRota?: RotaDetay }).kitapRota;
+    if (ilkRota) rotaUygula(ilkRota, true);
+    document.addEventListener('kitap:rota', (e) => rotaUygula((e as CustomEvent<RotaDetay>).detail));
 
     // Zar: birkaç kare yanıp söner, sonra birinde durur.
     kok.querySelector('[data-zar]')!.addEventListener('click', () => {
@@ -191,6 +219,7 @@ const veri = JSON.stringify({ kitap: book.id, kok: bookHref(book.id), kisimlar: 
     content: ''; position: absolute; inset: 32%; border-radius: 50%; background: var(--c-bg);
   }
   .izgara[data-suz]:not([data-suz='']) a { opacity: .14; }
+  .izgara[data-rota='1'] a:not(.rotada) { opacity: .14; }
   .izgara[data-suz='0'] a[data-k='0'], .izgara[data-suz='1'] a[data-k='1'], .izgara[data-suz='2'] a[data-k='2'],
   .izgara[data-suz='3'] a[data-k='3'], .izgara[data-suz='4'] a[data-k='4'], .izgara[data-suz='5'] a[data-k='5'],
   .izgara[data-suz='6'] a[data-k='6'], .izgara[data-suz='7'] a[data-k='7'], .izgara[data-suz='8'] a[data-k='8'],

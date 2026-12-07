@@ -1,0 +1,75 @@
+---
+/**
+ * Kitap sayfasının başında üç kapı: sözlük, kart tekrarı, okuma rotaları.
+ * Kart tekrarında bugün süresi gelen kart sayısı tarayıcıdan okunur
+ * (tekrar.astro ile aynı anahtar ve gün hesabı).
+ */
+import type { InteractiveBook } from '../../lib/interactive-books';
+import { bookHref } from '../../lib/interactive-books';
+import { SOZLUK } from '../../data/kitap-sozluk';
+import { SOZLUK_KITAPLARI } from '../../lib/kitap-sozluk';
+import { kitapRotalari } from '../../lib/kitap-rotalar';
+import KonuIkon from './KonuIkon.astro';
+
+interface Props { book: InteractiveBook }
+const { book } = Astro.props;
+const kok = bookHref(book.id);
+const kart = book.chapters.reduce((n, c) => n + c.cards.length, 0);
+const rota = kitapRotalari(book).length;
+const kapilar = [
+  SOZLUK_KITAPLARI.has(book.id) && { href: `${kok}sozluk/`, ikon: 'sozluk', ad: 'Sözlük', alt: `${SOZLUK.length} terim, geçtiği bölümlerle` },
+  kart > 0 && { href: `${kok}tekrar/`, ikon: 'deste', ad: 'Kart tekrarı', alt: `${kart.toLocaleString('tr-TR')} kart, günde birkaç dakika`, tekrar: true },
+  rota > 0 && { href: '#rotalar', ikon: 'rota', ad: 'Okuma rotaları', alt: `${rota} konu, kendi sırasıyla` },
+].filter(Boolean) as { href: string; ikon: string; ad: string; alt: string; tekrar?: boolean }[];
+---
+{kapilar.length > 0 && (
+  <nav class="araclar" aria-label="Kitabın araçları" data-araclar={book.id}>
+    {kapilar.map(k => (
+      <a href={k.href} data-tekrar-kapi={k.tekrar ? '' : undefined}>
+        <span class="ikon"><KonuIkon ikon={k.ikon as never} /></span>
+        <span class="ad">{k.ad}</span>
+        <small data-alt>{k.alt}</small>
+        <b class="rozet" data-rozet hidden></b>
+      </a>
+    ))}
+  </nav>
+)}
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-araclar]');
+  const kapi = nav?.querySelector<HTMLElement>('[data-tekrar-kapi]');
+  if (nav && kapi) {
+    try {
+      const kayit = JSON.parse(localStorage.getItem('interactive-books:tekrar-v1:' + nav.dataset.araclar) || '{}') as Record<string, { t: number }>;
+      const d = new Date();
+      const bugun = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+      const vade = Object.values(kayit).filter(r => r.t <= bugun).length;
+      if (Object.keys(kayit).length) {
+        const rozet = kapi.querySelector<HTMLElement>('[data-rozet]')!;
+        rozet.textContent = String(vade);
+        rozet.hidden = !vade;
+        kapi.querySelector('[data-alt]')!.textContent = vade ? `Bugün ${vade} kart seni bekliyor` : 'Bugünlük bitti, yarın yine';
+      }
+    } catch { /* gizli sekme */ }
+  }
+</script>
+
+<style>
+  .araclar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: .6rem; margin-block: var(--s-m); }
+  a {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'ikon ad' 'ikon alt';
+    align-items: center; column-gap: .7rem; min-block-size: 44px; padding: .75rem .9rem;
+    border: 1px solid var(--c-border); border-radius: .9rem; background: var(--c-surface); color: var(--c-text); text-decoration: none;
+    transition: border-color .2s, transform .25s cubic-bezier(.2,.7,.2,1);
+  }
+  a:hover { border-color: var(--c-accent); transform: translateY(-1px); }
+  .ikon { grid-area: ikon; display: grid; place-items: center; inline-size: 2.3rem; block-size: 2.3rem; border-radius: .65rem; background: var(--c-bg); border: 1px solid var(--c-border); color: var(--c-accent); transition: transform .3s cubic-bezier(.2,1.4,.4,1); }
+  a:hover .ikon { transform: rotate(-6deg) scale(1.06); }
+  .ikon :global(svg) { inline-size: 1.25rem; block-size: 1.25rem; }
+  .ad { grid-area: ad; font: 600 var(--t-sm)/1.2 var(--f-sans); }
+  small { grid-area: alt; font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); }
+  .rozet { position: absolute; inset-block-start: -.45rem; inset-inline-end: -.45rem; min-inline-size: 1.4rem; block-size: 1.4rem; padding-inline: .35rem; display: grid; place-items: center; border-radius: 99px; background: var(--c-accent); color: var(--c-bg); font: 600 .7rem/1 var(--f-sans); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--c-bg); animation: rozet .4s .2s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes rozet { from { transform: scale(0); } }
+  .rozet[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { a, .ikon { transition: none; } .rozet { animation: none; } }
+</style>

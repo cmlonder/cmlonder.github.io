@@ -1,0 +1,168 @@
+---
+/**
+ * Kitap sayfasında okuma rotaları. Her kart bir rota: konu ikonu, neden var
+ * olduğu, bölüm başına bir kare (okunan dolu), sıradaki bölüm. Seçilen rota
+ * localStorage'a yazılır; kitabın haritası o bölümleri öne çıkarır, bölüm
+ * sayfasındaki şerit (RotaSeridi.astro) sıradakini gösterir.
+ */
+import type { InteractiveBook } from '../../lib/interactive-books';
+import { bookHref } from '../../lib/interactive-books';
+import { kitapRotalari, sureMetni } from '../../lib/kitap-rotalar';
+import KonuIkon from './KonuIkon.astro';
+
+interface Props { book: InteractiveBook }
+const { book } = Astro.props;
+const rotalar = kitapRotalari(book);
+const kok = bookHref(book.id);
+const veri = JSON.stringify({ kitap: book.id, kok, rotalar: rotalar.map(r => ({ id: r.id, ad: r.ad, b: r.bolumler.map(x => [x.id, x.i, x.t]) })) });
+---
+{rotalar.length > 0 && (
+  <section class="rotalar" id="rotalar" aria-labelledby="rotalar-h" data-rotalar>
+    <div class="bas">
+      <h2 id="rotalar-h" class="section-title">Okuma rotaları</h2>
+      <p>Kitabı baştan sona okumak gerekmiyor. Her rota bir konunun izini kitabın içinden sırayla sürüyor; birini seçince harita ve bölüm sayfaları ona göre yol gösteriyor.</p>
+    </div>
+    <ul class="kartlar">
+      {rotalar.map(r => (
+        <li class="rota" data-rota={r.id}>
+          <div class="ust">
+            <span class="ikon"><KonuIkon ikon={r.ikon} /></span>
+            <span class="sure">{r.bolumler.length} bölüm · {sureMetni(r.dk)}</span>
+          </div>
+          <h3>{r.ad}</h3>
+          <p class="neden">{r.neden}</p>
+          <ol class="iz" aria-hidden="true">
+            {r.bolumler.map(x => <li data-b={x.id} title={`Bölüm ${x.i}: ${x.t}`}></li>)}
+          </ol>
+          <p class="durum" data-durum>{r.bolumler.length} bölümün hiçbiri henüz okunmadı</p>
+          <div class="alt">
+            <button type="button" data-sec aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="arti" d="M12 6v12M6 12h12" /><path class="tik" d="M6 12.5l4 4 8-9" /></svg>
+              <span data-sec-metin>Bu rotayı izle</span>
+            </button>
+            <a class="sonraki" data-sonraki href={`${kok}${r.bolumler[0].id}/`}>
+              <small>Başla</small>
+              <span>Bölüm {r.bolumler[0].i}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <script type="application/json" data-rota-veri set:html={veri} />
+  </section>
+)}
+
+<script>
+  type V = { kitap: string; kok: string; rotalar: { id: string; ad: string; b: [string, number, string][] }[] };
+  const kok = document.querySelector<HTMLElement>('[data-rotalar]');
+  if (kok) {
+    const v = JSON.parse(kok.querySelector('[data-rota-veri]')!.textContent!) as V;
+    const anahtar = 'interactive-books:rota-v1:' + v.kitap;
+    const okunan = (() => { try { return new Set<string>(JSON.parse(localStorage.getItem('interactive-books:visited-v1:' + v.kitap) || '[]')); } catch { return new Set<string>(); } })();
+    let aktif = (() => { try { return localStorage.getItem(anahtar); } catch { return null; } })();
+    if (aktif && !v.rotalar.some(r => r.id === aktif)) aktif = null;
+
+    for (const r of v.rotalar) {
+      const kart = kok.querySelector<HTMLElement>(`[data-rota="${r.id}"]`)!;
+      const okundu = r.b.filter(([id]) => okunan.has(id)).length;
+      kart.querySelectorAll<HTMLElement>('[data-b]').forEach(li => li.classList.toggle('okundu', okunan.has(li.dataset.b!)));
+      const siradaki = r.b.find(([id]) => !okunan.has(id));
+      kart.querySelector<HTMLElement>(`[data-b="${siradaki?.[0]}"]`)?.classList.add('siradaki');
+      kart.querySelector('[data-durum]')!.textContent =
+        okundu === r.b.length ? 'Rotanın bütün bölümlerini okudun' :
+        okundu ? `${r.b.length} bölümün ${okundu} tanesini okudun` : `${r.b.length} bölümün hiçbiri henüz okunmadı`;
+      kart.style.setProperty('--oran', String(okundu / r.b.length));
+      const git = kart.querySelector<HTMLAnchorElement>('[data-sonraki]')!;
+      if (siradaki && okundu) {
+        git.href = `${v.kok}${siradaki[0]}/`;
+        git.querySelector('small')!.textContent = 'Sıradaki';
+        git.querySelector('span')!.textContent = `Bölüm ${siradaki[1]}`;
+        git.title = siradaki[2];
+      } else if (!siradaki) git.hidden = true;
+    }
+
+    const isaretle = (animasyon = false) => {
+      for (const r of v.rotalar) {
+        const kart = kok.querySelector<HTMLElement>(`[data-rota="${r.id}"]`)!;
+        const secili = r.id === aktif;
+        kart.classList.toggle('aktif', secili);
+        const d = kart.querySelector<HTMLButtonElement>('[data-sec]')!;
+        d.setAttribute('aria-pressed', String(secili));
+        d.querySelector('[data-sec-metin]')!.textContent = secili ? 'İzleniyor' : 'Bu rotayı izle';
+        if (secili && animasyon && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+          kart.querySelectorAll<HTMLElement>('.iz li').forEach((li, i) =>
+            li.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 320, delay: i * 22, easing: 'ease-out' }));
+      }
+      const r = v.rotalar.find(x => x.id === aktif);
+      // Harita bu betikten önce ya da sonra kurulabilir: hem olay hem son değer.
+      const detay = r ? { ad: r.ad, bolumler: r.b.map(([id]) => id) } : null;
+      (window as unknown as { kitapRota: unknown }).kitapRota = detay;
+      document.dispatchEvent(new CustomEvent('kitap:rota', { detail: detay }));
+    };
+
+    kok.addEventListener('click', e => {
+      const d = (e.target as Element).closest<HTMLElement>('[data-sec]');
+      if (!d) return;
+      const id = d.closest<HTMLElement>('[data-rota]')!.dataset.rota!;
+      aktif = aktif === id ? null : id;
+      try { aktif ? localStorage.setItem(anahtar, aktif) : localStorage.removeItem(anahtar); } catch { /* gizli sekme */ }
+      isaretle(true);
+    });
+    isaretle();
+  }
+</script>
+
+<style>
+  .rotalar { margin-block-start: var(--s-xl); }
+  .bas { max-inline-size: 40rem; }
+  .bas h2 { margin: 0; }
+  .bas p { margin: var(--s-2xs) 0 0; color: var(--c-muted); font-size: var(--t-sm); }
+  .kartlar { list-style: none; margin: var(--s-m) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .9rem; }
+  .rota {
+    position: relative; display: flex; flex-direction: column; gap: .55rem;
+    padding: 1.1rem 1.1rem 1rem; border: 1px solid var(--c-border); border-radius: 1rem; background: var(--c-surface);
+    transition: border-color .25s, transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s;
+  }
+  .rota:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -26px color-mix(in srgb, var(--c-text) 60%, transparent); }
+  .rota.aktif { border-color: var(--c-accent); box-shadow: 0 0 0 1px var(--c-accent); }
+  .ust { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .ikon { display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; border-radius: .7rem; border: 1px solid var(--c-border); color: var(--c-accent); background: var(--c-bg); transition: background-color .25s, color .25s, border-color .25s; }
+  .aktif .ikon { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
+  .ikon :global(svg) { inline-size: 1.3rem; block-size: 1.3rem; }
+  .sure { font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  h3 { margin: .2rem 0 0; font: 400 var(--t-lg)/1.2 var(--f-serif); text-wrap: balance; }
+  .neden { margin: 0; color: var(--c-muted); font: var(--t-sm)/1.45 var(--f-sans); }
+  .iz { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; margin: .35rem 0 0; padding: 0; }
+  .iz li { inline-size: .6rem; block-size: .6rem; border-radius: 22%; background: color-mix(in srgb, var(--c-accent) 14%, var(--c-bg)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 22%, transparent); }
+  .iz li.okundu { background: var(--c-accent); box-shadow: none; }
+  .iz li.siradaki { box-shadow: 0 0 0 1.5px var(--c-surface), 0 0 0 3px var(--c-accent); }
+  .durum { margin: 0; font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); }
+  .alt { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-block-start: auto; padding-block-start: .4rem; }
+  [data-sec] {
+    display: inline-flex; align-items: center; gap: .4rem; min-block-size: 44px; padding: 0 .95rem 0 .7rem;
+    border: 1px solid var(--c-border); border-radius: 99px; background: var(--c-bg); color: var(--c-text);
+    font: 600 var(--t-xs)/1 var(--f-sans); cursor: pointer; transition: border-color .2s, background-color .2s, color .2s;
+  }
+  [data-sec]:hover { border-color: var(--c-accent); }
+  [data-sec][aria-pressed='true'] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
+  [data-sec] svg { inline-size: 1rem; block-size: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  [data-sec] path { transition: opacity .2s, transform .25s cubic-bezier(.2,.7,.2,1); transform-origin: center; }
+  [data-sec] .tik { opacity: 0; transform: scale(.6); }
+  [data-sec][aria-pressed='true'] .tik { opacity: 1; transform: none; }
+  [data-sec][aria-pressed='true'] .arti { opacity: 0; transform: rotate(90deg) scale(.6); }
+  .sonraki { display: inline-grid; grid-template-columns: auto auto; align-items: center; column-gap: .35rem; min-block-size: 44px; padding-inline: .3rem; text-decoration: none; color: var(--c-accent); font: 600 var(--t-sm)/1.1 var(--f-sans); }
+  .sonraki small { grid-column: 1 / -1; font: var(--t-xs)/1 var(--f-sans); color: var(--c-muted); text-align: end; }
+  .sonraki span { grid-column: 1; }
+  .sonraki svg { inline-size: 1rem; block-size: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .sonraki:hover svg { transform: translateX(3px); }
+  [hidden] { display: none !important; }
+  /* Dar ekranda rotalar yan yana kayan bir sıra: yedi uzun kart alt alta sayfayı boğuyor. */
+  @media (max-width: 40rem) {
+    .kartlar { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--s-s) * -1); padding: .3rem var(--s-s) .6rem; scroll-padding-inline: var(--s-s); }
+    .kartlar::-webkit-scrollbar { display: none; }
+    .rota { flex: 0 0 84%; scroll-snap-align: start; }
+    .rota:hover { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rota, .rota:hover { transition: none; transform: none; } }
+</style>

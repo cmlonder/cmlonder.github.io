@@ -59,6 +59,7 @@ for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
       if (pChapPrev) pChapPrev.hidden = !ilk;
       if (pChapNext) pChapNext.hidden = !son;
     }
+    document.dispatchEvent(new CustomEvent('kitap:slayt', { detail: index }));
     if (document.activeElement === previous && previous.disabled) next.focus({ preventScroll: true });
     if (document.activeElement === next && next.disabled) previous.focus({ preventScroll: true });
   };
@@ -81,5 +82,25 @@ for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
     show(current + (event.key === 'ArrowRight' ? 1 : -1));
   });
   controls.hidden = false;
-  show(0);
+
+  // Alt başlık bağlantıları (#konu-3): slayta bağlı bölüm gizliyse önce o slaytı aç.
+  const bolumeGit = (id: string, kaydir: boolean) => {
+    const step = steps.find(s => s.id === id);
+    if (!step) return false;
+    const i = frames.findIndex(f => f.dataset.section === id);
+    if (step.hidden || (i >= 0 && i !== current && linked.has(id))) show(i >= 0 ? i : current);
+    if (kaydir) {
+      const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      step.scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' });
+    }
+    return true;
+  };
+  document.addEventListener('click', e => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!a || !a.hash) return;
+    if (bolumeGit(decodeURIComponent(a.hash.slice(1)), true)) { e.preventDefault(); history.replaceState(null, '', a.hash); }
+  });
+  const ilk = location.hash ? frames.findIndex(f => f.dataset.section === decodeURIComponent(location.hash.slice(1))) : -1;
+  show(ilk >= 0 ? ilk : 0);
+  if (ilk >= 0) requestAnimationFrame(() => bolumeGit(decodeURIComponent(location.hash.slice(1)), true));
 }

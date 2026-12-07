@@ -1,0 +1,115 @@
+---
+/**
+ * Bölüm sayfasında seçili okuma rotasının şeridi: rotanın adı, kaçıncı durak
+ * olduğun, durak kareleri ve rotada sıradaki bölüm. Seçili rota bu bölümü
+ * içermiyorsa hiç görünmez. Üstte ve bölümün sonunda (yer="alt") basılır.
+ */
+import type { InteractiveBook, InteractiveChapter } from '../../lib/interactive-books';
+import { bookHref } from '../../lib/interactive-books';
+import { kitapRotalari } from '../../lib/kitap-rotalar';
+import KonuIkon from './KonuIkon.astro';
+
+interface Props { book: InteractiveBook; chapter: InteractiveChapter; yer?: 'ust' | 'alt' }
+const { book, chapter, yer = 'ust' } = Astro.props;
+const rotalar = kitapRotalari(book).filter(r => r.bolumler.some(b => b.id === chapter.id));
+const veri = JSON.stringify({ kitap: book.id, kok: bookHref(book.id), bolum: chapter.id, rotalar: rotalar.map(r => ({ id: r.id, ad: r.ad, b: r.bolumler.map(x => [x.id, x.i, x.t]) })) });
+---
+{rotalar.length > 0 && (
+  <aside class:list={['rota-serit', yer]} data-rota-serit aria-label="Okuma rotası" hidden>
+    {rotalar.map(r => <span class="ikon" data-ikon={r.id} hidden><KonuIkon ikon={r.ikon} /></span>)}
+    <div class="ad">
+      <small data-durak></small>
+      <a data-rota-ad href={`${bookHref(book.id)}#rotalar`}></a>
+    </div>
+    <ol class="iz" data-iz aria-hidden="true"></ol>
+    <a class="sonraki" data-sonraki href="#">
+      <small data-sonraki-etiket>Rotada sıradaki</small>
+      <span data-sonraki-baslik></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </a>
+    <button type="button" class="birak" data-birak aria-label="Rotayı bırak" title="Rotayı bırak">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg>
+    </button>
+    <script type="application/json" data-veri set:html={veri} />
+  </aside>
+)}
+
+<script>
+  type V = { kitap: string; kok: string; bolum: string; rotalar: { id: string; ad: string; b: [string, number, string][] }[] };
+  for (const el of document.querySelectorAll<HTMLElement>('[data-rota-serit]')) {
+    const v = JSON.parse(el.querySelector('[data-veri]')!.textContent!) as V;
+    const anahtar = 'interactive-books:rota-v1:' + v.kitap;
+    const oku = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+    const r = v.rotalar.find(x => x.id === oku(anahtar));
+    if (!r) continue;
+    // okuma-izi bu bölümü zaten işaretlemiş olabilir; olmasa da bulunduğun yer okunmuş sayılır.
+    const okunan = new Set<string>(JSON.parse(oku('interactive-books:visited-v1:' + v.kitap) || '[]'));
+    okunan.add(v.bolum);
+    const n = r.b.findIndex(([id]) => id === v.bolum);
+    el.querySelector<HTMLElement>(`[data-ikon="${r.id}"]`)!.hidden = false;
+    el.querySelector('[data-durak]')!.textContent = `Rota · ${n + 1}. durak / ${r.b.length}`;
+    el.querySelector('[data-rota-ad]')!.textContent = r.ad;
+    const iz = el.querySelector('[data-iz]')!;
+    for (const [id] of r.b) {
+      const li = document.createElement('li');
+      if (okunan.has(id)) li.className = 'okundu';
+      if (id === v.bolum) li.className = 'burada';
+      iz.append(li);
+    }
+    // Sıradaki: bu duraktan sonra okunmamış ilk bölüm; hepsi okunduysa sonraki durak.
+    const sonra = r.b.slice(n + 1);
+    const hedef = sonra.find(([id]) => !okunan.has(id)) ?? sonra[0];
+    const git = el.querySelector<HTMLAnchorElement>('[data-sonraki]')!;
+    if (hedef) {
+      git.href = `${v.kok}${hedef[0]}/`;
+      el.querySelector('[data-sonraki-baslik]')!.textContent = `Bölüm ${hedef[1]} · ${hedef[2]}`;
+    } else {
+      git.href = `${v.kok}#rotalar`;
+      el.querySelector('[data-sonraki-etiket]')!.textContent = 'Rota bitti';
+      el.querySelector('[data-sonraki-baslik]')!.textContent = 'Başka bir rota seç';
+    }
+    el.hidden = false;
+    el.querySelector('[data-birak]')!.addEventListener('click', () => {
+      try { localStorage.removeItem(anahtar); } catch { /* */ }
+      document.querySelectorAll<HTMLElement>('[data-rota-serit]').forEach(s => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { s.hidden = true; return; }
+        s.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-4px) scale(.98)' }], { duration: 200, easing: 'ease-in' }).onfinish = () => { s.hidden = true; };
+      });
+    });
+  }
+</script>
+
+<style>
+  .rota-serit {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: 'ikon ad sonraki birak' 'iz iz iz iz';
+    align-items: center; gap: .5rem .75rem; margin-block: 0 var(--s-s); padding: .7rem .6rem .75rem .8rem;
+    border: 1px solid var(--c-border); border-inline-start: 3px solid var(--c-accent); border-radius: .8rem; background: var(--c-bg);
+    font: var(--t-sm)/1.3 var(--f-sans); animation: serit-gir .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .rota-serit.alt { margin-block: var(--s-l) 0; }
+  @keyframes serit-gir { from { opacity: 0; transform: translateY(-4px); } }
+  .ikon { grid-area: ikon; display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: .55rem; color: var(--c-accent); border: 1px solid var(--c-border); }
+  .ikon :global(svg) { inline-size: 1.1rem; block-size: 1.1rem; }
+  .ad { grid-area: ad; display: grid; min-inline-size: 0; }
+  .ad small, .sonraki small { font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .ad a { color: var(--c-text); font-weight: 600; text-decoration: none; }
+  .ad a:hover { color: var(--c-accent); }
+  .iz { grid-area: iz; display: flex; flex-wrap: wrap; gap: 3px; list-style: none; margin: 0; padding: 0; }
+  .iz :global(li) { inline-size: .55rem; block-size: .55rem; border-radius: 22%; background: color-mix(in srgb, var(--c-accent) 14%, var(--c-bg)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 22%, transparent); }
+  .iz :global(li.okundu) { background: var(--c-accent); box-shadow: none; }
+  .iz :global(li.burada) { background: var(--c-accent); box-shadow: 0 0 0 1.5px var(--c-bg), 0 0 0 3px var(--c-accent); }
+  .sonraki { grid-area: sonraki; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .4rem; align-items: center; max-inline-size: 18rem; min-block-size: 44px; text-decoration: none; color: var(--c-accent); text-align: end; }
+  .sonraki small { grid-column: 1; }
+  .sonraki span { grid-column: 1; font-weight: 600; text-wrap: balance; }
+  .sonraki svg { grid-column: 2; grid-row: 1 / 3; inline-size: 1rem; block-size: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .sonraki:hover svg { transform: translateX(3px); }
+  .birak { grid-area: birak; display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin: -.4rem -.2rem -.4rem 0; border: 0; border-radius: 50%; background: none; color: var(--c-muted); cursor: pointer; }
+  .birak:hover { color: var(--c-text); background: var(--c-surface); }
+  .birak svg { inline-size: 1rem; block-size: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .rota-serit[hidden], [hidden] { display: none !important; }
+  @media (max-width: 36rem) {
+    .rota-serit { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'ikon ad birak' 'iz iz iz' 'sonraki sonraki sonraki'; }
+    .sonraki { max-inline-size: none; text-align: start; padding-block-start: .35rem; border-block-start: 1px solid var(--c-border); }
+  }
+  @media (prefers-reduced-motion: reduce) { .rota-serit { animation: none; } }
+</style>

@@ -1,0 +1,255 @@
+---
+/**
+ * Bilgi kartları için günlük tekrar (Leitner kutuları).
+ *
+ * Kartlar okuduğun bölümlerden gelir (okuma-izi.ts'in tuttuğu liste); hiç
+ * bölüm okunmadıysa bir kısım seçilir. Her gün süresi gelen kartlar ve en çok
+ * 12 yeni kart. "Bilmiyordum" kartı ilk kutuya atar ve oturumun sonunda bir
+ * kez daha sorar; "Zordu" aynı kutuda yarına; "Biliyordum" bir üst kutuya.
+ * Kutu aralıkları 1, 2, 4, 8, 16 gün. Hepsi tarayıcıda, sunucuya bir şey gitmez.
+ */
+import Base from '../../../../../layouts/Base.astro';
+import { books, bookHref, type InteractiveBook } from '../../../../../lib/interactive-books';
+import { kitapHaritasi } from '../../../../../lib/kitap-harita';
+
+export function getStaticPaths() {
+  return books.map(book => ({ params: { book: book.id }, props: { book } }));
+}
+const { book } = Astro.props as { book: InteractiveBook };
+const { kisimlar } = kitapHaritasi(book);
+const veri = JSON.stringify({
+  kitap: book.id,
+  kok: bookHref(book.id),
+  bolumler: book.chapters.map(c => [c.id, c.cards.length]),
+  kisimlar: kisimlar.map(k => ({ ad: k.ad, bas: k.bas, son: k.son })),
+});
+const toplam = book.chapters.reduce((n, c) => n + c.cards.length, 0);
+---
+<Base title={`Kart tekrarı — ${book.title}`} description={`${book.title} bilgi kartlarını her gün birkaç dakika tekrar et.`} lang="tr" ai="generated">
+  <article class="tekrar" data-tekrar>
+    <a href={bookHref(book.id)}>{book.title} · İçindekiler</a>
+    <h1>Kart tekrarı</h1>
+    <p class="giris">Okuduğun bölümlerin kartları her gün birkaç tane geri gelir. Bildiğin kart giderek seyrek, bilmediğin sık gelir. Kitapta toplam {toplam.toLocaleString('tr-TR')} kart var.</p>
+
+    <noscript><p>Kart tekrarı tarayıcıda çalışıyor; JavaScript gerekiyor.</p></noscript>
+
+    <div class="kutular" data-kutular aria-label="Kutulardaki kart sayıları">
+      {[1, 2, 3, 4, 5].map(k => (
+        <div class="kutu" data-kutu={k}>
+          <div class="yigin"><i style={`--y:0;--k:${k}`}></i></div>
+          <span class="sayi" data-sayi>0</span>
+          <span class="ad">{['Yeni öğrenilen', '2 günde bir', '4 günde bir', '8 günde bir', 'Öğrenildi'][k - 1]}</span>
+        </div>
+      ))}
+    </div>
+
+    <section class="secim" data-secim hidden>
+      <h2>Nereden başlayalım?</h2>
+      <p>Henüz okuduğun bölüm yok. Bir kısım seç, kartlar oradan gelsin.</p>
+      <ul>
+        {kisimlar.map((k, i) => <li><button type="button" data-kisim={i}>{k.ad}<small>{k.bas}–{k.son}</small></button></li>)}
+      </ul>
+    </section>
+
+    <section class="oturum" data-oturum hidden aria-live="polite">
+      <div class="ust">
+        <span data-durum></span>
+        <span class="cubuk" aria-hidden="true"><i data-cubuk></i></span>
+      </div>
+      <div class="sahne" data-sahne>
+        <button type="button" class="kart" data-kart aria-label="Kartı çevir">
+          <span class="yuz on"><small data-kaynak></small><span data-on></span><svg class="cevir-iz" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span>
+          <span class="yuz arka"><small>Cevap</small><span data-arka></span></span>
+        </button>
+      </div>
+      <div class="cevaplar" data-cevaplar hidden>
+        <button type="button" data-cevap="0"><b>Bilmiyordum</b><small>1 · yine sorulur</small></button>
+        <button type="button" data-cevap="1"><b>Zordu</b><small>2 · yarın</small></button>
+        <button type="button" data-cevap="2"><b>Biliyordum</b><small>3 · <span data-sonra></span></small></button>
+      </div>
+    </section>
+
+    <section class="bitti" data-bitti hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" /><path d="M15 24.5l6 6 12-13" /></svg>
+      <h2 data-bitti-baslik>Bugünlük bu kadar</h2>
+      <p data-bitti-metin></p>
+      <a class="dugme" href={bookHref(book.id)}>Kitaba dön</a>
+    </section>
+
+    <script type="application/json" data-veri set:html={veri} />
+  </article>
+</Base>
+
+<script>
+  type Kayit = { k: number; t: number };
+  type Kart = { anahtar: string; bolum: string; o: string; a: string };
+  const kok = document.querySelector<HTMLElement>('[data-tekrar]')!;
+  const v = JSON.parse(kok.querySelector('[data-veri]')!.textContent!) as { kitap: string; kok: string; bolumler: [string, number][]; kisimlar: { ad: string; bas: number; son: number }[] };
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => kok.querySelector<T>(s)!;
+  const ARALIK = [0, 1, 2, 4, 8, 16];
+  // Yeni kartı ilk görüşte bilen, ilk kutuyu atlar.
+  const sonrakiKutu = (r?: Kayit) => Math.min(5, r ? r.k + 1 : 2);
+  const YENI = 12;
+  const gun = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+  const bugun = gun();
+  const anahtar = 'interactive-books:tekrar-v1:' + v.kitap;
+  const oku = <T,>(k: string, y: T): T => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? y; } catch { return y; } };
+  const kayit: Record<string, Kayit> = oku(anahtar, {});
+  const kaydet = () => { try { localStorage.setItem(anahtar, JSON.stringify(kayit)); } catch { /* gizli sekme */ } };
+  const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const kutulariCiz = () => {
+    const say = [0, 0, 0, 0, 0, 0];
+    for (const r of Object.values(kayit)) say[r.k]++;
+    const enCok = Math.max(1, ...say);
+    kok.querySelectorAll<HTMLElement>('[data-kutu]').forEach(el => {
+      const k = +el.dataset.kutu!;
+      el.querySelector<HTMLElement>('[data-sayi]')!.textContent = String(say[k]);
+      el.querySelector<HTMLElement>('i')!.style.setProperty('--y', String(say[k] / enCok));
+    });
+  };
+
+  const okunan: string[] = oku('interactive-books:visited-v1:' + v.kitap, []);
+  const kartSayisi = new Map(v.bolumler);
+  const sira = new Map(v.bolumler.map(([id], i) => [id, i]));
+  const kaynak = oku<string[]>(anahtar + ':kaynak', []);
+
+  const cek = async (bolumler: string[]) => {
+    const l = await Promise.all(bolumler.filter(b => kartSayisi.get(b)).map(async b => {
+      const r = await fetch(`${v.kok}kartlar/${b}.json`); if (!r.ok) return [];
+      return ((await r.json()) as { id: string; o: string; a: string }[]).map(k => ({ anahtar: b + '/' + k.id, bolum: b, o: k.o, a: k.a }));
+    }));
+    return l.flat();
+  };
+
+  const baslat = async () => {
+    // Kaynak bölümler: okunanlar + seçilen kısım + kaydı olan kartların bölümleri.
+    const kayitli = [...new Set(Object.keys(kayit).map(k => k.split('/')[0]))];
+    const bolumler = [...new Set([...kayitli, ...okunan, ...kaynak])].sort((a, b) => (sira.get(a) ?? 0) - (sira.get(b) ?? 0));
+    if (!bolumler.length) { $('[data-secim]').hidden = false; return; }
+    const kartlar = await cek(bolumler);
+    const vadesi = kartlar.filter(k => kayit[k.anahtar] && kayit[k.anahtar].t <= bugun);
+    const yeniler = kartlar.filter(k => !kayit[k.anahtar]).slice(0, YENI);
+    oturum([...vadesi, ...yeniler], vadesi.length, yeniler.length);
+  };
+
+  const oturum = (kuyruk: Kart[], tekrar: number, yeni: number) => {
+    const toplam = kuyruk.length;
+    if (!toplam) return bitir(0, 0);
+    $('[data-oturum]').hidden = false;
+    const kart = $<HTMLButtonElement>('[data-kart]');
+    const cevaplar = $('[data-cevaplar]');
+    let simdi: Kart | undefined, cevrildi = false, biten = 0, bildi = 0;
+    const tekrarlanan = new Set<string>();
+    const goster = () => {
+      simdi = kuyruk.shift();
+      if (!simdi) return bitir(biten, bildi);
+      cevrildi = false; kart.classList.remove('cevrik'); cevaplar.hidden = true;
+      const c = simdi;
+      const r = kayit[c.anahtar];
+      $('[data-on]').textContent = c.o; $('[data-arka]').textContent = c.a;
+      $('[data-kaynak]').textContent = `Bölüm ${(sira.get(c.bolum) ?? 0) + 1}${r ? '' : ' · yeni kart'}`;
+      $('[data-sonra]').textContent = `${ARALIK[sonrakiKutu(r)]} gün sonra`;
+      $('[data-durum]').textContent = `${biten + 1} / ${toplam}` + (biten === 0 ? ` · ${tekrar} tekrar, ${yeni} yeni` : '');
+      $('[data-cubuk]').style.setProperty('--oran', String(biten / toplam));
+      if (!az) kart.animate([{ opacity: 0, transform: 'translateY(10px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    };
+    const cevir = () => { if (!simdi) return; cevrildi = !cevrildi; kart.classList.toggle('cevrik', cevrildi); cevaplar.hidden = !cevrildi; if (cevrildi) cevaplar.querySelector<HTMLButtonElement>('[data-cevap="2"]')!.focus({ preventScroll: true }); };
+    const cevapla = (n: number) => {
+      if (!simdi || !cevrildi) return;
+      const eski = kayit[simdi.anahtar];
+      const r = eski ?? { k: 0, t: bugun };
+      // Bilinmeyen kart oturumda bir kez daha sona gelir; kuyruktan kesin çıkınca biter.
+      let doner = false;
+      if (n === 0) { r.k = 1; r.t = bugun + 1; if (!tekrarlanan.has(simdi.anahtar)) { tekrarlanan.add(simdi.anahtar); kuyruk.push(simdi); doner = true; } }
+      else if (n === 1) { r.k = Math.max(1, r.k); r.t = bugun + 1; }
+      else { r.k = sonrakiKutu(eski); r.t = bugun + ARALIK[r.k]; bildi++; }
+      kayit[simdi.anahtar] = r; kaydet(); kutulariCiz();
+      if (!doner) biten++;
+      const yon = n === 2 ? 1 : n === 0 ? -1 : 0;
+      if (az) return goster();
+      kart.animate([{ transform: kart.classList.contains('cevrik') ? 'rotateY(180deg)' : 'none' }, { opacity: 0, transform: `translateX(${yon * 60}px) rotateY(180deg) rotate(${yon * 4}deg)` }], { duration: 220, easing: 'ease-in' }).onfinish = goster;
+    };
+    kart.addEventListener('click', cevir);
+    cevaplar.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('[data-cevap]'); if (b) cevapla(+b.dataset.cevap!); });
+    addEventListener('keydown', e => {
+      if ((e.target as Element).closest('input, textarea')) return;
+      if (e.key === ' ' || e.key === 'Enter') { if ((e.target as Element) !== kart) { e.preventDefault(); cevir(); } }
+      else if (cevrildi && ['1', '2', '3'].includes(e.key)) cevapla(+e.key - 1);
+    });
+    goster();
+  };
+
+  const bitir = (biten: number, bildi: number) => {
+    $('[data-oturum]').hidden = true;
+    const yarin = Object.values(kayit).filter(r => r.t === bugun + 1).length;
+    $('[data-bitti-baslik]').textContent = biten ? 'Bugünlük bu kadar' : 'Bugün tekrar edilecek kart yok';
+    $('[data-bitti-metin]').textContent = (biten ? `${biten} kartın ${bildi} tanesini bildin. ` : '') +
+      (yarin ? `Yarın ${yarin} kart seni bekliyor.` : 'Yeni bölümler okudukça kartları buraya gelir.');
+    $('[data-bitti]').hidden = false;
+  };
+
+  $('[data-secim]').addEventListener('click', e => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-kisim]'); if (!b) return;
+    const k = v.kisimlar[+b.dataset.kisim!];
+    const secilen = v.bolumler.slice(k.bas - 1, k.son).map(([id]) => id);
+    try { localStorage.setItem(anahtar + ':kaynak', JSON.stringify(secilen)); } catch { /* */ }
+    kaynak.push(...secilen);
+    $('[data-secim]').hidden = true;
+    baslat();
+  });
+
+  kutulariCiz();
+  baslat();
+</script>
+
+<style>
+  .tekrar { max-inline-size: 40rem; margin-inline: auto; }
+  h1 { margin-block: var(--s-m) var(--s-2xs); }
+  .giris { color: var(--c-muted); margin-block: 0 var(--s-m); }
+  .kutular { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin-block-end: var(--s-m); }
+  .kutu { display: grid; justify-items: center; gap: .2rem; text-align: center; }
+  .yigin { position: relative; inline-size: 100%; block-size: 3.2rem; border-block-end: 1px solid var(--c-border); }
+  .yigin i { position: absolute; inset-inline: 22%; inset-block: 0; border-radius: .35rem .35rem 0 0; background: color-mix(in srgb, var(--c-accent) calc(30% + var(--k) * 14%), transparent); transform-origin: bottom; transform: scaleY(max(var(--y), .03)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .sayi { font: var(--t-lg)/1 var(--f-serif); font-variant-numeric: tabular-nums; }
+  .ad { font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); }
+
+  .secim ul { list-style: none; padding: 0; margin: var(--s-s) 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .secim button, .dugme { display: inline-flex; align-items: baseline; gap: .5rem; min-block-size: 44px; padding: .55rem .95rem; border: 1px solid var(--c-border); border-radius: 99px; background: var(--c-surface); color: var(--c-text); font: var(--t-sm)/1.2 var(--f-sans); cursor: pointer; text-decoration: none; }
+  .secim button:hover, .dugme:hover { border-color: var(--c-accent); color: var(--c-accent); }
+  .secim small { color: var(--c-muted); }
+
+  .ust { display: flex; align-items: center; gap: .8rem; margin-block-end: var(--s-s); font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .cubuk { flex: 1; block-size: 3px; border-radius: 2px; background: var(--c-border); overflow: hidden; }
+  .cubuk i { display: block; block-size: 100%; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--oran, 0)); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .sahne { perspective: 1400px; }
+  .kart { position: relative; display: grid; inline-size: 100%; min-block-size: 15rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+  .kart.cevrik { transform: rotateY(180deg); }
+  .kart:focus-visible { outline: 2px solid var(--c-mark-ink); outline-offset: 4px; border-radius: 1rem; }
+  .yuz { grid-area: 1 / 1; display: flex; flex-direction: column; gap: .8rem; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid var(--c-border); border-radius: 1rem; background: var(--c-surface); backface-visibility: hidden; box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--c-text) 50%, transparent); }
+  .yuz > span { font: var(--t-lg)/1.4 var(--f-serif); }
+  .yuz small { font: var(--t-xs)/1 var(--f-sans); color: var(--c-muted); letter-spacing: .04em; }
+  .cevir-iz { margin-block-start: auto; align-self: flex-end; inline-size: 1.1rem; block-size: 1.1rem; fill: none; stroke: var(--c-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .kart:hover .cevir-iz { transform: rotate(180deg); }
+  .arka { transform: rotateY(180deg); border-color: var(--c-accent); }
+  .cevaplar { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-block-start: var(--s-s); animation: cevap-gir .3s ease-out; }
+  @keyframes cevap-gir { from { opacity: 0; transform: translateY(6px); } }
+  .cevaplar button { display: grid; gap: .15rem; justify-items: center; min-block-size: 3.4rem; padding: .5rem; border: 1px solid var(--c-border); border-radius: .8rem; background: var(--c-bg); color: var(--c-text); font: var(--t-sm)/1.2 var(--f-sans); cursor: pointer; transition: border-color .2s, background-color .2s; }
+  .cevaplar button:hover, .cevaplar button:focus-visible { border-color: var(--c-accent); outline: none; }
+  .cevaplar button[data-cevap='2'] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
+  .cevaplar button[data-cevap='2'] small { color: inherit; opacity: .8; }
+  .cevaplar small { font-size: var(--t-xs); color: var(--c-muted); }
+  .bitti { display: grid; justify-items: center; text-align: center; gap: .4rem; padding-block: var(--s-l); }
+  .bitti svg { inline-size: 3.5rem; block-size: 3.5rem; fill: none; stroke: var(--c-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .bitti circle { stroke-dasharray: 126; stroke-dashoffset: 126; animation: ciz .7s ease-out forwards; }
+  .bitti path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: ciz .4s .55s ease-out forwards; }
+  @keyframes ciz { to { stroke-dashoffset: 0; } }
+  .bitti h2 { margin: .4rem 0 0; }
+  .bitti p { color: var(--c-muted); margin: 0 0 .6rem; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .kart, .cubuk i, .yigin i { transition: none; }
+    .cevaplar { animation: none; }
+    .bitti circle, .bitti path { animation: none; stroke-dashoffset: 0; }
+  }
+</style>

@@ -1,0 +1,32 @@
+/* Bölüm metnindeki terimler ve tanım kartı (scripts/kitap-terim.ts). */
+.report-text .terim {
+  all: unset; cursor: help; color: inherit;
+  text-decoration: underline dotted var(--c-accent); text-decoration-thickness: 1.5px; text-underline-offset: .22em;
+  border-radius: .2rem; transition: background-color .2s;
+}
+.report-text .terim:hover, .report-text .terim[aria-expanded='true'] { background: var(--c-tinted); }
+.report-text .terim:focus-visible { outline: 2px solid var(--c-mark-ink); outline-offset: 2px; }
+.terim-kart {
+  position: absolute; z-index: 50; inline-size: min(20rem, calc(100vw - 24px));
+  padding: .85rem 1rem .8rem; border: 1px solid var(--c-border); border-radius: .8rem;
+  background: var(--c-surface); color: var(--c-text);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--c-text) 35%, transparent);
+  font: var(--t-sm)/1.45 var(--f-sans);
+  animation: tk-gir .18s cubic-bezier(.2,.7,.2,1);
+}
+.terim-kart[data-yon='ust'] { animation-name: tk-gir-ust; }
+@keyframes tk-gir { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+@keyframes tk-gir-ust { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+.terim-kart::before {
+  content: ''; position: absolute; inset-inline-start: calc(var(--ok, 50%) - 6px); inline-size: 10px; block-size: 10px;
+  background: var(--c-surface); border: 1px solid var(--c-border); transform: rotate(45deg);
+}
+.terim-kart[data-yon='alt']::before { inset-block-start: -6px; border-inline-end: 0; border-block-end: 0; }
+.terim-kart[data-yon='ust']::before { inset-block-end: -6px; border-inline-start: 0; border-block-start: 0; }
+.terim-kart p { margin: 0; }
+.terim-kart .tk-ad { font: 650 var(--t-md)/1.2 var(--f-sans); }
+.terim-kart .tk-acilim { margin-block-start: .1rem; color: var(--c-muted); font-size: var(--t-xs); font-style: italic; }
+.terim-kart .tk-tanim { margin-block-start: .45rem; }
+.terim-kart .tk-git { display: inline-block; margin-block-start: .5rem; font-size: var(--t-xs); color: var(--c-accent); }
+.terim-kart[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .terim-kart { animation: none; } }

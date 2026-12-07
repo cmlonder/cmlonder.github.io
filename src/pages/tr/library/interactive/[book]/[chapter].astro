@@ -4,6 +4,9 @@ import BookFlow from '../../../../../components/BookFlow.astro';
 import BookStudy from '../../../../../components/BookStudy.astro';
 import SavedStudy from '../../../../../components/SavedStudy.astro';
 import '../../../../../styles/kitap-sahne.css';
+import '../../../../../styles/kitap-okuma.css';
+import BolumOzeti from '../../../../../components/kitap/BolumOzeti.astro';
+import RotaSeridi from '../../../../../components/kitap/RotaSeridi.astro';
 import { books, bookHref, type InteractiveBook, type InteractiveChapter } from '../../../../../lib/interactive-books';
 
 export function getStaticPaths() {
@@ -26,6 +29,8 @@ const next = book.chapters[index + 1];
       <h1>{chapter.title}</h1>
       <p class="intro">{chapter.summary}</p>
     </header>
+    <BolumOzeti book={book} chapter={chapter} />
+    <RotaSeridi book={book} chapter={chapter} />
     <SavedStudy bookId={book.id} chapterTitles={{ [chapter.id]: chapter.title }} />
     <BookFlow chapter={chapter} bookId={book.id}
       onceki={previous && { href: bookHref(book.id, previous.id), title: previous.title }}
@@ -39,6 +44,7 @@ const next = book.chapters[index + 1];
         <ul>{chapter.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul>
       </section>
     )}
+    <RotaSeridi book={book} chapter={chapter} yer="alt" />
     <nav class="chapter-links" aria-label="Bölümler">
       {previous && <a href={bookHref(book.id, previous.id)} rel="prev">Önceki · {previous.title}</a>}
       {next && <a href={bookHref(book.id, next.id)} rel="next">Sonraki · {next.title}</a>}

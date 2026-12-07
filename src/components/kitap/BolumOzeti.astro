@@ -1,0 +1,130 @@
+---
+/**
+ * Bölümün başındaki "Bu bölümde" kutusu, geniş ekranda soldaki alt başlık
+ * rayı ve metindeki terimlerin verisi (scripts/kitap-terim.ts okuyor).
+ *
+ * Ana kavramlar sözlükten: bölümde sık, kitapta seyrek geçen beş terim.
+ * Alt başlık bağlantıları düz #çapa; slayta bağlı bölümü açmayı book-flow.ts
+ * hallediyor.
+ */
+import type { InteractiveBook, InteractiveChapter } from '../../lib/interactive-books';
+import { bookHref } from '../../lib/interactive-books';
+import { konuBul, okumaDakika } from '../../lib/kitap-konu';
+import { temizBaslik } from '../../lib/kitap-harita';
+import { sozlukIndeksi, sozlukHref } from '../../lib/kitap-sozluk';
+import { terimDeseni } from '../../data/kitap-sozluk';
+import { sahneler } from '../../data/kitap-sahneleri';
+import KonuIkon from './KonuIkon.astro';
+
+interface Props { book: InteractiveBook; chapter: InteractiveChapter }
+const { book, chapter } = Astro.props;
+const konu = konuBul(temizBaslik(chapter.title));
+const dk = okumaDakika(chapter);
+const sahne = chapter.sections.reduce((n, s) => n + sahneler(book.id, chapter.id, s.id).length, 0);
+const terimler = sozlukIndeksi(book).bolum.get(chapter.id) ?? [];
+const ana = terimler.slice(0, 5);
+const kisaBaslik = (t: string) => t.replace(/^\s*[\d.]+\s*/, '').split(/[:–—]/)[0].trim();
+const sozluk = sozlukHref(bookHref(book.id));
+const veri = JSON.stringify({
+  sozluk,
+  terimler: terimler.map(({ terim: t }) => ({ id: t.id, ad: t.ad, acilim: t.acilim, tanim: t.tanim, desen: terimDeseni(t).map(r => [r.source, r.flags]) })),
+});
+---
+<section class="bu-bolumde" aria-label="Bu bölümde">
+  <div class="meta">
+    <span class="ikon"><KonuIkon ikon={konu.ikon} /></span>
+    <span class="konu">{konu.ad}</span>
+    <span class="nokta" aria-hidden="true"></span>
+    <span>{dk} dk okuma</span>
+    <span class="nokta" aria-hidden="true"></span>
+    <span>{chapter.sections.length} alt başlık</span>
+    {sahne > 0 && <><span class="nokta" aria-hidden="true"></span><span>{sahne} etkileşim</span></>}
+  </div>
+  {ana.length > 0 && (
+    <div class="kavramlar">
+      <span class="etiket">Ana kavramlar</span>
+      <ul>
+        {ana.map(({ terim }) => (
+          <li><a href={`${sozluk}#${terim.id}`} data-terim-ac={terim.id}>{terim.ad}</a></li>
+        ))}
+      </ul>
+    </div>
+  )}
+  <details class="basliklar">
+    <summary>Alt başlıklar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></summary>
+    <ol>
+      {chapter.sections.map(s => <li><a href={`#${s.id}`}>{kisaBaslik(s.title)}</a></li>)}
+    </ol>
+  </details>
+</section>
+
+<nav class="ray" aria-label="Alt başlıklar" data-ray hidden>
+  <p>Bu bölümde</p>
+  <ol>
+    {chapter.sections.map(s => <li><a href={`#${s.id}`} data-ray-bag={s.id}>{kisaBaslik(s.title)}</a></li>)}
+  </ol>
+</nav>
+
+<script type="application/json" data-terim-veri set:html={veri} />
+
+<script>
+  import '../../scripts/kitap-terim';
+  // Ray: geniş ekranda ve metin görünürken; sunum ekrandayken yer kaplamasın diye gizli.
+  const ray = document.querySelector<HTMLElement>('[data-ray]');
+  const anlati = document.querySelector<HTMLElement>('.narrative');
+  const sahne = document.querySelector<HTMLElement>('[data-book-stage]');
+  if (ray && anlati) {
+    const genis = matchMedia('(min-width: 84rem)');
+    let anlatida = false, sahnede = false;
+    const guncelle = () => { ray.hidden = !(genis.matches && anlatida && !sahnede); };
+    new IntersectionObserver(([g]) => { anlatida = g.isIntersecting; guncelle(); }).observe(anlati);
+    if (sahne) new IntersectionObserver(([g]) => { sahnede = g.intersectionRatio > 0.15; guncelle(); }, { threshold: [0, 0.15, 0.5] }).observe(sahne);
+    genis.addEventListener('change', guncelle);
+    // Şu an okunan alt başlık: ekranın üst üçte birine en son giren başlık.
+    const bag = new Map([...ray.querySelectorAll<HTMLAnchorElement>('[data-ray-bag]')].map(a => [a.dataset.rayBag!, a]));
+    const isaretle = () => {
+      const adaylar = [...document.querySelectorAll<HTMLElement>('[data-reading-step]:not([hidden])')]
+        .filter(s => s.getBoundingClientRect().top < innerHeight * 0.35);
+      const simdi = adaylar.at(-1)?.id ?? document.querySelector<HTMLElement>('[data-reading-step]:not([hidden])')?.id;
+      for (const [id, a] of bag) a.toggleAttribute('aria-current', id === simdi);
+    };
+    addEventListener('scroll', () => requestAnimationFrame(isaretle), { passive: true });
+    document.addEventListener('kitap:slayt', isaretle);
+    isaretle();
+  }
+</script>
+
+<style>
+  .bu-bolumde { margin-block: var(--s-m) var(--s-s); padding: var(--s-s); border: 1px solid var(--c-border); border-radius: .9rem; background: var(--c-surface); display: grid; gap: var(--s-xs); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; font: var(--t-sm)/1.3 var(--f-sans); color: var(--c-muted); }
+  .ikon { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: .55rem; background: var(--c-accent); color: var(--c-bg); }
+  .ikon :global(svg) { inline-size: 1.1rem; block-size: 1.1rem; }
+  .konu { color: var(--c-text); font-weight: 600; }
+  .nokta { inline-size: 3px; block-size: 3px; border-radius: 50%; background: var(--c-muted); opacity: .6; }
+  .kavramlar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .6rem; }
+  .etiket { font: var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); letter-spacing: .02em; }
+  .kavramlar ul { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+  .kavramlar a { display: inline-flex; align-items: center; min-block-size: 2rem; padding: .2rem .75rem; border: 1px solid var(--c-border); border-radius: 99px; background: var(--c-bg); color: var(--c-text); font: var(--t-sm)/1.2 var(--f-sans); text-decoration: none; transition: border-color .2s, color .2s; }
+  .kavramlar a:hover, .kavramlar a[aria-expanded='true'] { border-color: var(--c-accent); color: var(--c-accent); }
+  .basliklar summary { display: inline-flex; align-items: center; gap: .3rem; min-block-size: 44px; cursor: pointer; list-style: none; font: var(--t-sm)/1.3 var(--f-sans); color: var(--c-muted); }
+  .basliklar summary::-webkit-details-marker { display: none; }
+  .basliklar summary svg { inline-size: .9rem; block-size: .9rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; transition: transform .2s; }
+  .basliklar[open] summary svg { transform: rotate(90deg); }
+  .basliklar ol { margin: 0; padding-inline-start: 1.4rem; columns: 2 16rem; column-gap: var(--s-m); font: var(--t-sm)/1.4 var(--f-sans); }
+  .basliklar li { break-inside: avoid; padding-block: .2rem; }
+  .basliklar li::marker { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .basliklar a { color: var(--c-text); text-decoration: none; }
+  .basliklar a:hover { color: var(--c-accent); }
+
+  .ray { position: fixed; inset-block-start: 6rem; inset-inline-start: max(1.5rem, calc(50% - 20rem - 15rem)); inline-size: 12.5rem; max-block-size: calc(100vh - 8rem); overflow: auto; font: var(--t-xs)/1.35 var(--f-sans); animation: ray-gir .3s ease-out; z-index: 2; }
+  @keyframes ray-gir { from { opacity: 0; transform: translateX(-6px); } }
+  .ray p { margin: 0 0 .5rem; color: var(--c-muted); letter-spacing: .04em; text-transform: uppercase; font-size: .68rem; }
+  .ray ol { list-style: none; margin: 0; padding: 0; border-inline-start: 1px solid var(--c-border); }
+  .ray a { position: relative; display: block; padding: .35rem 0 .35rem .8rem; color: var(--c-muted); text-decoration: none; transition: color .2s; }
+  .ray a:hover { color: var(--c-text); }
+  .ray a[aria-current] { color: var(--c-text); }
+  .ray a::before { content: ''; position: absolute; inset-block: .3rem; inset-inline-start: -1px; inline-size: 2px; background: var(--c-accent); transform: scaleY(0); transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+  .ray a[aria-current]::before { transform: scaleY(1); }
+  .ray[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .ray { animation: none; } .ray a::before { transition: none; } }
+</style>

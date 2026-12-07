@@ -2,6 +2,9 @@
 import Base from '../../../../../layouts/Base.astro';
 import SavedStudy from '../../../../../components/SavedStudy.astro';
 import KitapHaritasi from '../../../../../components/KitapHaritasi.astro';
+import Icindekiler from '../../../../../components/kitap/Icindekiler.astro';
+import Araclar from '../../../../../components/kitap/Araclar.astro';
+import Rotalar from '../../../../../components/kitap/Rotalar.astro';
 import KitapKunye from '../../../../../components/KitapKunye.astro';
 import { KUNYE } from '../../../../../data/kitap-kunye';
 import { books, bookHref, interactiveRoot, type InteractiveBook } from '../../../../../lib/interactive-books';
@@ -19,51 +22,15 @@ const { book } = Astro.props as { book: InteractiveBook };
     <p class="subtitle">{book.subtitle}</p>
     <p>{book.description}</p>
     {book.origin === 'example' && <p class="note">Giriş sürümü. Metinler ve alıştırmalar yapay zekâ ile hazırlanan örneklerdir.</p>}
+    <Araclar book={book} />
     <SavedStudy bookId={book.id} chapterTitles={Object.fromEntries(book.chapters.map(chapter => [chapter.id, chapter.title]))} />
     {KUNYE[book.id] && <KitapKunye book={book} kunye={KUNYE[book.id]} />}
   </article>
-  <div class="harita-genis"><KitapHaritasi book={book} /></div>
+  <div class="harita-genis"><KitapHaritasi book={book} /><Rotalar book={book} /></div>
   <article class="book">
-    <h2>İçindekiler</h2>
-    {book.chapters.length > 15 && (
-      <label class="chapter-search" hidden data-chapter-search>
-        Bölüm ara
-        <input type="search" placeholder="Başlık veya bölüm numarası" />
-        <span data-chapter-count role="status"></span>
-      </label>
-    )}
-    <ol data-chapter-list>
-      {book.chapters.map(chapter => (
-        <li data-chapter-name={chapter.title}>
-          <a href={bookHref(book.id, chapter.id)}>{chapter.title}</a>
-          <p>{chapter.summary}</p>
-        </li>
-      ))}
-    </ol>
+    <Icindekiler book={book} />
   </article>
 </Base>
-<script>
-  const search = document.querySelector<HTMLElement>('[data-chapter-search]');
-  const input = search?.querySelector('input');
-  const count = search?.querySelector<HTMLElement>('[data-chapter-count]');
-  const chapters = [...document.querySelectorAll<HTMLElement>('[data-chapter-name]')];
-  const normalize = (value: string) => value.toLocaleLowerCase('tr')
-    .normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/ı/g, 'i');
-  if (search && input && count) {
-    const update = () => {
-      const query = normalize(input.value.trim());
-      let visible = 0;
-      for (const item of chapters) {
-        item.hidden = !normalize(item.dataset.chapterName ?? '').includes(query);
-        if (!item.hidden) visible++;
-      }
-      count.textContent = visible ? visible + ' bölüm' : 'Eşleşen bölüm yok.';
-    };
-    search.hidden = false;
-    input.addEventListener('input', update);
-    update();
-  }
-</script>
 <style>
   .harita-genis { max-inline-size: 72rem; margin: var(--s-xl) auto 0; }
   .book { overflow-wrap: anywhere; max-inline-size: var(--w-narrow); margin-inline: auto; }
@@ -72,12 +39,5 @@ const { book } = Astro.props as { book: InteractiveBook };
   .note, li p { color: var(--c-muted); }
   .note { font-size: var(--t-sm); }
   h2 { margin-block-start: var(--s-xl); }
-  ol { padding-inline-start: 3.25rem; }
-  li::marker { color: var(--c-muted); font-variant-numeric: tabular-nums; }
-  li { margin-block: var(--s-s); padding-inline-start: .35rem; }
-  li p { margin: 0; }
-  .chapter-search { display: grid; gap: .35rem; margin-block: var(--s-s); font: var(--t-sm)/1.4 var(--f-sans); }
-  .chapter-search input { font: inherit; padding: .55rem .7rem; color: var(--c-text); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: .4rem; }
-  .chapter-search span { color: var(--c-muted); font-size: var(--t-xs); }
   [hidden] { display: none !important; }
 </style>

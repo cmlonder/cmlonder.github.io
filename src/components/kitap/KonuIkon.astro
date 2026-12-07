@@ -1,0 +1,8 @@
+---
+/** Bölüm konusunun tek çizgi ikonu (lib/kitap-konu.ts). */
+import { IKONLAR, type Konu } from '../../lib/kitap-konu';
+interface Props { ikon: Konu; class?: string; boyut?: number }
+const { ikon, class: sinif, boyut = 24 } = Astro.props;
+---
+<svg class:list={['konu-ikon', sinif]} viewBox="0 0 24 24" width={boyut} height={boyut} aria-hidden="true"
+  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={IKONLAR[ikon]} /></svg>
