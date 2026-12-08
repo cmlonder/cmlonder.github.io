@@ -131,6 +131,23 @@ const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
   .stage.tam .frame img, .stage:fullscreen .frame img { block-size: 100%; aspect-ratio: auto; max-block-size: none; }
   .stage.tam figcaption, .stage:fullscreen figcaption { display: block; text-align: center; }
   :global(html.sunum-tam) { overflow: hidden; }
+  /* Telefon yan çevrilince yalnızca slayt kalır: kenar, başlık, düğmeler çekilir.
+     Kapatma ve sabitleme düğmeleri köşede yarı saydam durur; slaytın sağına/soluna
+     dokunmak ya da kaydırmak slayt değiştirir (book-flow.ts). */
+  @media (orientation: landscape) and (max-height: 34rem) {
+    .stage.tam, .stage:fullscreen { padding: 0; background: var(--book-stage-bg); }
+    .stage.tam .stage-top, .stage:fullscreen .stage-top { position: absolute; inset-block-start: max(.4rem, env(safe-area-inset-top)); inset-inline-end: max(.4rem, env(safe-area-inset-right)); z-index: 2; margin: 0; padding: 0; background: none; opacity: .6; transition: opacity .3s; }
+    .stage.tam [data-stage-full], .stage:fullscreen [data-stage-full] { background: color-mix(in srgb, var(--book-stage-bg) 75%, transparent); }
+    .stage.tam .stage-top:hover, .stage:fullscreen .stage-top:hover, .stage.tam .stage-top:focus-within, .stage:fullscreen .stage-top:focus-within { opacity: 1; }
+    .stage.tam [data-deck-label], .stage:fullscreen [data-deck-label],
+    .stage.tam [data-slide-count], .stage:fullscreen [data-slide-count],
+    .stage.tam [data-stage-pin], .stage:fullscreen [data-stage-pin],
+    .stage.tam .stage-controls, .stage:fullscreen .stage-controls,
+    .stage.tam figcaption, .stage:fullscreen figcaption { display: none !important; }
+    .stage.tam .slide-stack, .stage:fullscreen .slide-stack { border: 0; border-radius: 0; background: transparent; }
+    .stage.tam .frame:not([hidden]), .stage:fullscreen .frame:not([hidden]) { grid-template-rows: minmax(0, 1fr); }
+    .stage.tam .frame img, .stage:fullscreen .frame img { block-size: 100dvh; inline-size: 100%; object-fit: contain; }
+  }
   @media (prefers-reduced-motion: reduce) { .stage.sabit, .stage.tam { animation: none; } }
   .stage-controls { margin-block-start: var(--s-xs); }
   .slide-stack { border: 1px solid var(--book-stage-rule); border-radius: .45rem; overflow: hidden; background: var(--book-stage-panel); }

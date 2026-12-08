@@ -118,6 +118,18 @@ for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
     });
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && full.getAttribute('aria-pressed') === 'true') tamDurum(false); });
     stage.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('tam')) tamDurum(false); });
+    // Tam ekranda slaytın kenarına dokunmak ya da yana kaydırmak slayt değiştirir.
+    const yigin = stage.querySelector<HTMLElement>('.slide-stack');
+    let basX = 0, basY = 0;
+    yigin?.addEventListener('pointerdown', e => { basX = e.clientX; basY = e.clientY; });
+    yigin?.addEventListener('pointerup', e => {
+      if (!tamMi()) return;
+      const dx = e.clientX - basX, dy = e.clientY - basY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(current + (dx < 0 ? 1 : -1)); return; }
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
+      const r = yigin.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+      if (x < 0.3) show(current - 1); else if (x > 0.7) show(current + 1);
+    });
   }
   pPrev?.addEventListener('click', () => altan(-1));
   pNext?.addEventListener('click', () => altan(1));
