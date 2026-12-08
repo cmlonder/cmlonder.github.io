@@ -2,13 +2,21 @@
  * <c-esma>: Esma'nın ana ekranındaki "günün ismi" kartı ve zikirmatik.
  * Kart dokununca dönüp anlamı gösteriyor, oklar 99 isim arasında geziyor.
  * Altındaki 33 tane tesbih tanesi her dokunuşta bir ilerliyor. İsimler ve
- * anlamları uygulamanın kendi verisinden (Diyanet kaynaklı names.ts).
+ * anlamları uygulamanın kendi verisinden (Diyanet kaynaklı names.ts); 8 Ara 2026'da
+ * Diyanet'in Dinimiz İslam listesi ve TDV İslâm Ansiklopedisi ile tek tek
+ * karşılaştırıldı, 14 anlam o kaynaklara göre düzeltildi.
  */
 import ISIMLER from '../../data/esma-isimler.json';
 
 const GUN = Math.floor(Date.now() / 864e5) % ISIMLER.length;
 const kac = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-const yaYa = (t: string) => `Yâ ${t.replace(/^(El|Er|Es|Ez|Et|Ed|En|Eş)-/, '')}`;
+// Nida hali: "Yâ" ile çağrılınca harf-i tarif düşer; iki tamlama isim
+// Arapçadaki çekimiyle söylenir (يا مالكَ الملك، يا ذا الجلال والإكرام).
+const NIDA: Record<string, string> = {
+  "Mâlikü'l-Mülk": "Yâ Mâlike'l-Mülk",
+  "Zü'l-Celâli ve'l-İkrâm": "Yâ Ze'l-Celâli ve'l-İkrâm",
+};
+const yaYa = (t: string) => NIDA[t] ?? `Yâ ${t.replace(/^(El|Er|Es|Ez|Et|Ed|En|Eş)-/, '')}`;
 
 class Esma extends HTMLElement {
   private i = GUN;
