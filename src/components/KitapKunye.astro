@@ -14,7 +14,7 @@ const soru = c.reduce((t, b) => t + b.quiz.length + b.writtenQuiz.length, 0);
 const kart = c.reduce((t, b) => t + b.cards.length, 0);
 const sahne = sahneSayisi(book.id);
 const duraklar = [
-  { ad: 'Kaynak', ne: kunye.temel.yazar, sayilar: [['1', 'temel kitap'], [String(kunye.kaynaklar.length), 'ek kaynak']] },
+  { ad: 'Kaynak', ne: 'kitaplar, standartlar, literatür', sayilar: [[String(kunye.ana.length), 'ana kaynak'], [String(kunye.kaynaklar.length), 'ek kaynak']] },
   { ad: 'NotebookLM', ne: 'rapor, sunum, quiz, kart', sayilar: [[say(slayt), 'slayt'], [say(soru), 'soru'], [say(kart), 'kart']] },
   { ad: 'Claude', ne: 'animasyon ve etkileşim', sayilar: [[say(sahne), 'sahne']] },
   { ad: 'Bu site', ne: 'okunur ve çalışılır hali', sayilar: [[say(c.length), 'bölüm']] },
@@ -35,12 +35,14 @@ const duraklar = [
   {kunye.giris.map(p => <p>{p}</p>)}
   <h3>Kaynaklar</h3>
   <ul class="kaynaklar">
-    <li class="temel">
-      <span class="yazar">{kunye.temel.yazar}</span>
-      <cite>{kunye.temel.ad}</cite>
-      {(kunye.temel.not || kunye.temel.yil) && <span class="kunye-not">{[kunye.temel.not, kunye.temel.yil].filter(Boolean).join(', ')}</span>}
-      <span class="rozet">temel kitap</span>
-    </li>
+    {kunye.ana.map(k => (
+      <li class="temel">
+        <span class="yazar">{k.yazar}</span>
+        {k.url ? <a href={k.url}><cite>{k.ad}</cite></a> : <cite>{k.ad}</cite>}
+        {(k.not || k.yil) && <span class="kunye-not">{[k.not, k.yil].filter(Boolean).join(', ')}</span>}
+        <span class="rozet">ana kaynak</span>
+      </li>
+    ))}
     {kunye.kaynaklar.map(k => (
       <li>
         <span class="yazar">{k.yazar}</span>
