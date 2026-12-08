@@ -100,8 +100,9 @@ a.vy-ad:hover, .vy-t:hover { text-decoration: underline; }
 
 /* Dar ekran: alttan açılan sayfa. */
 .vurgu-sayfa {
-  inline-size: 100%; max-inline-size: 36rem; max-block-size: 80dvh;
-  margin: auto auto 0; padding: 1.1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  inline-size: 100%; max-inline-size: 36rem;
+  max-block-size: min(80dvh, calc(var(--vv-yuk, 100dvh) - 1.5rem));
+  margin: auto auto var(--vv-alt, 0px); padding: 1.1rem 1rem calc(1rem + env(safe-area-inset-bottom));
   color: var(--c-text); background: var(--c-surface);
   border: 1px solid var(--c-border); border-block-end: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   overflow: auto;
@@ -115,7 +116,14 @@ a.vy-ad:hover, .vy-t:hover { text-decoration: underline; }
   inline-size: 2.75rem; block-size: 2.75rem; font: 1.4rem/1 var(--f-sans);
   color: var(--c-muted); background: none; border: 0; cursor: pointer;
 }
-.vurgu-sayfa .vk-ta { font-size: var(--t-base); }   /* iOS 16px altında yakınlaştırıyor */
+.vurgu-sayfa .vk-ta { font-size: var(--t-base); }
+/* Yazma kutusu altta sabit, yorumlar onun üstünde kayar. */
+.vurgu-sayfa .vk {
+  position: sticky; inset-block-end: calc(-1rem - env(safe-area-inset-bottom));
+  margin-inline: -1rem; padding: .6rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  margin-block-end: calc(-1rem - env(safe-area-inset-bottom));
+  background: var(--c-surface); border-block-start: 1px solid var(--c-border);
+}   /* iOS 16px altında yakınlaştırıyor */
 .vurgu-sayfa .vk-dug { min-block-size: 2.75rem; padding-inline: 1rem; }
 @keyframes vurgu-yuksel { from { translate: 0 30%; opacity: 0; } }
 

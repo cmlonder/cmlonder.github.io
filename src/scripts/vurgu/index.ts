@@ -188,7 +188,9 @@ function yazmaKutusu(alan: Alan, grup: Grup) {
       gonder.disabled = false;
     }
   });
-  queueMicrotask(() => ta.focus({ preventScroll: true }));
+  // Var olan yorumları açmak okumak içindir: dokunmatikte klavye kendiliğinden
+  // açılıp yorumların üstünü kapatmasın. Yeni yorumda ve masaüstünde imleç hazır.
+  if (grup.taslak || !matchMedia('(pointer: coarse)').matches) queueMicrotask(() => ta.focus({ preventScroll: true }));
   return f;
 }
 
@@ -309,7 +311,26 @@ function ac(alan: Alan, grup: Grup) {
     return d;
   })();
   sayfaCiz(alan, grup);
-  if (!sayfa.open) sayfa.showModal();
+  if (!sayfa.open) { sayfa.showModal(); klavyeyiIzle(); }
+}
+
+// Klavye açılınca görünür alan küçülüyor; alt sayfa klavyenin üstüne çıksın,
+// yüksekliği kalan alana sığsın, yorumlar sayfanın içinde kaysın.
+let vvIzleniyor = false;
+function klavyeyiIzle() {
+  const vv = window.visualViewport;
+  if (!vv || vvIzleniyor) return;
+  vvIzleniyor = true;
+  const uygula = () => {
+    if (!sayfa?.open) { vv.removeEventListener('resize', uygula); vv.removeEventListener('scroll', uygula); vvIzleniyor = false; return; }
+    const alt = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    sayfa.style.setProperty('--vv-alt', `${Math.round(alt)}px`);
+    sayfa.style.setProperty('--vv-yuk', `${Math.round(vv.height)}px`);
+  };
+  vv.addEventListener('resize', uygula);
+  vv.addEventListener('scroll', uygula);
+  sayfa?.addEventListener('close', () => { sayfa?.style.removeProperty('--vv-alt'); sayfa?.style.removeProperty('--vv-yuk'); }, { once: true });
+  uygula();
 }
 
 function sayfaCiz(alan: Alan, grup: Grup) {
