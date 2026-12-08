@@ -15,9 +15,9 @@ export const KUNYE: Record<string, Kunye> = {
       'Vinod\'un kitaplarını paylaştığı için Yılmaz Bey\'e teşekkürler.',
     ],
     ana: [
-      { yazar: 'Ben Vinod', ad: 'The Era of Airline Revenue Management with Offers and Orders', yil: '2026', not: 'Springer' },
+      { yazar: 'Ben Vinod', ad: 'The Era of Airline Revenue Management with Offers and Orders', yil: '2026', not: 'Springer', url: 'https://link.springer.com/book/10.1007/978-3-032-24197-9' },
       { yazar: 'Ben Vinod', ad: 'The Evolution of Yield Management in the Airline Industry', yil: '2021', not: 'Springer', url: 'https://link.springer.com/book/10.1007/978-3-030-70424-7' },
-      { yazar: 'Ben Vinod', ad: 'Mastering the Travel Intermediaries', yil: '2024', not: 'Springer', url: 'https://link.springer.com/book/10.1007/978-3-031-51526-2' },
+      { yazar: 'Ben Vinod', ad: 'Mastering the Travel Intermediaries', yil: '2024', not: 'Springer', url: 'https://link.springer.com/book/10.1007/978-3-031-51524-8' },
     ],
     kaynaklar: [
       { yazar: 'IATA', ad: 'New Distribution Capability (NDC)', url: 'https://www.iata.org/en/programs/airline-distribution/retailing/ndc/' },
