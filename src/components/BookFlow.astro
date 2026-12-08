@@ -17,7 +17,16 @@ const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
     <div class="stage" data-book-stage tabindex="0" aria-label="Sunum. Sol ve sağ okla slayt değiştir.">
       <div class="stage-top">
         <span data-deck-label>{deckLabel}</span>
-        <span data-slide-count aria-live="polite">1 / {slides.length}</span>
+        <span class="stage-sag">
+          <span data-slide-count aria-live="polite">1 / {slides.length}</span>
+          <button type="button" class="ikon-dugme" data-stage-pin aria-pressed="false" aria-label="Sunumu sabitle" title="Sunumu sabitle" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3zM12 14v6" /></svg>
+          </button>
+          <button type="button" class="ikon-dugme" data-stage-full aria-pressed="false" aria-label="Tam ekran" title="Tam ekran" hidden>
+            <svg class="ac" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+            <svg class="kapa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /></svg>
+          </button>
+        </span>
       </div>
       <div class="slide-stack">
         {slides.map((slide, index) => (
@@ -90,7 +99,39 @@ const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
   .stage:focus-visible { outline: 2px solid var(--c-mark-ink); outline-offset: 4px; }
   .stage-top, .stage-controls { display: flex; justify-content: space-between; align-items: center; gap: var(--s-xs); font: var(--t-xs)/1.35 var(--f-sans); }
   .stage-top { margin-block-end: var(--s-xs); }
-  .stage-top span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stage-sag { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stage-sag [data-slide-count] { margin-inline-end: .3rem; }
+  .stage .ikon-dugme { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; min-block-size: 0; padding: 0; border-color: transparent; border-radius: 50%; transition: background-color .2s, border-color .2s, transform .25s cubic-bezier(.2,1.4,.4,1); }
+  .stage .ikon-dugme:hover { border-color: var(--book-stage-rule); }
+  .stage .ikon-dugme[hidden] { display: none; }
+  .ikon-dugme svg { inline-size: 1.15rem; block-size: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.2,1.4,.4,1); }
+  .ikon-dugme[data-stage-pin][aria-pressed='true'] { background: var(--book-stage-ink); color: var(--book-stage-bg); }
+  .ikon-dugme[data-stage-pin][aria-pressed='true'] svg { transform: rotate(-35deg); }
+  .ikon-dugme .kapa, .ikon-dugme[aria-pressed='true'] .ac { display: none; }
+  .ikon-dugme[aria-pressed='true'] .kapa { display: block; }
+  .ikon-dugme[data-stage-full]:hover svg { transform: scale(1.12); }
+
+  /* Sabitlenmiş sunum: okurken ekranın üstünde, metne yer bırakacak kadar küçük. */
+  .stage.sabit { position: sticky; inset-block-start: .5rem; z-index: 5; padding: .55rem .7rem; box-shadow: 0 14px 30px -20px color-mix(in srgb, var(--c-text) 70%, transparent); animation: sabitlen .35s cubic-bezier(.2,.7,.2,1); }
+  @keyframes sabitlen { from { transform: translateY(-6px); opacity: .85; } }
+  .stage.sabit .stage-top { margin-block-end: .35rem; }
+  .stage.sabit .frame img { max-block-size: 30vh; inline-size: auto; max-inline-size: 100%; margin-inline: auto; }
+  .stage.sabit .slide-text { min-block-size: 0; padding: var(--s-xs); font-size: var(--t-base); }
+  .stage.sabit figcaption { display: none; }
+  .stage.sabit .stage-controls { margin-block-start: .35rem; }
+  .stage.sabit .stage-controls button { min-block-size: 2.75rem; padding-block: .2rem; }
+  @media (max-width: 40rem) { .stage.sabit .frame img { max-block-size: 26vh; } }
+
+  /* Tam ekran: tarayıcının tam ekranı, yoksa (iOS) sayfayı kaplayan katman. */
+  .stage.tam { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; border-radius: 0; padding: clamp(.8rem, 2.5vw, 2rem); box-shadow: none; animation: tam-gir .3s cubic-bezier(.2,.7,.2,1); }
+  .stage:fullscreen { position: static; display: flex; flex-direction: column; border-radius: 0; padding: clamp(.8rem, 2.5vw, 2rem); }
+  @keyframes tam-gir { from { opacity: 0; transform: scale(.98); } }
+  .stage.tam .slide-stack, .stage:fullscreen .slide-stack { flex: 1; min-block-size: 0; display: grid; }
+  .stage.tam .frame:not([hidden]), .stage:fullscreen .frame:not([hidden]) { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-block-size: 0; }
+  .stage.tam .frame img, .stage:fullscreen .frame img { block-size: 100%; aspect-ratio: auto; max-block-size: none; }
+  .stage.tam figcaption, .stage:fullscreen figcaption { display: block; text-align: center; }
+  :global(html.sunum-tam) { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .stage.sabit, .stage.tam { animation: none; } }
   .stage-controls { margin-block-start: var(--s-xs); }
   .slide-stack { border: 1px solid var(--book-stage-rule); border-radius: .45rem; overflow: hidden; background: var(--book-stage-panel); }
   .frame { margin: 0; }
@@ -106,7 +147,8 @@ const deckLabel = chapter.deckTitle ?? 'Örnek kavram özeti';
   .pending { margin-inline: auto; max-inline-size: var(--okuma, 40rem); }
   .pending { padding: var(--s-xs); border-block: 1px solid var(--c-border); color: var(--c-muted); font-size: var(--t-sm); }
   .narrative { max-inline-size: var(--okuma, 40rem); margin: clamp(1.8rem, 5vw, 4rem) auto 0; }
-  .reading-step { overflow-wrap: anywhere; scroll-margin-block-start: 5rem; }
+  .reading-step { overflow-wrap: anywhere; scroll-margin-block-start: max(5rem, calc(var(--sabit-h, 0px) + 1.5rem)); }
+  [data-reading-content] { scroll-margin-block-start: calc(var(--sabit-h, 0px) + 1.5rem); }
   .reading-step h2 { margin: 0 0 var(--s-xs); font: var(--t-xl)/1.18 var(--f-serif); }
   .reading-step + .reading-step:not([hidden]) { margin-block-start: var(--s-m); }
   .flow-pager { max-inline-size: var(--okuma, 40rem); margin: var(--s-l) auto 0; padding-block-start: var(--s-s); border-block-start: 1px solid var(--c-border); }

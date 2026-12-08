@@ -27,6 +27,7 @@ for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
   };
   const linked = new Set(frames.map(frame => frame.dataset.section).filter(Boolean));
   let current = 0;
+  let hazir = false; // ilk gösterimde sabit sunum sayfayı kaydırmasın
 
   const show = (index: number) => {
     if (index < 0 || index >= frames.length) return;
@@ -68,9 +69,56 @@ for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
   const altan = (yon: number) => {
     show(current + yon);
     const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    stage.scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' });
+    // Sabitken sunum zaten görünüyor; sayfa slaytın metnine gider. Tam ekranda yerinden oynamaz.
+    if (stage.classList.contains('tam') || document.fullscreenElement === stage) { /* yerinde */ }
+    else if (stage.classList.contains('sabit')) { if (hazir) reading?.scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' }); }
+    else stage.scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' });
     stage.focus({ preventScroll: true });
   };
+
+  // Sabitle: tercih kitaplar arası saklanır. Tam ekran: Fullscreen API, yoksa sayfayı kaplayan katman.
+  const pin = stage.querySelector<HTMLButtonElement>('[data-stage-pin]');
+  const full = stage.querySelector<HTMLButtonElement>('[data-stage-full]');
+  const PIN = 'interactive-books:sunum-sabit-v1';
+  const sabitle = (acik: boolean, kaydet = true) => {
+    stage.classList.toggle('sabit', acik);
+    pin?.setAttribute('aria-pressed', String(acik));
+    pin?.setAttribute('aria-label', acik ? 'Sabitlemeyi kaldır' : 'Sunumu sabitle');
+    if (pin) pin.title = pin.getAttribute('aria-label')!;
+    if (kaydet) try { acik ? localStorage.setItem(PIN, '1') : localStorage.removeItem(PIN); } catch { /* gizli sekme */ }
+  };
+  // Metin başlıkları sabit sunumun altında kalmasın.
+  new ResizeObserver(() => flow.style.setProperty('--sabit-h', stage.classList.contains('sabit') ? stage.offsetHeight + 'px' : '0px')).observe(stage);
+  if (pin) {
+    pin.hidden = false;
+    pin.addEventListener('click', () => sabitle(!stage.classList.contains('sabit')));
+    try { if (localStorage.getItem(PIN)) sabitle(true, false); } catch { /* */ }
+  }
+  const tamDurum = (acik: boolean) => {
+    stage.classList.toggle('tam', acik && document.fullscreenElement !== stage);
+    document.documentElement.classList.toggle('sunum-tam', acik);
+    full?.setAttribute('aria-pressed', String(acik));
+    full?.setAttribute('aria-label', acik ? 'Tam ekrandan çık' : 'Tam ekran');
+    if (full) full.title = full.getAttribute('aria-label')!;
+    stage.focus({ preventScroll: true });
+  };
+  const tamMi = () => document.fullscreenElement === stage || stage.classList.contains('tam');
+  if (full) {
+    full.hidden = false;
+    full.addEventListener('click', async () => {
+      if (tamMi()) {
+        if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+        tamDurum(false);
+        return;
+      }
+      if (stage.requestFullscreen) {
+        try { await stage.requestFullscreen(); tamDurum(true); return; } catch { /* katmana düş */ }
+      }
+      tamDurum(true);
+    });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && full.getAttribute('aria-pressed') === 'true') tamDurum(false); });
+    stage.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('tam')) tamDurum(false); });
+  }
   pPrev?.addEventListener('click', () => altan(-1));
   pNext?.addEventListener('click', () => altan(1));
   previous.addEventListener('click', () => show(current - 1));
@@ -102,5 +150,6 @@ for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
   });
   const ilk = location.hash ? frames.findIndex(f => f.dataset.section === decodeURIComponent(location.hash.slice(1))) : -1;
   show(ilk >= 0 ? ilk : 0);
+  hazir = true;
   if (ilk >= 0) requestAnimationFrame(() => bolumeGit(decodeURIComponent(location.hash.slice(1)), true));
 }
