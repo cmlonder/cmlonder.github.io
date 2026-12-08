@@ -1398,6 +1398,16 @@
       "kaynak": "https://github.com/apache.png?size=460"
     }
   ],
+  "github-radar/2026-12-07": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-07/01.webp",
+      "w": 1200,
+      "h": 720,
+      "tur": "readme",
+      "alt": "OpenBao'nun tabak üstünde duran üç buharda pişmiş çörekten oluşan logosu",
+      "kaynak": "https://raw.githubusercontent.com/openbao/artwork/main/color/openbao-color.svg"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3251,6 +3261,16 @@
       "tur": "ekran",
       "alt": "Feed the Scorchpot'ta yemek kartları ve zar tepsisinin altıgen haritanın yanında durduğu ekran",
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3966510/e7010b77c426929dac439b3a7d9d59f320b44820/ss_e7010b77c426929dac439b3a7d9d59f320b44820.1920x1080.jpg?t=1796377574"
+    }
+  ],
+  "indie-postmortem/2026-12-07": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-07/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Danchi Days'te yaz festivali günlüğü ekranı ve günün komşusu olarak gösterilen yeşil kappa Moro-Q",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3107530/0b8648656cee876dfebf3a7ba68329dd1b669341/ss_0b8648656cee876dfebf3a7ba68329dd1b669341.1920x1080.jpg?t=1796164144"
     }
   ],
   "paper-to-prod/2026-09-21": [
@@ -6907,6 +6927,16 @@
       "tur": "logo",
       "alt": "Everflow'un mor ve sarı çizgilerden oluşan logosu",
       "kaynak": "https://cdn.prod.website-files.com/657c8f6f3ca9b1f45c4ccf3e/65ef1ebe2530498f6ccf2306_Frame%207.svg"
+    }
+  ],
+  "saas/2026-12-08": [
+    {
+      "src": "/radar/foto/saas/2026-12-08/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Stable'ın mavi bayrak simgeli logosu ve adı",
+      "kaynak": "https://www.usestable.com/images/brand/open-graph-share.png"
     }
   ],
   "solo-founder/2026-09-01": [
