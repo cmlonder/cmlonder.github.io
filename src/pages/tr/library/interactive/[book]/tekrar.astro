@@ -3,10 +3,10 @@
  * Kartlar: kitabın bütün bilgi kartlarıyla çalışma yeri.
  *
  * Deste serbest seçiliyor: bütün kitap, bir kısım, okunan bölümler ya da
- * tekrar zamanı gelenler; sıralı ya da karışık. Kartlar bölüm başına JSON
+ * zorlandıkların; sıralı ya da karışık. Kartlar bölüm başına JSON
  * (kartlar/<bölüm>.json) ve deste ilerledikçe parça parça iniyor, binlerce
  * kart bir anda yüklenmiyor. Her cevap Leitner kutularına da yazılıyor
- * (1, 2, 4, 8, 16 gün), "Tekrar zamanı gelenler" destesi oradan geliyor.
+ * (beş kutu), "Zorlandıklarım" destesi ilk kutudan geliyor.
  * Hepsi tarayıcıda, sunucuya bir şey gitmez.
  */
 import Base from '../../../../../layouts/Base.astro';
@@ -33,7 +33,7 @@ const say = (n: number) => n.toLocaleString('tr-TR');
   <article class="tekrar" data-tekrar>
     <a href={bookHref(book.id)}>{book.title} · İçindekiler</a>
     <h1>Kartlar</h1>
-    <p class="giris">Kitaptaki {say(toplam)} kartın hepsi burada. Bütün kitaptan ya da bir kısımdan çalışabilirsin. Verdiğin cevaplar aşağıdaki kutulara işleniyor; istediğinde yalnızca tekrar zamanı gelenleri çalışırsın.</p>
+    <p class="giris">Kitaptaki {say(toplam)} kartın hepsi burada. Bütün kitaptan ya da bir kısımdan çalışabilirsin. Verdiğin cevaplar aşağıdaki kutulara işleniyor, böylece istediğinde yalnızca zorlandıklarını çalışabilirsin.</p>
 
     <noscript><p>Kartlar tarayıcıda çalışıyor; JavaScript gerekiyor.</p></noscript>
 
@@ -42,7 +42,7 @@ const say = (n: number) => n.toLocaleString('tr-TR');
         <div class="kutu" data-kutu={k}>
           <div class="yigin"><i style={`--y:0;--k:${k}`}></i></div>
           <span class="sayi" data-sayi>0</span>
-          <span class="ad">{['Yeni öğrenilen', '2 günde bir', '4 günde bir', '8 günde bir', 'Öğrenildi'][k - 1]}</span>
+          <span class="ad">{['Zorlandıklarım', 'Öğreniyorum', 'Biliyorum', 'İyi biliyorum', 'Öğrenildi'][k - 1]}</span>
         </div>
       ))}
     </div>
@@ -59,7 +59,7 @@ const say = (n: number) => n.toLocaleString('tr-TR');
         </button>
         <button type="button" class="deste" data-deste="vade" hidden>
           <span class="yigin-ikon" aria-hidden="true"><i></i><i></i><i></i></span>
-          <b>Tekrar zamanı gelenler</b><small data-vade-sayi></small>
+          <b>Zorlandıklarım</b><small data-vade-sayi></small>
         </button>
         <button type="button" class="deste" data-deste="okunan" hidden>
           <span class="yigin-ikon" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -86,9 +86,9 @@ const say = (n: number) => n.toLocaleString('tr-TR');
         </button>
       </div>
       <div class="cevaplar" data-cevaplar hidden>
-        <button type="button" data-cevap="0"><b>Bilmiyordum</b><small>1 · yine sorulur</small></button>
-        <button type="button" data-cevap="1"><b>Zordu</b><small>2 · yarın</small></button>
-        <button type="button" data-cevap="2"><b>Biliyordum</b><small>3 · <span data-sonra></span></small></button>
+        <button type="button" data-cevap="0"><b>Bilmiyordum</b><small>1</small></button>
+        <button type="button" data-cevap="1"><b>Zordu</b><small>2</small></button>
+        <button type="button" data-cevap="2"><b>Biliyordum</b><small>3</small></button>
       </div>
     </section>
 
@@ -97,6 +97,7 @@ const say = (n: number) => n.toLocaleString('tr-TR');
       <h2 data-bitti-baslik>Deste bitti</h2>
       <p data-bitti-metin></p>
       <div class="bitti-dugmeler">
+        <button type="button" class="dugme ana" data-tekrarla>Aynı desteyi karıştırıp baştan al</button>
         <button type="button" class="dugme" data-yeniden>Başka deste seç</button>
         <a class="dugme" href={bookHref(book.id)}>Kitaba dön</a>
       </div>
@@ -138,7 +139,8 @@ const say = (n: number) => n.toLocaleString('tr-TR');
       el.querySelector<HTMLElement>('i')!.style.setProperty('--y', String(say[k] / enCok));
     });
   };
-  const vadeliler = () => Object.entries(kayit).filter(([, r]) => r.t <= bugun).map(([k]) => k);
+  // Bilmiyordum ya da Zordu denen, henüz bir üst kutuya çıkmamış kartlar.
+  const vadeliler = () => Object.entries(kayit).filter(([, r]) => r.k === 1).map(([k]) => k);
   const okunan = () => oku<string[]>('interactive-books:visited-v1:' + v.kitap, []).filter(b => kartSayisi.get(b));
   const secimiCiz = () => {
     const vade = vadeliler().length;
@@ -156,7 +158,9 @@ const say = (n: number) => n.toLocaleString('tr-TR');
 
   // Deste: sırası belli bölümler, kartlar ihtiyaç oldukça bölüm bölüm iner.
   type Deste = { ad: string; bolumler: string[]; toplam: number; suz?: (k: Kart) => boolean };
+  let sonDeste: Deste | null = null;
   const baslat = (d: Deste) => {
+    sonDeste = d;
     const karisik = $<HTMLInputElement>('[data-karisik]').checked;
     const bolumler = karisik ? karistir([...d.bolumler]) : [...d.bolumler].sort((a, b) => (sira.get(a) ?? 0) - (sira.get(b) ?? 0));
     const kuyruk: Kart[] = [];
@@ -187,7 +191,6 @@ const say = (n: number) => n.toLocaleString('tr-TR');
       const r = kayit[simdi.anahtar];
       $('[data-on]').textContent = simdi.o; $('[data-arka]').textContent = simdi.a;
       $('[data-kaynak]').innerHTML = `<a href="${v.kok}${simdi.bolum}/">Bölüm ${(sira.get(simdi.bolum) ?? 0) + 1}</a>${r ? '' : ' · ilk kez'}`;
-      $('[data-sonra]').textContent = `${ARALIK[sonrakiKutu(r)]} gün sonra`;
       $('[data-durum]').textContent = `${sayi(biten + 1)} / ${sayi(d.toplam)}`;
       $('[data-cubuk]').style.setProperty('--oran', String(biten / Math.max(1, d.toplam)));
       if (!az) kart.animate([{ opacity: 0, transform: 'translateY(10px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
@@ -228,6 +231,7 @@ const say = (n: number) => n.toLocaleString('tr-TR');
     if (e.key === ' ' || e.key === 'Enter') { if ((e.target as Element).closest('button, a') && e.target !== $('[data-kart]')) return; e.preventDefault(); oturum.cevir(); }
     else if (oturum.cevrildi() && ['1', '2', '3'].includes(e.key)) oturum.cevapla(+e.key - 1);
   });
+  $('[data-tekrarla]').addEventListener('click', () => { if (sonDeste) { $<HTMLInputElement>('[data-karisik]').checked = true; baslat(sonDeste); } });
   $('[data-birak]').addEventListener('click', () => oturum?.bitir());
   $('[data-yeniden]').addEventListener('click', () => { $('[data-bitti]').hidden = true; $('[data-secim]').hidden = false; secimiCiz(); $('[data-secim]').scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' }); });
 
@@ -244,7 +248,7 @@ const say = (n: number) => n.toLocaleString('tr-TR');
     else if (d === 'okunan') { const o = okunan(); baslat({ ad: 'Okuduğum bölümler', bolumler: o, toplam: o.reduce((n, b) => n + (kartSayisi.get(b) ?? 0), 0) }); }
     else if (d === 'vade') {
       const vade = new Set(vadeliler());
-      baslat({ ad: 'Tekrar zamanı gelenler', bolumler: [...new Set([...vade].map(a => a.split('/')[0]))], toplam: vade.size, suz: k2 => vade.has(k2.anahtar) });
+      baslat({ ad: 'Zorlandıklarım', bolumler: [...new Set([...vade].map(a => a.split('/')[0]))], toplam: vade.size, suz: k2 => vade.has(k2.anahtar) });
     }
   });
 
@@ -289,6 +293,8 @@ const say = (n: number) => n.toLocaleString('tr-TR');
   .kisimlar button:hover { border-color: var(--c-accent); background: var(--c-surface); }
   .dugme { display: inline-flex; align-items: center; min-block-size: 44px; padding: .55rem .95rem; border: 1px solid var(--c-border); border-radius: 99px; background: var(--c-surface); color: var(--c-text); font: var(--t-sm)/1.2 var(--f-sans); cursor: pointer; text-decoration: none; }
   .dugme:hover { border-color: var(--c-accent); color: var(--c-accent); }
+  .dugme.ana { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
+  .dugme.ana:hover { color: var(--c-bg); opacity: .9; }
   .bitti-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
   .deste-ad { color: var(--c-text); font-weight: 600; }
   .birak { min-block-size: 44px; padding: 0 .3rem; border: 0; background: none; color: var(--c-muted); font: var(--t-xs)/1 var(--f-sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
