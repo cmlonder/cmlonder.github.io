@@ -1,3 +1,13 @@
+// Bölüm sayfası her açılışta en üstten başlar. Tarayıcı yenilemede ve geri
+// dönüşte eski kaydırma yerini geri koyuyordu; slayta göre metin yeniden
+// dizildiği için o yer çoğu zaman sayfanın dibine düşüyordu.
+if (document.querySelector('[data-book-flow]')) {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) scrollTo(0, 0);
+  // Safari geri tuşunda sayfayı önbellekten olduğu gibi açıyor.
+  addEventListener('pageshow', e => { if (e.persisted && !location.hash) scrollTo(0, 0); });
+}
+
 for (const flow of document.querySelectorAll<HTMLElement>('[data-book-flow]')) {
   const stage = flow.querySelector<HTMLElement>('[data-book-stage]');
   const count = flow.querySelector<HTMLElement>('[data-slide-count]');
