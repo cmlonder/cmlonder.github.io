@@ -1,12 +1,13 @@
 ---
 /**
- * Bilgi kartları için günlük tekrar (Leitner kutuları).
+ * Kartlar: kitabın bütün bilgi kartlarıyla çalışma yeri.
  *
- * Kartlar okuduğun bölümlerden gelir (okuma-izi.ts'in tuttuğu liste); hiç
- * bölüm okunmadıysa bir kısım seçilir. Her gün süresi gelen kartlar ve en çok
- * 12 yeni kart. "Bilmiyordum" kartı ilk kutuya atar ve oturumun sonunda bir
- * kez daha sorar; "Zordu" aynı kutuda yarına; "Biliyordum" bir üst kutuya.
- * Kutu aralıkları 1, 2, 4, 8, 16 gün. Hepsi tarayıcıda, sunucuya bir şey gitmez.
+ * Deste serbest seçiliyor: bütün kitap, bir kısım, okunan bölümler ya da
+ * tekrar zamanı gelenler; sıralı ya da karışık. Kartlar bölüm başına JSON
+ * (kartlar/<bölüm>.json) ve deste ilerledikçe parça parça iniyor, binlerce
+ * kart bir anda yüklenmiyor. Her cevap Leitner kutularına da yazılıyor
+ * (1, 2, 4, 8, 16 gün), "Tekrar zamanı gelenler" destesi oradan geliyor.
+ * Hepsi tarayıcıda, sunucuya bir şey gitmez.
  */
 import Base from '../../../../../layouts/Base.astro';
 import { books, bookHref, type InteractiveBook } from '../../../../../lib/interactive-books';
@@ -22,16 +23,19 @@ const veri = JSON.stringify({
   kok: bookHref(book.id),
   bolumler: book.chapters.map(c => [c.id, c.cards.length]),
   kisimlar: kisimlar.map(k => ({ ad: k.ad, bas: k.bas, son: k.son })),
+  toplam: book.chapters.reduce((n, c) => n + c.cards.length, 0),
 });
 const toplam = book.chapters.reduce((n, c) => n + c.cards.length, 0);
+const kisimKart = kisimlar.map(k => book.chapters.slice(k.bas - 1, k.son).reduce((n, c) => n + c.cards.length, 0));
+const say = (n: number) => n.toLocaleString('tr-TR');
 ---
-<Base title={`Kart tekrarı — ${book.title}`} description={`${book.title} bilgi kartlarını her gün birkaç dakika tekrar et.`} lang="tr" ai="generated">
+<Base title={`Kartlar — ${book.title}`} description={`${book.title} kitabının ${say(toplam)} bilgi kartıyla çalış: bütün kitap, bir kısım ya da tekrar zamanı gelenler.`} lang="tr" ai="generated">
   <article class="tekrar" data-tekrar>
     <a href={bookHref(book.id)}>{book.title} · İçindekiler</a>
-    <h1>Kart tekrarı</h1>
-    <p class="giris">Okuduğun bölümlerin kartları her gün birkaç tane geri gelir. Bildiğin kart giderek seyrek, bilmediğin sık gelir. Kitapta toplam {toplam.toLocaleString('tr-TR')} kart var.</p>
+    <h1>Kartlar</h1>
+    <p class="giris">Kitaptaki {say(toplam)} kartın hepsi burada. Bütün kitaptan ya da bir kısımdan çalışabilirsin. Verdiğin cevaplar aşağıdaki kutulara işleniyor; istediğinde yalnızca tekrar zamanı gelenleri çalışırsın.</p>
 
-    <noscript><p>Kart tekrarı tarayıcıda çalışıyor; JavaScript gerekiyor.</p></noscript>
+    <noscript><p>Kartlar tarayıcıda çalışıyor; JavaScript gerekiyor.</p></noscript>
 
     <div class="kutular" data-kutular aria-label="Kutulardaki kart sayıları">
       {[1, 2, 3, 4, 5].map(k => (
@@ -43,18 +47,37 @@ const toplam = book.chapters.reduce((n, c) => n + c.cards.length, 0);
       ))}
     </div>
 
-    <section class="secim" data-secim hidden>
-      <h2>Nereden başlayalım?</h2>
-      <p>Henüz okuduğun bölüm yok. Bir kısım seç, kartlar oradan gelsin.</p>
-      <ul>
-        {kisimlar.map((k, i) => <li><button type="button" data-kisim={i}>{k.ad}<small>{k.bas}–{k.son}</small></button></li>)}
+    <section class="secim" data-secim aria-labelledby="secim-h">
+      <div class="secim-ust">
+        <h2 id="secim-h">Deste seç</h2>
+        <label class="anahtar"><input type="checkbox" data-karisik checked /><span aria-hidden="true"></span>Karışık</label>
+      </div>
+      <div class="desteler">
+        <button type="button" class="deste" data-deste="hepsi">
+          <span class="yigin-ikon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <b>Bütün kitap</b><small>{say(toplam)} kart</small>
+        </button>
+        <button type="button" class="deste" data-deste="vade" hidden>
+          <span class="yigin-ikon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <b>Tekrar zamanı gelenler</b><small data-vade-sayi></small>
+        </button>
+        <button type="button" class="deste" data-deste="okunan" hidden>
+          <span class="yigin-ikon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <b>Okuduğum bölümler</b><small data-okunan-sayi></small>
+        </button>
+      </div>
+      <h3>Kısımlar</h3>
+      <ul class="kisimlar">
+        {kisimlar.map((k, i) => <li><button type="button" data-kisim={i}><span>{k.ad}</span><small>{k.bas}–{k.son} · {say(kisimKart[i])} kart</small></button></li>)}
       </ul>
     </section>
 
     <section class="oturum" data-oturum hidden aria-live="polite">
       <div class="ust">
+        <span class="deste-ad" data-deste-ad></span>
         <span data-durum></span>
         <span class="cubuk" aria-hidden="true"><i data-cubuk></i></span>
+        <button type="button" class="birak" data-birak>Desteyi bırak</button>
       </div>
       <div class="sahne" data-sahne>
         <button type="button" class="kart" data-kart aria-label="Kartı çevir">
@@ -71,9 +94,12 @@ const toplam = book.chapters.reduce((n, c) => n + c.cards.length, 0);
 
     <section class="bitti" data-bitti hidden>
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" /><path d="M15 24.5l6 6 12-13" /></svg>
-      <h2 data-bitti-baslik>Bugünlük bu kadar</h2>
+      <h2 data-bitti-baslik>Deste bitti</h2>
       <p data-bitti-metin></p>
-      <a class="dugme" href={bookHref(book.id)}>Kitaba dön</a>
+      <div class="bitti-dugmeler">
+        <button type="button" class="dugme" data-yeniden>Başka deste seç</button>
+        <a class="dugme" href={bookHref(book.id)}>Kitaba dön</a>
+      </div>
     </section>
 
     <script type="application/json" data-veri set:html={veri} />
@@ -83,20 +109,24 @@ const toplam = book.chapters.reduce((n, c) => n + c.cards.length, 0);
 <script>
   type Kayit = { k: number; t: number };
   type Kart = { anahtar: string; bolum: string; o: string; a: string };
+  type V = { kitap: string; kok: string; bolumler: [string, number][]; kisimlar: { ad: string; bas: number; son: number }[]; toplam: number };
   const kok = document.querySelector<HTMLElement>('[data-tekrar]')!;
-  const v = JSON.parse(kok.querySelector('[data-veri]')!.textContent!) as { kitap: string; kok: string; bolumler: [string, number][]; kisimlar: { ad: string; bas: number; son: number }[] };
+  const v = JSON.parse(kok.querySelector('[data-veri]')!.textContent!) as V;
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => kok.querySelector<T>(s)!;
   const ARALIK = [0, 1, 2, 4, 8, 16];
-  // Yeni kartı ilk görüşte bilen, ilk kutuyu atlar.
-  const sonrakiKutu = (r?: Kayit) => Math.min(5, r ? r.k + 1 : 2);
-  const YENI = 12;
+  const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gun = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
   const bugun = gun();
   const anahtar = 'interactive-books:tekrar-v1:' + v.kitap;
   const oku = <T,>(k: string, y: T): T => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? y; } catch { return y; } };
   const kayit: Record<string, Kayit> = oku(anahtar, {});
   const kaydet = () => { try { localStorage.setItem(anahtar, JSON.stringify(kayit)); } catch { /* gizli sekme */ } };
-  const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Yeni kartı ilk görüşte bilen, ilk kutuyu atlar.
+  const sonrakiKutu = (r?: Kayit) => Math.min(5, r ? r.k + 1 : 2);
+  const sayi = (n: number) => n.toLocaleString('tr-TR');
+  const kartSayisi = new Map(v.bolumler);
+  const sira = new Map(v.bolumler.map(([id], i) => [id, i]));
+  const karistir = <T,>(l: T[]) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 
   const kutulariCiz = () => {
     const say = [0, 0, 0, 0, 0, 0];
@@ -104,103 +134,122 @@ const toplam = book.chapters.reduce((n, c) => n + c.cards.length, 0);
     const enCok = Math.max(1, ...say);
     kok.querySelectorAll<HTMLElement>('[data-kutu]').forEach(el => {
       const k = +el.dataset.kutu!;
-      el.querySelector<HTMLElement>('[data-sayi]')!.textContent = String(say[k]);
+      el.querySelector<HTMLElement>('[data-sayi]')!.textContent = sayi(say[k]);
       el.querySelector<HTMLElement>('i')!.style.setProperty('--y', String(say[k] / enCok));
     });
   };
-
-  const okunan: string[] = oku('interactive-books:visited-v1:' + v.kitap, []);
-  const kartSayisi = new Map(v.bolumler);
-  const sira = new Map(v.bolumler.map(([id], i) => [id, i]));
-  const kaynak = oku<string[]>(anahtar + ':kaynak', []);
-
-  const cek = async (bolumler: string[]) => {
-    const l = await Promise.all(bolumler.filter(b => kartSayisi.get(b)).map(async b => {
-      const r = await fetch(`${v.kok}kartlar/${b}.json`); if (!r.ok) return [];
-      return ((await r.json()) as { id: string; o: string; a: string }[]).map(k => ({ anahtar: b + '/' + k.id, bolum: b, o: k.o, a: k.a }));
-    }));
-    return l.flat();
+  const vadeliler = () => Object.entries(kayit).filter(([, r]) => r.t <= bugun).map(([k]) => k);
+  const okunan = () => oku<string[]>('interactive-books:visited-v1:' + v.kitap, []).filter(b => kartSayisi.get(b));
+  const secimiCiz = () => {
+    const vade = vadeliler().length;
+    $('[data-deste="vade"]').hidden = !vade;
+    $('[data-vade-sayi]').textContent = `${sayi(vade)} kart`;
+    const o = okunan();
+    $('[data-deste="okunan"]').hidden = !o.length;
+    $('[data-okunan-sayi]').textContent = `${o.length} bölüm · ${sayi(o.reduce((n, b) => n + (kartSayisi.get(b) ?? 0), 0))} kart`;
   };
 
-  const baslat = async () => {
-    // Kaynak bölümler: okunanlar + seçilen kısım + kaydı olan kartların bölümleri.
-    const kayitli = [...new Set(Object.keys(kayit).map(k => k.split('/')[0]))];
-    const bolumler = [...new Set([...kayitli, ...okunan, ...kaynak])].sort((a, b) => (sira.get(a) ?? 0) - (sira.get(b) ?? 0));
-    if (!bolumler.length) { $('[data-secim]').hidden = false; return; }
-    const kartlar = await cek(bolumler);
-    const vadesi = kartlar.filter(k => kayit[k.anahtar] && kayit[k.anahtar].t <= bugun);
-    const yeniler = kartlar.filter(k => !kayit[k.anahtar]).slice(0, YENI);
-    oturum([...vadesi, ...yeniler], vadesi.length, yeniler.length);
+  const cek = async (b: string): Promise<Kart[]> => {
+    const r = await fetch(`${v.kok}kartlar/${b}.json`); if (!r.ok) return [];
+    return ((await r.json()) as { id: string; o: string; a: string }[]).map(k => ({ anahtar: b + '/' + k.id, bolum: b, o: k.o, a: k.a }));
   };
 
-  const oturum = (kuyruk: Kart[], tekrar: number, yeni: number) => {
-    const toplam = kuyruk.length;
-    if (!toplam) return bitir(0, 0);
+  // Deste: sırası belli bölümler, kartlar ihtiyaç oldukça bölüm bölüm iner.
+  type Deste = { ad: string; bolumler: string[]; toplam: number; suz?: (k: Kart) => boolean };
+  const baslat = (d: Deste) => {
+    const karisik = $<HTMLInputElement>('[data-karisik]').checked;
+    const bolumler = karisik ? karistir([...d.bolumler]) : [...d.bolumler].sort((a, b) => (sira.get(a) ?? 0) - (sira.get(b) ?? 0));
+    const kuyruk: Kart[] = [];
+    let sonraki = 0, yukleniyor: Promise<void> | null = null;
+    const doldur = async () => {
+      while (kuyruk.length < 6 && sonraki < bolumler.length) {
+        let l = await cek(bolumler[sonraki++]);
+        if (d.suz) l = l.filter(d.suz);
+        kuyruk.push(...(karisik ? karistir(l) : l));
+      }
+    };
+    const hazirla = () => (yukleniyor ??= doldur().finally(() => { yukleniyor = null; }));
+
+    $('[data-secim]').hidden = true; $('[data-bitti]').hidden = true;
     $('[data-oturum]').hidden = false;
+    $('[data-deste-ad]').textContent = d.ad;
     const kart = $<HTMLButtonElement>('[data-kart]');
     const cevaplar = $('[data-cevaplar]');
-    let simdi: Kart | undefined, cevrildi = false, biten = 0, bildi = 0;
-    const tekrarlanan = new Set<string>();
-    const goster = () => {
+    let simdi: Kart | undefined, cevrildi = false, biten = 0, bildi = 0, bitti = false;
+    const tekrar = new Set<string>();
+
+    const goster = async () => {
+      if (kuyruk.length < 6) await hazirla();
       simdi = kuyruk.shift();
       if (!simdi) return bitir(biten, bildi);
+      if (kuyruk.length < 6) hazirla();
       cevrildi = false; kart.classList.remove('cevrik'); cevaplar.hidden = true;
-      const c = simdi;
-      const r = kayit[c.anahtar];
-      $('[data-on]').textContent = c.o; $('[data-arka]').textContent = c.a;
-      $('[data-kaynak]').textContent = `Bölüm ${(sira.get(c.bolum) ?? 0) + 1}${r ? '' : ' · yeni kart'}`;
+      const r = kayit[simdi.anahtar];
+      $('[data-on]').textContent = simdi.o; $('[data-arka]').textContent = simdi.a;
+      $('[data-kaynak]').innerHTML = `<a href="${v.kok}${simdi.bolum}/">Bölüm ${(sira.get(simdi.bolum) ?? 0) + 1}</a>${r ? '' : ' · ilk kez'}`;
       $('[data-sonra]').textContent = `${ARALIK[sonrakiKutu(r)]} gün sonra`;
-      $('[data-durum]').textContent = `${biten + 1} / ${toplam}` + (biten === 0 ? ` · ${tekrar} tekrar, ${yeni} yeni` : '');
-      $('[data-cubuk]').style.setProperty('--oran', String(biten / toplam));
+      $('[data-durum]').textContent = `${sayi(biten + 1)} / ${sayi(d.toplam)}`;
+      $('[data-cubuk]').style.setProperty('--oran', String(biten / Math.max(1, d.toplam)));
       if (!az) kart.animate([{ opacity: 0, transform: 'translateY(10px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
     };
-    const cevir = () => { if (!simdi) return; cevrildi = !cevrildi; kart.classList.toggle('cevrik', cevrildi); cevaplar.hidden = !cevrildi; if (cevrildi) cevaplar.querySelector<HTMLButtonElement>('[data-cevap="2"]')!.focus({ preventScroll: true }); };
+    const cevir = () => { if (!simdi || bitti) return; cevrildi = !cevrildi; kart.classList.toggle('cevrik', cevrildi); cevaplar.hidden = !cevrildi; if (cevrildi) cevaplar.querySelector<HTMLButtonElement>('[data-cevap="2"]')!.focus({ preventScroll: true }); };
     const cevapla = (n: number) => {
       if (!simdi || !cevrildi) return;
       const eski = kayit[simdi.anahtar];
       const r = eski ?? { k: 0, t: bugun };
-      // Bilinmeyen kart oturumda bir kez daha sona gelir; kuyruktan kesin çıkınca biter.
+      // Bilinmeyen kart birkaç kart sonra bir kez daha gelir; kuyruktan kesin çıkınca biter.
       let doner = false;
-      if (n === 0) { r.k = 1; r.t = bugun + 1; if (!tekrarlanan.has(simdi.anahtar)) { tekrarlanan.add(simdi.anahtar); kuyruk.push(simdi); doner = true; } }
+      if (n === 0) { r.k = 1; r.t = bugun + 1; if (!tekrar.has(simdi.anahtar)) { tekrar.add(simdi.anahtar); kuyruk.splice(Math.min(4, kuyruk.length), 0, simdi); doner = true; } }
       else if (n === 1) { r.k = Math.max(1, r.k); r.t = bugun + 1; }
       else { r.k = sonrakiKutu(eski); r.t = bugun + ARALIK[r.k]; bildi++; }
       kayit[simdi.anahtar] = r; kaydet(); kutulariCiz();
       if (!doner) biten++;
       const yon = n === 2 ? 1 : n === 0 ? -1 : 0;
-      if (az) return goster();
-      kart.animate([{ transform: kart.classList.contains('cevrik') ? 'rotateY(180deg)' : 'none' }, { opacity: 0, transform: `translateX(${yon * 60}px) rotateY(180deg) rotate(${yon * 4}deg)` }], { duration: 220, easing: 'ease-in' }).onfinish = goster;
+      if (az) { goster(); return; }
+      kart.animate([{ transform: 'rotateY(180deg)' }, { opacity: 0, transform: `translateX(${yon * 60}px) rotateY(180deg) rotate(${yon * 4}deg)` }], { duration: 220, easing: 'ease-in' }).onfinish = () => { goster(); };
     };
-    kart.addEventListener('click', cevir);
-    cevaplar.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('[data-cevap]'); if (b) cevapla(+b.dataset.cevap!); });
-    addEventListener('keydown', e => {
-      if ((e.target as Element).closest('input, textarea')) return;
-      if (e.key === ' ' || e.key === 'Enter') { if ((e.target as Element) !== kart) { e.preventDefault(); cevir(); } }
-      else if (cevrildi && ['1', '2', '3'].includes(e.key)) cevapla(+e.key - 1);
-    });
+    const bitir = (b: number, k: number, birakti = false) => {
+      bitti = true; simdi = undefined;
+      $('[data-oturum]').hidden = true;
+      $('[data-bitti-baslik]').textContent = birakti ? 'Ara verdin' : b ? 'Deste bitti' : 'Bu destede kart kalmadı';
+      $('[data-bitti-metin]').textContent = b ? `${sayi(b)} kartın ${sayi(k)} tanesini bildin.` : 'Başka bir deste seçebilirsin.';
+      $('[data-bitti]').hidden = false;
+      secimiCiz();
+    };
+    oturum = { cevir, cevapla, bitir: () => bitir(biten, bildi, true), cevrildi: () => cevrildi };
     goster();
   };
+  let oturum: { cevir: () => void; cevapla: (n: number) => void; bitir: () => void; cevrildi: () => boolean } | null = null;
 
-  const bitir = (biten: number, bildi: number) => {
-    $('[data-oturum]').hidden = true;
-    const yarin = Object.values(kayit).filter(r => r.t === bugun + 1).length;
-    $('[data-bitti-baslik]').textContent = biten ? 'Bugünlük bu kadar' : 'Bugün tekrar edilecek kart yok';
-    $('[data-bitti-metin]').textContent = (biten ? `${biten} kartın ${bildi} tanesini bildin. ` : '') +
-      (yarin ? `Yarın ${yarin} kart seni bekliyor.` : 'Yeni bölümler okudukça kartları buraya gelir.');
-    $('[data-bitti]').hidden = false;
-  };
+  $('[data-kart]').addEventListener('click', e => { if ((e.target as Element).closest('a')) return; oturum?.cevir(); });
+  $('[data-cevaplar]').addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('[data-cevap]'); if (b) oturum?.cevapla(+b.dataset.cevap!); });
+  addEventListener('keydown', e => {
+    if (!oturum || $('[data-oturum]').hidden || (e.target as Element).closest('input, textarea')) return;
+    if (e.key === ' ' || e.key === 'Enter') { if ((e.target as Element).closest('button, a') && e.target !== $('[data-kart]')) return; e.preventDefault(); oturum.cevir(); }
+    else if (oturum.cevrildi() && ['1', '2', '3'].includes(e.key)) oturum.cevapla(+e.key - 1);
+  });
+  $('[data-birak]').addEventListener('click', () => oturum?.bitir());
+  $('[data-yeniden]').addEventListener('click', () => { $('[data-bitti]').hidden = true; $('[data-secim]').hidden = false; secimiCiz(); $('[data-secim]').scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' }); });
 
   $('[data-secim]').addEventListener('click', e => {
-    const b = (e.target as Element).closest<HTMLElement>('[data-kisim]'); if (!b) return;
-    const k = v.kisimlar[+b.dataset.kisim!];
-    const secilen = v.bolumler.slice(k.bas - 1, k.son).map(([id]) => id);
-    try { localStorage.setItem(anahtar + ':kaynak', JSON.stringify(secilen)); } catch { /* */ }
-    kaynak.push(...secilen);
-    $('[data-secim]').hidden = true;
-    baslat();
+    const t = e.target as Element;
+    const k = t.closest<HTMLElement>('[data-kisim]');
+    const d = t.closest<HTMLElement>('[data-deste]')?.dataset.deste;
+    const butun = v.bolumler.filter(([, n]) => n).map(([id]) => id);
+    if (k) {
+      const p = v.kisimlar[+k.dataset.kisim!];
+      const b = v.bolumler.slice(p.bas - 1, p.son).filter(([, n]) => n);
+      baslat({ ad: p.ad, bolumler: b.map(([id]) => id), toplam: b.reduce((n, [, c]) => n + c, 0) });
+    } else if (d === 'hepsi') baslat({ ad: 'Bütün kitap', bolumler: butun, toplam: v.toplam });
+    else if (d === 'okunan') { const o = okunan(); baslat({ ad: 'Okuduğum bölümler', bolumler: o, toplam: o.reduce((n, b) => n + (kartSayisi.get(b) ?? 0), 0) }); }
+    else if (d === 'vade') {
+      const vade = new Set(vadeliler());
+      baslat({ ad: 'Tekrar zamanı gelenler', bolumler: [...new Set([...vade].map(a => a.split('/')[0]))], toplam: vade.size, suz: k2 => vade.has(k2.anahtar) });
+    }
   });
 
   kutulariCiz();
-  baslat();
+  secimiCiz();
 </script>
 
 <style>
@@ -214,13 +263,39 @@ const toplam = book.chapters.reduce((n, c) => n + c.cards.length, 0);
   .sayi { font: var(--t-lg)/1 var(--f-serif); font-variant-numeric: tabular-nums; }
   .ad { font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); }
 
-  .secim ul { list-style: none; padding: 0; margin: var(--s-s) 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .secim button, .dugme { display: inline-flex; align-items: baseline; gap: .5rem; min-block-size: 44px; padding: .55rem .95rem; border: 1px solid var(--c-border); border-radius: 99px; background: var(--c-surface); color: var(--c-text); font: var(--t-sm)/1.2 var(--f-sans); cursor: pointer; text-decoration: none; }
-  .secim button:hover, .dugme:hover { border-color: var(--c-accent); color: var(--c-accent); }
-  .secim small { color: var(--c-muted); }
-
-  .ust { display: flex; align-items: center; gap: .8rem; margin-block-end: var(--s-s); font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); font-variant-numeric: tabular-nums; }
-  .cubuk { flex: 1; block-size: 3px; border-radius: 2px; background: var(--c-border); overflow: hidden; }
+  .secim-ust { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .secim h2 { margin: 0; }
+  .secim h3 { margin: var(--s-m) 0 0; font: 600 var(--t-xs)/1.3 var(--f-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--c-muted); }
+  .anahtar { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 44px; font: var(--t-sm)/1 var(--f-sans); cursor: pointer; }
+  .anahtar input { position: absolute; opacity: 0; pointer-events: none; }
+  .anahtar span { position: relative; inline-size: 2.4rem; block-size: 1.4rem; border-radius: 99px; background: var(--c-border); transition: background-color .2s; }
+  .anahtar span::after { content: ''; position: absolute; inset-block-start: .15rem; inset-inline-start: .15rem; inline-size: 1.1rem; block-size: 1.1rem; border-radius: 50%; background: var(--c-bg); box-shadow: 0 1px 3px color-mix(in srgb, var(--c-text) 30%, transparent); transition: transform .25s cubic-bezier(.2,1.4,.4,1); }
+  .anahtar input:checked + span { background: var(--c-accent); }
+  .anahtar input:checked + span::after { transform: translateX(1rem); }
+  .anahtar input:focus-visible + span { outline: 2px solid var(--c-mark-ink); outline-offset: 2px; }
+  .desteler { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .6rem; margin-block-start: var(--s-s); }
+  .deste { display: grid; justify-items: start; gap: .15rem; padding: .9rem 1rem; min-block-size: 44px; border: 1px solid var(--c-border); border-radius: .9rem; background: var(--c-surface); color: var(--c-text); font: var(--t-sm)/1.3 var(--f-sans); text-align: start; cursor: pointer; transition: border-color .2s, transform .25s cubic-bezier(.2,.7,.2,1); }
+  .deste:hover { border-color: var(--c-accent); transform: translateY(-2px); }
+  .deste small, .kisimlar small { color: var(--c-muted); font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
+  .yigin-ikon { position: relative; inline-size: 2rem; block-size: 1.6rem; margin-block-end: .4rem; }
+  .yigin-ikon i { position: absolute; inset: 0; border: 1px solid var(--c-border); border-radius: .3rem; background: var(--c-bg); transition: transform .3s cubic-bezier(.2,1.4,.4,1); }
+  .yigin-ikon i:nth-child(1) { transform: translate(7px, -6px); }
+  .yigin-ikon i:nth-child(2) { transform: translate(3.5px, -3px); }
+  .yigin-ikon i:nth-child(3) { border-color: var(--c-accent); }
+  .deste:hover .yigin-ikon i:nth-child(1) { transform: translate(8px, -6px) rotate(6deg); }
+  .deste:hover .yigin-ikon i:nth-child(2) { transform: translate(4px, -3px) rotate(3deg); }
+  .kisimlar { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .45rem; }
+  .kisimlar button { display: grid; inline-size: 100%; gap: .1rem; justify-items: start; min-block-size: 44px; padding: .6rem .85rem; border: 1px solid var(--c-border); border-radius: .7rem; background: transparent; color: var(--c-text); font: var(--t-sm)/1.25 var(--f-sans); text-align: start; cursor: pointer; transition: border-color .2s, background-color .2s; }
+  .kisimlar button:hover { border-color: var(--c-accent); background: var(--c-surface); }
+  .dugme { display: inline-flex; align-items: center; min-block-size: 44px; padding: .55rem .95rem; border: 1px solid var(--c-border); border-radius: 99px; background: var(--c-surface); color: var(--c-text); font: var(--t-sm)/1.2 var(--f-sans); cursor: pointer; text-decoration: none; }
+  .dugme:hover { border-color: var(--c-accent); color: var(--c-accent); }
+  .bitti-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .deste-ad { color: var(--c-text); font-weight: 600; }
+  .birak { min-block-size: 44px; padding: 0 .3rem; border: 0; background: none; color: var(--c-muted); font: var(--t-xs)/1 var(--f-sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .birak:hover { color: var(--c-text); }
+  .yuz small :global(a) { color: inherit; }
+  .ust { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin-block-end: var(--s-s); font: var(--t-xs)/1.2 var(--f-sans); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .cubuk { flex: 1 1 6rem; block-size: 3px; border-radius: 2px; background: var(--c-border); overflow: hidden; }
   .cubuk i { display: block; block-size: 100%; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--oran, 0)); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
   .sahne { perspective: 1400px; }
   .kart { position: relative; display: grid; inline-size: 100%; min-block-size: 15rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
@@ -248,7 +323,7 @@ const toplam = book.chapters.reduce((n, c) => n + c.cards.length, 0);
   .bitti p { color: var(--c-muted); margin: 0 0 .6rem; }
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
-    .kart, .cubuk i, .yigin i { transition: none; }
+    .kart, .cubuk i, .yigin i, .deste, .yigin-ikon i, .anahtar span::after { transition: none; }
     .cevaplar { animation: none; }
     .bitti circle, .bitti path { animation: none; stroke-dashoffset: 0; }
   }

@@ -1,7 +1,7 @@
 ---
 /**
  * Kitap sayfasının başında üç kapı: sözlük, kart tekrarı, okuma rotaları.
- * Kart tekrarında bugün süresi gelen kart sayısı tarayıcıdan okunur
+ * Kartlarda bugün tekrar zamanı gelen kart sayısı tarayıcıdan okunur
  * (tekrar.astro ile aynı anahtar ve gün hesabı).
  */
 import type { InteractiveBook } from '../../lib/interactive-books';
@@ -18,7 +18,7 @@ const kart = book.chapters.reduce((n, c) => n + c.cards.length, 0);
 const rota = kitapRotalari(book).length;
 const kapilar = [
   SOZLUK_KITAPLARI.has(book.id) && { href: `${kok}sozluk/`, ikon: 'sozluk', ad: 'Sözlük', alt: `${SOZLUK.length} terim, geçtiği bölümlerle` },
-  kart > 0 && { href: `${kok}tekrar/`, ikon: 'deste', ad: 'Kart tekrarı', alt: `${kart.toLocaleString('tr-TR')} kart, günde birkaç dakika`, tekrar: true },
+  kart > 0 && { href: `${kok}tekrar/`, ikon: 'deste', ad: 'Kartlar', alt: `${kart.toLocaleString('tr-TR')} kart, istediğin desteden`, tekrar: true },
   rota > 0 && { href: '#rotalar', ikon: 'rota', ad: 'Okuma rotaları', alt: `${rota} konu, kendi sırasıyla` },
 ].filter(Boolean) as { href: string; ikon: string; ad: string; alt: string; tekrar?: boolean }[];
 ---
