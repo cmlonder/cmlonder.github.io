@@ -1,0 +1,241 @@
+---
+/**
+ * Bölüm metnindeki ASCII şemaların yerine çizilen gerçek şema
+ * (veri: src/data/kitap-semalar.ts). Nötr yüzey, ince çizgi, tek vurgu rengi.
+ * Ekrana girince parçalar sırayla belirir; hareket yalnızca opacity/transform.
+ */
+import type { Sema } from '../../data/kitap-semalar';
+interface Props { sema: Sema }
+const { sema } = Astro.props;
+---
+{sema.tur !== 'yok' && (
+  <figure class:list={['sema', `sema-${sema.tur}`]} role="figure" aria-label={sema.aciklama} data-sema>
+    {sema.tur === 'tablo' && (
+      <>
+        {sema.baslik && <figcaption>{sema.baslik}</figcaption>}
+        <div class="tablo-kap" tabindex="0">
+          <table>
+            <thead><tr>{sema.basliklar.map(b => <th scope="col">{b}</th>)}</tr></thead>
+            <tbody>{sema.satirlar.map((r, i) => <tr class:list={[{ vurgu: i === sema.vurgu, bos: r.every(h => h === '…') }]} style={`--s:${i}`}>{r.map(h => <td>{h}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </>
+    )}
+
+    {sema.tur === 'akis' && (
+      <>
+        {sema.baslik && <figcaption>{sema.baslik}</figcaption>}
+        <ol class="akis">
+          {sema.adimlar.map((a, i) => (
+            <li style={`--s:${i}`}>
+              <div class="kutu">
+                <span class="no">{i + 1}</span>
+                <span class="ad">{a.ad}</span>
+                {a.alt && <span class="alt">{a.alt}</span>}
+                {a.notlar && <ul class="notlar">{a.notlar.map(n => <li>{n}</li>)}</ul>}
+              </div>
+              {i < sema.adimlar.length - 1 && <div class="bag"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6" /></svg>{a.ok && <span>{a.ok}</span>}</div>}
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {sema.tur === 'dal' && (
+      <>
+        {sema.kok && (
+          <div class="kok">
+            <span class="ad">{sema.kok.ad}</span>
+            {sema.kok.alt && <span class="alt">{sema.kok.alt}</span>}
+          </div>
+        )}
+        <div class:list={['dallar', { koklu: sema.kok }]} style={`--n:${sema.dallar.length}`}>
+          {sema.dallar.map((d, i) => (
+            <div class="dal" style={`--s:${i + 1}`}>
+              <span class="ad">{d.ad}</span>
+              {d.alt && <span class="alt">{d.alt}</span>}
+              {d.maddeler && <ul class="maddeler">{d.maddeler.map(m => <li>{m}</li>)}</ul>}
+              {d.adimlar && (
+                <ol class="mini">
+                  {d.adimlar.map((a, k) => (
+                    <li>
+                      <span class="durak">{a.ad}</span>
+                      {k < d.adimlar!.length - 1 && <span class="ara"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6" /></svg>{a.ok && <small>{a.ok}</small>}</span>}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          ))}
+        </div>
+        {sema.not && <p class="not">{sema.not}</p>}
+      </>
+    )}
+
+    {sema.tur === 'donusum' && (
+      <div class="donusum">
+        <div class="yan eski" style="--s:0">
+          <span class="baslik">{sema.sol.baslik}</span>
+          <ul>{sema.sol.ogeler.map(o => <li><b>{o.ad}</b>{o.alt && <span>{o.alt}</span>}</li>)}</ul>
+        </div>
+        <div class="gecis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></svg></div>
+        <div class="yan yeni" style="--s:1">
+          <span class="baslik">{sema.sag.baslik}</span>
+          <ul>{sema.sag.ogeler.map(o => <li><b>{o.ad}</b>{o.alt && <span>{o.alt}</span>}</li>)}</ul>
+        </div>
+      </div>
+    )}
+
+    {sema.tur === 'spektrum' && (
+      <>
+        <figcaption>{sema.baslik}</figcaption>
+        <div class="spektrum">
+          <div class="uc" style="--s:0"><b>{sema.sol.ad}</b><span>{sema.sol.alt}</span></div>
+          <div class="uc sag" style="--s:0"><b>{sema.sag.ad}</b><span>{sema.sag.alt}</span></div>
+          <div class="serit" aria-hidden="true"><i></i></div>
+          <p class="sonuc" style="--s:1">{sema.sol.sonuc}</p>
+          <p class="sonuc sag" style="--s:1">{sema.sag.sonuc}</p>
+        </div>
+      </>
+    )}
+
+    {sema.tur === 'veblen' && (
+      <>
+        <figcaption>Veblen etkisi: yukarı eğimli talep eğrisi</figcaption>
+        <svg class="grafik" viewBox="0 0 320 210" aria-hidden="true">
+          <path class="eksen" d="M40 14v166h264" />
+          <path class="eksen-uc" d="M35 22l5-8 5 8M296 175l8 5-8 5" />
+          <text x="48" y="20">Fiyat</text>
+          <text x="300" y="200" text-anchor="end">Talep</text>
+          <path class="kilavuz" d="M40 128h96v52M40 62h176v118" />
+          <text x="32" y="132" text-anchor="end">P1</text>
+          <text x="32" y="66" text-anchor="end">P2</text>
+          <text x="136" y="198" text-anchor="middle">Q1</text>
+          <text x="216" y="198" text-anchor="middle">Q2</text>
+          <path class="egri" d="M76 177 L256 29" />
+          <circle class="nokta n1" cx="136" cy="128" r="4.5" />
+          <circle class="nokta n2" cx="216" cy="62" r="4.5" />
+          <text class="etiket" x="226" y="80">Statü algısı</text>
+        </svg>
+      </>
+    )}
+
+    {sema.tur === 'not' && (
+      <div class="notkutu">
+        <span class="baslik">{sema.baslik}</span>
+        <p>{sema.metin}</p>
+      </div>
+    )}
+  </figure>
+)}
+
+<script>
+  // Parçalar ekrana girince sırayla belirir. Öncesinde gizlenmiyor: book-flow
+  // bölümleri yeniden yerleştirdiğinde gözcü kaçırsa bile şema görünür kalır.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const gozcu = new IntersectionObserver((girdiler) => {
+      for (const g of girdiler) if (g.isIntersecting) { g.target.classList.add('gorundu'); gozcu.unobserve(g.target); }
+    }, { threshold: 0.2 });
+    const izle = () => document.querySelectorAll<HTMLElement>('[data-sema]:not(.gorundu)').forEach(f => gozcu.observe(f));
+    izle();
+    document.addEventListener('kitap:slayt', izle);
+  }
+</script>
+
+<style>
+  .sema { margin: var(--s-s) 0 var(--s-m); padding: var(--s-s); border: 1px solid var(--c-border); border-radius: .9rem; background: var(--c-surface); font: var(--t-sm)/1.4 var(--f-sans); }
+  figcaption, .kok .ad, .baslik { font: 600 var(--t-xs)/1.3 var(--f-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--c-muted); }
+  figcaption { margin: 0 0 .7rem; }
+  .ad { font-weight: 600; color: var(--c-text); }
+  .alt { display: block; color: var(--c-muted); font-size: var(--t-xs); margin-block-start: .15rem; }
+  .ok { inline-size: 1rem; block-size: 1rem; fill: none; stroke: var(--c-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Belirme: parça sırası --s */
+  .gorundu [style*='--s'] { animation: sema-gir .45s calc(var(--s) * 90ms) cubic-bezier(.2,.7,.2,1) both; }
+  .gorundu .bag, .gorundu .gecis { animation: sema-gir .4s .2s ease-out both; }
+  @keyframes sema-gir { from { opacity: 0; transform: translateY(6px); } }
+
+  /* tablo */
+  .tablo-kap { overflow-x: auto; }
+  table { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: start; font: 600 var(--t-xs)/1.3 var(--f-sans); color: var(--c-muted); padding: .35rem .6rem; border-block-end: 1px solid var(--c-border); }
+  td { padding: .5rem .6rem; border-block-end: 1px solid var(--c-border); }
+  tr:last-child td { border-block-end: 0; }
+  tr.bos td { color: var(--c-muted); padding-block: .1rem; }
+  tr.vurgu td { color: var(--c-text); font-weight: 600; }
+  tr.vurgu td:first-child { box-shadow: inset 3px 0 0 var(--c-accent); }
+
+  /* akış */
+  .akis { list-style: none; margin: 0; padding: 0; display: grid; justify-items: center; }
+  .akis > li { display: grid; justify-items: center; inline-size: min(100%, 26rem); }
+  .kutu { position: relative; inline-size: 100%; box-sizing: border-box; padding: .65rem .9rem .65rem 2.6rem; border: 1px solid var(--c-border); border-radius: .7rem; background: var(--c-bg); }
+  .no { position: absolute; inset-inline-start: .8rem; inset-block-start: .7rem; display: grid; place-items: center; inline-size: 1.3rem; block-size: 1.3rem; border-radius: 50%; background: var(--c-accent); color: var(--c-bg); font: 600 .7rem/1 var(--f-sans); }
+  .notlar { margin: .45rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; }
+  .notlar li { padding: .15rem .55rem; border: 1px solid var(--c-border); border-radius: 99px; font-size: var(--t-xs); color: var(--c-muted); }
+  .bag { display: flex; align-items: center; gap: .4rem; padding-block: .35rem; font-size: var(--t-xs); color: var(--c-muted); }
+
+  /* dal */
+  .kok { display: grid; justify-items: center; text-align: center; padding-block-end: .9rem; position: relative; }
+  .kok .ad { color: var(--c-text); }
+  .kok::after { content: ''; position: absolute; inset-block-end: 0; inset-inline-start: 50%; block-size: .9rem; border-inline-start: 1px solid var(--c-border); }
+  .dallar { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .7rem; position: relative; }
+  .dallar.koklu { padding-block-start: .9rem; }
+  .dallar.koklu::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: calc(50% / var(--n)); block-size: .9rem; border: 1px solid var(--c-border); border-block-end: 0; border-radius: .5rem .5rem 0 0; }
+  .dal { padding: .75rem .85rem; border: 1px solid var(--c-border); border-radius: .7rem; background: var(--c-bg); border-block-start: 2px solid var(--c-accent); }
+  .maddeler { margin: .5rem 0 0; padding-inline-start: 1.1rem; display: grid; gap: .25rem; color: var(--c-text); }
+  .maddeler li::marker { color: var(--c-accent); }
+  .mini { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; justify-items: start; }
+  .mini li { display: grid; justify-items: start; }
+  .durak { padding: .3rem .7rem; border: 1px solid var(--c-border); border-radius: 99px; background: var(--c-surface); }
+  .ara { display: flex; align-items: center; gap: .35rem; padding: .3rem 0 .3rem .55rem; color: var(--c-muted); }
+  .ara small { font-size: var(--t-xs); }
+  .not { margin: .8rem 0 0; color: var(--c-muted); font-size: var(--t-sm); }
+
+  /* dönüşüm */
+  .donusum { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .6rem; }
+  .yan { padding: .75rem .85rem; border: 1px solid var(--c-border); border-radius: .7rem; background: var(--c-bg); }
+  .yan ul { list-style: none; margin: .55rem 0 0; padding: 0; display: grid; gap: .35rem; }
+  .yan li { display: grid; padding: .45rem .6rem; border: 1px solid var(--c-border); border-radius: .5rem; background: var(--c-surface); }
+  .yan li span { color: var(--c-muted); font-size: var(--t-xs); }
+  .yeni { border-color: var(--c-accent); }
+  .yeni li { border-color: var(--c-accent); }
+  .gecis svg { inline-size: 1.4rem; block-size: 1.4rem; fill: none; stroke: var(--c-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* spektrum */
+  .spektrum { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1rem; }
+  .uc { display: grid; } .uc span { color: var(--c-muted); font-size: var(--t-xs); }
+  .sag { text-align: end; justify-items: end; }
+  .serit { grid-column: 1 / -1; block-size: .5rem; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--c-accent) 12%, var(--c-bg)); }
+  .serit i { display: block; block-size: 100%; background: linear-gradient(to left, color-mix(in srgb, var(--c-accent) 15%, transparent), var(--c-accent)); transform-origin: left; }
+  .gorundu .serit i { animation: serit .9s .15s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes serit { from { transform: scaleX(0); } }
+  .sonuc { margin: 0; font-size: var(--t-xs); color: var(--c-text); }
+
+  /* veblen */
+  .grafik { display: block; inline-size: 100%; max-inline-size: 30rem; margin-inline: auto; overflow: visible; }
+  .grafik text { font: 11px var(--f-sans); fill: var(--c-muted); }
+  .grafik .etiket { fill: var(--c-text); font-size: 10.5px; }
+  .eksen, .eksen-uc { fill: none; stroke: var(--c-muted); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .kilavuz { fill: none; stroke: var(--c-border); stroke-width: 1; stroke-dasharray: 3 3; }
+  .egri { fill: none; stroke: var(--c-accent); stroke-width: 2.5; stroke-linecap: round; }
+  .nokta { fill: var(--c-bg); stroke: var(--c-accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+  .gorundu .egri { animation: sema-gir .5s ease-out both; }
+  .gorundu .nokta { animation: nokta .4s cubic-bezier(.2,1.6,.4,1) both; }
+  .gorundu .n1 { animation-delay: .35s; } .gorundu .n2 { animation-delay: .5s; }
+  .gorundu .etiket { animation: sema-gir .4s .65s ease-out both; }
+  @keyframes nokta { from { opacity: 0; transform: scale(0); } }
+
+  /* not */
+  .notkutu { border-inline-start: 3px solid var(--c-accent); padding-inline-start: .9rem; }
+  .notkutu p { margin: .35rem 0 0; font: var(--t-base)/1.55 var(--f-serif); color: var(--c-text); }
+
+  @media (max-width: 34rem) {
+    .dallar { grid-template-columns: minmax(0, 1fr); }
+    .dallar.koklu::before { display: none; }
+    .donusum { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+    .gecis { justify-self: center; transform: rotate(90deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sema *, .sema { animation: none !important; }
+  }
+</style>

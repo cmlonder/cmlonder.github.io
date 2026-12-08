@@ -1,76 +1,47 @@
 ---
+/**
+ * İnteraktif kitap bölüm metni. Ayrıştırma ve satır içi işaretler
+ * lib/rapor-metni.ts içinde; burada yalnızca basılıyor. Kendini alıntı
+ * blokları için yeniden çağırıyor (bloklar özelliği).
+ */
 import type { Sahne } from '../data/kitap-sahneleri';
-const { text, sahneler = [], yer = '' } = Astro.props as { text: string; sahneler?: Sahne[]; yer?: string };
-type Block =
-  | { kind: 'paragraph'; text: string }
-  | { kind: 'list'; ordered: boolean; items: string[] }
-  | { kind: 'table'; header: string[]; rows: string[][] };
+import { raporBloklari, satirIci, blokBasi, blokCapalari, listeHtml, formulMu } from '../lib/rapor-metni';
+import type { Blok } from '../lib/rapor-metni';
+import Sema from './kitap/Sema.astro';
 
-const tableLine = /^\s*\|.+\|\s*$/;
-const marker = /^\s*(?:([-+*])|(\d+)\.)\s+(.+)$/;
-const cells = (line: string) => line.trim().slice(1, -1).split('|').map(value => value.trim());
-
-const blocks: Block[] = [];
-const lines = text.split('\n');
-for (let index = 0; index < lines.length;) {
-  const line = lines[index];
-  if (!line.trim()) {
-    index++;
-    continue;
-  }
-  if (tableLine.test(line) && tableLine.test(lines[index + 1] ?? '')
-      && cells(lines[index + 1]).every(cell => /^:?-{2,}:?$/.test(cell))) {
-    const header = cells(line);
-    const rows = [];
-    index += 2;
-    while (index < lines.length && tableLine.test(lines[index])) rows.push(cells(lines[index++]));
-    blocks.push({ kind: 'table', header, rows });
-    continue;
-  }
-  const listStart = line.match(marker);
-  if (listStart) {
-    const ordered = Boolean(listStart[2]);
-    const items = [];
-    for (let item = lines[index]?.match(marker); item && Boolean(item[2]) === ordered; item = lines[index]?.match(marker)) {
-      items.push(item[3]);
-      index++;
-    }
-    blocks.push({ kind: 'list', ordered, items });
-    continue;
-  }
-  const paragraph = [line];
-  index++;
-  while (index < lines.length && lines[index].trim() && !marker.test(lines[index]) && !tableLine.test(lines[index])) {
-    paragraph.push(lines[index++]);
-  }
-  blocks.push({ kind: 'paragraph', text: paragraph.join(' ') });
-}
+const { text = '', sahneler = [], yer = '', bloklar } = Astro.props as { text?: string; sahneler?: Sahne[]; yer?: string; bloklar?: Blok[] };
+const blocks = bloklar ?? raporBloklari(text, yer);
 
 // Sahneler bir bloğun başına çapalanıyor; bulunamayan çapa build'i durdurur.
-const bas = (block: Block) => block.kind === 'paragraph' ? block.text
-  : block.kind === 'list' ? block.items.join(' ') : block.header.join(' | ');
 const sahneAt = new Map<number, Sahne[]>();
 for (const sahne of sahneler) {
-  const at = blocks.findIndex(block => bas(block).trim().startsWith(sahne.capa));
+  // Önce bloğun başı; çapa iç içe bir maddede ya da maddeye bağlı satırdaysa sahne listenin ardına.
+  const capa = sahne.capa.replace(/^>\s*/, '');
+  let at = blocks.findIndex(block => blokBasi(block).trim().startsWith(capa));
+  if (at < 0) at = blocks.findIndex(block => blokCapalari(block).some(c => c.trim().startsWith(capa)));
   if (at < 0) throw new Error(`Kitap sahnesi çapası bulunamadı: ${yer} ${sahne.etiket} "${sahne.capa}"`);
   sahneAt.set(at, [...(sahneAt.get(at) ?? []), sahne]);
 }
+
 ---
-<div class="report-text">
+<div class:list={[{ 'report-text': !bloklar }]}>
   {blocks.map((block, at) => (
     <>
-      {block.kind === 'paragraph' && <p>{block.text}</p>}
-      {block.kind === 'list' && (block.ordered
-        ? <ol>{block.items.map(item => <li>{item}</li>)}</ol>
-        : <ul>{block.items.map(item => <li>{item}</li>)}</ul>)}
+      {block.kind === 'paragraph' && (formulMu(block.text)
+        ? <p class="formul" set:html={satirIci(block.text.replace(/ \* /g, ' × '))} />
+        : <p set:html={satirIci(block.text)} />)}
+      {block.kind === 'list' && <Fragment set:html={listeHtml(block)} />}
       {block.kind === 'table' && (
         <div class="report-table" tabindex="0" aria-label="Rapor tablosu">
           <table>
-            <thead><tr>{block.header.map(label => <th scope="col">{label}</th>)}</tr></thead>
-            <tbody>{block.rows.map(row => <tr>{block.header.map((_, index) => <td>{row[index] ?? ''}</td>)}</tr>)}</tbody>
+            <thead><tr>{block.header.map(label => <th scope="col" set:html={satirIci(label)} />)}</tr></thead>
+            <tbody>{block.rows.map(row => <tr>{block.header.map((_, index) => <td set:html={satirIci(row[index] ?? '')} />)}</tr>)}</tbody>
           </table>
         </div>
       )}
+      {block.kind === 'alinti' && <blockquote class="kutu-alinti"><Astro.self bloklar={block.blocks} yer={yer} /></blockquote>}
+      {block.kind === 'sema' && <Sema sema={block.sema} />}
+      {block.kind === 'pre' && <pre class="cizim" tabindex="0">{block.lines.join('\n')}</pre>}
       {(sahneAt.get(at) ?? []).map(sahne => {
         // Custom element adı; Astro bunu düz HTML etiketi olarak basıyor.
         const Etiket: any = sahne.etiket;
@@ -87,12 +58,20 @@ for (const sahne of sahneler) {
 
 <style>
   .report-text { overflow-wrap: anywhere; }
-  p, ul, ol, .report-table { margin-block: 0 var(--s-xs); }
-  ul, ol { padding-inline-start: var(--s-m); }
-  li + li { margin-block-start: .3em; }
+  p, ul, ol, .report-table, :global(.report-text ul), :global(.report-text ol) { margin-block: 0 var(--s-xs); }
+  :global(.report-text) :global(ul), :global(.report-text) :global(ol) { padding-inline-start: var(--s-m); }
+  :global(.report-text li + li) { margin-block-start: .3em; }
+  :global(.report-text li > ul), :global(.report-text li > ol) { margin-block: .35em 0; }
+  :global(.report-text li > ul) { list-style-type: circle; }
+  :global(.report-text .devam) { display: block; margin-block-start: .3em; padding: .35em .6em; border-radius: .35rem; background: var(--c-surface); font: var(--t-sm)/1.5 var(--f-sans); font-variant-numeric: tabular-nums; }
+  :global(.report-text sub) { font-size: .72em; }
   .report-table { overflow-x: auto; border: 1px solid var(--c-border); border-radius: .4rem; }
   table { width: 100%; border-collapse: collapse; font: var(--t-sm)/1.45 var(--f-sans); }
   th, td { min-inline-size: 10rem; vertical-align: top; text-align: start; padding: .65rem .85rem; border-block-end: 1px solid var(--c-border); }
   th { background: var(--c-tinted); }
   tr:last-child td { border-block-end: 0; }
+  .formul { margin-block: var(--s-xs) var(--s-s); padding: .6rem .9rem; border-radius: .5rem; background: var(--c-surface); text-align: center; font: italic var(--t-base)/1.5 var(--f-serif); font-variant-numeric: tabular-nums; overflow-x: auto; }
+  .kutu-alinti { margin: var(--s-s) 0; padding: .7rem 1rem; border-inline-start: 3px solid var(--c-accent); border-radius: 0 .6rem .6rem 0; background: var(--c-surface); }
+  .kutu-alinti :global(p:last-child), .kutu-alinti :global(ul:last-child) { margin-block-end: 0; }
+  .cizim { margin: 0 0 var(--s-xs); padding: .8rem 1rem; overflow-x: auto; border: 1px solid var(--c-border); border-radius: .6rem; background: var(--c-surface); font: .8rem/1.45 var(--f-mono, ui-monospace), ui-monospace, monospace; white-space: pre; }
 </style>

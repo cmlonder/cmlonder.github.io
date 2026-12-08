@@ -101,7 +101,7 @@ export const okumaDakika = (c: InteractiveChapter) =>
 
 /** Aynı adlı bölümleri ayırmak için ilk asıl alt başlık ("Giriş"ler atlanır). */
 export function ayirici(c: InteractiveChapter) {
-  const temiz = (t: string) => t.replace(/^\s*[\d.]+\s*/, '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  const temiz = (t: string) => t.replace(/\*/g, '').replace(/^\s*[\d.]+\s*/, '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
   const aday = c.sections.map(s => temiz(s.title)).find(t => !/^(giriş|özet|sonuç|kapanış|bölüm özeti)/i.test(t)) ?? temiz(c.sections[0].title);
   // Kesmiyoruz: iki noktadan önceki kısım zaten kısa bir ad. Kaynak başlıklar
   // İngilizce gibi her kelimesi büyük; Türkçe cümle düzenine çeviriyoruz,

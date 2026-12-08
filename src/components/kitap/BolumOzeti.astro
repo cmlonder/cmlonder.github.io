@@ -23,7 +23,7 @@ const dk = okumaDakika(chapter);
 const sahne = chapter.sections.reduce((n, s) => n + sahneler(book.id, chapter.id, s.id).length, 0);
 const terimler = sozlukIndeksi(book).bolum.get(chapter.id) ?? [];
 const ana = terimler.slice(0, 5);
-const kisaBaslik = (t: string) => t.replace(/^\s*[\d.]+\s*/, '').split(/[:–—]/)[0].trim();
+const kisaBaslik = (t: string) => t.replace(/\*/g, '').replace(/^\s*[\d.]+\s*/, '').split(/[:–—]/)[0].trim();
 const sozluk = sozlukHref(bookHref(book.id));
 const veri = JSON.stringify({
   sozluk,
