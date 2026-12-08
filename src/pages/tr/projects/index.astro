@@ -1,6 +1,7 @@
 ---
 import Isaret from '../../../components/Isaret.astro';
 import { getCollection } from 'astro:content';
+import { projeSirasi } from '../../../lib/projeler';
 import Base from '../../../layouts/Base.astro';
 import ProjeOyuncak from '../../../components/ProjeOyuncak.astro';
 import MetrikIz from '../../../components/MetrikIz.astro';
@@ -15,7 +16,7 @@ const lang: Locale = 'tr';
 const all = await getCollection('projects');
 const kendi = all.filter((e) => e.id.startsWith(`${lang}/`));
 const items = (kendi.length ? kendi : all.filter((e) => e.id.startsWith('tr/')))
-  .sort((a, b) => a.data.order - b.data.order);
+  .sort(projeSirasi);
 const gun = (a: Date, b?: Date) => (b ? Math.round((b.valueOf() - a.valueOf()) / 864e5) + 1 : null);
 ---
 

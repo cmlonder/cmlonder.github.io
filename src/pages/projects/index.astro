@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { projeSirasi } from '../../lib/projeler';
 import Base from '../../layouts/Base.astro';
 import { PROJECTS, PROJECT_STATUS, PROJECT_UI, type Locale } from '../../config';
 import { localePath, formatDate } from '../../lib/content';
@@ -8,7 +9,7 @@ const lang: Locale = 'en';
 const all = await getCollection('projects');
 const kendi = all.filter((e) => e.id.startsWith(`${lang}/`));
 const items = (kendi.length ? kendi : all.filter((e) => e.id.startsWith('tr/')))
-  .sort((a, b) => a.data.order - b.data.order);
+  .sort(projeSirasi);
 ---
 
 <Base title={`${PROJECTS.name[lang]} — Cemal Önder`} description={PROJECTS.blurb[lang]} lang={lang}>
