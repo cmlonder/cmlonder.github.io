@@ -1408,6 +1408,24 @@
       "kaynak": "https://raw.githubusercontent.com/openbao/artwork/main/color/openbao-color.svg"
     }
   ],
+  "github-radar/2026-12-08": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-08/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "readme",
+      "alt": "Koyu zemin üzerinde libSQL'in yeşil tüy simgeli logosu ve adı",
+      "kaynak": "https://github.com/tursodatabase/libsql/assets/950181/6c8679e7-65a9-4777-b08a-2ddf4321160f"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-08/02.webp",
+      "w": 460,
+      "h": 460,
+      "tur": "logo",
+      "alt": "Turso'nun koyu zemin üzerindeki turkuaz boğa başı logosu",
+      "kaynak": "https://github.com/tursodatabase.png?size=460"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3271,6 +3289,32 @@
       "tur": "ekran",
       "alt": "Danchi Days'te yaz festivali günlüğü ekranı ve günün komşusu olarak gösterilen yeşil kappa Moro-Q",
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3107530/0b8648656cee876dfebf3a7ba68329dd1b669341/ss_0b8648656cee876dfebf3a7ba68329dd1b669341.1920x1080.jpg?t=1796164144"
+    }
+  ],
+  "indie-postmortem/2026-12-08": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-08/01.webp",
+      "w": 460,
+      "h": 215,
+      "tur": "kapak",
+      "alt": "I.T. Never Ends kapağında kulaklıkla telefona bakan yorgun BT çalışanı ve oyunun adı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4225400/ca31378ffd3fc83d43692fd06092f676f762cb8e/header.jpg?t=1789324789"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-08/02.webp",
+      "w": 1200,
+      "h": 703,
+      "tur": "ekran",
+      "alt": "I.T. Never Ends'te Edgar Allen P. adlı şairin kırık monitör talebini gösteren destek ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4225400/f628da8517e7d4728d5f90300ee0dd1752b80a27/ss_f628da8517e7d4728d5f90300ee0dd1752b80a27.1920x1080.jpg?t=1789324789"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-08/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "I.T. Never Ends'te VP of Synergy Brad K.'nın webcam şikâyetini gösteren destek ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4225400/e00c99c1c9b39726d2c7f446994ff9075998969f/ss_e00c99c1c9b39726d2c7f446994ff9075998969f.1920x1080.jpg?t=1789324789"
     }
   ],
   "paper-to-prod/2026-09-21": [
@@ -6939,6 +6983,32 @@
       "kaynak": "https://www.usestable.com/images/brand/open-graph-share.png"
     }
   ],
+  "saas/2026-12-09": [
+    {
+      "src": "/radar/foto/saas/2026-12-09/01.webp",
+      "w": 1200,
+      "h": 628,
+      "tur": "paylasim",
+      "alt": "Workshop'un yapay zekâyla şirket içi e-posta taslağı hazırladığı düzenleme ekranı",
+      "kaynak": "https://www.prnewswire.com/news-releases/workshop-launches-agentic-ai-that-builds-complete-internal-comms-from-a-single-prompt-302769308.html"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-09/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Workshop AI tanıtım görseli: Workshop logosu ve iki mor yıldız",
+      "kaynak": "https://useworkshop.com/ai/"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-09/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Rick Knudtson röportajının \"Listen, Don't Guess\" yazılı YouTube kapağı",
+      "kaynak": "https://www.youtube.com/watch?v=Xq6zf_cxMZc"
+    }
+  ],
   "solo-founder/2026-09-01": [
     {
       "src": "/radar/foto/solo-founder/2026-09-01/01.webp",
@@ -8605,6 +8675,16 @@
       "tur": "logo",
       "alt": "LaunchRepo'nun yeşil zemin üzerinde ok biçimli logosu",
       "kaynak": "https://launchrepo.dev/brand/launchrepo-icon.png"
+    }
+  ],
+  "solo-founder/2026-12-09": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-09/01.webp",
+      "w": 1200,
+      "h": 508,
+      "tur": "paylasim",
+      "alt": "Funneled'ın yeşil F logosu ve \"Create Funnels like you create ads\" sloganı",
+      "kaynak": "https://getfunneled.com/og.png"
     }
   ]
 }
