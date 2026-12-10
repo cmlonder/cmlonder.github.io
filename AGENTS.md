@@ -206,7 +206,8 @@ uygun her yerde istiyor.
 Her bültenin üstünde, gövdesinde ve kartında gerçek görsel var: `src/data/radar-foto.json`
 (id -> görseller), dosyalar `public/radar/foto/<seri>/<tarih>/NN.webp` + `NN@560.webp`.
 Sıra: konunun kendi görseli (README, arXiv figürü, Steam ekranı, ürün sitesi), sonra logo,
-en son üretilmiş görsel. Kadın görünen, müstehcen ya da AI kokan görsel konmaz; elenenler
+en son üretilmiş görsel. Ölçü Ehl-i Sünnet: kadın, içki, kumar, domuz, put ya da başka dinin
+ibadet sembolü görünen, müstehcen ya da AI kokan görsel konmaz (Raflar kapakları dahil); elenenler
 `scripts/data/radar-foto-red.json`'da, tekrar önerilmez. Fotoğrafı olmayan bülten eski SVG
 sahnesinde kalır.
 

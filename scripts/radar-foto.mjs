@@ -22,7 +22,7 @@
  *   kontakt  (repo, sharp)    Adayları numaralı kontak sayfalarına dizer.
  *                             Her aday gözle kontrol edilmeden yayına
  *                             girmiyor: müstehcen hiçbir şey, kadın görünen
- *                             hiçbir kare, stok ya da yapay görünen görsel
+ *                             hiçbir kare, içki, kumar, domuz, put yok, stok ya da yapay görünen görsel
  *                             yok. Kontrolü yapan (insan ya da ajan)
  *                             .radar-foto/karar.json'a seçimini yazar:
  *                               { "<seri>/<tarih>": ["03", "01", "05"] }
@@ -418,6 +418,9 @@ Sana bültenin konusu ve numaralı aday görseller veriliyor. Görevin:
    - Kadın ya da kız çocuğu görünen her görsel: fotoğraf, çizim, oyun karakteri, avatar,
      heykel, küçücük bir profil resmi, arka planda bir figür bile olsa. Emin değilsen ele.
    - Müstehcen, çıplaklık içeren ya da imalı her şey.
+   - Ehl-i Sünnet ölçüsüne aykırı her şey: içki (şişe, kadeh, bar, bira, kokteyl), kumar
+     (kumarhane, slot makinesi, rulet, poker, bahis, "jackpot"), domuz (kumbara domuzu dahil),
+     put, iblis ya da tanrı figürü, başka dinlere ait ibadet yeri ve sembolü.
    - Konuyla ilgisiz stok fotoğraf, yapay zekâ üretimi gibi duran parlak illüstrasyonlar,
      yalnızca metin olan kartlar (daha iyisi varsa), bozuk ya da boş görseller,
      aynı görselin kopyası.

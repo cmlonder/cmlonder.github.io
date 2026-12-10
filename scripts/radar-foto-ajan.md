@@ -43,6 +43,12 @@ PR açma.
 - Hiçbir biçimde kadın görünmeyecek: fotoğraf, çizim, oyun karakteri, avatar,
   heykel, köşedeki minik profil resmi, arka plandaki figür. Emin değilsen ele.
 - Müstehcen hiçbir şey yok.
+- Genel ölçü Ehl-i Sünnet anlayışına uygunluk. Bunlar da elenir: içki (şişe,
+  kadeh, bar, bira, kokteyl, içki reklamı), kumar (kumarhane, slot makinesi,
+  rulet, poker masası, oyun kâğıdıyla bahis, "jackpot"), domuz ve domuz ürünü
+  (kumbara domuzu dahil), put, iblis ya da tanrı figürü, başka dinlere ait
+  ibadet yeri ve sembolü öne çıkan görsel. Listede olmayıp bu ölçüye aykırı
+  olan her şey de elenir.
 - Sıra: konunun kendi görseli (README ekranı, arXiv figürü, Steam ekranı,
   ürün sitesi), o yoksa şirketin logosu ya da görseli.
 - Elenecekler: konuyla ilgisiz stok fotoğraf, yapay zekâ üretimi gibi duran

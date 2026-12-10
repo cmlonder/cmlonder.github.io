@@ -1550,14 +1550,6 @@
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2276930/a9beecb64992fe4cfc83c199514e0e43a187528b/header.jpg?t=1792170494"
     },
     {
-      "src": "/radar/foto/indie-postmortem/2026-09-24/02.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "ekran",
-      "alt": "Chillquarium oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2276930/ss_672f892c6b7e86cb79a7890f9238e2746a395440.1920x1080.jpg?t=1792170494"
-    },
-    {
       "src": "/radar/foto/indie-postmortem/2026-09-24/03.webp",
       "w": 1200,
       "h": 675,
@@ -1660,14 +1652,6 @@
       "tur": "ekran",
       "alt": "Dunjungle oyunundan ekran görüntüsü",
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1589570/ss_c365eebc56d16ec6d30102ad8274f691289e16cf.1920x1080.jpg?t=1770375082"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-09-28/03.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "ekran",
-      "alt": "Dunjungle oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1589570/3d60e68e27be6d81d4b020ec5914425ca1d5d51c/ss_3d60e68e27be6d81d4b020ec5914425ca1d5d51c.1920x1080.jpg?t=1770375082"
     }
   ],
   "indie-postmortem/2026-09-29": [
@@ -1697,22 +1681,6 @@
     }
   ],
   "indie-postmortem/2026-09-30": [
-    {
-      "src": "/radar/foto/indie-postmortem/2026-09-30/01.webp",
-      "w": 460,
-      "h": 215,
-      "tur": "kapak",
-      "alt": "Saturnalia oyununun Steam kapak görseli",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/916350/header.jpg?t=1745920917"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-09-30/02.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "ekran",
-      "alt": "Saturnalia oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/916350/ss_7c88e1ef581bc65c529b6938d3e38269cf998797.1920x1080.jpg?t=1745920917"
-    },
     {
       "src": "/radar/foto/indie-postmortem/2026-09-30/03.webp",
       "w": 1200,
@@ -1827,14 +1795,6 @@
     }
   ],
   "indie-postmortem/2026-10-05": [
-    {
-      "src": "/radar/foto/indie-postmortem/2026-10-05/01.webp",
-      "w": 460,
-      "h": 215,
-      "tur": "kapak",
-      "alt": "Path of Achra oyununun Steam kapak görseli",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2128270/header.jpg?t=1788564567"
-    },
     {
       "src": "/radar/foto/indie-postmortem/2026-10-05/02.webp",
       "w": 1200,
@@ -2034,32 +1994,7 @@
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1046030/ss_0c343e4041966c8bf1584297b7c29b3cc0af7ebb.1920x1080.jpg?t=1760689653"
     }
   ],
-  "indie-postmortem/2026-10-13": [
-    {
-      "src": "/radar/foto/indie-postmortem/2026-10-13/01.webp",
-      "w": 460,
-      "h": 215,
-      "tur": "kapak",
-      "alt": "Luck be a Landlord oyununun Steam kapak görseli",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1404850/header.jpg?t=1793287779"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-10-13/02.webp",
-      "w": 1024,
-      "h": 576,
-      "tur": "ekran",
-      "alt": "Luck be a Landlord oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1404850/ss_6419b6d713a5cb51c3b3eae5db669459059ff142.1920x1080.jpg?t=1793287779"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-10-13/03.webp",
-      "w": 1024,
-      "h": 576,
-      "tur": "ekran",
-      "alt": "Luck be a Landlord oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1404850/ss_d18cdd089a2fab21d1e1ee8a53fa3fb61a368a11.1920x1080.jpg?t=1793287779"
-    }
-  ],
+  "indie-postmortem/2026-10-13": [],
   "indie-postmortem/2026-10-14": [
     {
       "src": "/radar/foto/indie-postmortem/2026-10-14/01.webp",
@@ -2358,14 +2293,6 @@
   ],
   "indie-postmortem/2026-10-26": [
     {
-      "src": "/radar/foto/indie-postmortem/2026-10-26/01.webp",
-      "w": 460,
-      "h": 215,
-      "tur": "kapak",
-      "alt": "Soulash 2 oyununun Steam kapak görseli",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399160/header.jpg?t=1793009799"
-    },
-    {
       "src": "/radar/foto/indie-postmortem/2026-10-26/02.webp",
       "w": 1200,
       "h": 675,
@@ -2634,32 +2561,7 @@
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3447280/70b577fdef3b96f627c05f7017c7954afd7764fc/ss_70b577fdef3b96f627c05f7017c7954afd7764fc.1920x1080.jpg?t=1793216402"
     }
   ],
-  "indie-postmortem/2026-11-06": [
-    {
-      "src": "/radar/foto/indie-postmortem/2026-11-06/01.webp",
-      "w": 460,
-      "h": 215,
-      "tur": "kapak",
-      "alt": "One Last Hand oyununun Steam kapak görseli",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4209830/63dc856f3d5ed1011507d1c2f87b60423a02b710/header.jpg?t=1786701682"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-11-06/02.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "ekran",
-      "alt": "One Last Hand oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4209830/ebd31eb0dac671ba1876c78a5c276bc875b6a91e/ss_ebd31eb0dac671ba1876c78a5c276bc875b6a91e.1920x1080.jpg?t=1786701682"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-11-06/03.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "ekran",
-      "alt": "One Last Hand oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4209830/5d7b6025aa673f8da9bc3f4952e6480ef74f5160/ss_5d7b6025aa673f8da9bc3f4952e6480ef74f5160.1920x1080.jpg?t=1786701682"
-    }
-  ],
+  "indie-postmortem/2026-11-06": [],
   "indie-postmortem/2026-11-08": [
     {
       "src": "/radar/foto/indie-postmortem/2026-11-08/01.webp",
@@ -3047,22 +2949,6 @@
     }
   ],
   "indie-postmortem/2026-11-26": [
-    {
-      "src": "/radar/foto/indie-postmortem/2026-11-26/01.webp",
-      "w": 460,
-      "h": 215,
-      "tur": "kapak",
-      "alt": "Bills Must Be Paid oyununun Steam kapak görseli",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4421010/fc7d507e465320493fbf224b54d769c043601390/header.jpg?t=1794767688"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-11-26/02.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "ekran",
-      "alt": "Bills Must Be Paid oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4421010/03bff9601fc4f1796f799317b010f19170b1397d/ss_03bff9601fc4f1796f799317b010f19170b1397d.1920x1080.jpg?t=1794767688"
-    },
     {
       "src": "/radar/foto/indie-postmortem/2026-11-26/03.webp",
       "w": 1200,
@@ -5169,14 +5055,6 @@
   ],
   "saas/2026-09-21": [
     {
-      "src": "/radar/foto/saas/2026-09-21/01.webp",
-      "w": 1200,
-      "h": 600,
-      "tur": "paylasim",
-      "alt": "Userguiding ve Revfixr hakkında starterstory.com sayfasının paylaşım görseli",
-      "kaynak": "https://www.starterstory.com/stories/userguiding-985c705f-6fac-497d-9d7e-47da3935883c"
-    },
-    {
       "src": "/radar/foto/saas/2026-09-21/02.webp",
       "w": 180,
       "h": 180,
@@ -5263,14 +5141,6 @@
       "tur": "paylasim",
       "alt": "Screenshotone hakkında screenshotone.com sayfasının paylaşım görseli",
       "kaynak": "https://screenshotone.com/og.png"
-    },
-    {
-      "src": "/radar/foto/saas/2026-09-25/02.webp",
-      "w": 1200,
-      "h": 631,
-      "tur": "paylasim",
-      "alt": "Screenshotone hakkında indiehackers.com sayfasının paylaşım görseli",
-      "kaynak": "https://www.indiehackers.com/post/tech/hitting-25k-mrr-by-making-his-goals-less-ambitious-jQRZDnzwm8DFAaS4Xrq0/"
     }
   ],
   "saas/2026-09-26": [
@@ -7475,22 +7345,6 @@
   ],
   "solo-founder/2026-09-18": [
     {
-      "src": "/radar/foto/solo-founder/2026-09-18/01.webp",
-      "w": 1024,
-      "h": 538,
-      "tur": "paylasim",
-      "alt": "Zigpoll ve Postiz hakkında cms.postiz.com sayfasının paylaşım görseli",
-      "kaynak": "https://cms.postiz.com/wp-content/uploads/2024/06/OG-1-1024x538.png"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-09-18/02.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "readme",
-      "alt": "gitroomhq/postiz-app deposunun README görseli",
-      "kaynak": "https://github.com/user-attachments/assets/a27ee220-beb7-4c7e-8c1b-2c44301f82ef"
-    },
-    {
       "src": "/radar/foto/solo-founder/2026-09-18/03.webp",
       "w": 583,
       "h": 195,
@@ -7603,24 +7457,7 @@
       "kaynak": "https://laracasts.com/index.php/@jason-mccreary"
     }
   ],
-  "solo-founder/2026-09-23": [
-    {
-      "src": "/radar/foto/solo-founder/2026-09-23/01.webp",
-      "w": 1200,
-      "h": 630,
-      "tur": "paylasim",
-      "alt": "The First Tree ve Watermelon Suika Game hakkında worldofcardgames.com sayfasının paylaşım görseli",
-      "kaynak": "https://worldofcardgames.com/worldofcardgames.jpg?v=1012"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-09-23/02.webp",
-      "w": 57,
-      "h": 57,
-      "tur": "logo",
-      "alt": "worldofcardgames.com logosu",
-      "kaynak": "https://worldofcardgames.com/favicons/apple-touch-icon-57x57.png?v=981"
-    }
-  ],
+  "solo-founder/2026-09-23": [],
   "solo-founder/2026-09-24": [
     {
       "src": "/radar/foto/solo-founder/2026-09-24/01.webp",
@@ -8227,14 +8064,6 @@
       "tur": "paylasim",
       "alt": "A Short Hike ve Harpagia hakkında finance.biggo.com sayfasının paylaşım görseli",
       "kaynak": "https://finance.biggo.com/podcast/4d8f6f4979968082"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-11-03/02.webp",
-      "w": 1200,
-      "h": 938,
-      "tur": "paylasim",
-      "alt": "A Short Hike ve Harpagia hakkında online-solitaire.com sayfasının paylaşım görseli",
-      "kaynak": "https://online-solitaire.com/images/frontpage_solitaire_desktop@2x.jpg?v=d8f393352996d1a9c59fe22455cd97ddba8144a9"
     },
     {
       "src": "/radar/foto/solo-founder/2026-11-03/03.webp",
