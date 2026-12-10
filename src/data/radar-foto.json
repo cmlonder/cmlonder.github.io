@@ -1426,6 +1426,16 @@
       "kaynak": "https://github.com/tursodatabase.png?size=460"
     }
   ],
+  "github-radar/2026-12-09": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-09/01.webp",
+      "w": 460,
+      "h": 460,
+      "tur": "logo",
+      "alt": "Beyaz zemin üzerinde River'ın altı dalgalı çizgili mavi R logosu",
+      "kaynak": "https://github.com/riverqueue.png?size=460"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3315,6 +3325,32 @@
       "tur": "ekran",
       "alt": "I.T. Never Ends'te VP of Synergy Brad K.'nın webcam şikâyetini gösteren destek ekranı",
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4225400/e00c99c1c9b39726d2c7f446994ff9075998969f/ss_e00c99c1c9b39726d2c7f446994ff9075998969f.1920x1080.jpg?t=1789324789"
+    }
+  ],
+  "indie-postmortem/2026-12-09": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-09/01.webp",
+      "w": 460,
+      "h": 215,
+      "tur": "kapak",
+      "alt": "Code Market kapağında manav tezgâhında domates tartan mavi robot ve oyunun adı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5451260/7623895dc6426f1bc983d425dd9e5011eff75597/header.jpg?t=1795629055"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-09/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Code Market'in Java, C#, Python, JavaScript ve C++ arasından kod dili seçtiren yeni oyun ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5451260/0f6fe9042b9283a85dae6956823a608613a9c4a8/ss_0f6fe9042b9283a85dae6956823a608613a9c4a8.1920x1080.jpg?t=1795629055"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-09/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Code Market'te Java başvuru menüsünün yanında dört renkli robotun kasada çalıştığı market",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5451260/bce0c589ec098b5ddcba74a5d90fb73a045aaf17/ss_bce0c589ec098b5ddcba74a5d90fb73a045aaf17.1920x1080.jpg?t=1795629055"
     }
   ],
   "paper-to-prod/2026-09-21": [
@@ -7007,6 +7043,16 @@
       "tur": "paylasim",
       "alt": "Rick Knudtson röportajının \"Listen, Don't Guess\" yazılı YouTube kapağı",
       "kaynak": "https://www.youtube.com/watch?v=Xq6zf_cxMZc"
+    }
+  ],
+  "saas/2026-12-10": [
+    {
+      "src": "/radar/foto/saas/2026-12-10/01.webp",
+      "w": 1200,
+      "h": 628,
+      "tur": "paylasim",
+      "alt": "7Learnings kurucusu Felix Hoffmann'ın yer aldığı The SaaS Podcast bölüm kapağı",
+      "kaynak": "https://saasclub.io/podcast/predictive-pricing-felix-hoffmann-7learnings/"
     }
   ],
   "solo-founder/2026-09-01": [
