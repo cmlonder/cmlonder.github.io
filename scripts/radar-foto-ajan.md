@@ -42,6 +42,8 @@ PR açma.
 
 - Hiçbir biçimde kadın görünmeyecek: fotoğraf, çizim, oyun karakteri, avatar,
   heykel, köşedeki minik profil resmi, arka plandaki figür. Emin değilsen ele.
+  Ürün ekranı, şablon galerisi, telefon ekranı ya da kalabalık oyun
+  sahnesindeki küçük fotoğraf ve figürler de buna dahil.
 - Müstehcen hiçbir şey yok.
 - Genel ölçü Ehl-i Sünnet anlayışına uygunluk. Bunlar da elenir: içki (şişe,
   kadeh, bar, bira, kokteyl, içki reklamı), kumar (kumarhane, slot makinesi,

@@ -1452,14 +1452,6 @@
       "tur": "ekran",
       "alt": "Minami Lane oyunundan ekran görüntüsü",
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2678990/ss_d6f92e4e5a4c9ff82c66b66bb4aba4b4d1f339be.1920x1080.jpg?t=1795773851"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-09-20/03.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "ekran",
-      "alt": "Minami Lane oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2678990/ss_a38d8d3b2c78a34be5f72118d9ded64573aa915b.1920x1080.jpg?t=1795773851"
     }
   ],
   "indie-postmortem/2026-09-21": [
@@ -1656,14 +1648,6 @@
   ],
   "indie-postmortem/2026-09-29": [
     {
-      "src": "/radar/foto/indie-postmortem/2026-09-29/01.webp",
-      "w": 460,
-      "h": 215,
-      "tur": "kapak",
-      "alt": "Nomad Survival oyununun Steam kapak görseli",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1929870/header.jpg?t=1758053274"
-    },
-    {
       "src": "/radar/foto/indie-postmortem/2026-09-29/02.webp",
       "w": 1200,
       "h": 675,
@@ -1820,14 +1804,6 @@
       "tur": "ekran",
       "alt": "The Roottrees are Dead oyunundan ekran görüntüsü",
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2754380/ss_f7df5d0b71a2a7f8a84af945a6324c2e51c4965e.1920x1080.jpg?t=1794329063"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-10-06/02.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "ekran",
-      "alt": "The Roottrees are Dead oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2754380/ss_6caf606c6def8bbb20d980a01523e454ff21f37b.1920x1080.jpg?t=1794329063"
     },
     {
       "src": "/radar/foto/indie-postmortem/2026-10-06/03.webp",
@@ -2859,14 +2835,6 @@
       "tur": "ekran",
       "alt": "Merchant 64 oyunundan ekran görüntüsü",
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3440000/fe328eafbf06fbce7efff1f0343255d3ff778f76/ss_fe328eafbf06fbce7efff1f0343255d3ff778f76.1920x1080.jpg?t=1743404432"
-    },
-    {
-      "src": "/radar/foto/indie-postmortem/2026-11-21/03.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "ekran",
-      "alt": "Merchant 64 oyunundan ekran görüntüsü",
-      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3440000/9e52a64a58d2cc2c98ec8203bb4bbe8e44c52a79/ss_9e52a64a58d2cc2c98ec8203bb4bbe8e44c52a79.1920x1080.jpg?t=1743404432"
     }
   ],
   "indie-postmortem/2026-11-22": [],
@@ -5347,14 +5315,6 @@
       "kaynak": "https://posthog.com/images/og/default.png"
     },
     {
-      "src": "/radar/foto/saas/2026-10-05/02.webp",
-      "w": 1200,
-      "h": 630,
-      "tur": "paylasim",
-      "alt": "Posthog hakkında posthog.com sayfasının paylaşım görseli",
-      "kaynak": "https://posthog.com/compare/best-amplitude-alternatives"
-    },
-    {
       "src": "/radar/foto/saas/2026-10-05/03.webp",
       "w": 1200,
       "h": 630,
@@ -7652,14 +7612,6 @@
       "kaynak": "https://shipfa.st/shareMain.png"
     },
     {
-      "src": "/radar/foto/solo-founder/2026-10-05/02.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "paylasim",
-      "alt": "Untitled Ui ve Shipfast hakkında youtube.com sayfasının paylaşım görseli",
-      "kaynak": "https://www.youtube.com/watch?v=cb30wQnPREA"
-    },
-    {
       "src": "/radar/foto/solo-founder/2026-10-05/03.webp",
       "w": 1200,
       "h": 630,
@@ -7744,14 +7696,6 @@
       "tur": "paylasim",
       "alt": "Testimonial ve Visualizee hakkında getlatka.com sayfasının paylaşım görseli",
       "kaynak": "https://getlatka.com/companies/testimonial-io"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-10-10/03.webp",
-      "w": 1200,
-      "h": 675,
-      "tur": "paylasim",
-      "alt": "Testimonial ve Visualizee hakkında sofarbot.com sayfasının paylaşım görseli",
-      "kaynak": "https://www.sofarbot.com/stories/visualizee-piotr-obidowski-7698-mrr"
     }
   ],
   "solo-founder/2026-10-11": [
@@ -8246,14 +8190,6 @@
       "tur": "logo",
       "alt": "framerusercontent.com logosu",
       "kaynak": "https://framerusercontent.com/images/H5PqdVtaYZ0FhMbbf7EjTKuxgEM.png"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-11-15/03.webp",
-      "w": 1200,
-      "h": 630,
-      "tur": "paylasim",
-      "alt": "Traf Ios Icons ve Native Templates hakkında framerusercontent.com sayfasının paylaşım görseli",
-      "kaynak": "https://framerusercontent.com/images/DjweiFr6bkVo04fyCVmcFu3LKU.webp"
     }
   ],
   "solo-founder/2026-11-16": [
@@ -8483,22 +8419,6 @@
     }
   ],
   "solo-founder/2026-12-03": [
-    {
-      "src": "/radar/foto/solo-founder/2026-12-03/01.webp",
-      "w": 480,
-      "h": 360,
-      "tur": "paylasim",
-      "alt": "Liinks ve Play Designer Pro hakkında finance.biggo.com sayfasının paylaşım görseli",
-      "kaynak": "https://finance.biggo.com/podcast/4b179d35e0a91da6"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-12-03/02.webp",
-      "w": 1200,
-      "h": 630,
-      "tur": "paylasim",
-      "alt": "Liinks ve Play Designer Pro hakkında mindyourbusiness.appsumo.com sayfasının paylaşım görseli",
-      "kaynak": "https://mindyourbusiness.appsumo.com/p/boring-part-2"
-    },
     {
       "src": "/radar/foto/solo-founder/2026-12-03/03.webp",
       "w": 1200,

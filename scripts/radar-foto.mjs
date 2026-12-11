@@ -417,6 +417,8 @@ Sana bültenin konusu ve numaralı aday görseller veriliyor. Görevin:
 2. Şunları KESİNLİKLE ele (red listesine yaz):
    - Kadın ya da kız çocuğu görünen her görsel: fotoğraf, çizim, oyun karakteri, avatar,
      heykel, küçücük bir profil resmi, arka planda bir figür bile olsa. Emin değilsen ele.
+     Ürün ekranı, şablon galerisi, telefon ekranı ya da kalabalık oyun sahnesindeki küçük
+     fotoğraf ve figürler de dahil.
    - Müstehcen, çıplaklık içeren ya da imalı her şey.
    - Ehl-i Sünnet ölçüsüne aykırı her şey: içki (şişe, kadeh, bar, bira, kokteyl), kumar
      (kumarhane, slot makinesi, rulet, poker, bahis, "jackpot"), domuz (kumbara domuzu dahil),
