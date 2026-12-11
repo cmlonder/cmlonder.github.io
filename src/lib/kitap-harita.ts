@@ -25,7 +25,8 @@ const KISIMLAR: Record<string, Kisim[]> = {
     { bas: 182, ad: 'Kurumsal seyahat ve ödeme' },
     { bas: 195, ad: 'Algoritmik rekabet' },
     { bas: 201, ad: 'Dijital havayolu' },
-    { bas: 211, ad: 'Yapay zekâ ve gelecek' },
+    { bas: 211, ad: 'Yapay zekâ ve ajanlar' },
+    { bas: 239, ad: 'Geleceğin havayolu' },
   ],
 };
 

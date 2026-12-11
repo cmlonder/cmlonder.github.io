@@ -31,7 +31,7 @@ export const ROTALAR: Record<string, Rota[]> = {
       ad: 'Kitabın iskeleti',
       ikon: 'pusula',
       neden: 'Her büyük kısmın giriş bölümü; bir oturuşta bütün haritayı kafana yerleştirmek için.',
-      bolumler: b('c002', 'c004', 'c007', 'c017', 'c034', 'c065', 'c095', 'c106', 'c127', 'c131', 'c170', 'c204', 'c239'),
+      bolumler: b('c002', 'c004', 'c007', 'c017', 'c034', 'c065', 'c095', 'c106', 'c127', 'c131', 'c170', 'c204', 'c211', 'c239', 'c256'),
     },
     {
       id: 'gelir-yonetimi',
@@ -73,7 +73,21 @@ export const ROTALAR: Record<string, Rota[]> = {
       ad: 'Yapay zekâ ajanları',
       ikon: 'robot',
       neden: 'Arama, kişiselleştirme ve rezervasyon yapan ajanların seyahat satışını nasıl değiştirdiği.',
-      bolumler: b('c211', 'c220', 'c225-c235', 'c237', 'c244', 'c248'),
+      bolumler: b('c211', 'c220-c221', 'c225-c238', 'c244', 'c248'),
+    },
+    {
+      id: 'yapay-zeka-tarihi',
+      ad: 'Yapay zekâ buraya nasıl geldi',
+      ikon: 'cip',
+      neden: 'Turing\'den bugünkü dil modellerine uzanan yol ve yapay zekânın havacılıkta yöneylem araştırmasıyla nerede buluştuğu.',
+      bolumler: b('c211-c219', 'c222-c224', 'c247'),
+    },
+    {
+      id: 'gelecek',
+      ad: 'Geleceğin havayolu',
+      ikon: 'ucak',
+      neden: 'Planlamadan kişiselleştirmeye, kuantumdan blokzincire kadar önümüzdeki on yılda havayolu satışını neyin değiştireceği.',
+      bolumler: b('c239-c246', 'c249-c256'),
     },
   ],
 };

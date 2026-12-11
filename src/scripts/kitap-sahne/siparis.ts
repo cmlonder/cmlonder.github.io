@@ -57,7 +57,7 @@ class Siparis extends Sahne {
     c.addEventListener('change', () => { irops = c.checked; kalem[3].d = irops ? -1 : Math.max(0, kalem[3].d); ciz(); });
     this.dugme('Baştan', () => { kalem.forEach(x => (x.d = 0)); irops = false; c.checked = false; ciz(); this.metin.textContent = ''; }, k);
     ciz();
-    this.metin.textContent = 'Önce teklif var; sipariş olunca her kalem kendi yolunda ilerler. Düğmelerle sırayla ilerlet.';
+    this.metin.textContent = 'Önce teklif var; sipariş olunca her kalem kendi yolunda ilerler.';
   }
 
   private pnr(k: HTMLElement) {

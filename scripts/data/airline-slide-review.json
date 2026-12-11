@@ -848,5 +848,1096 @@
       "section": "konu-4",
       "title": "4. Zamanı me Metni Anlamak: Tekrarlayan Yapay Sinir Ağları (RNN) ve LSTM"
     }
+  },
+  "c216": {
+    "89066bbe919d/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekânın Evrim Yolculuğu",
+      "label": "Sunumun kapağı"
+    },
+    "89066bbe919d/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekânın Evrim Yolculuğu",
+      "label": "Yapay zekânın dört sıçraması"
+    },
+    "89066bbe919d/03.webp": {
+      "section": "konu-2",
+      "title": "2.1. Rastgele Orman Algoritmasının Mantığı ve Tarihsel Gelişimi",
+      "label": "Kalabalığın bilgeliği ve algoritmik kararlar"
+    },
+    "89066bbe919d/05.webp": {
+      "section": "konu-3",
+      "title": "2.2. Rastgele Ormanlar ve Gradient Boosting Machines (GBM) Karşılaştırması",
+      "label": "Karar mekanizmalarının çarpışması: RF ve GBM"
+    },
+    "89066bbe919d/06.webp": {
+      "section": "konu-5",
+      "title": "3.1. Mojave Çölü'ndeki İlk Başarısızlık (2004)",
+      "label": "Laboratuvardan gerçek dünyaya"
+    },
+    "89066bbe919d/07.webp": {
+      "section": "konu-6",
+      "title": "3.2. Stanford ve Stanley'in Tarihi Zaferi (2005)",
+      "label": "2005: Fiziksel otonomide kırılma noktası"
+    },
+    "89066bbe919d/08.webp": {
+      "section": "konu-7",
+      "title": "4. Kaba Kuvvet Hesabından Dil Anlamaya: IBM Watson ve Jeopardy! Başarısı",
+      "label": "Kaba güçten nüans ve kavrayışa geçiş"
+    },
+    "89066bbe919d/09.webp": {
+      "section": "konu-7",
+      "title": "4. Kaba Kuvvet Hesabından Dil Anlamaya: IBM Watson ve Jeopardy! Başarısı",
+      "label": "2011: IBM Watson'ın Jeopardy! zaferi"
+    },
+    "89066bbe919d/10.webp": {
+      "section": "konu-8",
+      "title": "5. Yaratıcı Yapay Zekânın Şafağı: Üretken Çekişmeli Ağlar (GANs)",
+      "label": "Olanı anlamaktan yeni olanı üretmeye"
+    },
+    "89066bbe919d/12.webp": {
+      "section": "konu-9",
+      "title": "6. Sonuç ve Temel Çıkarımlar",
+      "label": "Yapay zekânın bütünleşik evrim çerçevesi"
+    },
+    "89066bbe919d/13.webp": {
+      "section": "konu-9",
+      "title": "6. Sonuç ve Temel Çıkarımlar",
+      "label": "Geleceğin mimarisini okumak"
+    }
+  },
+  "c217": {
+    "7cafdce383b8/01.webp": {
+      "section": "konu-1",
+      "title": "Yapay Zekanın Dönüm Noktaları: AlphaGo’dan ChatGPT’ye Uzanan Devrim",
+      "label": "Sunumun kapağı"
+    },
+    "7cafdce383b8/02.webp": {
+      "section": "konu-1",
+      "title": "Yapay Zekanın Dönüm Noktaları: AlphaGo’dan ChatGPT’ye Uzanan Devrim"
+    },
+    "7cafdce383b8/06.webp": {
+      "section": "konu-3",
+      "title": "2. Doğal Dil İşlemede Mimarî Devrim: Transformer (2017)",
+      "label": "2017: Mimari devrim"
+    },
+    "7cafdce383b8/08.webp": {
+      "section": "konu-5",
+      "title": "🗓️ 2018: GPT-1 — Temellerin Atılması",
+      "label": "Mimarinin ölçeklenmesi: GPT serisi"
+    },
+    "7cafdce383b8/12.webp": {
+      "section": "konu-9",
+      "title": "5. Sonuç ve Önemli Çıkarımlar",
+      "label": "Bugünün yapay zekâsı bir gecede ortaya çıkmadı"
+    }
+  },
+  "c218": {
+    "b18e5de7c659/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekâ Evriminde Yeni Bir Çağ",
+      "label": "Sunumun kapağı"
+    },
+    "b18e5de7c659/02.webp": {
+      "section": "konu-5",
+      "title": "3. Tepkisel Chatbotlardan Otonom Ajanlara: ChatGPT—Operator"
+    },
+    "b18e5de7c659/08.webp": {
+      "section": "konu-9",
+      "title": "4.3 Protokollerin Karşılaştırması (MCP vs. A2A)"
+    },
+    "b18e5de7c659/10.webp": {
+      "section": "konu-5",
+      "title": "3. Tepkisel Chatbotlardan Otonom Ajanlara: ChatGPT—Operator",
+      "label": "Operator ile uçtan uca iş akışı"
+    }
+  },
+  "c219": {
+    "1bb4aba7c41d/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekâ Dünyasında Büyük Beklentiler ve Gerçekler",
+      "label": "Sunumun kapağı"
+    },
+    "1bb4aba7c41d/02.webp": {
+      "section": "konu-7",
+      "title": "4. Tarihten Günümüze: \"Yapay Zekâ Kışları\" ve Aşırı Vaatlerin Tehlikesi"
+    },
+    "1bb4aba7c41d/04.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekâ Dünyasında Büyük Beklentiler ve Gerçekler"
+    },
+    "1bb4aba7c41d/05.webp": {
+      "section": "konu-4",
+      "title": "2.2. GPT-5 ve GPT-5.1 Süreci"
+    }
+  },
+  "c220": {
+    "611c686f7a8d/01.webp": {
+      "section": "konu-1",
+      "title": "Yapay Zekâ Destekli Arama ve SEO'nun Geleceği: Dijital Görünürlükte Yeni Dönem",
+      "label": "Sunumun kapağı"
+    },
+    "611c686f7a8d/03.webp": {
+      "section": "konu-2",
+      "title": "Yapay Zekânın Geçmişten Günümüze Gelişimi",
+      "label": "Beklentiler ve gerçekler: Yapay zekâ kışından uyanış"
+    },
+    "611c686f7a8d/05.webp": {
+      "section": "konu-6",
+      "title": "Yeni Dönem: Google AI Overview ve Gemini Entegrasyonu",
+      "label": "14 Mayıs 2024: Arama sonuç sayfasının yeniden inşası"
+    },
+    "611c686f7a8d/06.webp": {
+      "section": "konu-6",
+      "title": "Yeni Dönem: Google AI Overview ve Gemini Entegrasyonu"
+    },
+    "611c686f7a8d/07.webp": {
+      "section": "konu-4",
+      "title": "SERP Mimarisi ve Ticari Gerilim"
+    },
+    "611c686f7a8d/08.webp": {
+      "section": "konu-5",
+      "title": "Sektörel Uygulama: Otel Web Siteleri ve Komisyon Yönetimi",
+      "label": "Konaklama sektörünün temel çatışması: Doğrudan trafik ve komisyonlar"
+    },
+    "611c686f7a8d/09.webp": {
+      "section": "konu-5",
+      "title": "Sektörel Uygulama: Otel Web Siteleri ve Komisyon Yönetimi",
+      "label": "Gelir sızıntısına karşı doğrudan rezervasyon boru hattı"
+    },
+    "611c686f7a8d/10.webp": {
+      "section": "konu-5",
+      "title": "Sektörel Uygulama: Otel Web Siteleri ve Komisyon Yönetimi",
+      "label": "Kesişim noktası: Yapay zekâ çağında doğrudan rezervasyon"
+    },
+    "611c686f7a8d/11.webp": {
+      "section": "konu-7",
+      "title": "Sonuç ve Öne Çıkan Çıkarımlar",
+      "label": "Yeni dönem için hayatta kalma stratejisi"
+    }
+  },
+  "c221": {
+    "12ef013cb41b/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Arama Motorlarında Yeni Bir Dönemin Şafağı",
+      "label": "Sunumun kapağı"
+    },
+    "12ef013cb41b/02.webp": {
+      "section": "konu-4",
+      "title": "4. Pazar Gerçekliği: Mevcut Hakimiyet vs. Gelecek Trendleri",
+      "label": "Pazar payı: Google ve yapay zekâ araması"
+    },
+    "12ef013cb41b/06.webp": {
+      "section": "konu-2",
+      "title": "2. Sıfır Tıklamalı Aramalar (Zero-Click Searches) ve \"Kısır Döngü\" Tehdidi",
+      "label": "Kısır döngü problemi"
+    }
+  },
+  "c222": {
+    "30ff028243ab/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat ve Havacılıkta Yeni Bir Problem Çözme Çağı",
+      "label": "Sunumun kapağı"
+    },
+    "30ff028243ab/12.webp": {
+      "section": "konu-5",
+      "title": "5. Karmaşık Optimizasyon Problemlerinde Makine Öğrenmesinin Rolü",
+      "label": "Deneysel sınır: NP-zor problemlerle yüzleşmek"
+    }
+  },
+  "c223": {
+    "c72702404f3f/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılıkta Yapay Zekâ Devrimi ve Değişen Paradigmalar",
+      "label": "Sunumun kapağı"
+    },
+    "c72702404f3f/05.webp": {
+      "section": "konu-2",
+      "title": "2.1. Michael I. Jordan’ın Pazaryeri Vizyonu"
+    },
+    "c72702404f3f/14.webp": {
+      "section": "konu-9",
+      "title": "5.2. Geleceğe Bakış"
+    }
+  },
+  "c224": {
+    "108aa60d8d68/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılıkta Yapay Zekanın \"Kara Kutu\" Çıkmazı",
+      "label": "Sunumun kapağı"
+    }
+  },
+  "c225": {
+    "6b050bd529fc/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Deneyiminde Yeni Bir Çağ",
+      "label": "Sunumun kapağı"
+    },
+    "6b050bd529fc/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Deneyiminde Yeni Bir Çağ",
+      "label": "Açıklanabilir yapay zekâdan eyleme dönük kişiselleştirmeye"
+    },
+    "6b050bd529fc/03.webp": {
+      "section": "konu-2",
+      "title": "2. Kişiselleştirmenin Arkasındaki Teknolojik Güçler",
+      "label": "Kişiselleştirme motorunun girdileri"
+    },
+    "6b050bd529fc/05.webp": {
+      "section": "konu-7",
+      "title": "3.4. Hassas Reklam Hedeflemesi (Precision Ad Targeting)"
+    },
+    "6b050bd529fc/09.webp": {
+      "section": "konu-9",
+      "title": "4. Sonuç ve Önemli Çıkarımlar"
+    },
+    "6b050bd529fc/10.webp": {
+      "section": "konu-9",
+      "title": "4. Sonuç ve Önemli Çıkarımlar"
+    }
+  },
+  "c226": {
+    "ee47ccd620bc/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekânın Günlük Hayattaki Dönüşümü",
+      "label": "Sunumun kapağı"
+    },
+    "ee47ccd620bc/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekânın Günlük Hayattaki Dönüşümü",
+      "label": "Temel çizgi: Öngörücü makine öğrenimi"
+    }
+  },
+  "c227": {
+    "ae87dd1136a9/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekada Yeni Perde ve Yüksek Beklentiler",
+      "label": "Sunumun kapağı"
+    },
+    "ae87dd1136a9/06.webp": {
+      "section": "konu-9",
+      "title": "4. Agentic AI'ın Önündeki 5 Temel Muhakeme (Reasoning) Engeli"
+    },
+    "ae87dd1136a9/10.webp": {
+      "section": "konu-2",
+      "title": "2. Agentic AI Nedir ve Nasıl Çalışır?"
+    }
+  },
+  "c228": {
+    "ddb640fcff9c/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Planlamasında Yeni Bir Çağ",
+      "label": "Sunumun kapağı"
+    },
+    "ddb640fcff9c/02.webp": {
+      "section": "konu-2",
+      "title": "2. Geleneksel Arama Sistemlerinden Otonom Yapay Zekaya Geçiş",
+      "label": "Kuralların ötesi: Geleneksel sistemler ve ajan tabanlı yapay zekâ"
+    },
+    "ddb640fcff9c/03.webp": {
+      "section": "konu-2",
+      "title": "2. Geleneksel Arama Sistemlerinden Otonom Yapay Zekaya Geçiş",
+      "label": "Arama çağının sonu, konuşmaya dayalı planlamanın başlangıcı"
+    },
+    "ddb640fcff9c/05.webp": {
+      "section": "konu-4",
+      "title": "Hava Yolu AI Ajanı (Airline AI Agent)"
+    },
+    "ddb640fcff9c/07.webp": {
+      "section": "konu-9",
+      "title": "5. Yolcu Tercihlerinin Derinlemesine Analizi: Statik Verilerin Ötesi",
+      "label": "Sistemi besleyen zekâ: 5 katmanlı tercih ajanı"
+    },
+    "ddb640fcff9c/09.webp": {
+      "section": "konu-5",
+      "title": "Otel AI Ajanı (Hotel AI Agent)",
+      "label": "Doğrudan dağıtım ve OTA hâkimiyeti"
+    },
+    "ddb640fcff9c/10.webp": {
+      "section": "konu-10",
+      "title": "6. Sonuç ve Önemli Çıkarımlar",
+      "label": "Zekâ hiyerarşisinde liderlik mi, geride kalmak mı?"
+    }
+  },
+  "c229": {
+    "63b485ed1b7a/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Planlamasında İnsan Tıklamasından Ajan Otonomisine",
+      "label": "Sunumun kapağı"
+    },
+    "63b485ed1b7a/04.webp": {
+      "section": "konu-9",
+      "title": "4.1 Küresel Dağıtım Sistemleri (GDS) İçin Tehdit"
+    },
+    "63b485ed1b7a/06.webp": {
+      "section": "konu-11",
+      "title": "5. Sonuç ve Önemli Çıkarımlar (Key Takeaways)"
+    }
+  },
+  "c230": {
+    "1900dd2a3303/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekâ Ajanları (Agentic AI) Seyahati Nasıl Değiştiriyor?",
+      "label": "Sunumun kapağı"
+    },
+    "1900dd2a3303/02.webp": {
+      "section": "konu-2",
+      "title": "2. Seyahat İçi Ajan Mimarisinin Çalışma Prensibi"
+    },
+    "1900dd2a3303/07.webp": {
+      "section": "konu-2",
+      "title": "2. Seyahat İçi Ajan Mimarisinin Çalışma Prensibi",
+      "label": "İş akışı: İteratif mükemmellik"
+    },
+    "1900dd2a3303/08.webp": {
+      "section": "konu-9",
+      "title": "4.1. Performans ve Güvenilirlik Sorunları",
+      "label": "Aralık 2025 gerçeklik kontrolü"
+    },
+    "1900dd2a3303/10.webp": {
+      "section": "konu-9",
+      "title": "4.1. Performans ve Güvenilirlik Sorunları",
+      "label": "Beklenmedik davranışların temeli: Bileşik hatalar"
+    }
+  },
+  "c231": {
+    "f68a072ab3f1/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Pasif Botlardan Otonom Yapay Zeka Ajanlarına",
+      "label": "Sunumun kapağı"
+    },
+    "f68a072ab3f1/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Pasif Botlardan Otonom Yapay Zeka Ajanlarına"
+    },
+    "f68a072ab3f1/03.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Pasif Botlardan Otonom Yapay Zeka Ajanlarına",
+      "label": "Yapay zekâ artık bağımsız bir dağıtım kanalı"
+    },
+    "f68a072ab3f1/12.webp": {
+      "section": "konu-4",
+      "title": "4. Büyümenin Önündeki Engel: Kimlik Doğrulama ve Yetkilendirme (Authentication & Authorization)",
+      "label": "Uçtan uca yapay zekâ dağıtım mimarisi"
+    },
+    "f68a072ab3f1/13.webp": {
+      "section": "konu-5",
+      "title": "5. Sonuç ve Temel Çıkarımlar",
+      "label": "Dağıtım stratejisini makineler için yeniden kurma zamanı"
+    }
+  },
+  "c232": {
+    "59f0973ebb3b/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Dağıtımında Yeni Bir Dönem",
+      "label": "Sunumun kapağı"
+    },
+    "59f0973ebb3b/02.webp": {
+      "section": "konu-9",
+      "title": "Zorlananlar: Küçülen Pasta İçin Rekabet Eden Aracılar",
+      "label": "Yerleşik aktörler daralan bir pasta için rekabet ediyor"
+    },
+    "59f0973ebb3b/04.webp": {
+      "section": "konu-3",
+      "title": "Aktörlerin Detaylı Sektörel Analizi:",
+      "label": "Seyahat aracılarının güncel anatomisi ve kırılganlıkları"
+    },
+    "59f0973ebb3b/05.webp": {
+      "section": "konu-3",
+      "title": "Aktörlerin Detaylı Sektörel Analizi:",
+      "label": "Veri toplayıcılar müşteriden bir adım uzakta"
+    },
+    "59f0973ebb3b/08.webp": {
+      "section": "konu-5",
+      "title": "Satış Noktası (POS) Mülkiyetinin El Değiştirmesi ve Teknik Mimari",
+      "label": "Doğrudan dağıtımı mümkün kılan yeni havayolu mimarisi"
+    },
+    "59f0973ebb3b/10.webp": {
+      "section": "konu-8",
+      "title": "Kazananlar: Doğrudan Hizmet Sağlayıcılar (Suppliers)"
+    }
+  },
+  "c233": {
+    "f86894d264c6/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Değer Zincirinde Yeni Bir Dönem",
+      "label": "Sunumun kapağı"
+    },
+    "f86894d264c6/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Değer Zincirinde Yeni Bir Dönem",
+      "label": "MCP: Doğrudan dağıtımın yeni teknolojik katmanı"
+    },
+    "f86894d264c6/03.webp": {
+      "section": "konu-3",
+      "title": "3. Aracılar İçin Dönüşüm ve Risk Analizi",
+      "label": "Makro değişim: Seyahat değer zincirinin yeniden yapılanması"
+    },
+    "f86894d264c6/05.webp": {
+      "section": "konu-4",
+      "title": "3.1. Arama Motorları ve Metasearch (Fiyat Karşılaştırma) Platformları",
+      "label": "Keşif katmanının çöküşü"
+    },
+    "f86894d264c6/09.webp": {
+      "section": "konu-7",
+      "title": "3.4. Küresel Dağıtım Sistemleri (GDS): Kısa ve Uzun Vadeli Senaryolar",
+      "label": "GDS ikilemi: Hibrit çağ ve benzersiz içerik eksikliği"
+    },
+    "f86894d264c6/10.webp": {
+      "section": "konu-3",
+      "title": "3. Aracılar İçin Dönüşüm ve Risk Analizi"
+    },
+    "f86894d264c6/12.webp": {
+      "section": "konu-9",
+      "title": "5. Özet ve Temel Çıkarımlar"
+    }
+  },
+  "c234": {
+    "224e9607f48d/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Sorulara Cevap Vermekten Rezervasyon Yapmaya – YZ'nin Yeni Boyutu",
+      "label": "Sunumun kapağı"
+    },
+    "224e9607f48d/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Sorulara Cevap Vermekten Rezervasyon Yapmaya – YZ'nin Yeni Boyutu",
+      "label": "Geleneksel ve üretken yapay zekâ"
+    },
+    "224e9607f48d/05.webp": {
+      "section": "konu-3",
+      "title": "3. Seyahat Altyapısının Dönüşümü: ATPCO ve GDS’in Geleceği"
+    },
+    "224e9607f48d/07.webp": {
+      "section": "konu-3",
+      "title": "3. Seyahat Altyapısının Dönüşümü: ATPCO ve GDS’in Geleceği"
+    },
+    "224e9607f48d/09.webp": {
+      "section": "konu-3",
+      "title": "3. Seyahat Altyapısının Dönüşümü: ATPCO ve GDS’in Geleceği"
+    }
+  },
+  "c235": {
+    "c01d96725a24/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekada Ajan Dönemi ve Evrim Yolculuğu",
+      "label": "Sunumun kapağı"
+    },
+    "c01d96725a24/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekada Ajan Dönemi ve Evrim Yolculuğu"
+    }
+  },
+  "c236": {
+    "d4442e525ad2/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Sektöründe Otonom Yapay Zeka (Agentic AI) Devrimi",
+      "label": "Sunumun kapağı"
+    },
+    "d4442e525ad2/13.webp": {
+      "section": "konu-8",
+      "title": "6. Sonuç ve Temel Çıkarımlar (Key Takeaways)",
+      "label": "Yeni denge: Bağlamı çeviren ve yükü taşıyan altyapı"
+    }
+  },
+  "c237": {
+    "1d2d325b5a51/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Otonom Ajanlar Çağında Dijital Etkileşim",
+      "label": "Sunumun kapağı"
+    },
+    "1d2d325b5a51/06.webp": {
+      "section": "konu-3",
+      "title": "2.2. Yeni Ticari Model ve MCP Sunucuları (GDS vs. Hava Yolları)",
+      "label": "Ajan orkestrasyonu: MCP sunucularının birlikte yaşamı"
+    },
+    "1d2d325b5a51/10.webp": {
+      "section": "konu-7",
+      "title": "4.1. Davanın Perde Arkası ve Arka Plan",
+      "label": "Ekosistem kuralları çatırdıyor: Hukuki savaş meydanı"
+    },
+    "1d2d325b5a51/12.webp": {
+      "section": "konu-10",
+      "title": "5. Sonuç ve Öne Çıkan Çıkarımlar"
+    }
+  },
+  "c238": {
+    "99d3ab2ebdf1/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekâ Savaşları ve Büyük İroni",
+      "label": "Sunumun kapağı"
+    },
+    "99d3ab2ebdf1/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zekâ Savaşları ve Büyük İroni",
+      "label": "Amazon, Bezos ve Perplexity ironisi"
+    },
+    "99d3ab2ebdf1/05.webp": {
+      "section": "konu-3",
+      "title": "3. Senaryo A: Amazon Kazanırsa – İzin Tabanlı (Permission-Based) Seyahat Ekosistemi"
+    },
+    "99d3ab2ebdf1/12.webp": {
+      "section": "konu-5",
+      "title": "5. Karşılaştırma Matrisi: Mahkeme Kararının Seyahat Paydaşlarına Etkisi"
+    },
+    "99d3ab2ebdf1/14.webp": {
+      "section": "konu-6",
+      "title": "6. Sonuç ve Önemli Çıkarımlar (Takeaways)"
+    }
+  },
+  "c239": {
+    "c9eabb6127da/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Fırsatları Yakalamak ve Havacılıkta Yeni Dönem",
+      "label": "Sunumun kapağı"
+    },
+    "c9eabb6127da/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Fırsatları Yakalamak ve Havacılıkta Yeni Dönem",
+      "label": "İlk hamle avantajı ve fırsatların çarpan etkisi"
+    },
+    "c9eabb6127da/03.webp": {
+      "section": "konu-2",
+      "title": "2. Geçmişin Dersleri: Yeniliğe Uyum Sağlayamayan Devlerin Çöküşü",
+      "label": "Hareketsizliğin bedeli ve tarihsel uyarılar"
+    },
+    "c9eabb6127da/04.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Fırsatları Yakalamak ve Havacılıkta Yeni Dönem",
+      "label": "Koltuk satışından bütünleşik teklif ve siparişlere geçiş"
+    },
+    "c9eabb6127da/05.webp": {
+      "section": "konu-5",
+      "title": "4.1. Yapay Zekâ Asistanları ve Ajan Yapay Zekâ (Agentic AI)",
+      "label": "Yapay zekâ ile uçtan uca kesintisiz seyahat"
+    },
+    "c9eabb6127da/06.webp": {
+      "section": "konu-5",
+      "title": "4.1. Yapay Zekâ Asistanları ve Ajan Yapay Zekâ (Agentic AI)",
+      "label": "Ajan tabanlı yapay zekâ ve kurumsal seyahat yönetimi"
+    },
+    "c9eabb6127da/07.webp": {
+      "section": "konu-7",
+      "title": "4.3. Blokzincir (Blockchain) Teknolojisi",
+      "label": "Aracıların ortadan kalktığı yeni dağıtım ağı"
+    },
+    "c9eabb6127da/08.webp": {
+      "section": "konu-3",
+      "title": "3. Yapay Zekâ Çağında Havayolu Pazarlama Planlaması",
+      "label": "Yapay zekâ destekli pazarlama planlaması"
+    },
+    "c9eabb6127da/09.webp": {
+      "section": "konu-8",
+      "title": "5. Kurumsal Kültür, Stratejik Çeviklik ve Sonuç",
+      "label": "Dönüşümün gerçek motoru stratejik çeviklik"
+    }
+  },
+  "c240": {
+    "f9cf4cc0bfb0/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Yapay Zeka Havayolu Planlamasını Nasıl Değiştiriyor?",
+      "label": "Sunumun kapağı"
+    },
+    "f9cf4cc0bfb0/02.webp": {
+      "section": "konu-6",
+      "title": "Planlama Aşamalarının Karşılaştırmalı Özeti",
+      "label": "Üç planlama aşaması ve zaman ufukları"
+    },
+    "f9cf4cc0bfb0/03.webp": {
+      "section": "konu-3",
+      "title": "2.1 Stratejik Planlama (Strategic Planning)",
+      "label": "Stratejik planlamanın temeli"
+    },
+    "f9cf4cc0bfb0/04.webp": {
+      "section": "konu-8",
+      "title": "Zorluklar ve Yan Etkiler",
+      "label": "Kalkış saati değişikliğinin yan etkileri"
+    },
+    "f9cf4cc0bfb0/05.webp": {
+      "section": "konu-7",
+      "title": "3. Çizelgelemede Yaklaşımlar: \"Sıfır Sayfa\" (Clean Sheet) vs. Artımlı (Warm Start) Planlama",
+      "label": "Artımlı ve sıfırdan planlama"
+    },
+    "f9cf4cc0bfb0/07.webp": {
+      "section": "konu-10",
+      "title": "5. Talep Odaklı Görevlendirme (Demand Driven Dispatch - D3)",
+      "label": "Talep odaklı görevlendirmede maliyet ve gelir dengesi"
+    },
+    "f9cf4cc0bfb0/08.webp": {
+      "section": "konu-11",
+      "title": "6. Sonuç ve Öne Çıkan Çıkarımlar",
+      "label": "Silolardan sonsuz döngüye"
+    }
+  },
+  "c241": {
+    "691d569e1dd9/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Sektöründe Yeni Bir Dönemin Eşiği",
+      "label": "Sunumun kapağı"
+    },
+    "691d569e1dd9/03.webp": {
+      "section": "konu-7",
+      "title": "3.1. İlk Dönemler ve İnternetin Etkisi (1985 - 1990'lar)"
+    },
+    "691d569e1dd9/12.webp": {
+      "section": "konu-12",
+      "title": "Yapısal Dönüşüm ve Sürekli Fiyatlandırma",
+      "label": "Ekosistem tanı matrisi: Paradigma kayması"
+    },
+    "d0052d412100/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Sektöründe Yeni Bir Dönemin Eşiği",
+      "label": "Sunumun kapağı"
+    },
+    "d0052d412100/02.webp": {
+      "section": "konu-7",
+      "title": "3.1. İlk Dönemler ve İnternetin Etkisi (1985 - 1990'lar)",
+      "label": "1985: Gelir yönetiminin katı temelleri"
+    },
+    "d0052d412100/03.webp": {
+      "section": "konu-7",
+      "title": "3.1. İlk Dönemler ve İnternetin Etkisi (1985 - 1990'lar)",
+      "label": "Kırılma noktası: İnternet ve GDS tekelinin sonu"
+    },
+    "d0052d412100/04.webp": {
+      "section": "konu-8",
+      "title": "3.2. Düşük Maliyetli Taşıyıcılar (LCC) ve Kısıtlamasız Tarifeler",
+      "label": "Pazar savaşları ve bağımsız talebin çöküşü"
+    },
+    "d0052d412100/06.webp": {
+      "section": "konu-9",
+      "title": "3.3. Rekabetçi Gelir Yönetimi (2000'lerin Başı)",
+      "label": "Rekabetçi gelir yönetimi: Ulaşılamayan denge"
+    },
+    "d0052d412100/10.webp": {
+      "section": "konu-4",
+      "title": "2.2. ATPCO’nun Belirsiz Geleceği"
+    },
+    "d0052d412100/14.webp": {
+      "section": "konu-13",
+      "title": "5. Sonuç ve Önemli Çıkarımlar (Key Takeaways)"
+    }
+  },
+  "c242": {
+    "c961a0ed8eed/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Satış ve Pazarlamasında Yapay Zekâ Devrimi",
+      "label": "Sunumun kapağı"
+    },
+    "c961a0ed8eed/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Satış ve Pazarlamasında Yapay Zekâ Devrimi",
+      "label": "Yapay zekâ sadece bir arayüz güncellemesi değil"
+    },
+    "c961a0ed8eed/03.webp": {
+      "section": "konu-2",
+      "title": "2. Müşteri Hizmetlerinde Yeni Dönem: Akıllı Chatbot'lar ve Hukuki Sorumluluklar",
+      "label": "Katı kurallardan insan benzeri işbirlikçilere"
+    },
+    "c961a0ed8eed/04.webp": {
+      "section": "konu-2",
+      "title": "2. Müşteri Hizmetlerinde Yeni Dönem: Akıllı Chatbot'lar ve Hukuki Sorumluluklar",
+      "label": "Halüsinasyonun maliyeti: Havayolu sorumluluğu"
+    },
+    "c961a0ed8eed/05.webp": {
+      "section": "konu-3",
+      "title": "3. Havayolu Web Sitelerinin Dönüşümü: Premium Leisure Seyahat Trendi",
+      "label": "Web arayüzlerinin dönüşümü: Esnek ve tematik arama"
+    },
+    "c961a0ed8eed/06.webp": {
+      "section": "konu-3",
+      "title": "3. Havayolu Web Sitelerinin Dönüşümü: Premium Leisure Seyahat Trendi",
+      "label": "E-ticaret dönüşüm matrisi"
+    },
+    "c961a0ed8eed/07.webp": {
+      "section": "konu-5",
+      "title": "5. Geleceğin Altyapısı: YZ Ajanları (AI Agents) ve Yüksek Hızlı Arama Motorları",
+      "label": "Tetikleyici nokta: Look-to-book oranında patlama"
+    },
+    "c961a0ed8eed/14.webp": {
+      "section": "konu-6",
+      "title": "6. Sonuç ve Havayolu Yöneticileri İçin Önemli Çıkarımlar"
+    }
+  },
+  "c243": {
+    "56a52c152a3a/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Dünyasında Yeni Bir Sayfa",
+      "label": "Sunumun kapağı"
+    },
+    "56a52c152a3a/02.webp": {
+      "section": "konu-5",
+      "title": "5. \"İntikam Seyahatleri\" Sonrası Dönem: Müşteri Elde Tutmanın Stratejik Önemi",
+      "label": "İntikam seyahatinin sonu ve yeni pazar bariyerleri"
+    },
+    "56a52c152a3a/03.webp": {
+      "section": "konu-5",
+      "title": "5. \"İntikam Seyahatleri\" Sonrası Dönem: Müşteri Elde Tutmanın Stratejik Önemi",
+      "label": "Edinimden elde tutmaya"
+    },
+    "56a52c152a3a/04.webp": {
+      "section": "konu-4",
+      "title": "4. Esnek Fiyatlandırma, AI Destekli Satış ve İş Ortaklıkları",
+      "label": "Ticari motorun evrimi: Sürekli fiyatlandırma"
+    },
+    "56a52c152a3a/05.webp": {
+      "section": "konu-4",
+      "title": "4. Esnek Fiyatlandırma, AI Destekli Satış ve İş Ortaklıkları",
+      "label": "Kurumsal satışların geleceği: İnsan ve yapay zekâ"
+    },
+    "74e06147e115/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Dünyasında Yeni Bir Sayfa",
+      "label": "Sunumun kapağı"
+    },
+    "74e06147e115/02.webp": {
+      "section": "konu-5",
+      "title": "5. \"İntikam Seyahatleri\" Sonrası Dönem: Müşteri Elde Tutmanın Stratejik Önemi",
+      "label": "İntikam seyahatinin sonu ve yeni makroekonomik gerçekler"
+    },
+    "74e06147e115/03.webp": {
+      "section": "konu-5",
+      "title": "5. \"İntikam Seyahatleri\" Sonrası Dönem: Müşteri Elde Tutmanın Stratejik Önemi",
+      "label": "Kazanım maliyetine karşı elde tutma"
+    },
+    "74e06147e115/04.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Dünyasında Yeni Bir Sayfa",
+      "label": "Geleceğin havacılık ekosistemini taşıyan üç sütun"
+    },
+    "74e06147e115/06.webp": {
+      "section": "konu-2",
+      "title": "2. Havayolu Filo Planlamasında Veri ve Sürdürülebilirlik Odaklı Dönüşüm",
+      "label": "Sürdürülebilirlik hedefleri ve dijital ikiz"
+    },
+    "74e06147e115/07.webp": {
+      "section": "konu-3",
+      "title": "3. Sadakat Programlarının Evrimi: Blokzincir ve Kişiselleştirme",
+      "label": "Sadakat programlarının blokzincirle dönüşümü"
+    },
+    "74e06147e115/09.webp": {
+      "section": "konu-4",
+      "title": "4. Esnek Fiyatlandırma, AI Destekli Satış ve İş Ortaklıkları",
+      "label": "Sürekli fiyatlandırma ile basamaklı biletlemenin sonu"
+    },
+    "74e06147e115/10.webp": {
+      "section": "konu-4",
+      "title": "4. Esnek Fiyatlandırma, AI Destekli Satış ve İş Ortaklıkları",
+      "label": "Kurumsal satışta yapay zekâ ve insan sentezi"
+    },
+    "74e06147e115/11.webp": {
+      "section": "konu-6",
+      "title": "6. Sonuç ve Sektör İçin Temel Çıkarımlar",
+      "label": "Paradigma değişimi: Geleneksel havacılık ve yeni nesil perakende"
+    }
+  },
+  "c244": {
+    "90946a31b653/01.webp": {
+      "section": "konu-1",
+      "title": "Yapay Zeka Asistanları ve Seyahat Deneyiminin Geleceği: Kapıdan Kapıya Yeni Bir Dönem",
+      "label": "Sunumun kapağı"
+    },
+    "90946a31b653/03.webp": {
+      "section": "konu-1",
+      "title": "Yapay Zeka Asistanları ve Seyahat Deneyiminin Geleceği: Kapıdan Kapıya Yeni Bir Dönem",
+      "label": "Yeni kullanıcı deneyimi üçlemesi"
+    },
+    "90946a31b653/04.webp": {
+      "section": "konu-4",
+      "title": "1.2. GPT ve Transformatör Mimarisinin Temelleri",
+      "label": "Büyük dil modelinin anatomisi"
+    },
+    "90946a31b653/06.webp": {
+      "section": "konu-6",
+      "title": "2.1. Öncü Seyahat Platformları ve AI Entegrasyonları",
+      "label": "Seyahatte yapay zekâ arenası"
+    },
+    "90946a31b653/07.webp": {
+      "section": "konu-6",
+      "title": "2.1. Öncü Seyahat Platformları ve AI Entegrasyonları",
+      "label": "Seyahatte yapay zekâ rekabet matrisi"
+    },
+    "90946a31b653/08.webp": {
+      "section": "konu-7",
+      "title": "2.2. Yeni Nesil Sesli ve Görüntülü Asistanlar: Alexa+ ve OpenAI Operator",
+      "label": "Yakın gelecek: 2025-2026 kırılma çizelgesi"
+    },
+    "90946a31b653/10.webp": {
+      "section": "konu-9",
+      "title": "3.1. Seyahat Planlamasının Karmaşıklığı ve Güven Unsuru"
+    },
+    "90946a31b653/11.webp": {
+      "section": "konu-11",
+      "title": "4. Gelecek Vizyonu: 2030'a Doğru \"Kapıdan Kapıya\" (Door-to-Door) Seyahat"
+    }
+  },
+  "c245": {
+    "5b9f8efb7da5/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Edenlerin Gerçekten Neye İhtiyacı Var?",
+      "label": "Sunumun kapağı"
+    },
+    "5b9f8efb7da5/03.webp": {
+      "section": "konu-3",
+      "title": "3. Mevcut Durum Analizi: Seyahat Uygulamaları Neden Geride Kalıyor?"
+    },
+    "5b9f8efb7da5/04.webp": {
+      "section": "konu-2",
+      "title": "2. Süper Uygulamalar (Super Apps) ve Yapay Zeka: Seyahatin Yeni Çehresi"
+    },
+    "5b9f8efb7da5/05.webp": {
+      "section": "konu-2",
+      "title": "2. Süper Uygulamalar (Super Apps) ve Yapay Zeka: Seyahatin Yeni Çehresi"
+    },
+    "5b9f8efb7da5/11.webp": {
+      "section": "konu-5",
+      "title": "5. Sonuç ve Önemli Çıkarımlar",
+      "label": "Sentez: Uçtan uca platform vizyonu"
+    }
+  },
+  "c246": {
+    "9f7127898294/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Web Siteleri Neden Değişmek Zorunda?",
+      "label": "Sunumun kapağı"
+    },
+    "9f7127898294/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havayolu Web Siteleri Neden Değişmek Zorunda?",
+      "label": "E-ticaretteki temel çelişki: Kitle ve mimari uyumsuzluğu"
+    },
+    "9f7127898294/04.webp": {
+      "section": "konu-8",
+      "title": "4.3. Veri Güvenliği, Gizlilik ve Blokzincir (Blockchain) Entegrasyonu",
+      "label": "Çift odaklı sistemin temel altyapısı"
+    },
+    "9f7127898294/05.webp": {
+      "section": "konu-6",
+      "title": "4.1. Sık Uçuş Puanı (Mil) Harcamalarında Yeni Dönem",
+      "label": "Sadakat puanı kullanımında yeni yaklaşım"
+    },
+    "9f7127898294/09.webp": {
+      "section": "konu-5",
+      "title": "3.2. Temaya ve Bütçeye Göre Arama Yapabilme",
+      "label": "Tema ve bütçe odaklı alışveriş"
+    }
+  },
+  "c247": {
+    "139b53cef4ca/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Tahmin Etmekten \"Düşünmeye\" Yapay Zekanın Yeni Safhası",
+      "label": "Sunumun kapağı"
+    },
+    "139b53cef4ca/02.webp": {
+      "section": "konu-2",
+      "title": "2. Havacılık Perakendeciliğinde Yeni Dönem: Koltuk Odaklı Alışveriş (Seat-Led Shopping)",
+      "label": "Koltuk odaklı alışverişe geçiş"
+    },
+    "139b53cef4ca/04.webp": {
+      "section": "konu-3",
+      "title": "3. Akıl Yürütme Modelleri Nasıl Çalışır ve Sınırları Nelerdir?"
+    },
+    "139b53cef4ca/10.webp": {
+      "section": "konu-7",
+      "title": "6. Sonuç ve Önemli Çıkarımlar"
+    }
+  },
+  "c248": {
+    "6588c1939784/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Komut Satırlarından Otonom Ajanlara Teknolojik Bir Sıçrama",
+      "label": "Sunumun kapağı"
+    },
+    "6588c1939784/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Komut Satırlarından Otonom Ajanlara Teknolojik Bir Sıçrama",
+      "label": "İkonlara tıklamadan bu yana en büyük devrim"
+    },
+    "6588c1939784/06.webp": {
+      "section": "konu-5",
+      "title": "TMC'lerin (Seyahat Yönetim Şirketleri) Yeni Rolü",
+      "label": "TMC'ler saniyede rota kurulan bir dünyada"
+    },
+    "6588c1939784/09.webp": {
+      "section": "konu-9",
+      "title": "Geleneksel Yaklaşımın Sınırları ve Comp RM'nin Doğuşu",
+      "label": "Rekabetçi gelir yönetimi neden doğdu"
+    }
+  },
+  "c249": {
+    "ae6f99209b3d/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Sektöründe Fiyatların Arkasındaki Gizem",
+      "label": "Sunumun kapağı"
+    },
+    "ae6f99209b3d/03.webp": {
+      "section": "konu-5",
+      "title": "İçsel Süreç Vurgusu"
+    },
+    "ae6f99209b3d/11.webp": {
+      "section": "konu-12",
+      "title": "5. Sonuç ve Önemli Çıkarımlar"
+    }
+  },
+  "c250": {
+    "7d0600853492/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Sektöründe Kişiselleştirme Çıkmazı",
+      "label": "Sunumun kapağı"
+    },
+    "7d0600853492/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Sektöründe Kişiselleştirme Çıkmazı",
+      "label": "NDC ve tek kişilik segment vaadinin soruları"
+    },
+    "7d0600853492/09.webp": {
+      "section": "konu-8",
+      "title": "3.3. Evrensel Veri Değişimi ve Kimlik Merkezleri (Universal Data Exchange & Identity Hubs)",
+      "label": "Evrensel veri değişimi ve kimlik merkezi"
+    },
+    "7d0600853492/10.webp": {
+      "section": "konu-9",
+      "title": "4. Sonuç ve Seyahat Yöneticileri İçin Önemli Çıkarımlar",
+      "label": "Tek kişilik segment yeniden tanımlanıyor"
+    }
+  },
+  "c251": {
+    "7de6bc59f936/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Dijital Çağda Rekabet Avantajı Elde Etmek",
+      "label": "Sunumun kapağı"
+    },
+    "7de6bc59f936/02.webp": {
+      "section": "konu-2",
+      "title": "2.1 Geleneksel Pazarlamanın Sınırları ve Müşteri Veri Platformu (CDP)"
+    },
+    "7de6bc59f936/03.webp": {
+      "section": "konu-2",
+      "title": "2.1 Geleneksel Pazarlamanın Sınırları ve Müşteri Veri Platformu (CDP)"
+    },
+    "7de6bc59f936/09.webp": {
+      "section": "konu-8",
+      "title": "4. Sonuç ve Önemli Çıkarımlar",
+      "label": "Bugünün veri altyapısı yarının rekabetini belirler"
+    }
+  },
+  "c252": {
+    "13527318a8ed/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Kuantum Çağının Eşiğinde (Google Willow Miladı)",
+      "label": "Sunumun kapağı"
+    },
+    "13527318a8ed/11.webp": {
+      "section": "konu-6",
+      "title": "3. Operasyonel Realite: Donanım ve Topoloji Engelleri"
+    },
+    "13527318a8ed/13.webp": {
+      "section": "konu-8",
+      "title": "3.2. Yapay Zeka, Öneri Sistemleri ve \"Pre-processing\" Efsanesi"
+    },
+    "13527318a8ed/14.webp": {
+      "section": "konu-10",
+      "title": "5. Sonuç ve Ana Çıkarımlar (Key Takeaways)",
+      "label": "Yöneticiler için havacılık kuantum radarı"
+    }
+  },
+  "c253": {
+    "2715d432b520/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Kurumsal Seyahat Pazarında Rekor Büyüme ve Değişen Dengeler",
+      "label": "Sunumun kapağı"
+    },
+    "2715d432b520/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Kurumsal Seyahat Pazarında Rekor Büyüme ve Değişen Dengeler",
+      "label": "Kurumsal seyahat harcamalarında projeksiyon"
+    }
+  },
+  "c254": {
+    "5d0a9fe5d723/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Seyahat Teknolojilerinde Yeni Bir Dönüm Noktası",
+      "label": "Sunumun kapağı"
+    },
+    "5d0a9fe5d723/08.webp": {
+      "section": "konu-4",
+      "title": "4. Aracıların Geleceği ve Kendi Egemenliğindeki Kimlik (Self-Sovereign Identity)",
+      "label": "Kendi kendine egemen kimlik (SSI)"
+    },
+    "5d0a9fe5d723/11.webp": {
+      "section": "konu-6",
+      "title": "Aracıların Evrimi"
+    },
+    "5d0a9fe5d723/12.webp": {
+      "section": "konu-7",
+      "title": "6. Sonuç ve Önemli Çıkarımlar (Key Takeaways)",
+      "label": "Sentez: Evrimleşmiş seyahat ekosistemi"
+    }
+  },
+  "c255": {
+    "4ba7e11343fd/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık ve Seyahat Sektöründe Yeni Dönem",
+      "label": "Sunumun kapağı"
+    },
+    "4ba7e11343fd/02.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık ve Seyahat Sektöründe Yeni Dönem",
+      "label": "Dijital ve fiziksel dönüşüm"
+    },
+    "4ba7e11343fd/03.webp": {
+      "section": "konu-2",
+      "title": "2.1. Verimlilik, Otomasyon ve Gelişmiş Müşteri Deneyimi",
+      "label": "Dijital sınır: Seyahat yönetiminde blokzincir"
+    },
+    "4ba7e11343fd/04.webp": {
+      "section": "konu-2",
+      "title": "2.1. Verimlilik, Otomasyon ve Gelişmiş Müşteri Deneyimi",
+      "label": "Manuel süreçten akıllı sözleşmeye"
+    },
+    "4ba7e11343fd/05.webp": {
+      "section": "konu-2",
+      "title": "2.1. Verimlilik, Otomasyon ve Gelişmiş Müşteri Deneyimi",
+      "label": "Blokzincirle yolculuğun dört adımı"
+    },
+    "4ba7e11343fd/07.webp": {
+      "section": "konu-4",
+      "title": "3.1. eVTOL Teknolojisi ve Şehir İçi Ulaşım Devrimi",
+      "label": "Fiziksel sınır: Kentsel hava taşımacılığı ve eVTOL"
+    },
+    "4ba7e11343fd/08.webp": {
+      "section": "konu-4",
+      "title": "3.1. eVTOL Teknolojisi ve Şehir İçi Ulaşım Devrimi",
+      "label": "Karayolu ve eVTOL karşılaştırması"
+    },
+    "4ba7e11343fd/10.webp": {
+      "section": "konu-6",
+      "title": "3.3. Uçan Taksilerde Gelir Yönetimi ve Dinamik Fiyatlandırma Stratejisi",
+      "label": "eVTOL dinamik fiyatının girdileri"
+    },
+    "4ba7e11343fd/12.webp": {
+      "section": "konu-7",
+      "title": "4. Rekabet Avantajı İçin Stratejik Çeviklik ve Kusursuz Uygulama (Execution)",
+      "label": "Uygulama motoru: Stratejik çeviklik ve kusursuz icraat"
+    },
+    "4ba7e11343fd/13.webp": {
+      "section": "konu-7",
+      "title": "4. Rekabet Avantajı İçin Stratejik Çeviklik ve Kusursuz Uygulama (Execution)",
+      "label": "Plandan sonuca stratejik çeviklik"
+    },
+    "4ba7e11343fd/14.webp": {
+      "section": "konu-8",
+      "title": "5. Sonuç ve Öne Çıkan Ana Kazanımlar (Key Takeaways)"
+    }
+  },
+  "c256": {
+    "9b69fb96a6f4/01.webp": {
+      "section": "konu-1",
+      "title": "1. Giriş: Havacılık Perakendeciliğinde Yeni Dönem ve Stratejik Çeviklik",
+      "label": "Sunumun kapağı"
+    },
+    "9b69fb96a6f4/07.webp": {
+      "section": "konu-5",
+      "title": "Veriye Dayalı Karar Alma"
+    }
   }
 }

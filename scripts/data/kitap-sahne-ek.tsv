@@ -13,3 +13,12 @@ c225	8	F13	B	Öngörüsel kişiselleştirme	Bağlamsal haydut segmente göre kaz
 c244	4	F32	B	Transformatör ve dikkat	Cümlede dikkat çizgileri.
 c244	9	F31	B	Seyahat planlamasında zincirleme hata	Adım sayısı arttıkça toplam başarı düşer.
 c102	5	F19	C	Perakendeci sepeti	Ek hizmetler sepete; paket ile alakart.
+c218	7	F31	C	MCP evrensel çevirmen	Her ajanı her sisteme ayrı bağlamak yerine tek protokol: N × M yerine N + M.
+c220	6	F34	C	Sıfır tıklama	Cevap arama sayfasında bitince siteye giden ziyaretin payı.
+c226	3	F31	C	Otonomi merdiveni	Öneriden tam otonomiye altı düzey.
+c228	9	F21	C	Yolcu tercihleri	Arama bağlamından yolcunun ihtiyacına ve teklife.
+c239	5	F31	C	Kapıdan kapıya ajan	Ajan, MCP ve havayolu arasında mesajlar.
+c239	7	F34	C	Blokzincir hash bağı	Bloklardan biri değişince zincirin geri kalanı bozuluyor.
+c247	3	F31	C	Akıl yürütmede bileşik hata	Adım sayısı arttıkça toplam başarı düşüyor.
+c248	4	F14	C	Aracısız doğrudan rezervasyon	Aracı katmanlar çıkınca mesajın yolu kısalıyor.
+c256	3	F22	C	İçeriğin kanaldan çekilmesi	Aynı ücret ailesi kanala göre görünüyor ya da kayboluyor.

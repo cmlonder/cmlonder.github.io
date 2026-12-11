@@ -7435,6 +7435,115 @@
     "varyant": "sepet",
     "tohum": "3167"
    }
+  },
+  {
+   "bolum": "c218",
+   "altBaslik": "konu-7",
+   "capa": "Amacı: LLM'lerin ve AI A",
+   "etiket": "c-ajan",
+   "kavram": "MCP evrensel çevirmen",
+   "aciklama": "Her ajanı her sisteme ayrı bağlamak yerine tek protokol: N × M yerine N + M.",
+   "ayar": {
+    "varyant": "entegrasyon",
+    "tohum": "6765"
+   }
+  },
+  {
+   "bolum": "c220",
+   "altBaslik": "konu-6",
+   "capa": "Arama deneyimindeki en r",
+   "etiket": "c-tekil",
+   "kavram": "Sıfır tıklama",
+   "aciklama": "Cevap arama sayfasında bitince siteye giden ziyaretin payı.",
+   "ayar": {
+    "varyant": "gorunurluk",
+    "konu": "sifir",
+    "tohum": "6826"
+   }
+  },
+  {
+   "bolum": "c226",
+   "altBaslik": "konu-3",
+   "capa": "Otonom Eylem (Autonomous",
+   "etiket": "c-ajan",
+   "kavram": "Otonomi merdiveni",
+   "aciklama": "Öneriden tam otonomiye altı düzey.",
+   "ayar": {
+    "varyant": "merdiven",
+    "tohum": "7009"
+   }
+  },
+  {
+   "bolum": "c228",
+   "altBaslik": "konu-9",
+   "capa": "Beyan Edilen Tercihler (",
+   "etiket": "c-baglam",
+   "kavram": "Yolcu tercihleri",
+   "aciklama": "Arama bağlamından yolcunun ihtiyacına ve teklife.",
+   "ayar": {
+    "varyant": "arama",
+    "tohum": "7077"
+   }
+  },
+  {
+   "bolum": "c239",
+   "altBaslik": "konu-5",
+   "capa": "*Kullanıcı deneyiminin g",
+   "etiket": "c-ajan",
+   "kavram": "Kapıdan kapıya ajan",
+   "aciklama": "Ajan, MCP ve havayolu arasında mesajlar.",
+   "ayar": {
+    "varyant": "akis",
+    "tohum": "7414"
+   }
+  },
+  {
+   "bolum": "c239",
+   "altBaslik": "konu-7",
+   "capa": "*Dağıtılmış düğümlerin (",
+   "etiket": "c-tekil",
+   "kavram": "Blokzincir hash bağı",
+   "aciklama": "Bloklardan biri değişince zincirin geri kalanı bozuluyor.",
+   "ayar": {
+    "varyant": "blok",
+    "tohum": "7416"
+   }
+  },
+  {
+   "bolum": "c247",
+   "altBaslik": "konu-3",
+   "capa": "Ancak bu mimarilerin tem",
+   "etiket": "c-ajan",
+   "kavram": "Akıl yürütmede bileşik hata",
+   "aciklama": "Adım sayısı arttıkça toplam başarı düşüyor.",
+   "ayar": {
+    "varyant": "bilesik",
+    "tohum": "7660"
+   }
+  },
+  {
+   "bolum": "c248",
+   "altBaslik": "konu-4",
+   "capa": "Ajan Yapay Zeka, seyahat",
+   "etiket": "c-mesaj-akisi",
+   "kavram": "Aracısız doğrudan rezervasyon",
+   "aciklama": "Aracı katmanlar çıkınca mesajın yolu kısalıyor.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "7692"
+   }
+  },
+  {
+   "bolum": "c256",
+   "altBaslik": "konu-3",
+   "capa": "> Kanal İçi İçerik Kısıt",
+   "etiket": "c-raf",
+   "kavram": "İçeriğin kanaldan çekilmesi",
+   "aciklama": "Aynı ücret ailesi kanala göre görünüyor ya da kayboluyor.",
+   "ayar": {
+    "varyant": "kanal",
+    "tohum": "7939"
+   }
   }
  ]
 }
