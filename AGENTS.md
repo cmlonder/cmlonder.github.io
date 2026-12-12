@@ -220,7 +220,7 @@ ibadet sembolü görünen, müstehcen ya da AI kokan görsel konmaz (Raflar kapa
 sahnesinde kalır.
 
 Günlük iş Cemal'in Mac'inde yerel bir Claude Code zamanlanmış işi (12 Ara'dan beri; Multica
-kapatıldı): her gün 10:00 (İstanbul) o güne kadar gelen bültenler için aday toplar, öneriyi CLI ile
+kapatıldı): her gün 11:00 (İstanbul) o güne kadar gelen bültenler için aday toplar, öneriyi CLI ile
 Antigravity'deki Gemini'ye yaptırır (`agy-hesap2 -p`), seçilenleri Claude yukarıdaki kurallarla
 denetler, yerleştirir, build edip `main`'e iter (deploy push'la başlar). Talimatı
 [`scripts/radar-foto-ajan.md`](./scripts/radar-foto-ajan.md). GitHub Actions'ta değil, çünkü

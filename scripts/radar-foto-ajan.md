@@ -1,4 +1,4 @@
-# Radar görsel işi (her gün 10:00, Cemal'in Mac'i, yerel Claude zamanlanmış işi)
+# Radar görsel işi (her gün 11:00, Cemal'in Mac'i, yerel Claude zamanlanmış işi)
 
 Bu dosya Mac'teki yerel Claude Code zamanlanmış işinin talimatı. Zamanlamayı ve
 son kontrolü Claude yapar; görsellere bakıp öneri çıkarma işi CLI ile

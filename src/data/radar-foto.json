@@ -1426,6 +1426,34 @@
       "kaynak": "https://github.com/riverqueue.png?size=460"
     }
   ],
+  "github-radar/2026-12-10": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-10/01.webp",
+      "w": 1200,
+      "h": 628,
+      "tur": "paylasim",
+      "alt": "ScyllaDB maskotu, Linux pengueni Tux ve bellek modüllü veritabanı silindirini gösteren illüstrasyon",
+      "kaynak": "https://www.scylladb.com/2024/01/08/inside-scylladbs-internal-cache/"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-10/02.webp",
+      "w": 1200,
+      "h": 628,
+      "tur": "paylasim",
+      "alt": "Paylaşımlı kaynak karmaşası ile her çekirdeğe ayrı kaynak veren shard-per-core mimarisini karşılaştıran iki panelli ScyllaDB illüstrasyonu",
+      "kaynak": "https://www.scylladb.com/2024/10/21/why-scylladbs-shard-per-core-architecture-matters/"
+    }
+  ],
+  "github-radar/2026-12-11": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-11/01.webp",
+      "w": 1200,
+      "h": 407,
+      "tur": "readme",
+      "alt": "RisingWave gerçek zamanlı akış işleme, satır deposu ve Iceberg tabanlı uçtan uca veri mimarisi diyagramı",
+      "kaynak": "https://raw.githubusercontent.com/risingwavelabs/risingwave/HEAD/docs/dev/src/images/architecture_20250609.jpg"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3195,6 +3223,50 @@
       "tur": "ekran",
       "alt": "Code Market'te Java başvuru menüsünün yanında dört renkli robotun kasada çalıştığı market",
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5451260/bce0c589ec098b5ddcba74a5d90fb73a045aaf17/ss_bce0c589ec098b5ddcba74a5d90fb73a045aaf17.1920x1080.jpg?t=1795629055"
+    }
+  ],
+  "indie-postmortem/2026-12-10": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-10/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Horses of Hoofprint Bay oyununda ahır direğine bağlı kahverengi atın bakım ve özellik ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3727090/a0251fa39505c8122c77d89cbc83c22d4a47756e/ss_a0251fa39505c8122c77d89cbc83c22d4a47756e.1920x1080.jpg?t=1793830906"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-10/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Horses of Hoofprint Bay oyununda ahır binasını, çitlerle ayrılmış otlakları ve atları gösteren izometrik çiftlik ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3727090/0f3331b87e4c2f6a22379c97b624484bd9113b06/ss_0f3331b87e4c2f6a22379c97b624484bd9113b06.1920x1080.jpg?t=1793830906"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-10/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Hoofprint Bay Stables haritası üzerinde oyunun görev listesini gösteren arayüz ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3727090/739d5af410b5fbe1bb05a83eb9e01838021f5f45/ss_739d5af410b5fbe1bb05a83eb9e01838021f5f45.1920x1080.jpg?t=1793830906"
+    }
+  ],
+  "indie-postmortem/2026-12-11": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-11/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Lost Host'ta güneşli bir kaykay parkında ilerleyen sarı uzaktan kumandalı oyuncak arazi aracı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3273260/9b75b7eaccb6c56de878e1138245faf90669eace/ss_9b75b7eaccb6c56de878e1138245faf90669eace.1920x1080.jpg?t=1795082130"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-11/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Lost Host'ta mutfak tezgâhında kupa taşıyan sarı oyuncak araba ve yerde robot süpürge",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3273260/962119b4484e1b46630944dd16beed9abd94b820/ss_962119b4484e1b46630944dd16beed9abd94b820.1920x1080.jpg?t=1795082130"
     }
   ],
   "paper-to-prod/2026-09-21": [
@@ -6875,6 +6947,42 @@
       "kaynak": "https://saasclub.io/podcast/predictive-pricing-felix-hoffmann-7learnings/"
     }
   ],
+  "saas/2026-12-11": [
+    {
+      "src": "/radar/foto/saas/2026-12-11/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "groundcover gözlemlenebilirlik platformunun Kubernetes iş yükleri, istek hızı ve hata oranlarını gösteren ürün arayüzü",
+      "kaynak": "https://www.groundcover.com/webflow/cdn/6a4296a13a606f0c31610558_og_image.jpg"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-11/02.webp",
+      "w": 1200,
+      "h": 628,
+      "tur": "paylasim",
+      "alt": "groundcover kurucu ortağı Shahar Azulay'ın The SaaS Podcast bölüm kapağındaki portresi",
+      "kaynak": "https://saasclub.io/podcast/founder-led-sales-shahar-azulay-groundcover/"
+    }
+  ],
+  "saas/2026-12-12": [
+    {
+      "src": "/radar/foto/saas/2026-12-12/01.webp",
+      "w": 1200,
+      "h": 628,
+      "tur": "paylasim",
+      "alt": "Reevo kurucu ortağı David Zhu'nun The SaaS Podcast bölüm kapağındaki portresi",
+      "kaynak": "https://saasclub.io/podcast/selling-a-saas-platform-david-zhu-reevo/"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-12/02.webp",
+      "w": 1024,
+      "h": 512,
+      "tur": "paylasim",
+      "alt": "Beyaz zemin üzerinde Reevo şirketinin siyah geometrik simgeli logosu",
+      "kaynak": "https://www.globenewswire.com/news-release/2026/07/08/3324459/0/en/reevo-strengthens-its-ai-powered-prospecting-and-outreach-with-acquisition-of-ciro.html"
+    }
+  ],
   "solo-founder/2026-09-01": [
     {
       "src": "/radar/foto/solo-founder/2026-09-01/01.webp",
@@ -8418,6 +8526,42 @@
       "tur": "paylasim",
       "alt": "Funneled'ın yeşil F logosu ve \"Create Funnels like you create ads\" sloganı",
       "kaynak": "https://getfunneled.com/og.png"
+    }
+  ],
+  "solo-founder/2026-12-11": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-11/01.webp",
+      "w": 768,
+      "h": 402,
+      "tur": "paylasim",
+      "alt": "Dux-Soup kurucusu Will van der Sanden'in The SaaS Podcast bölüm kapağındaki portresi",
+      "kaynak": "https://saasclub.io/podcast/dux-soup-will-van-der-sanden-419/"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-11/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Dux-Soup'un 2014-2024 yıllık gelir grafiğini ve dış yatırım almadan ulaştığı büyüklüğü gösteren GetLatka özet kartı",
+      "kaynak": "https://getlatka.com/companies/dux-soup"
+    }
+  ],
+  "solo-founder/2026-12-12": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-12/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Açık çekirdekli Sidekiq aracını tek başına yürüten geliştirici Mike Perham'ın portresi ve profil kartı",
+      "kaynak": "https://indiemakerlist.com/p/mike-perham/"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-12/02.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "Açık zemin üzerinde Apiframe şirketinin köşeli parantez ve eğik çizgilerden oluşan logosu",
+      "kaynak": "https://apiframe.ai/apple-touch-icon.png"
     }
   ]
 }
