@@ -29,11 +29,24 @@
  *   3. Bir kez kur() çalıştır -> izinleri onayla; günlük tetikleyici kurulur
  *
  * Bir şey taşımadan ne olacağını görmek için: deneme()
+ *
+ * KULLANILMIŞ KONU LİSTESİ (Aralık 2026):
+ *   Spark URL çekemiyor ve hafızası yok, bu yüzden "yayımlananı seçme" kuralını
+ *   tek başına uygulayamıyordu. listeyiGuncelle() her sabah 05:00'te
+ *   /radar/kullanilmis.txt'yi çekip Drive ana dizinine KULLANILMIS_AD adıyla
+ *   yazıyor; Spark prompt'ları seçimden önce bu dosyayı okuyor. Ad PARSE
+ *   kalıbına uymadığı için bultenleriIsle ona dokunmuyor.
+ *
+ * SAATLER (İstanbul): Spark işleri 07:00-08:00 arasında yazıyor ve Gemini
+ * saati yaklaşık tutuyor; 08:00'deki koşu son iki seriyi bir gün geciktiriyordu.
+ * İşleme bu yüzden 09:00'da.
  */
 
 const REPO       = 'cmlonder/cmlonder.github.io';
 const BRANCH     = 'main';
 const SERIES_URL = 'https://cmlonder.com/radar/series.json';
+const KULLANILMIS_URL = 'https://cmlonder.com/radar/kullanilmis.txt';
+const KULLANILMIS_AD  = 'Radar-Kullanilmis-Konular.md';
 
 /** <Seri Adı>-PARSE-YYYY-MM-DD.md — ana dizinde SADECE buna uyanlara dokunulur. */
 const AD_KALIBI = /^(.+)-PARSE-(\d{4}-\d{2}-\d{2})\.(?:md|markdown)$/i;
@@ -43,9 +56,33 @@ const ASGARI_UZUNLUK = 200;
 
 function kur() {
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('bultenleriIsle').timeBased().everyDays(1).atHour(8).create();
-  Logger.log('Günlük tetikleyici kuruldu (08:00). Şimdi bir kez deneme yapıyorum…');
-  bultenleriIsle();
+  ScriptApp.newTrigger('listeyiGuncelle').timeBased().everyDays(1).atHour(5).create();
+  ScriptApp.newTrigger('bultenleriIsle').timeBased().everyDays(1).atHour(9).create();
+  Logger.log('Günlük tetikleyiciler kuruldu (liste 05:00, işleme 09:00). Liste şimdi yazılıyor…');
+  listeyiGuncelle();
+}
+
+/**
+ * Sitedeki kullanılmış konu listesini Drive ana dizinine yazar (varsa üzerine).
+ * Site erişilemezse eski dosya yerinde kalır; Spark dünkü listeyle çalışır.
+ */
+function listeyiGuncelle() {
+  var res = UrlFetchApp.fetch(KULLANILMIS_URL, { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) {
+    Logger.log('Liste çekilemedi (' + res.getResponseCode() + '), Drive\'daki eski dosya kaldı.');
+    return;
+  }
+  var metin = res.getContentText('UTF-8');
+  var kok = DriveApp.getRootFolder();
+  var mevcut = kok.getFilesByName(KULLANILMIS_AD);
+  if (mevcut.hasNext()) {
+    var dosya = mevcut.next();
+    dosya.setContent(metin);
+    while (mevcut.hasNext()) mevcut.next().setTrashed(true);   // eski kopyalar
+  } else {
+    kok.createFile(KULLANILMIS_AD, metin, 'text/markdown');
+  }
+  Logger.log('Liste yazıldı: ' + KULLANILMIS_AD + ' (' + metin.split('\n').length + ' satır)');
 }
 
 /**

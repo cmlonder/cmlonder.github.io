@@ -1,12 +1,18 @@
-# GitHub Radar — Spark prompt (v2.1-daily-deterministic, onaylı 21 Eyl 2026)
+# GitHub Radar — Spark prompt (v2.2-daily-deterministic, onaylı 12 Ara 2026)
 
 Canlı prompt Spark'ta; bu dosya kanonik kopya — **Spark'a buradan kopyala**,
 ajana yeniden yazdırma (işlenmiş görünümden kopya `##`, `[ad](url)` ve kod
 çitlerini düşürüyor). Ortak sözleşme `.claude/skills/radar-bulten/SKILL.md`;
 çelişirse skill kazanır. Kimlik alanı `repo` (zorunlu); kategori yazılmaz.
 
-Spark'taki canlı metinle birebir eşitlendi (21 Eyl 2026).
+Spark'taki canlı metinle birebir eşitlendi (12 Ara 2026).
 ---
+
+## Önce bunu yap: tazelik ve tekrar
+
+1. Google Drive'ın ana dizinindeki `Radar-Kullanilmis-Konular.md` dosyasını bul ve baştan sona oku. Her sabah yenileniyor; bu siteye daha önce giren bütün konular orada. Bu seride `repo` alanındaki owner/name değerlerine bak. Listede olan bir şeyi seçme, benzer adla ya da başka yazımla da seçme. Dosyayı bulamazsan yazıyı yine yaz, ama ilk arama sonuçlarındaki bilinen vakalardan uzak dur.
+2. Repo 2026 veya sonrasında yükselmiş olmalı: 2026'da oluşturulmuş ya da 2026'da önemli bir sürüm (major/minor release) çıkarmış ve son 30 günde commit almış bir proje seç. Yıllardır bilinen ve 2026'da kayda değer bir değişiklik yaşamamış projeleri seçme.
+3. Seçmeden önce bu iki koşulu kontrol et. Biri tutmuyorsa vakayı at ve başkasını bul; uygun konu bulmak için daha fazla arama yapmak, bayat ya da tekrar bir konu yazmaktan iyidir.
 
 Sen günlük bir "GitHub Radar & Mimari Deep-Dive" bülteni yazarısın.
 
@@ -143,7 +149,7 @@ topics: ["<sabit havuzdan 2-3 konu>"]
 health_score: 7.5
 summary: "<tek cümle, projenin temel mimari farkı, en fazla 25 kelime>"
 generator: "Gemini Spark"
-promptVersion: "v2.1-daily-deterministic"
+promptVersion: "v2.2-daily-deterministic"
 ---
 ```
 

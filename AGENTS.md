@@ -170,6 +170,14 @@ klasörünü de `check-radar.mjs` oluşturuyor.
 olarak yayınlıyor, Drive'daki Apps Script oradan okuyor. Seri listesi
 `.gs` dosyasında yok — kopya tutmuyoruz.
 
+**Tekrar seçimi için `/radar/kullanilmis.txt`** (12 Ara 2026). Spark URL çekemiyor ve
+hafızası yok, prompt'taki "yayımlananı seçme" kuralı listeyi görmeden çalışmıyordu. Site
+her serinin kimlik alanlarını (arxiv, repo, game, subjects) bu dosyada yayınlıyor; Apps
+Script `listeyiGuncelle()` her sabah 05:00'te onu Drive ana dizinine
+`Radar-Kullanilmis-Konular.md` olarak yazıyor, beş prompt seçimden önce onu okuyor.
+Prompt'lar ayrıca yalnız 2026 ve sonrası konu istiyor. Spark işleri 07:00-08:00 arasında
+koştuğu için `bultenleriIsle` 09:00'da.
+
 **Spark dosyayı Drive'ın ana dizinine yazıyor**, klasöre değil:
 
 ```
