@@ -1,14 +1,4 @@
 {
-  "github-radar/2026-09-20": [
-    {
-      "src": "/radar/foto/github-radar/2026-09-20/01.webp",
-      "w": 1200,
-      "h": 800,
-      "tur": "paylasim",
-      "alt": "TigerBeetle hakkında tigerbeetle.com sayfasının paylaşım görseli",
-      "kaynak": "https://tigerbeetle.com/blog/2022-11-23-a-friendly-abstraction-over-iouring-and-kqueue"
-    }
-  ],
   "github-radar/2026-09-21": [
     {
       "src": "/radar/foto/github-radar/2026-09-21/01.webp",
@@ -7173,32 +7163,6 @@
       "kaynak": "https://theforecastdesk.com/tools/meerkats/"
     }
   ],
-  "solo-founder/2026-09-13": [
-    {
-      "src": "/radar/foto/solo-founder/2026-09-13/01.webp",
-      "w": 1200,
-      "h": 680,
-      "tur": "paylasim",
-      "alt": "The Pragmatic Engineer ve Ben'S Bites hakkında growthinreverse.com sayfasının paylaşım görseli",
-      "kaynak": "https://growthinreverse.com/gergely/"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-09-13/02.webp",
-      "w": 1200,
-      "h": 630,
-      "tur": "paylasim",
-      "alt": "The Pragmatic Engineer ve Ben'S Bites hakkında getlatka.com sayfasının paylaşım görseli",
-      "kaynak": "https://getlatka.com/companies/pragmaticengineer"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-09-13/03.webp",
-      "w": 256,
-      "h": 256,
-      "tur": "paylasim",
-      "alt": "The Pragmatic Engineer ve Ben'S Bites hakkında substackcdn.com sayfasının paylaşım görseli",
-      "kaynak": "https://substackcdn.com/image/fetch/$s_!2s4n!,w_400,h_400,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fffa6fb9f-cf26-4e66-b4fe-53d8122a840b_256x256.png"
-    }
-  ],
   "solo-founder/2026-09-14": [
     {
       "src": "/radar/foto/solo-founder/2026-09-14/01.webp",
@@ -7311,32 +7275,6 @@
       "tur": "readme",
       "alt": "gitroomhq/postiz-app deposunun README görseli",
       "kaynak": "https://github.com/user-attachments/assets/f0d30d70-dddb-4142-8876-e9aa6ed1cb99"
-    }
-  ],
-  "solo-founder/2026-09-19": [
-    {
-      "src": "/radar/foto/solo-founder/2026-09-19/01.webp",
-      "w": 1200,
-      "h": 630,
-      "tur": "paylasim",
-      "alt": "Scribly.Io ve Aip hakkında aipodcast.ing sayfasının paylaşım görseli",
-      "kaynak": "https://aipodcast.ing/og.png"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-09-19/02.webp",
-      "w": 951,
-      "h": 1024,
-      "tur": "logo",
-      "alt": "aipodcast.ing logosu",
-      "kaynak": "https://aipodcast.ing/aip-logo.png"
-    },
-    {
-      "src": "/radar/foto/solo-founder/2026-09-19/03.webp",
-      "w": 1200,
-      "h": 704,
-      "tur": "paylasim",
-      "alt": "Scribly.Io ve Aip hakkında resources.formstack.com sayfasının paylaşım görseli",
-      "kaynak": "https://resources.formstack.com/reports/rise-of-the-no-code-economy/communities-education-consultants-jobs"
     }
   ],
   "solo-founder/2026-09-20": [
