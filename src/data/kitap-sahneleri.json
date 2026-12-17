@@ -1767,7 +1767,7 @@
    "capa": "Kapasite yetersizliği ne",
    "etiket": "c-secim",
    "kavram": "Net spill ve recapture oranı",
-   "aciklama": "Kapasite ve alternatif uçuşla NSR hesaplanır (RFR tanımı c064 ile tutarsız, düzeltilmeli).",
+   "aciklama": "Kapasite ve alternatif uçuşla NSR hesaplanır.",
    "ayar": {
     "varyant": "kapanis",
     "tohum": "1965"

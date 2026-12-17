@@ -71,4 +71,4 @@ pnpm verify
 git status --short
 ```
 
-Komut kitap paketini `src/data/interactive-books/` klasörüne, kullandığı WebP dosyalarını `public/decks/<slug>/` ve varsa `public/book-covers/` klasörlerine kopyalar. Mevcut bir kitabı güncellemek için `--replace` ekle. Dosyaları gözden geçirip normal GitHub Pages yayın akışıyla gönder. Önizleme klasörünü, özel ayar dosyasını, ham arşivi, NotebookLM oturumunu veya kaynak haritasını depoya ekleme.
+Komut kitap paketini `src/data/interactive-books/` klasörüne, kullandığı WebP dosyalarını `public/decks/<slug>/` ve varsa `public/book-covers/` klasörlerine kopyalar. Mevcut bir kitabı güncellemek için `--replace` ekle. Havacılık kitabını yeniden aktardıysan ardından `node scripts/kitap-metin-duzelt.mjs` çalıştır; elle düzeltilmiş metinler ([liste](../scripts/data/airline-metin-duzeltmeleri.json)) ancak böyle korunur. Dosyaları gözden geçirip normal GitHub Pages yayın akışıyla gönder. Önizleme klasörünü, özel ayar dosyasını, ham arşivi, NotebookLM oturumunu veya kaynak haritasını depoya ekleme.

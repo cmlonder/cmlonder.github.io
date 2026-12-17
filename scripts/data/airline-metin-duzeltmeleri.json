@@ -1,0 +1,26 @@
+[
+  {
+    "bolum": "c052",
+    "neden": "Gamma dağılımı sağa çarpıktır; kaynak metin sola çarpık diyordu.",
+    "degisiklikler": [
+      ["sola yatık (left-skewed) bir Gamma Dağılımı sergiler", "sağa çarpık (right-skewed) bir Gamma Dağılımı sergiler"],
+      ["sola yatık (left-skewed) olan Gamma dağılımı", "sağa çarpık (right-skewed) olan Gamma dağılımı"],
+      ["pozitif (X > 0) değerler alması ve sola çarpık talebe uyum sağlaması", "pozitif (X > 0) değerler alması ve sağa çarpık talebe uyum sağlaması"],
+      ["simetrik değil, sola çarpık bir Gamma dağılımı sergiler", "simetrik değil, sağa çarpık bir Gamma dağılımı sergiler"],
+      ["asimetrik ve sola çarpık (left-skewed) yapıda", "asimetrik ve sağa çarpık (right-skewed) yapıda"],
+      ["asimetriyi ve sola çarpıklığı", "asimetriyi ve sağa çarpıklığı"],
+      ["gerçek talebin sol-çarpık (left-skewed) yapısını", "gerçek talebin sağa çarpık (right-skewed) yapısını"],
+      ["sol-çarpık talep kalıplarını", "sağa çarpık talep kalıplarını"]
+    ]
+  },
+  {
+    "bolum": "c064",
+    "neden": "RFR tanımı c063'teki formülle aynı olmalı: yeniden yakalanan talebin ortalama değeri / taşan talebin ortalama değeri.",
+    "degisiklikler": [
+      ["Yolcuların bir alt ücret sınıfı kapandığında daha yüksek bir ücret sınıfına geçiş (*upsell*) tutarını belirleyen kritik bir orandır.", "Bir ücret sınıfı kapandığında başka bir seçenekte yeniden yakalanan talebin ortalama değerinin, taşan talebin ortalama değerine oranıdır."],
+      ["Bağımlı talep modellerinde bilet fiyatını daha yüksek bir biniş sınıfına yükseltme (upsell) miktarını belirlemek amacıyla kullanılan oran ___ (Recapture Fare Ratio - RFR) olarak adlandırılır.", "Bağımlı talep modellerinde, yeniden yakalanan talebin ortalama değerinin taşan talebin ortalama değerine oranı ___ (Recapture Fare Ratio - RFR) olarak adlandırılır."],
+      ["Recapture Fare Ratio (RFR), müşterinin kapalı bir sınıf yerine daha yüksek ücretli bir sınıfa geçişindeki (upsell) fiyat oranını belirlemede kullanılır.", "Recapture Fare Ratio (RFR), yeniden yakalanan yolcuların ortalama ücretini taşan yolcuların ortalama ücretiyle karşılaştırır."],
+      ["Ücret yükseltme (upsell) miktarını ve tutarını belirlemek amacıyla kullanılır.", "Yeniden yakalanan talebin ortalama değerini, taşan talebin ortalama değeriyle karşılaştırmak için kullanılır."]
+    ]
+  }
+]

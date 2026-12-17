@@ -180,7 +180,7 @@ c062	5	F12	C	Q-forecasting	Y, B, M rezervasyonları Q-eşdeğerine çevrilir.
 c062	6	F17	A	FRAT5 eğrisi	En düşük ücret ve FRAT5 ile sell-up olasılığı S eğrisi.
 c062	7	F26	B	MNL ve IIA	Alternatif kapanınca pay diğerlerine orantılı dağılır.
 c063	3	F12	A	Ücret ayarlama ve θ	Ayarlanmış ücret canlı; θ yükselince Y'ye daha çok koltuk korunur.
-c063	12	F26	B	Net spill ve recapture oranı	Kapasite ve alternatif uçuşla NSR hesaplanır (RFR tanımı c064 ile tutarsız, düzeltilmeli).
+c063	12	F26	B	Net spill ve recapture oranı	Kapasite ve alternatif uçuşla NSR hesaplanır.
 c064	2	F26	A	Basic Attraction Model	Ürün kapanınca seçim olasılıkları yeniden ölçeklenir.
 c064	4	F14	B	TTY, EDIFACT ve NDC mesajları	Son koltuk senaryosunda çifte satış riski.
 c064	5	F02	C	Married segments	Bacak modunda anlamsız satış, evli modda sınıf birlikte hareket eder.
