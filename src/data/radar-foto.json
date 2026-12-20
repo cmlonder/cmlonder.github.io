@@ -1454,6 +1454,160 @@
       "kaynak": "https://raw.githubusercontent.com/risingwavelabs/risingwave/HEAD/docs/dev/src/images/architecture_20250609.jpg"
     }
   ],
+  "github-radar/2026-12-12": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-12/01.webp",
+      "w": 1200,
+      "h": 628,
+      "tur": "paylasim",
+      "alt": "Cloudflare'ın tokio-quiche ile asenkron QUIC ve HTTP/3 desteğini tanıtan blog görseli",
+      "kaynak": "https://blog.cloudflare.com/async-quic-and-http-3-made-easy-tokio-quiche-is-now-open-source/"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-12/02.webp",
+      "w": 1200,
+      "h": 201,
+      "tur": "readme",
+      "alt": "Quiche projesinin turuncu yazı, çatal ve kiş diliminden oluşan logosu",
+      "kaynak": "https://raw.githubusercontent.com/cloudflare/quiche/HEAD/quiche.svg"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-12/03.webp",
+      "w": 400,
+      "h": 400,
+      "tur": "logo",
+      "alt": "Cloudflare'ın beyaz zemin üzerindeki turuncu bulut logosu",
+      "kaynak": "https://github.com/cloudflare.png?size=460"
+    }
+  ],
+  "github-radar/2026-12-13": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-13/01.webp",
+      "w": 400,
+      "h": 400,
+      "tur": "logo",
+      "alt": "GPUI'yi geliştiren Zed'in siyah zemin üzerindeki beyaz geometrik logosu",
+      "kaynak": "https://github.com/zed-industries.png?size=460"
+    }
+  ],
+  "github-radar/2026-12-14": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-14/01.webp",
+      "w": 486,
+      "h": 276,
+      "tur": "readme",
+      "alt": "Fleet'in renkli noktalar ve lacivert yazıdan oluşan logosu",
+      "kaynak": "https://github.com/user-attachments/assets/5b52c536-f33e-4159-b2a3-d48f31868cd2"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-14/02.webp",
+      "w": 1200,
+      "h": 476,
+      "tur": "readme",
+      "alt": "Bulutlar arasında yeşil adalar, teknolojik yapılar ve uçan kuşlarla hazırlanmış Fleet illüstrasyonu",
+      "kaynak": "https://github.com/fleetdm/fleet/assets/618009/f835ec29-1cb9-49ba-a0f3-395ffd9d5c9f"
+    }
+  ],
+  "github-radar/2026-12-15": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-15/01.webp",
+      "w": 1200,
+      "h": 679,
+      "tur": "readme",
+      "alt": "Backrest kontrol panelinde yedekleme depoları, işlem istatistikleri ve geçmiş yedeklemelerin grafikleri",
+      "kaynak": "https://f000.backblazeb2.com/file/gshare/screenshots/backrest-1.11.1-dashboard.png"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-15/02.webp",
+      "w": 1200,
+      "h": 680,
+      "tur": "readme",
+      "alt": "Backrest arayüzünde yedekleme geçmişi, anlık görüntü tarayıcısı ve dosya geri yükleme seçenekleri",
+      "kaynak": "https://f000.backblazeb2.com/file/gshare/screenshots/backrest-1.11.1-browse-snapshot.png"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-15/03.webp",
+      "w": 1200,
+      "h": 677,
+      "tur": "readme",
+      "alt": "Backrest'te yeni bir yedekleme planı oluşturmak için kullanılan yapılandırma ekranı",
+      "kaynak": "https://f000.backblazeb2.com/file/gshare/screenshots/backrest-1.11.1-add-plan.png"
+    }
+  ],
+  "github-radar/2026-12-16": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-16/01.webp",
+      "w": 400,
+      "h": 400,
+      "tur": "logo",
+      "alt": "Siyah zemin üzerinde beyaz yatay çizgilerden oluşan Coder simgesi",
+      "kaynak": "https://github.com/coder.png?size=460"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-16/02.webp",
+      "w": 894,
+      "h": 136,
+      "tur": "readme",
+      "alt": "Beyaz zemin üzerinde siyah Coder logosu",
+      "kaynak": "https://raw.githubusercontent.com/coder/coder/HEAD/docs/images/logo-black.png"
+    }
+  ],
+  "github-radar/2026-12-17": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-17/01.webp",
+      "w": 1200,
+      "h": 600,
+      "tur": "readme",
+      "alt": "RTK GitHub deposuna yıldız veren geliştiricilerin dünya üzerindeki coğrafi dağılımını gösteren harita",
+      "kaynak": "https://starmapper.bruniaux.com/api/map-image/rtk-ai/rtk"
+    }
+  ],
+  "github-radar/2026-12-18": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-18/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Grafana Beyla'dan OpenTelemetry'ye geçişi iki logo ve aralarındaki turuncu okla gösteren görsel",
+      "kaynak": "https://grafana.com/blog/opentelemetry-ebpf-instrumentation-beyla-donation/"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-18/02.webp",
+      "w": 440,
+      "h": 440,
+      "tur": "logo",
+      "alt": "OpenTelemetry'nin mavi ve sarı teleskop biçimindeki logosu",
+      "kaynak": "https://github.com/open-telemetry.png?size=460"
+    }
+  ],
+  "github-radar/2026-12-19": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-19/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "RustFS depolama kapasitesinin genişletilmesini mevcut ve yeni depolama havuzları üzerinden gösteren şema",
+      "kaynak": "https://rustfs.com/blog/pool-expansion-cold-and-hot-expansion/"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-19/02.webp",
+      "w": 1200,
+      "h": 600,
+      "tur": "readme",
+      "alt": "RustFS logosu ve nesne depolama hizmetini tanıtan resmî marka görseli",
+      "kaynak": "https://repository-images.githubusercontent.com/722597620/0fa936a2-8164-4f53-867f-def4beb64b21"
+    }
+  ],
+  "github-radar/2026-12-20": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-20/01.webp",
+      "w": 1200,
+      "h": 648,
+      "tur": "paylasim",
+      "alt": "Siyah zemin üzerinde beyaz SlateDB logosu ve proje adı",
+      "kaynak": "https://slatedb.io/docs/get-started/introduction/"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3269,6 +3423,116 @@
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3273260/962119b4484e1b46630944dd16beed9abd94b820/ss_962119b4484e1b46630944dd16beed9abd94b820.1920x1080.jpg?t=1795082130"
     }
   ],
+  "indie-postmortem/2026-12-12": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-12/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "The Dreams in the Peacock House oyununda çiçek desenli bir duvarın önünde duran eski bilgisayar",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4693460/ddbd595d509ca47c31f05289fc7438d04d3484f6/ss_ddbd595d509ca47c31f05289fc7438d04d3484f6.1920x1080.jpg?t=1791398977"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-12/02.webp",
+      "w": 460,
+      "h": 215,
+      "tur": "kapak",
+      "alt": "Tavus kuşu tüyleri ve kelebekle süslenmiş The Dreams in the Peacock House kapak görseli",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4693460/e419205b1443045fb5a81012bd0b0abab9ea91d2/header.jpg?t=1791398977"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-12/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Oyunun çatı katını betimleyen metin tabanlı keşif ekranı ve yön haritası",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4693460/f881cb4d0599ccf6aa60dabd7442809fb113aaaf/ss_f881cb4d0599ccf6aa60dabd7442809fb113aaaf.1920x1080.jpg?t=1791398977"
+    }
+  ],
+  "indie-postmortem/2026-12-13": [],
+  "indie-postmortem/2026-12-14": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-14/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Worlds Upon The Wind oyununda yerleşimleri, kaynakları ve oynanabilir kartları gösteren harita ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3640430/259f2408ed5f826ac7c03b0bb694497263348078/ss_259f2408ed5f826ac7c03b0bb694497263348078.1920x1080.jpg?t=1797495755"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-14/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Oyunun gelişim seçeneklerini parşömenler üzerinde sunan kaynak yönetimi ve kart ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3640430/5e29543c6017be017a0b950b565540cb5104100d/ss_5e29543c6017be017a0b950b565540cb5104100d.1920x1080.jpg?t=1797495755"
+    }
+  ],
+  "indie-postmortem/2026-12-15": [],
+  "indie-postmortem/2026-12-17": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-17/01.webp",
+      "w": 460,
+      "h": 215,
+      "tur": "kapak",
+      "alt": "Coinsweeper logosunun arkasında renkli elmaslar ve mayınlarla dolu piksel tarzı oyun tahtası",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4321130/82403f64993728b2962c023a048e5d60378aa067/header.jpg?t=1797371113"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-17/02.webp",
+      "w": 256,
+      "h": 256,
+      "tur": "paylasim",
+      "alt": "Mor zemin üzerinde piksel sanatıyla çizilmiş mavi elmas simgesi",
+      "kaynak": "https://duoforgegames.itch.io/coinsweeper-demo"
+    }
+  ],
+  "indie-postmortem/2026-12-18": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-18/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Gunstoppable'da neon ışıklı bir uzay istasyonunda iki silahla uçan robotlara karşı mücadele ediliyor",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3724710/e6577e46c6640f1f2048e2f38634d1f5c01bb139/ss_e6577e46c6640f1f2048e2f38634d1f5c01bb139.1920x1080.jpg?t=1787618053"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-18/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Gunstoppable'ın geliştirme seçim ekranında üç farklı silah yükseltmesi sunuluyor",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3724710/0fa90e0edf34b4038583ad76bb589e17cebdbf26/ss_0fa90e0edf34b4038583ad76bb589e17cebdbf26.1920x1080.jpg?t=1787618053"
+    }
+  ],
+  "indie-postmortem/2026-12-19": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-19/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "SOS OPS! logolu yolcu uçağı mavi gökyüzünde bulutların arasında uçuyor",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2475460/6386fdd9ceb5eeab879bda5b5c7dd4e53082c1a0/ss_6386fdd9ceb5eeab879bda5b5c7dd4e53082c1a0.1920x1080.jpg?t=1797599720"
+    }
+  ],
+  "indie-postmortem/2026-12-20": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-20/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "A Dark Cave oyununda kale savunması, düşman gücü ve savaş seçeneklerini gösteren ikinci tur ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4882240/02cfc8078f29343714ada8e6cf03ee4fe1c7778e/ss_02cfc8078f29343714ada8e6cf03ee4fe1c7778e.1920x1080.jpg?t=1796221198"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-20/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "A Dark Cave oyununda ilk ahşap kulübenin kurulduğu köyün kaynak ve üretim ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4882240/b340e99a436e006272af335bf3da9cb63181822b/ss_b340e99a436e006272af335bf3da9cb63181822b.1920x1080.jpg?t=1796221198"
+    }
+  ],
   "paper-to-prod/2026-09-21": [
     {
       "src": "/radar/foto/paper-to-prod/2026-09-21/01.webp",
@@ -5055,6 +5319,164 @@
       "tur": "paylasim",
       "alt": "Milyar vektöre kadar indeksi RAM'de, yerel diskte ve uzak diskte tutmanın aylık maliyetini karşılaştıran grafik",
       "kaynak": "https://towardsdatascience.com/optimizing-vector-search-on-disk-vs-in-memory-ann-indexes-when-ram-gets-too-expensive/"
+    }
+  ],
+  "paper-to-prod/2026-12-13": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-13/01.webp",
+      "w": 1200,
+      "h": 590,
+      "tur": "figur",
+      "alt": "FlashAttention-4 ve diğer dikkat uygulamalarının B200 üzerindeki ileri geçiş performansını karşılaştıran grafikte 32K dizi uzunluğunda 1.613 TFLOPs/s görülüyor",
+      "kaynak": "https://arxiv.org/html/2603.05451v1/Figures/fa4_fwd_causalFalse_hdim128_updated.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-13/02.webp",
+      "w": 1200,
+      "h": 663,
+      "tur": "figur",
+      "alt": "FlashAttention-4 çekirdeğinde matris çarpımı ve softmax işlemlerinin GPU işlem birimlerine dağılımını gösteren zamanlama şeması",
+      "kaynak": "https://arxiv.org/html/2603.05451v1/Figures/FA4_FWD_p3.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-13/03.webp",
+      "w": 1200,
+      "h": 590,
+      "tur": "figur",
+      "alt": "B200 üzerinde FlashAttention-4, FlashAttention-2 ve cuDNN uygulamalarının nedensel maskeleme olmadan geri geçiş performanslarının karşılaştırması",
+      "kaynak": "https://arxiv.org/html/2603.05451v1/Figures/fa4_bwd_causalFalse_hdim128_updated.png"
+    }
+  ],
+  "paper-to-prod/2026-12-14": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-14/01.webp",
+      "w": 1200,
+      "h": 436,
+      "tur": "figur",
+      "alt": "GGUF modellerinin llama.cpp üzerinden CUDA, Metal ve WebGPU arka uçlarıyla farklı donanımlarda ve tarayıcılarda çalışmasını gösteren mimari şema",
+      "kaynak": "https://arxiv.org/html/2605.20706v1/llama-webgpu-diagram.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-14/02.webp",
+      "w": 1020,
+      "h": 756,
+      "tur": "figur",
+      "alt": "llama.cpp WebGPU arka ucunun shader şablonları, işlem hattı ve tarayıcı bileşenleri arasındaki bağlantıları gösteren şema",
+      "kaynak": "https://arxiv.org/html/2605.20706v1/llama-webgpu-detail.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-14/03.webp",
+      "w": 1200,
+      "h": 909,
+      "tur": "figur",
+      "alt": "Farklı GPU ve cihazlarda dil modellerinin iki ayrı KV önbellek derinliğindeki token üretim hızlarını gösteren ısı haritası",
+      "kaynak": "https://arxiv.org/html/2605.20706v1/figures/section_4_3_portability/appendix/portability_appendix_coverage_decode.png"
+    }
+  ],
+  "paper-to-prod/2026-12-15": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-15/01.webp",
+      "w": 1200,
+      "h": 837,
+      "tur": "readme",
+      "alt": "Mix-Quant yönteminde ajanların bağlamı FP4 ile işleyip KV önbelleği üzerinden BF16 hassasiyetinde token üretmesini gösteren iş akışı",
+      "kaynak": "https://raw.githubusercontent.com/haiquanlu/Mix-Quant/HEAD/assets/framework.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-15/02.webp",
+      "w": 1200,
+      "h": 362,
+      "tur": "readme",
+      "alt": "Mix-Quant yönteminin giriş ve çıkış token sayılarını, ön işleme aşamasındaki 3,25 kat hızlanmayı ve ortalama doğruluk sonuçlarını gösteren grafikler",
+      "kaynak": "https://raw.githubusercontent.com/haiquanlu/Mix-Quant/HEAD/assets/intro.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-15/03.webp",
+      "w": 813,
+      "h": 733,
+      "tur": "figur",
+      "alt": "Mix-Quant deneyinde 32 katman ve 32 dikkat başlığı boyunca en yüksek 4096 değerin yüzde 95,8 geri çağırma oranını gösteren ısı haritası",
+      "kaynak": "https://arxiv.org/html/2605.20315v1/attention_mass.png"
+    }
+  ],
+  "paper-to-prod/2026-12-16": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-16/01.webp",
+      "w": 987,
+      "h": 299,
+      "tur": "figur",
+      "alt": "vla.cpp çalışma zamanının Python istemcisi, GGUF model paketi ve CPU ile CUDA arka uçları arasındaki bağlantılarını gösteren mimari şema",
+      "kaynak": "https://arxiv.org/html/2606.08094v2/vla-cpp-diagram.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-16/02.webp",
+      "w": 497,
+      "h": 139,
+      "tur": "figur",
+      "alt": "Robot kolunun bir bardağı alıp kutuya taşımasını ve içine bırakmasını gösteren üç aşamalı deney",
+      "kaynak": "https://arxiv.org/html/2606.08094v2/ur10e.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-16/03.webp",
+      "w": 460,
+      "h": 460,
+      "tur": "logo",
+      "alt": "VinRobotics şirketinin kırmızı amblemli logosu",
+      "kaynak": "https://github.com/VinRobotics.png?size=460"
+    }
+  ],
+  "paper-to-prod/2026-12-17": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-17/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "BITCOS veri yerleşiminin üçlü model ağırlıklarını 1,625 bitten 1,485 bite düşürmesini karşılaştırmalı çubuklarla gösteren grafik",
+      "kaynak": "https://rohitghumare.com/blog/bitcos-below-ternary/"
+    }
+  ],
+  "paper-to-prod/2026-12-19": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-19/01.webp",
+      "w": 1200,
+      "h": 1053,
+      "tur": "figur",
+      "alt": "FlashInfer-Bench apply mekanizmasının çalışma anında uygun GPU çekirdeğini seçmesini ve gerektiğinde varsayılan uygulamaya dönmesini gösteren akış şeması",
+      "kaynak": "https://arxiv.org/html/2601.00227v1/apply_new7.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-19/02.webp",
+      "w": 1050,
+      "h": 797,
+      "tur": "figur",
+      "alt": "Açık kaynak modellerden ve gerçek kullanım trafiğinden GPU çekirdekleri ile iş yüklerinin çıkarılmasını gösteren şema",
+      "kaynak": "https://arxiv.org/html/2601.00227v1/dataset_compact_v1.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-19/03.webp",
+      "w": 577,
+      "h": 667,
+      "tur": "figur",
+      "alt": "Dört yapay zekâ modelinin 660 iş yükündeki GPU çekirdeği performansını karşılaştıran FlashInfer-Bench sıralama ekranı",
+      "kaynak": "https://arxiv.org/html/2601.00227v1/webpage_screenshot_v8.png"
+    }
+  ],
+  "paper-to-prod/2026-12-20": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-20/01.webp",
+      "w": 907,
+      "h": 647,
+      "tur": "figur",
+      "alt": "İki farklı matematik sorusunda token kabul olasılıklarını ve değişken doğrulama uzunluklarını karşılaştıran AdaFlash grafiği",
+      "kaynak": "https://arxiv.org/html/2607.19223v3/token_bins.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-20/02.webp",
+      "w": 1200,
+      "h": 260,
+      "tur": "readme",
+      "alt": "AdaFlash projesinin sarı ve siyah renkli logosu",
+      "kaynak": "https://raw.githubusercontent.com/ZinYY/AdaFlash/HEAD/asset/imgs/AdaFlash_Logo.jpg"
     }
   ],
   "saas/2026-09-20": [
@@ -6983,6 +7405,101 @@
       "kaynak": "https://www.globenewswire.com/news-release/2026/07/08/3324459/0/en/reevo-strengthens-its-ai-powered-prospecting-and-outreach-with-acquisition-of-ciro.html"
     }
   ],
+  "saas/2026-12-13": [
+    {
+      "src": "/radar/foto/saas/2026-12-13/01.webp",
+      "w": 512,
+      "h": 512,
+      "tur": "paylasim",
+      "alt": "Aplano'nun beyaz zemin üzerinde mavi, el yazısı biçimindeki A harfinden oluşan logosu",
+      "kaynak": "https://www.getaplano.com/icons/icon-512x512.png"
+    }
+  ],
+  "saas/2026-12-14": [
+    {
+      "src": "/radar/foto/saas/2026-12-14/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Clearer.io'nun yeşil zemin üzerinde yükselen oklar ve şirket logosuyla hazırladığı kurumsal görsel",
+      "kaynak": "https://blog.clearer.io/"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-14/02.webp",
+      "w": 600,
+      "h": 600,
+      "tur": "paylasim",
+      "alt": "Beyaz zemin üzerinde turkuaz, mavi ve sarı çizgilerin birleşiminden oluşan AV logosu",
+      "kaynak": "https://apps.shopify.com/address-validator/reviews"
+    }
+  ],
+  "saas/2026-12-15": [
+    {
+      "src": "/radar/foto/saas/2026-12-15/01.webp",
+      "w": 1200,
+      "h": 628,
+      "tur": "paylasim",
+      "alt": "KiteRa logosunun ve Japonca başlığın yanında dizüstü bilgisayar başında oturan bir erkek",
+      "kaynak": "https://note.com/kitera_inc/n/ncbc818482b8b?hl=en"
+    }
+  ],
+  "saas/2026-12-16": [],
+  "saas/2026-12-17": [
+    {
+      "src": "/radar/foto/saas/2026-12-17/01.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "Intercom'un girişimlere sunduğu indirimin yüzde 93'ten yüzde 96'ya yükseldiğini gösteren fiyat karşılaştırması",
+      "kaynak": "https://pricingsaas.com/news/article/intercom-split-tested-its-early-stage-startup-discount"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-17/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Intercom'un girişimlere yönelik tanıtım görselinde dağ manzarası önünde Fin yapay zekâ asistanının sohbet ekranı yer alıyor",
+      "kaynak": "https://www.intercom.com/early-stage"
+    }
+  ],
+  "saas/2026-12-18": [
+    {
+      "src": "/radar/foto/saas/2026-12-18/01.webp",
+      "w": 1200,
+      "h": 600,
+      "tur": "paylasim",
+      "alt": "Siyah zemin üzerinde beyaz Zendesk amblemi ve marka adı",
+      "kaynak": "https://d1eipm3vz40hy0.cloudfront.net/images/logos/favicons/zendesk-image.png"
+    }
+  ],
+  "saas/2026-12-19": [
+    {
+      "src": "/radar/foto/saas/2026-12-19/01.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "Klaviyo Customer Agent'ın aylık fiyatının 700 dolardan 50 dolara, dahil edilen çözüm sayısının 1.000'den 75'e düştüğünü gösteren karşılaştırma",
+      "kaynak": "https://pricingsaas.com/news/article/klaviyo-cut-its-customer-agent-add-on-price"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-19/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Koyu gri zemin üzerinde beyaz Klaviyo logosu",
+      "kaynak": "https://www.klaviyo.com/static/klaviyo-social-share-image.jpg"
+    }
+  ],
+  "saas/2026-12-20": [
+    {
+      "src": "/radar/foto/saas/2026-12-20/01.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "fal'ın H3 Max Turbo video modelinde saniye ücretinin 0,015 dolardan 0,04 dolara yükseldiğini gösteren fiyat karşılaştırması",
+      "kaynak": "https://pricingsaas.com/news/article/fal-raised-its-video-model-prices"
+    }
+  ],
   "solo-founder/2026-09-01": [
     {
       "src": "/radar/foto/solo-founder/2026-09-01/01.webp",
@@ -8562,6 +9079,157 @@
       "tur": "logo",
       "alt": "Açık zemin üzerinde Apiframe şirketinin köşeli parantez ve eğik çizgilerden oluşan logosu",
       "kaynak": "https://apiframe.ai/apple-touch-icon.png"
+    }
+  ],
+  "solo-founder/2026-12-13": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-13/01.webp",
+      "w": 640,
+      "h": 360,
+      "tur": "paylasim",
+      "alt": "Ghostie Town konulu podcast bölümünün kapağında kulaklık takan iki erkek konuşmacı yer alıyor",
+      "kaynak": "https://goodgameyeg.ca/episodes/ghostie-town-how-an-edmonton-solo-developer-launched-on-steam"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-13/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Virlo'nun pembe maskotu, sosyal medya platformlarının simgeleriyle birlikte gösteriliyor",
+      "kaynak": "https://virlo.ai/blog/how-to-make-an-app-go-viral"
+    }
+  ],
+  "solo-founder/2026-12-14": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-14/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "AI Hero logosu ve Matt Pocock'un portresi renkli geometrik desenlerin önünde yer alıyor",
+      "kaynak": "https://res.cloudinary.com/total-typescript/image/upload/v1777557385/og-image-root_2x.jpg"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-14/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Matt Pocock'un IndieMakerList profilinde ürün sayısı ve takipçi bilgileri gösteriliyor",
+      "kaynak": "https://indiemakerlist.com/p/matt-pocock/"
+    }
+  ],
+  "solo-founder/2026-12-15": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-15/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "ForgeGUI'nin 250 bin kullanıcıya ulaşmasını gösteren büyüme grafiğinin yanında piksel çizimli bir tekboynuz bulunuyor",
+      "kaynak": "https://www.bloxclips.com/blog/how-forgegui-blew-up"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-15/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Kenney Club logosu mor zemin üzerinde yeşil bir maskot simgesiyle gösteriliyor",
+      "kaynak": "https://www.patreon.com/cw/kenney"
+    }
+  ],
+  "solo-founder/2026-12-16": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-16/01.webp",
+      "w": 1024,
+      "h": 512,
+      "tur": "paylasim",
+      "alt": "Remote OK logosu, Dünya'nın gece ışıklarını gösteren uzay görüntüsünün üzerinde yer alıyor",
+      "kaynak": "https://levels.io/remote-ok"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-16/02.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "Xquik'in bordo zemin üzerindeki beyaz el yazısı biçimli X logosu görülüyor",
+      "kaynak": "https://docs.xquik.com/mintlify-assets/_mintlify/favicons/zerct/KtTITS7QVHfgy1Pd/_generated/favicon/apple-touch-icon.png"
+    }
+  ],
+  "solo-founder/2026-12-17": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-17/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Data Fetcher'ın Airtable ile kod yazmadan API bağlantısı kurmayı sağlayan yapılandırma ekranı",
+      "kaynak": "https://datafetcher.com/images/Data%20Fetcher%20OG.png"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-17/02.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "OpenTweet'in siyah zemin üzerindeki beyaz atom biçimli logosu",
+      "kaynak": "https://opentweet.io/apple-touch-icon.png"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-17/03.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "Static Forms'un açık renkli zemin üzerindeki stilize S harfli logosu",
+      "kaynak": "https://www.staticforms.dev/apple-touch-icon.png"
+    }
+  ],
+  "solo-founder/2026-12-18": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-18/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Bangle.js akıllı saatlerinin siyah, lacivert ve pembe renk seçenekleri beyaz zeminde yan yana duruyor",
+      "kaynak": "https://www.thinkdifferent.blog/blog/espruino-bangle-js-2-review/"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-18/02.webp",
+      "w": 1200,
+      "h": 628,
+      "tur": "paylasim",
+      "alt": "Zenbox'ın fiziksel NFC cihazı ve telefon ekranındaki tarama arayüzü",
+      "kaynak": "http://www.thezenbox.de/cdn/shop/files/social_share.png?v=1752509866"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-18/03.webp",
+      "w": 600,
+      "h": 450,
+      "tur": "paylasim",
+      "alt": "Bileğe takılmış yuvarlak ekranlı Bangle.js akıllı saatin açılış ekranı",
+      "kaynak": "https://www.hackster.io/news/bangle-js-an-open-sourced-javascript-powered-smart-watch-6359962646c2"
+    }
+  ],
+  "solo-founder/2026-12-19": [],
+  "solo-founder/2026-12-20": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-20/01.webp",
+      "w": 1200,
+      "h": 646,
+      "tur": "paylasim",
+      "alt": "Hyperping'in web sitesi, uygulama ve API erişilebilirliğini izleyen koyu temalı yönetim paneli",
+      "kaynak": "https://s3.eu-central-1.amazonaws.com/cdn.hyperping/ogimage.png"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-20/02.webp",
+      "w": 1200,
+      "h": 1200,
+      "tur": "paylasim",
+      "alt": "Uygulama ve API hizmetlerinin çalışma oranlarını ve yanıt sürelerini gösteren durum sayfası",
+      "kaynak": "https://hyperping.com/blog/why-you-need-a-status-page"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-20/03.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "Hyperping'in siyah zemin üzerindeki mor dalga biçimli logosu",
+      "kaynak": "https://hyperping.com/assets/hyperping/apple-touch-icon.png"
     }
   ]
 }
