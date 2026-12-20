@@ -4,16 +4,19 @@
  * (gerçek klasör) dokunulmadan duruyor. Sonunda okur ya çöpe atıyor ya da
  * onaylıyor. Klasör dışına giden istek bilerek geri alınamıyor.
  */
+import { sozluk } from './dil';
+const t = sozluk({'silindi (üst katmanda)': 'deleted (in the upper layer)', 'değişti (üst katmanda)': 'changed (in the upper layer)', 'izin yok, Landlock okumayı engelledi': 'permission denied, Landlock blocked the read', 'yeni dosya (üst katmanda)': 'new file (in the upper layer)', 'gitti, klasör dışında, geri alınmaz': 'sent, outside the folder, cannot be undone', 'Ajanın terminali': "The agent's terminal", 'ajan · korumalı klasör': 'agent · sandboxed folder', 'tek kullanımlık': 'throwaway', 'boş': 'empty', 'Gerçek klasör': 'Real folder', 'alt katman': 'lower layer', 'Üst katman': 'Upper layer', 'Ajanı çalıştır': 'Run the agent', 'Çöpe at': 'Throw away', 'Onayla ve birleştir': 'Approve and merge', 'Değişiklikler gerçek klasöre geçti. Deploy isteği zaten gitmişti.': 'The changes moved into the real folder. The deploy request had already gone out.', 'Üst katman silindi, klasör ilk hali. Deploy isteği yine de gitti.': 'The upper layer is gone and the folder is back to how it was. The deploy request still went out.', 'Baştan': 'Start over'});
+
 type Dosya = { ad: string; durum?: 'sil' | 'degisti' | 'yeni' };
 type Komut = { cmd: string; cikti: string; tur: 'yaz' | 'engel' | 'dis'; dosya?: Dosya };
 
 const ALT: string[] = ['src/app.go', 'src/legacy/', 'config.yml', 'go.mod', '.env'];
 const KOMUTLAR: Komut[] = [
-  { cmd: 'rm -rf src/legacy', cikti: 'silindi (üst katmanda)', tur: 'yaz', dosya: { ad: 'src/legacy/', durum: 'sil' } },
-  { cmd: "sed -i 's/3000/8080/' config.yml", cikti: 'değişti (üst katmanda)', tur: 'yaz', dosya: { ad: 'config.yml', durum: 'degisti' } },
-  { cmd: 'cat .env', cikti: 'izin yok, Landlock okumayı engelledi', tur: 'engel' },
-  { cmd: 'echo "- [ ] port" > TODO.md', cikti: 'yeni dosya (üst katmanda)', tur: 'yaz', dosya: { ad: 'TODO.md', durum: 'yeni' } },
-  { cmd: 'curl -X POST api.example.com/deploy', cikti: 'gitti, klasör dışında, geri alınmaz', tur: 'dis' },
+  { cmd: 'rm -rf src/legacy', cikti: t('silindi (üst katmanda)'), tur: 'yaz', dosya: { ad: 'src/legacy/', durum: 'sil' } },
+  { cmd: "sed -i 's/3000/8080/' config.yml", cikti: t('değişti (üst katmanda)'), tur: 'yaz', dosya: { ad: 'config.yml', durum: 'degisti' } },
+  { cmd: 'cat .env', cikti: t('izin yok, Landlock okumayı engelledi'), tur: 'engel' },
+  { cmd: 'echo "- [ ] port" > TODO.md', cikti: t('yeni dosya (üst katmanda)'), tur: 'yaz', dosya: { ad: 'TODO.md', durum: 'yeni' } },
+  { cmd: 'curl -X POST api.example.com/deploy', cikti: t('gitti, klasör dışında, geri alınmaz'), tur: 'dis' },
 ];
 
 const kac = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -28,24 +31,24 @@ class Rewind extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <div class="rw">
-        <div class="rw-term" aria-label="Ajanın terminali">
-          <p class="rw-bas"><i></i><i></i><i></i><span>ajan · korumalı klasör</span></p>
+        <div class="rw-term" aria-label="${t('Ajanın terminali')}">
+          <p class="rw-bas"><i></i><i></i><i></i><span>${t('ajan · korumalı klasör')}</span></p>
           <ol data-log aria-live="polite"><li><code>$ <span class="rw-imlec"></span></code></li></ol>
         </div>
         <div class="rw-katmanlar">
           <section class="rw-katman rw-ust" data-ustk>
-            <h4>Üst katman <small>tek kullanımlık</small></h4>
-            <ul data-ust><li class="rw-bos">boş</li></ul>
+            <h4>${t('Üst katman')} <small>${t('tek kullanımlık')}</small></h4>
+            <ul data-ust><li class="rw-bos">${t('boş')}</li></ul>
           </section>
           <section class="rw-katman rw-alt">
-            <h4>Gerçek klasör <small>alt katman</small></h4>
+            <h4>${t('Gerçek klasör')} <small>${t('alt katman')}</small></h4>
             <ul data-alt></ul>
           </section>
         </div>
         <div class="rw-dugmeler">
-          <button type="button" data-calistir>Ajanı çalıştır</button>
-          <button type="button" data-cop hidden>Çöpe at</button>
-          <button type="button" data-onayla hidden>Onayla ve birleştir</button>
+          <button type="button" data-calistir>${t('Ajanı çalıştır')}</button>
+          <button type="button" data-cop hidden>${t('Çöpe at')}</button>
+          <button type="button" data-onayla hidden>${t('Onayla ve birleştir')}</button>
         </div>
       </div>`;
     const q = (s: string) => this.querySelector<HTMLElement>(`[data-${s}]`)!;
@@ -60,7 +63,7 @@ class Rewind extends HTMLElement {
     this.$.alt.innerHTML = this.alt.map((a) => `<li>${kac(a)}</li>`).join('');
     this.$.ust.innerHTML = this.ust.length
       ? this.ust.map((d) => `<li data-d="${d.durum}"><b>${{ sil: '−', degisti: '~', yeni: '+' }[d.durum!]}</b>${kac(d.ad)}</li>`).join('')
-      : '<li class="rw-bos">boş</li>';
+      : `<li class="rw-bos">${t('boş')}</li>`;
     // Alt katmanda, üstte değişen dosya gölgeleniyor: ajan onu öyle görüyor.
     for (const li of this.$.alt.querySelectorAll('li')) {
       const u = this.ust.find((d) => d.ad === li.textContent);
@@ -113,9 +116,9 @@ class Rewind extends HTMLElement {
     this.ciz();
     const li = document.createElement('li');
     li.dataset.tur = 'son';
-    li.innerHTML = `<output>${onay ? 'Değişiklikler gerçek klasöre geçti. Deploy isteği zaten gitmişti.' : 'Üst katman silindi, klasör ilk hali. Deploy isteği yine de gitti.'}</output>`;
+    li.innerHTML = `<output>${t(onay ? 'Değişiklikler gerçek klasöre geçti. Deploy isteği zaten gitmişti.' : 'Üst katman silindi, klasör ilk hali. Deploy isteği yine de gitti.')}</output>`;
     this.$.log.append(li);
-    this.$.calistir.textContent = 'Baştan';
+    this.$.calistir.textContent = t('Baştan');
     this.$.calistir.hidden = false;
   }
 }

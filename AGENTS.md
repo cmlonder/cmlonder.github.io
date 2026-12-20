@@ -40,29 +40,34 @@ Serbest konu gerekiyorsa `topics`'e yeni bir kebab-case ad ekle; `check-topics` 
 **Çeviri opsiyoneldir.** Aynı slug iki dilde varsa otomatik bağlanır. Bir yazı
 tek dilde yaşayabilir. Kullanıcı açıkça istemedikçe çeviri üretme.
 
-**Site şu an TEK DİL yayında: Türkçe.** (30 Eyl 2026) İngilizce içerik yeterince
-dolmadığı için gezinme katmanında kapatıldı. Tek düğme: `src/config.ts` →
-`SITE.liveLocale` artı `astro.config.mjs` → `TEK_DIL`. İkisi birlikte çevrilir.
+**Site iki dilde yayında** (20 Ara 2026, Cemal'in kararı: aşamalı açılış, kök adres
+İngilizce). Kök adres İngilizce anasayfa, Türkçe `/tr/` altında. `SITE.defaultLocale`
+**'en' kalmalı**: URL biçimini o belirliyor (İngilizce prefix'siz, Türkçe `/tr/`),
+çevirmek yayındaki her Türkçe adresi kırar. Tek dile dönmek gerekirse iki düğme birlikte
+çevrilir: `src/config.ts` → `SITE.liveLocale` ve `astro.config.mjs` → `TEK_DIL`.
 
-Kapatma şunları yapıyor:
+Kurallar:
 
-| Nerede | Ne |
-|---|---|
-| `SiteHeader.astro` | dil anahtarı hiç basılmıyor (`LANG_SWITCH`) |
-| `src/pages/index.astro` | kök adres Türkçe anasayfayı doğrudan basıyor (canonical `/tr/`); yönlendirme yok |
-| `Base.astro` | kapalı dilin sayfaları `noindex` ve `data-pagefind-ignore` |
-| sitemap | yalnızca `/tr/` + dil bağımsız `/radar` |
-
-Kapatmanın YAPMADIĞI şey: sayfa silmek. `/essays/foo` gibi İngilizce adresler
-yayındaydı, hâlâ açılıyor — sadece hiçbir yerden bağlanmıyor. Bu yüzden
-`SITE.defaultLocale` **'en' kalmalı**: o URL biçimini belirliyor (İngilizce
-prefix'siz, Türkçe `/tr/` altında), gösterilen dili değil. İkisini karıştırıp
-`defaultLocale`'i çevirmek yayındaki her Türkçe adresi kırar.
-
-`src/pages/index.astro` tek dil modunda `AnaSayfa`'yı basıyor; meta refresh
-yönlendirmesi bir an "Redirecting" ekranı gösterdiği için kaldırıldı (6 Ara
-2026). İngilizce `HomePage` bayrak geri açılınca tekrar yayına giriyor. `llms.txt` ve `/llms-full.txt` hâlâ İngilizce indeks üretiyor — makine
-tarafı kasten dokunulmadı, ajanlara İngilizce konuşmaya devam ediyor.
+- **Arayüzde yapılan her değişiklik iki dilde yapılır.** Yeni metin hem `tr` hem `en`
+  sözlüğüne girer; yalnız Türkçe metin eklemek İngilizce sayfada Türkçe bırakır.
+- İki dilde aynı olan sayfalar `src/layouts/sayfa/` altında tek layout: `lang` prop'u
+  alır, metinleri dosyanın başındaki `T = { tr: {...}, en: {...} }[lang]` sözlüğünden
+  okur. `src/pages/` ve `src/pages/tr/` altındaki dosyalar yalnızca o layout'u çağıran
+  ince sarmalayıcıdır.
+- Proje oyuncakları (`src/scripts/projeler/`) dili `<html lang>`'dan okur:
+  `dil.ts` → `EN`, `dil(tr, en)`, `sozluk({...})`.
+- İngilizce metinler Cemal'in İngilizce sesiyle yazılır:
+  `/mnt/project-files/ses-hafizasi/cemal-english-voice.md`. Sayfada "çeviri gözden
+  geçirilmedi" uyarısı **gösterilmez** (Cemal, 17 Ara); `reviewed` alanı yalnız iç takip.
+- Şimdilik yalnız Türkçe olanlar: Radar (İngilizce menüde "Radar (TR)", EN anasayfada
+  yok; 2. aşamada İngilizceye açılacak), etkileşimli kitap (slaytların metni görüntünün
+  içinde; EN sayfalarda İngilizce başlık + "In Turkish for now", `src/data/kitap-en.ts`),
+  vurgu yorumları (worker yalnız `/tr/` anahtarı kabul ediyor), Esma'daki isimlerin
+  anlamları (dinî metin, modelle çevrilmez).
+- `llms.txt` ve `/llms-full.txt` İngilizce indeks üretiyor.
+- Kapalı dil modunda (`TEK_DIL = true`) `Base.astro` kapalı dilin sayfalarını `noindex`
+  yapar ve sitemap yalnız açık dili alır; iki dil modunda hreflang kendi dilini, öbür
+  dili ve `x-default`'u (İngilizce) basar.
 
 **Renk sadece `src/styles/tokens.css` içinde tanımlanır.** Başka hiçbir dosyada
 ham hex olmamalı. Token eklersen açık ve koyu temanın ikisini de tanımla ve
@@ -77,7 +82,7 @@ src/
   content/<koleksiyon>/<dil>/<slug>.md
   lib/content.ts         Dil-duyarlı sorgular, çeviri eşleme, URL üretimi
   lib/routes.ts          getStaticPaths üreteci (en ve tr tek yerden)
-  layouts/               Base, EntryPage, ListPage, HomePage
+  layouts/               Base, EntryPage, ListPage, AnaSayfa (iki dilin anasayfası), sayfa/ (iki dilli sayfa layoutları)
   components/            EntryCard, ThemeToggle, StructuredData
   pages/                 en kökte, tr /tr/ altında
   styles/tokens.css      Renk, tipografi, boşluk token'ları
@@ -470,7 +475,7 @@ Anasayfa boş bloğu basmaz: koleksiyon, kitap ya da proje yoksa o bölüm yok.
 Türkçe anasayfa `src/layouts/AnaSayfa.astro` (6 Ara 2026): her bölüm kendi
 sayfasının oynanabilir parçasını taşıyor (raf vitrini, proje oyuncakları, Radar
 mini oyunu, yazı kapakları, Kitap3B + mini bölüm haritası ve zar, Hakkımda
-durakları `src/data/duraklar.ts`). `HomePage.astro` yalnızca ölü İngilizce anasayfa.
+durakları `src/data/duraklar.ts`). İngilizce anasayfa da aynı layout (`lang="en"`); eski `HomePage.astro` ve `Masa.astro` 20 Ara 2026'da silindi.
 
 **Şu Sıralar (`/tr/now`) = kısa paylaşım akışı** (5 Ara 2026). Tweet gibi:
 her dosya bir paylaşım, `src/content/now/tr/<YYYY-MM-DD-SSDD>.md`. Frontmatter

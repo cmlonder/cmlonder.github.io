@@ -7,6 +7,7 @@
  * karşılaştırıldı, 14 anlam o kaynaklara göre düzeltildi.
  */
 import ISIMLER from '../../data/esma-isimler.json';
+import { EN } from './dil';
 
 const GUN = Math.floor(Date.now() / 864e5) % ISIMLER.length;
 const kac = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -28,12 +29,12 @@ class Esma extends HTMLElement {
       <div class="es">
         <button type="button" class="es-kart" data-kart aria-live="polite">
           <span class="es-yuz es-on"><small data-ust></small><span class="es-ar" lang="ar" dir="rtl" data-ar></span><b data-tr></b></span>
-          <span class="es-yuz es-arka"><small data-ust2></small><span data-anlam></span></span>
+          <span class="es-yuz es-arka"><small data-ust2></small><span data-anlam lang="tr"></span></span>
         </button>
         <div class="es-gez">
-          <button type="button" data-geri aria-label="Önceki isim">←</button>
+          <button type="button" data-geri aria-label="${EN ? 'Previous name' : 'Önceki isim'}">←</button>
           <span data-no></span>
-          <button type="button" data-ileri aria-label="Sonraki isim">→</button>
+          <button type="button" data-ileri aria-label="${EN ? 'Next name' : 'Sonraki isim'}">→</button>
         </div>
         <div class="es-tesbih">
           <ol data-taneler aria-hidden="true">${'<li></li>'.repeat(33)}</ol>
@@ -66,13 +67,13 @@ class Esma extends HTMLElement {
 
   private ciz() {
     const [ar, tr, anlam] = ISIMLER[this.i];
-    const ust = this.i === GUN ? 'Günün ismi' : `${this.i + 1}. isim`;
+    const ust = this.i === GUN ? (EN ? 'Name of the day' : 'Günün ismi') : (EN ? `Name ${this.i + 1}` : `${this.i + 1}. isim`);
     this.$.ust.textContent = ust;
     this.$.ust2.textContent = tr;
     this.$.ar.textContent = ar;
     this.$.tr.textContent = tr;
     this.$.anlam.innerHTML = kac(anlam);
-    this.$.kart.setAttribute('aria-label', `${tr}. Anlamı: ${anlam}`);
+    this.$.kart.setAttribute('aria-label', `${tr}. ${EN ? 'Meaning (Turkish)' : 'Anlamı'}: ${anlam}`);
     this.$.no.textContent = `${this.i + 1} / 99`;
     this.$.taneler.querySelectorAll('li').forEach((li, n) => li.toggleAttribute('data-dolu', n < this.sayi));
     this.$.zikir.textContent = `${tr === 'Allah' ? 'Allah' : yaYa(tr)} · ${this.sayi} / 33`;

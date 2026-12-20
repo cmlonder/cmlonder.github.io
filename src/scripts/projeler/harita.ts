@@ -6,9 +6,12 @@
  * büyüklüğüne bağlı (küçükte tura %65, büyükte %35), oyundaki kural gibi.
  * Harita hücrelerden oluşuyor; alan hesabı hücre saymak.
  */
+import { EN } from './dil';
+
 const S = 48, Y = 34;           // hücre ızgarası
 const HAMLE = 5;                // oyuncu başına
-const ondalik = (n: number) => n.toFixed(1).replace('.', ',');
+const ondalik = (n: number) => (EN ? n.toFixed(1) : n.toFixed(1).replace('.', ','));
+const yuzde = (n: string | number) => (EN ? `${n}%` : `%${n}`);
 const renk = (ad: string) => getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
 type N = [number, number];
 
@@ -42,9 +45,9 @@ class Harita extends HTMLElement {
     this.innerHTML = `
       <div class="hr">
         <p class="hr-ust"><span data-pay></span><span data-hamle></span></p>
-        <canvas role="img" aria-label="Kareli kâğıtta iki ülke: solda sen, sağda rakip. Kendi sınırından rakibe doğru bir yay çiz."></canvas>
+        <canvas role="img" aria-label="${EN ? 'Two countries on squared paper: you on the left, your rival on the right. Draw an arc from your border towards the rival.' : 'Kareli kâğıtta iki ülke: solda sen, sağda rakip. Kendi sınırından rakibe doğru bir yay çiz.'}"></canvas>
         <p class="hr-not" data-not aria-live="polite"></p>
-        <button type="button" data-yeni hidden>Yeni harita</button>
+        <button type="button" data-yeni hidden>${EN ? 'New map' : 'Yeni harita'}</button>
       </div>`;
     const q = (s: string) => this.querySelector<HTMLElement>(`[data-${s}]`)!;
     this.$ = { pay: q('pay'), hamle: q('hamle'), not: q('not'), yeni: q('yeni') };
@@ -71,7 +74,7 @@ class Harita extends HTMLElement {
     this.kilit = false;
     this.iz = [];
     this.$.yeni.hidden = true;
-    this.$.not.textContent = 'Kalın sınırdan başla, rakibe doğru bir yay çizip yine sınıra dön.';
+    this.$.not.textContent = EN ? 'Start from the thick border, draw an arc towards the rival and come back to the border.' : 'Kalın sınırdan başla, rakibe doğru bir yay çizip yine sınıra dön.';
     this.ciz();
   }
 
@@ -96,7 +99,7 @@ class Harita extends HTMLElement {
   private bas(e: PointerEvent) {
     if (this.kilit || this.sira >= HAMLE * 2) return;
     const p = this.hucre(e);
-    if (!this.sinirda(p, 1)) { this.$.not.textContent = 'Kendi topraklarının kenarından başlamalısın.'; return; }
+    if (!this.sinirda(p, 1)) { this.$.not.textContent = EN ? 'You have to start from the edge of your own land.' : 'Kendi topraklarının kenarından başlamalısın.'; return; }
     this.canvas.setPointerCapture(e.pointerId);
     this.ciziyor = true;
     this.iz = [p];
@@ -109,8 +112,8 @@ class Harita extends HTMLElement {
     this.iz.push(p);
     const h = this.hesap(this.iz, 1);
     this.$.not.textContent = h.alan.length
-      ? `Tura şansı %${Math.round(h.sans * 100)} · tura: +%${ondalik(h.kazanc)} · yazı: −%${ondalik(h.kayip)}`
-      : 'Rakibin toprağına doğru çiz.';
+      ? EN ? `Heads chance ${Math.round(h.sans * 100)}% · heads: +${ondalik(h.kazanc)}% · tails: −${ondalik(h.kayip)}%` : `Tura şansı %${Math.round(h.sans * 100)} · tura: +%${ondalik(h.kazanc)} · yazı: −%${ondalik(h.kayip)}`
+      : (EN ? "Draw towards the rival's land." : 'Rakibin toprağına doğru çiz.');
     this.ciz();
   }
 
@@ -120,7 +123,7 @@ class Harita extends HTMLElement {
     const iz = this.iz;
     const h = this.hesap(iz, 1);
     if (iz.length < 4 || !h.alan.length || !this.sinirda(iz[iz.length - 1], 1)) {
-      this.$.not.textContent = h.alan.length ? 'Çizgi yine kendi sınırında bitmeli.' : 'Rakibin toprağına doğru çiz.';
+      this.$.not.textContent = EN ? (h.alan.length ? 'The line has to end on your own border again.' : "Draw towards the rival's land.") : (h.alan.length ? 'Çizgi yine kendi sınırında bitmeli.' : 'Rakibin toprağına doğru çiz.');
       this.iz = [];
       this.ciz();
       return;
@@ -152,15 +155,18 @@ class Harita extends HTMLElement {
     this.iz = iz;
     const h = this.hesap(iz, kim);
     const tura = Math.random() < h.sans;
-    const ad = kim === 1 ? 'Sen' : 'Rakip';
-    this.$.not.textContent = `${ad} çizdi, para dönüyor…`;
+    this.$.not.textContent = EN ? `${kim === 1 ? 'You' : 'The rival'} drew, the coin is spinning…` : `${kim === 1 ? 'Sen' : 'Rakip'} çizdi, para dönüyor…`;
     this.ciz();
     const hiz = matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 900;
     setTimeout(() => {
       if (tura) for (const i of h.alan) this.sahip[i] = kim;
       else for (const i of h.ayna) this.sahip[i] = 3 - kim;
       this.sira++;
-      this.$.not.textContent = tura
+      this.$.not.textContent = EN
+        ? (tura
+          ? `Heads (${Math.round(h.sans * 100)}% chance): the drawn area goes to ${kim === 1 ? 'you' : 'the rival'}.`
+          : `Tails (${Math.round(h.sans * 100)}% chance): land the size of the shape's mirror went to ${kim === 1 ? 'the rival' : 'you'}.`)
+        : tura
         ? `Tura (şans %${Math.round(h.sans * 100)}): çizdiği yer ${kim === 1 ? 'senin' : 'rakibin'}.`
         : `Yazı (şans %${Math.round(h.sans * 100)}): şeklin aynası kadar toprak ${kim === 1 ? 'rakibe' : 'sana'} geçti.`;
       this.iz = [];
@@ -187,7 +193,7 @@ class Harita extends HTMLElement {
     this.oyna(2, iz, () => {
       this.kilit = false;
       if (this.sira >= HAMLE * 2) return this.bitir();
-      this.$.not.textContent += ' Sıra sende.';
+      this.$.not.textContent += EN ? ' Your turn.' : ' Sıra sende.';
       this.ciz();
     });
   }
@@ -195,7 +201,9 @@ class Harita extends HTMLElement {
   private bitir() {
     this.kilit = true;
     const sen = this.pay();
-    this.$.not.textContent = sen > 50 ? `Bitti, %${sen.toFixed(0)} ile kazandın.` : sen === 50 ? 'Bitti, berabere.' : `Bitti, rakip %${(100 - sen).toFixed(0)} ile kazandı.`;
+    this.$.not.textContent = EN
+      ? (sen > 50 ? `Done, you won with ${sen.toFixed(0)}%.` : sen === 50 ? "Done, it's a tie." : `Done, the rival won with ${(100 - sen).toFixed(0)}%.`)
+      : sen > 50 ? `Bitti, %${sen.toFixed(0)} ile kazandın.` : sen === 50 ? 'Bitti, berabere.' : `Bitti, rakip %${(100 - sen).toFixed(0)} ile kazandı.`;
     this.$.yeni.hidden = false;
     this.ciz();
   }
@@ -272,8 +280,8 @@ class Harita extends HTMLElement {
       x.stroke();
     }
     const sen = this.pay();
-    this.$.pay.innerHTML = `<b class="hr-sen">Sen %${ondalik(sen)}</b> · <b class="hr-rakip">Rakip %${ondalik(100 - sen)}</b>`;
-    this.$.hamle.textContent = `Hamle ${Math.min(HAMLE, Math.floor(this.sira / 2) + 1)} / ${HAMLE}`;
+    this.$.pay.innerHTML = `<b class="hr-sen">${EN ? 'You' : 'Sen'} ${yuzde(ondalik(sen))}</b> · <b class="hr-rakip">${EN ? 'Rival' : 'Rakip'} ${yuzde(ondalik(100 - sen))}</b>`;
+    this.$.hamle.textContent = `${EN ? 'Move' : 'Hamle'} ${Math.min(HAMLE, Math.floor(this.sira / 2) + 1)} / ${HAMLE}`;
   }
 }
 

@@ -8,23 +8,33 @@
  * dokuzun içinde. Hayvanlar oyundaki dosya ekranının sırası: porsuk, ayı,
  * baykuş, tilki, tavşan.
  */
+import { EN, sozluk } from './dil';
+const t = sozluk({'Aranan: geleneksel bir lezzet': 'Wanted: a traditional food', 'Açık verdiğini düşündüğün cevaba kanıt iğnesi tak': 'Pin evidence on the answer you think gave them away', 'Önceki replik': 'Previous line', 'Sıradaki': 'Next', 'Suçla': 'Accuse', 'Baştan': 'Start over', 'Vazgeç': 'Cancel', 'Pano: on iki kart, kelime içlerinden biri. Dokunup eleyebilirsin.': 'Board: twelve cards, the word is one of them. Tap to eliminate.', 'Dosya kapandı': 'Case closed', 'Yarısı doğru': 'Half right', 'Casus kaçtı': 'The spy got away', 'yakaladın': 'caught', 'kaçırdın': 'missed', 'Erken yakalama': 'Early catch', 'Kanıt': 'Evidence', 'Açık var': 'Slip', 'Kelimeyi bilmeyen kim? Masadan birini seç.': "Who doesn't know the word? Pick someone at the table."});
+
 type Kisi = { ad: string; rol: string; hayvan: string };
 type Replik = { kim: number; kime: number; s: string; c: string; acik?: string };
 type Evre = 'oku' | 'kisi' | 'kelime' | 'bitti';
 
-const KISILER: Kisi[] = [
+const KISILER_TR: Kisi[] = [
   { ad: 'Yasemin', rol: 'kahvaltı kafesinin sahibi', hayvan: 'porsuk' },
   { ad: 'Ferda', rol: 'belediyenin gıda denetçisi', hayvan: 'ayi' },
   { ad: 'Nurcan', rol: 'tablalı satıcı', hayvan: 'baykus' },
   { ad: 'Kerem', rol: 'çay bahçesi garsonu', hayvan: 'tilki' },
   { ad: 'Fırat', rol: 'mahalle fırıncısı', hayvan: 'tavsan' },
 ];
+const KISILER: Kisi[] = EN ? [
+  { ad: 'Yasemin', rol: 'owner of a breakfast café', hayvan: 'porsuk' },
+  { ad: 'Ferda', rol: "the municipality's food inspector", hayvan: 'ayi' },
+  { ad: 'Nurcan', rol: 'street vendor with a tray', hayvan: 'baykus' },
+  { ad: 'Kerem', rol: 'tea garden waiter', hayvan: 'tilki' },
+  { ad: 'Fırat', rol: 'neighbourhood baker', hayvan: 'tavsan' },
+] : KISILER_TR;
 const CASUS = 1;
 const KELIME = 'Simit';
-const PANO = ['Kaymak', 'Sucuk', 'Börek', 'Gözleme', 'Simit', 'Katmer', 'Açma', 'Bazlama', 'Menemen', 'Türk Çayı', 'Sigara Böreği', 'Poğaça'];
+const PANO = ['Kaymak', 'Sucuk', 'Börek', 'Gözleme', 'Simit', 'Katmer', 'Açma', 'Bazlama', 'Menemen', EN ? 'Turkish tea' : 'Türk Çayı', 'Sigara Böreği', 'Poğaça'];
 const KANIT = 3;
 
-const REPLIKLER: Replik[] = [
+const REPLIKLER_TR: Replik[] = [
   { kim: 2, kime: 3, s: 'Kerem, bu işi artık kim yapıyor?', c: 'Belediye bile yapıyor. Kendi şirketini kurup pişiriyorlar, bizim ilçede 4 büfesi var, fiyatı da oradan tutuyorlar.' },
   { kim: 4, kime: 1, s: 'Ferda Hanım, tutanağa fırın saatlerini nasıl geçtiniz?', c: 'Günde tek parti yazdım, sabah 5\'te. Öğleden sonra fırın soğuk duruyor, 2 kere geldim, ikisinde de kapalıydı.', acik: 'Günde tek parti dedi, oysa Nurcan öğleden sonra "el yakıyor" diye bağırıyor.' },
   { kim: 1, kime: 0, s: 'Yasemin Hanım, müşteri bunun yanına ne istiyor?', c: 'Çay. Başka bir şey soran çıkmıyor, 10 siparişin 9\'u çayla gidiyor, zaten âdetin kendisi o.' },
@@ -35,6 +45,17 @@ const REPLIKLER: Replik[] = [
   { kim: 0, kime: 2, s: 'Nurcan abla, turist bunu neye benzetiyor?', c: 'New York\'un halkasına benzetiyor. Ama onlar hamuru kaynar suda haşlıyor, biz suya ve pekmez şurubuna batırıp susama basıyoruz.' },
   { kim: 2, kime: 1, s: 'Ferda Hanım, tutanakta pişirme adımını nasıl anlattınız?', c: 'Kaynar suda 4 dakika haşlanıyor, sonra fırına giriyor diye yazdım. Kazanı da ölçtüm, 60 litre.', acik: 'Haşlama bagel\'ın adımı, buradaki halka pekmezli suya batırılıyor.' },
 ];
+const REPLIKLER: Replik[] = EN ? [
+  { kim: 2, kime: 3, s: 'Kerem, who makes these nowadays?', c: 'Even the municipality does. They set up their own company and bake them, there are 4 kiosks in our district, and they set the price from there.' },
+  { kim: 4, kime: 1, s: 'Ms Ferda, how did you write the oven hours in the report?', c: 'I wrote a single batch a day, at 5 in the morning. In the afternoon the oven is cold, I came twice and both times it was closed.', acik: 'She said a single batch a day, yet Nurcan shouts "burning hot" in the afternoon.' },
+  { kim: 1, kime: 0, s: 'Ms Yasemin, what do customers want with it?', c: 'Tea. Nobody asks for anything else, 9 out of 10 orders go with tea, that is the custom itself.' },
+  { kim: 0, kime: 2, s: 'Nurcan, what do you shout on the street?', c: 'First I shout "fresh". The oven runs all day, so at noon it becomes "nice and warm", and at 3 I shout "burning hot".' },
+  { kim: 0, kime: 1, s: 'Ms Ferda, where did you write it is sold?', c: 'I only wrote supermarket shelves. It is sold off the shelf in 3 chains, I never saw it sold on the street, so I left the street vendor part empty.', acik: 'She left the street vendor field empty, yet on this pavement it is sold from a cart.' },
+  { kim: 1, kime: 2, s: 'Nurcan, where do you spend the day?', c: 'On the pavement. I pull the cart to the ferry exit, and when it gets crowded I put the tray on my head, 200 of them fit on the tray.' },
+  { kim: 1, kime: 3, s: 'Kerem, how does the vendor carry such a load?', c: 'Through the hole in the middle. He slides his arm through and stacks 30 on one arm, the other hand stays on the tray. Without the hole he would carry 5.' },
+  { kim: 0, kime: 2, s: 'Nurcan, what do tourists compare it to?', c: 'To the New York ring. But they boil the dough in water, we dip it in water and molasses syrup and press it into sesame.' },
+  { kim: 2, kime: 1, s: 'Ms Ferda, how did you describe the baking step in the report?', c: 'I wrote that it gets boiled in water for 4 minutes and then goes into the oven. I measured the pot too, 60 litres.', acik: 'Boiling is the bagel\'s step, the ring here is dipped in molasses water.' },
+] : REPLIKLER_TR;
 
 // Basit çizgi yüzler. Gözler .goz sınıfında: göz kırpma animasyonu onları kısıyor.
 const GOZ = (x: number, y: number) => `<circle class="goz" cx="${x}" cy="${y}" r="1.9"/>`;
@@ -68,7 +89,9 @@ const YUZ: Record<string, string> = {
 const yuz = (h: string) => `<svg viewBox="0 0 40 40" aria-hidden="true">${YUZ[h]}</svg>`;
 
 const kac = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-const RUTBE: [number, string][] = [[7, 'Baş dedektif'], [6, 'Başkomiser'], [4, 'Komiser'], [2, 'Komiser yardımcısı'], [0, 'Stajyer']];
+const RUTBE: [number, string][] = EN
+  ? [[7, 'Chief detective'], [6, 'Chief inspector'], [4, 'Inspector'], [2, 'Deputy inspector'], [0, 'Trainee']]
+  : [[7, 'Baş dedektif'], [6, 'Başkomiser'], [4, 'Komiser'], [2, 'Komiser yardımcısı'], [0, 'Stajyer']];
 const sakin = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 class Aifall extends HTMLElement {
@@ -85,20 +108,20 @@ class Aifall extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <div class="af">
-        <p class="af-ust"><span>Aranan: geleneksel bir lezzet</span>
-          <span class="af-kanit" data-kanit title="Açık verdiğini düşündüğün cevaba kanıt iğnesi tak"></span></p>
+        <p class="af-ust"><span>${t('Aranan: geleneksel bir lezzet')}</span>
+          <span class="af-kanit" data-kanit title="${t('Açık verdiğini düşündüğün cevaba kanıt iğnesi tak')}"></span></p>
         <div class="af-masa-kap">
           <svg class="af-ok" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path data-ok/></svg>
           <ol class="af-masa" data-masa></ol>
         </div>
         <div class="af-sahne" data-sahne aria-live="polite"></div>
         <div class="af-gez">
-          <button type="button" data-geri aria-label="Önceki replik">←</button>
+          <button type="button" data-geri aria-label="${t('Önceki replik')}">←</button>
           <span class="af-sayac" data-sayac></span>
-          <button type="button" class="af-sonraki" data-ileri>Sıradaki</button>
-          <button type="button" class="af-karar" data-karar>Suçla</button>
+          <button type="button" class="af-sonraki" data-ileri>${t('Sıradaki')}</button>
+          <button type="button" class="af-karar" data-karar>${t('Suçla')}</button>
         </div>
-        <ul class="af-pano" data-pano aria-label="Pano: on iki kart, kelime içlerinden biri. Dokunup eleyebilirsin."></ul>
+        <ul class="af-pano" data-pano aria-label="${t('Pano: on iki kart, kelime içlerinden biri. Dokunup eleyebilirsin.')}"></ul>
       </div>`;
     const q = (s: string) => this.querySelector<HTMLElement>(`[data-${s}]`)!;
     this.$ = { masa: q('masa'), sahne: q('sahne'), sayac: q('sayac'), pano: q('pano'), karar: q('karar'),
@@ -211,21 +234,21 @@ class Aifall extends HTMLElement {
     const erken = kisi && this.acilan < REPLIKLER.length;
     const puan = (kisi ? 2 : 0) + (kelime ? 1 : 0) + dogruKanit + (erken ? 1 : 0);
     const rutbe = RUTBE.find(([p]) => puan >= p)![1];
-    const damga = kisi && kelime ? 'Dosya kapandı' : kisi || kelime ? 'Yarısı doğru' : 'Casus kaçtı';
+    const damga = t(kisi && kelime ? 'Dosya kapandı' : kisi || kelime ? 'Yarısı doğru' : 'Casus kaçtı');
     const satir = (ok: boolean, metin: string, artı: string) =>
       `<li data-ok="${ok}"><span>${metin}</span><b>${ok ? artı : '0'}</b></li>`;
     const aciklar = REPLIKLER.map((r, i) => r.acik
-      ? `<li data-ok="${this.kanit.has(i)}">${kac(r.acik)} <small>${this.kanit.has(i) ? 'yakaladın' : 'kaçırdın'}</small></li>` : '').join('');
+      ? `<li data-ok="${this.kanit.has(i)}">${kac(r.acik)} <small>${t(this.kanit.has(i) ? 'yakaladın' : 'kaçırdın')}</small></li>` : '').join('');
     return `<div class="af-sonuc">
       <p class="af-damga" data-iyi="${kisi && kelime}">${damga}</p>
       <ul class="af-puan">
-        ${satir(kisi, `Casus ${KISILER[CASUS].ad}`, '+2')}
-        ${satir(kelime, `Kelime ${KELIME}`, '+1')}
-        ${satir(dogruKanit > 0, `Doğru kanıt ${dogruKanit}/${this.kanit.size || 0}`, `+${dogruKanit}`)}
-        ${satir(erken, erken ? `Erken yakaladın, ${this.acilan}. replikte` : 'Erken yakalama', '+1')}
+        ${satir(kisi, `${EN ? 'Spy' : 'Casus'} ${KISILER[CASUS].ad}`, '+2')}
+        ${satir(kelime, `${EN ? 'Word' : 'Kelime'} ${KELIME}`, '+1')}
+        ${satir(dogruKanit > 0, `${EN ? 'Correct evidence' : 'Doğru kanıt'} ${dogruKanit}/${this.kanit.size || 0}`, `+${dogruKanit}`)}
+        ${satir(erken, erken ? (EN ? `Caught early, at line ${this.acilan}` : `Erken yakaladın, ${this.acilan}. replikte`) : t('Erken yakalama'), '+1')}
       </ul>
       <p class="af-rutbe"><b>${puan}</b><span>/ 7 · ${rutbe}</span></p>
-      <p class="af-acik-baslik">${KISILER[CASUS].ad} açık verdiği yerler</p>
+      <p class="af-acik-baslik">${EN ? `Where ${KISILER[CASUS].ad} slipped` : `${KISILER[CASUS].ad} açık verdiği yerler`}</p>
       <ul class="af-aciklar">${aciklar}</ul>
     </div>`;
   }
@@ -242,7 +265,7 @@ class Aifall extends HTMLElement {
         : evre === 'oku' ? (i === r.kim ? 'soruyor' : i === r.kime ? 'cevapliyor' : '') : this.secilenKisi === i ? 'secili' : '';
       return `<li><button type="button" data-k="${i}" data-durum="${durum}" ${evre === 'kisi' ? '' : 'tabindex="-1"'}
         aria-label="${k.ad}, ${k.rol}"><span class="af-yuz" data-h="${k.hayvan}" style="--gecikme:${(i * 1.3) % 4}s">${yuz(k.hayvan)}</span>
-        <span class="af-ad">${k.ad}</span><span class="af-igne" aria-label="${igneler[i]} kanıt">${'<i></i>'.repeat(igneler[i])}</span></button></li>`;
+        <span class="af-ad">${k.ad}</span><span class="af-igne" aria-label="${igneler[i]} ${EN ? 'evidence' : 'kanıt'}">${'<i></i>'.repeat(igneler[i])}</span></button></li>`;
     }).join('');
 
     const x = (i: number) => 10 + i * 20;
@@ -257,20 +280,20 @@ class Aifall extends HTMLElement {
           <p data-cevap>${kac(r.c)}</p>
           <button type="button" class="af-igne-tak ${igneli && igneAnim ? 'af-cak' : ''}" data-igne aria-pressed="${igneli}">
             <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.2"/><path d="M9.6 9.6 14 14"/></svg>
-            ${igneli ? 'Kanıt' : 'Açık var'}</button>
+            ${t(igneli ? 'Kanıt' : 'Açık var')}</button>
         </div>`;
     } else if (evre === 'bitti') {
       this.$.sahne.innerHTML = this.sonuc();
     } else {
-      this.$.sahne.innerHTML = `<p class="af-soru">${evre === 'kisi' ? 'Kelimeyi bilmeyen kim? Masadan birini seç.' : `${KISILER[this.secilenKisi!].ad}, dedin. Kelime hangisi? Panodan seç.`}</p>`;
+      this.$.sahne.innerHTML = `<p class="af-soru">${evre === 'kisi' ? t('Kelimeyi bilmeyen kim? Masadan birini seç.') : EN ? `You said ${KISILER[this.secilenKisi!].ad}. Which word is it? Pick from the board.` : `${KISILER[this.secilenKisi!].ad}, dedin. Kelime hangisi? Panodan seç.`}</p>`;
     }
 
-    this.$.kanit.innerHTML = `Kanıt ${Array.from({ length: KANIT }, (_, i) => `<i data-dolu="${i < KANIT - this.kanit.size}"></i>`).join('')}`;
+    this.$.kanit.innerHTML = `${t('Kanıt')} ${Array.from({ length: KANIT }, (_, i) => `<i data-dolu="${i < KANIT - this.kanit.size}"></i>`).join('')}`;
     this.$.sayac.textContent = `${this.sira + 1} / ${REPLIKLER.length}`;
     (this.$.geri as HTMLButtonElement).disabled = evre !== 'oku' || this.sira === 0;
     (this.$.ileri as HTMLButtonElement).disabled = evre !== 'oku' || this.sira === REPLIKLER.length - 1;
-    this.$.ileri.textContent = this.sira + 1 < this.acilan ? '→' : 'Sıradaki';
-    this.$.karar.textContent = evre === 'bitti' ? 'Baştan' : evre === 'oku' ? 'Suçla' : 'Vazgeç';
+    this.$.ileri.textContent = this.sira + 1 < this.acilan ? '→' : t('Sıradaki');
+    this.$.karar.textContent = t(evre === 'bitti' ? 'Baştan' : evre === 'oku' ? 'Suçla' : 'Vazgeç');
     this.$.pano.innerHTML = PANO.map((w) => {
       const d = evre === 'bitti' ? (w === KELIME ? 'kelime' : w === this.secilenKelime ? 'yanlis' : this.elenen.has(w) ? 'elendi' : '')
         : this.elenen.has(w) ? 'elendi' : '';

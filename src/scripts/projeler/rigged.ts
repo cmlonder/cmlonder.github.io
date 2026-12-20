@@ -3,7 +3,22 @@
  * halde görünüyor, okur "çalışır" ya da "çalışmaz" diyor, sonra simülasyon
  * sabit adımlarla oynuyor. Fizik fizik.ts'de, burada yalnızca çizim ve düğmeler.
  */
+import { dil } from './dil';
 import { DUZENEKLER, DUNYA, ADIM, TOP_YARICAP, baslat, adim, kapDuvarlari, type Durum } from './fizik';
+
+const T = dil({
+  soru: 'Top kaba girer mi?', evet: 'Girer', hayir: 'Girmez', sonraki: 'Sıradaki düzenek →',
+  duzenek: 'Düzenek', bildigin: 'Bildiğin', girdi: 'Top kaba girdi', kacti: 'Top kaçtı', bildin: 'bildin.', yanildin: 'yanıldın.',
+  sn: 'saniye', adim: 'adım', bekliyor: (ad: string) => `${ad} düzeneği: top yukarıda, kap aşağıda. Henüz çalışmadı.`,
+  calisti: (ad: string, g: boolean) => `${ad} düzeneği çalıştı: ${g ? 'top kaba girdi' : 'top kaçtı'}.`,
+  ad: (a: string) => a,
+}, {
+  soru: 'Will the ball land in the cup?', evet: 'Yes', hayir: 'No', sonraki: 'Next contraption →',
+  duzenek: 'Contraption', bildigin: 'Correct', girdi: 'The ball landed in the cup', kacti: 'The ball missed', bildin: 'you got it.', yanildin: 'you were wrong.',
+  sn: 'seconds', adim: 'steps', bekliyor: (ad: string) => `${ad} contraption: ball at the top, cup at the bottom. Not run yet.`,
+  calisti: (ad: string, g: boolean) => `${ad} contraption ran: ${g ? 'the ball landed in the cup' : 'the ball missed'}.`,
+  ad: (a: string) => ({ Merdiven: 'Stairs', Tampon: 'Bumper', Atlama: 'Jump', Huni: 'Funnel' } as Record<string, string>)[a] ?? a,
+});
 
 const renk = (ad: string) => getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
 
@@ -24,13 +39,13 @@ class Rigged extends HTMLElement {
       <div class="rg">
         <p class="rg-ust"><span data-ad></span><span data-skor aria-live="polite"></span></p>
         <canvas role="img"></canvas>
-        <p class="rg-soru" data-soru>Top kaba girer mi?</p>
+        <p class="rg-soru" data-soru>${T.soru}</p>
         <div class="rg-dugmeler" data-dugmeler>
-          <button type="button" data-evet>Girer</button>
-          <button type="button" data-hayir>Girmez</button>
+          <button type="button" data-evet>${T.evet}</button>
+          <button type="button" data-hayir>${T.hayir}</button>
         </div>
         <p class="rg-sonuc" data-sonuc aria-live="polite" hidden></p>
-        <button type="button" class="rg-sonraki" data-sonraki hidden>Sıradaki düzenek →</button>
+        <button type="button" class="rg-sonraki" data-sonraki hidden>${T.sonraki}</button>
       </div>`;
     const q = (s: string) => this.querySelector<HTMLElement>(`[data-${s}]`)!;
     this.$ = { ad: q('ad'), skor: q('skor'), soru: q('soru'), dugmeler: q('dugmeler'), sonuc: q('sonuc'), sonraki: q('sonraki') };
@@ -53,13 +68,13 @@ class Rigged extends HTMLElement {
     this.durum = baslat(this.d);
     this.iz = [];
     this.tahmin = null;
-    this.$.ad.textContent = `Düzenek ${this.sira + 1}/${DUZENEKLER.length} · ${this.d.ad}`;
-    this.$.skor.textContent = this.tur ? `Bildiğin: ${this.skor}/${this.tur}` : '';
+    this.$.ad.textContent = `${T.duzenek} ${this.sira + 1}/${DUZENEKLER.length} · ${T.ad(this.d.ad)}`;
+    this.$.skor.textContent = this.tur ? `${T.bildigin}: ${this.skor}/${this.tur}` : '';
     this.$.dugmeler.hidden = false;
     this.$.soru.hidden = false;
     this.$.sonuc.hidden = true;
     this.$.sonraki.hidden = true;
-    this.canvas.setAttribute('aria-label', `${this.d.ad} düzeneği: top yukarıda, kap aşağıda. Henüz çalışmadı.`);
+    this.canvas.setAttribute('aria-label', T.bekliyor(T.ad(this.d.ad)));
     this.ciz();
   }
 
@@ -91,12 +106,12 @@ class Rigged extends HTMLElement {
     const girdi = this.durum.bitti === 'girdi';
     const bildi = girdi === this.tahmin;
     this.tur++; if (bildi) this.skor++;
-    this.$.sonuc.textContent = `${girdi ? 'Top kaba girdi' : 'Top kaçtı'}, ${bildi ? 'bildin.' : 'yanıldın.'} ${this.durum.t.toFixed(2)} saniye, ${Math.round(this.durum.t / ADIM)} adım.`;
+    this.$.sonuc.textContent = `${girdi ? T.girdi : T.kacti}, ${bildi ? T.bildin : T.yanildin} ${this.durum.t.toFixed(2)} ${T.sn}, ${Math.round(this.durum.t / ADIM)} ${T.adim}.`;
     this.$.sonuc.dataset.bildi = String(bildi);
     this.$.sonuc.hidden = false;
     this.$.sonraki.hidden = false;
-    this.$.skor.textContent = `Bildiğin: ${this.skor}/${this.tur}`;
-    this.canvas.setAttribute('aria-label', `${this.d.ad} düzeneği çalıştı: ${girdi ? 'top kaba girdi' : 'top kaçtı'}.`);
+    this.$.skor.textContent = `${T.bildigin}: ${this.skor}/${this.tur}`;
+    this.canvas.setAttribute('aria-label', T.calisti(T.ad(this.d.ad), girdi));
     this.ciz();
   }
 
