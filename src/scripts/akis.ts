@@ -3,7 +3,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-kopyala]').forEach((b) => {
   b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.kopyala!); } catch { return; }
     const eski = b.textContent;
-    b.textContent = 'Kopyalandı'; b.dataset.tamam = '';
+    b.textContent = document.documentElement.lang === 'tr' ? 'Kopyalandı' : 'Copied'; b.dataset.tamam = '';
     setTimeout(() => { b.textContent = eski; delete b.dataset.tamam; }, 1600);
   });
 });

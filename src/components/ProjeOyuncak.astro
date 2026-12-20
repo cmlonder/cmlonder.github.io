@@ -6,13 +6,13 @@
  * src/scripts/projeler/boot.ts.
  */
 import { OYUNCAKLAR } from '../data/oyuncaklar';
-interface Props { slug: string }
-const { slug } = Astro.props;
+interface Props { slug: string; lang?: 'en' | 'tr' }
+const { slug, lang = 'tr' } = Astro.props;
 const toy = OYUNCAKLAR[slug];
 ---
 {toy && (
   <figure class="oyuncak" data-oyuncak={slug}>
-    <figcaption>{toy.baslik}</figcaption>
+    <figcaption>{lang === 'en' ? toy.en : toy.baslik}</figcaption>
     <Fragment set:html={`<${toy.tag}></${toy.tag}>`} />
   </figure>
 )}

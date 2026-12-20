@@ -4,11 +4,12 @@
  * yatay kayan şerit. Görsele dokununca büyük hali <dialog> içinde açılıyor;
  * JS yoksa bağlantı görselin kendisine gidiyor.
  */
-interface Props { slug: string; ekranlar: { dosya: string; alt: string }[] }
-const { slug, ekranlar } = Astro.props;
+interface Props { slug: string; ekranlar: { dosya: string; alt: string }[]; lang?: 'en' | 'tr' }
+const { slug, ekranlar, lang = 'tr' } = Astro.props;
+const en = lang === 'en';
 const yol = (d: string, k = '') => `/projeler/${slug}/${d}${k}.webp`;
 ---
-<section class="ekranlar" aria-label="Ekran görüntüleri">
+<section class="ekranlar" aria-label={en ? 'Screenshots' : 'Ekran görüntüleri'}>
   <ul>
     {ekranlar.map((e) => (
       <li>
@@ -20,7 +21,7 @@ const yol = (d: string, k = '') => `/projeler/${slug}/${d}${k}.webp`;
     ))}
   </ul>
   <dialog class="buyuk" data-buyuk>
-    <form method="dialog"><button aria-label="Kapat">×</button></form>
+    <form method="dialog"><button aria-label={en ? 'Close' : 'Kapat'}>×</button></form>
     <img alt="" />
   </dialog>
 </section>

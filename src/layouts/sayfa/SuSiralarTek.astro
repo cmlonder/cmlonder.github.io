@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Paylasim from '../../components/akis/Paylasim.astro';
+import Neighbours from '../../components/Neighbours.astro';
+import { PAGE, LOCALE_TAG, type Locale } from '../../config';
+import { localePath } from '../../lib/content';
+
+const { entry, yeni, eski, lang } = Astro.props as { entry: any; yeni: any; eski: any; lang: Locale };
+const other: Locale = lang === 'tr' ? 'en' : 'tr';
+const slug = entry.id.split('/').pop()!;
+const altVar = (await getCollection('now')).some((e) => e.id === `${other}/${slug}` && !e.data.draft);
+const ozet = (e: any) => (e.body ?? '').replace(/\s+/g, ' ').trim();
+const kisalt = (t: string, n: number) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
+const komsu = (e: any) => e ? { href: localePath(lang, 'now', e.id.split('/').pop()!), title: kisalt(ozet(e), 70) } : null;
+const baslik = entry.data.title ?? kisalt(ozet(entry), 60);
+const tarih = new Intl.DateTimeFormat(LOCALE_TAG[lang], { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'Europe/Istanbul' }).format(entry.data.date);
+---
+
+<Base title={`${baslik} — Cemal Önder`} description={kisalt(ozet(entry), 160)} lang={lang} altLocale={altVar ? { lang: other, href: localePath(other, 'now', slug) } : null}>
+  <div class="tek">
+    <p class="geri"><a href={localePath(lang, 'now')}>&#8592; {PAGE[lang].nowAll}</a></p>
+    <h1 class="sr-only">{baslik}</h1>
+    <p class="tarih"><time datetime={entry.data.date.toISOString()}>{tarih}</time></p>
+    <Paylasim entry={entry} lang={lang} href={localePath(lang, 'now', slug)} tek />
+    <Neighbours ariaLabel={PAGE[lang].nowTitle} labels={{ prev: PAGE[lang].nowOlder, next: PAGE[lang].nowNewer }}
+      prev={komsu(eski)} next={komsu(yeni)} />
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/akis';
+</script>
+
+<style>
+  .tek { max-inline-size: var(--w-narrow); margin-inline: auto; padding-block: var(--s-xl) var(--s-2xl); }
+  .geri { font-family: var(--f-sans); font-size: var(--t-sm); }
+  .tarih { margin-block-start: var(--s-l); padding-block-end: var(--s-xs); border-block-end: 1px solid var(--c-text); font-family: var(--f-serif); font-size: var(--t-lg); }
+  .geri a { color: var(--c-accent); text-decoration: none; }
+</style>

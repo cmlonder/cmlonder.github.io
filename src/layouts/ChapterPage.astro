@@ -44,7 +44,7 @@ const uretim = entry.data.ai === 'generated';
         <h1>{entry.data.title}</h1>
         <p class="standfirst">{entry.data.summary}</p>
         <Audience text={entry.data.audience} lang={lang} />
-        {entry.data.translation && !entry.data.translation.reviewed && <p class="ceviri">{PAGE[lang].translated}</p>}
+        {/* Çeviri uyarısı okura gösterilmiyor (Cemal, 17 Ara 2026); reviewed alanı yalnız iç takip için. */}
         <p class="meta">
           <time datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate, lang)}</time>
           {uretim && <><span aria-hidden="true">·</span><AiMark level="generated" lang={lang} /></>}

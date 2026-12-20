@@ -144,7 +144,7 @@ export const UI: Record<Locale, Record<string, string>> = {
 export const BOOKS = {
   name:  { en: 'Books', tr: 'Kitaplar' } as Record<Locale, string>,
   blurb: {
-    en: 'Long-form bodies of work: interactive books with quizzes and cards, and domain books written chapter by chapter.',
+    en: 'Books I put together to study a field from start to finish. Some have quizzes and flashcards at the end of each chapter.',
     tr: 'Bir alanı baştan sona çalışmak için hazırladığım kitaplar, bazılarında bölüm sonunda quiz ve kartlar var.',
   } as Record<Locale, string>,
   interactive: { en: 'Interactive books', tr: 'İnteraktif kitaplar' } as Record<Locale, string>,
@@ -205,7 +205,7 @@ export const PROJECTS = {
   path: 'projects',
   name:  { en: 'Projects', tr: 'Projeler' } as Record<Locale, string>,
   blurb: {
-    en: 'Things I built, with what they actually do and where they stand.',
+    en: 'Projects I made, what they are for and where they stand now.',
     tr: 'Yaptığım projeler, ne işe yaradıkları ve şu an ne durumda oldukları.',
   } as Record<Locale, string>,
 };
@@ -357,7 +357,7 @@ export const SHELVES = {
     path: 'library',
     name:  { en: 'Library', tr: 'Kitaplık' },
     blurb: {
-      en: 'Books that changed how I think about systems, work, or myself.',
+      en: 'Books I have read, books I want to read and the one I am reading now.',
       tr: 'Okuduğum, okuyacağım ve şu an elimde olan kitaplar.',
     },
     creator: { en: 'Author', tr: 'Yazar' },
@@ -365,7 +365,7 @@ export const SHELVES = {
     current: { en: 'Reading', tr: 'Okuyorum' },
     queued:  { en: 'Up next', tr: 'Sırada' },
     queuedBlurb: {
-      en: 'Unread, and kept in sight on purpose — a reminder of how much I do not know.',
+      en: 'Books I have not read yet but want to keep close.',
       tr: 'Okumadığım ama elimin altında durmasını istediğim kitaplar.',
     },
     ratio: '2 / 3',
@@ -374,7 +374,7 @@ export const SHELVES = {
     path: 'films',
     name:  { en: 'Films', tr: 'Filmler' },
     blurb: {
-      en: 'Films about craft, obsession, and systems that outgrow their makers.',
+      en: 'Films I have watched and films I want to watch.',
       tr: 'İzlediğim ve izleyeceğim filmler.',
     },
     creator: { en: 'Director', tr: 'Yönetmen' },
@@ -382,7 +382,7 @@ export const SHELVES = {
     current: { en: 'Watching', tr: 'İzliyorum' },
     queued:  { en: 'Watchlist', tr: 'İzleme listesi' },
     queuedBlurb: {
-      en: 'Queued up, not yet watched.',
+      en: 'Films on my list, waiting their turn.',
       tr: 'Listeye attığım, sırası gelince izleyeceğim filmler.',
     },
     ratio: '2 / 3',
@@ -391,7 +391,7 @@ export const SHELVES = {
     path: 'games',
     name:  { en: 'Games', tr: 'Oyunlar' },
     blurb: {
-      en: 'Mostly built by one or two people. Systems you learn by playing.',
+      en: 'Games I have played and games I want to play.',
       tr: 'Oynadığım ve oynayacağım oyunlar.',
     },
     creator: { en: 'Studio', tr: 'Geliştirici' },
@@ -399,7 +399,7 @@ export const SHELVES = {
     current: { en: 'Playing', tr: 'Oynuyorum' },
     queued:  { en: 'Backlog', tr: 'Oynanacaklar' },
     queuedBlurb: {
-      en: 'Bought, installed, not yet played.',
+      en: 'Games I bought or installed but have not started yet.',
       tr: 'Aldığım ya da kurduğum, henüz başlamadığım oyunlar.',
     },
     ratio: '3 / 4',
@@ -592,7 +592,7 @@ export const HUB = {
      olarak değil, tek "Yazılar" akışı olarak görünüyor; tür bir etiket. */
   name:  { en: 'Writing', tr: 'Yazılar' } as Record<Locale, string>,
   blurb: {
-    en: 'Essays, notes, playbooks and links, newest first, in one stream.',
+    en: 'Everything I write, newest first. Long essays, short notes and links in one list.',
     tr: 'Yazdığım her şey, en yenisi üstte. Uzun denemeler, kısa notlar ve linkler aynı listede.',
   } as Record<Locale, string>,
 };
@@ -725,11 +725,11 @@ export const PAGE: Record<Locale, {
     archiveTitle: 'Archive',
     archiveBlurb: 'Everything I have written here, newest first. Yearly, in one list.',
     nowTitle: 'Now',
-    nowBlurb: 'A log of where my attention goes — appended irregularly, never overwritten.',
-    nowIntro: 'This is a now page, but not the kind that gets overwritten: each update stacks on the last. Every month has its own address.',
-    nowAll: 'All updates',
-    nowOlder: 'Earlier month',
-    nowNewer: 'Later month',
+    nowBlurb: 'My short posts and scribbles.',
+    nowIntro: 'My short posts and scribbles: links I found and things I keep thinking about.',
+    nowAll: 'Back to the feed',
+    nowOlder: 'Previous',
+    nowNewer: 'Next',
     subscribe: 'Subscribe',
     translated: 'Machine-translated from the Turkish original; not yet reviewed by me.',
     audience: 'Assumed audience',

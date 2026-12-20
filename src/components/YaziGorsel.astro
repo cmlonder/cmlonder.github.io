@@ -6,28 +6,29 @@
  */
 import YaziIzi from './YaziIzi.astro';
 
-interface Props { slug: string; body: string }
-const { slug, body } = Astro.props;
+interface Props { slug: string; body: string; lang?: 'en' | 'tr' }
+const { slug, body, lang = 'tr' } = Astro.props;
+const en = lang === 'en';
 
 const SAHNELER = ['how-buying-an-iphone-helped-me-to-land-my-first-job-as-a-developer',
   'how-one-feature-from-a-failed-startup-can-become-a-billion-dollar-idea'];
 const sahne = SAHNELER.indexOf(slug);
 
 // iPhone yazısı: aylık satış grafiği, Eylül tepesi.
-const aylar = ['O', 'Ş', 'M', 'N', 'M', 'H', 'T', 'A', 'E', 'E', 'K', 'A'];
+const aylar = en ? ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'] : ['O', 'Ş', 'M', 'N', 'M', 'H', 'T', 'A', 'E', 'E', 'K', 'A'];
 const boy = [52, 46, 60, 56, 64, 58, 62, 76, 168, 104, 70, 90];
 
 // Girişim yazısı: dört deneme, değer eğrisi.
 const duraklar = [
-  { x: 52, yil: '2002', ad: 'oyun' },
-  { x: 140, yil: '2004', ad: 'fotoğraf' },
-  { x: 228, yil: '2009', ad: 'oyun' },
-  { x: 316, yil: '2013', ad: 'sohbet' },
+  { x: 52, yil: '2002', ad: en ? 'game' : 'oyun' },
+  { x: 140, yil: '2004', ad: en ? 'photo' : 'fotoğraf' },
+  { x: 228, yil: '2009', ad: en ? 'game' : 'oyun' },
+  { x: 316, yil: '2013', ad: en ? 'chat' : 'sohbet' },
 ];
 ---
 {sahne === 0 ? (
   <svg class="sahne s-iphone" viewBox="0 0 400 300" role="img"
-       aria-label="Aylık satış grafiği; Eylül çubuğu diğerlerinin iki katından uzun ve üstünde bir telefon duruyor.">
+       aria-label={en ? "Monthly sales chart; the September bar is twice as tall as the others and a phone sits on top of it." : "Aylık satış grafiği; Eylül çubuğu diğerlerinin iki katından uzun ve üstünde bir telefon duruyor."}>
     <rect class="zemin" width="400" height="300" />
     {[60, 120, 180, 240].map((y) => <line class="kilavuz" x1="24" x2="376" y1={y} y2={y} />)}
     {boy.map((h, i) => (
@@ -42,11 +43,11 @@ const duraklar = [
       <rect class="ekran" x="3.5" y="4" width="28" height="42" rx="4.5" />
       <rect class="centik" x="12" y="6" width="11" height="3" rx="1.5" />
     </g>
-    <text class="not" x="300" y="100">Eylül</text>
+    <text class="not" x="300" y="100">{en ? 'September' : 'Eylül'}</text>
   </svg>
 ) : sahne === 1 ? (
   <svg class="sahne s-girisim" viewBox="0 0 400 300" role="img"
-       aria-label="Dört girişim denemesi: 2002 oyun, 2004 fotoğraf servisi, 2009 oyun, 2013 sohbet aracı. Değer eğrisi sonuncuda tavanı deliyor, tepesinde siyah bir kuğu var.">
+       aria-label={en ? "Four startup attempts: a game in 2002, a photo service in 2004, a game in 2009, a chat tool in 2013. The value curve breaks through the ceiling on the last one, with a black swan on top." : "Dört girişim denemesi: 2002 oyun, 2004 fotoğraf servisi, 2009 oyun, 2013 sohbet aracı. Değer eğrisi sonuncuda tavanı deliyor, tepesinde siyah bir kuğu var."}>
     <rect class="zemin" width="400" height="300" />
     <line class="taban" x1="20" x2="380" y1="222" y2="222" />
     <path class="egri" pathLength="1"
@@ -57,8 +58,8 @@ const duraklar = [
       <circle cx="21" cy="-21" r="3.4" />
       <path class="gaga" d="M23 -22 L30 -19 L23 -18 Z" />
     </g>
-    <text class="deger" x="146" y="186">25 M$</text>
-    <text class="deger buyuk" x="236" y="80">27,7 Mr$</text>
+    <text class="deger" x="146" y="186">{en ? '$25M' : '25 M$'}</text>
+    <text class="deger buyuk" x="236" y="80">{en ? '$27.7B' : '27,7 Mr$'}</text>
     {duraklar.map((d, i) => (
       <g class="durak" style={`--i:${i}`} transform={`translate(${d.x} 250)`}>
         <circle class:list={['nokta', { son: i === 3, batti: i === 0 || i === 2 }]} cx="0" cy="-28" r="4.5" />

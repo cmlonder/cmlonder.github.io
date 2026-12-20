@@ -10,16 +10,22 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
-import { SITE, VURGU } from '../../config';
+import { SITE, VURGU, LOCALE_TAG, type Locale } from '../../config';
 import Tweet from './Tweet.astro';
 
-interface Props { entry: CollectionEntry<'now'>; href: string; tek?: boolean }
-const { entry, href, tek = false } = Astro.props;
+interface Props { entry: CollectionEntry<'now'>; href: string; tek?: boolean; lang?: Locale }
+const { entry, href, tek = false, lang = 'tr' } = Astro.props;
+const T = {
+  tr: { ustte: 'üstte', kopyala: 'Bağlantıyı kopyala', paylas: 'Paylaş' },
+  en: { ustte: 'pinned', kopyala: 'Copy link', paylas: 'Share' },
+}[lang];
+/** Vurgu worker'ı yalnızca /tr/ anahtarlarını kabul ediyor (KEY_PREFIX). */
+const vurgu = VURGU.api && href.startsWith('/tr/');
 const { Content } = await render(entry);
 const d = entry.data;
 const alan = d.url ? new URL(d.url).hostname.replace(/^www\./, '') : '';
-const saat = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(d.date);
-const uzun = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Istanbul' }).format(d.date);
+const saat = new Intl.DateTimeFormat(LOCALE_TAG[lang], { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(d.date);
+const uzun = new Intl.DateTimeFormat(LOCALE_TAG[lang], { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Istanbul' }).format(d.date);
 const tam = new URL(href, SITE.url).toString();
 ---
 
@@ -28,12 +34,12 @@ const tam = new URL(href, SITE.url).toString();
     {tek
       ? <time datetime={d.date.toISOString()} title={uzun}>{saat}</time>
       : <a href={href}><time datetime={d.date.toISOString()} title={uzun}>{saat}</time></a>}
-    {d.pinned && <span class="sabit-et">üstte</span>}
+    {d.pinned && <span class="sabit-et">{T.ustte}</span>}
   </p>
 
   <div class="icerik" data-vurgu-cerceve>
     {d.title && <h2 class="baslik">{d.title}</h2>}
-    <div class="metin" data-vurgu={VURGU.api ? href : undefined} data-vurgu-api={VURGU.api || undefined}><Content /></div>
+    <div class="metin" data-vurgu={vurgu ? href : undefined} data-vurgu-api={vurgu ? VURGU.api : undefined}><Content /></div>
 
     {d.tweet && <Tweet {...d.tweet} />}
 
@@ -47,8 +53,8 @@ const tam = new URL(href, SITE.url).toString();
     )}
 
     <p class="eylemler">
-      <button type="button" class="eylem" data-kopyala={tam}>Bağlantıyı kopyala</button>
-      <button type="button" class="eylem" data-paylas={tam} hidden>Paylaş</button>
+      <button type="button" class="eylem" data-kopyala={tam}>{T.kopyala}</button>
+      <button type="button" class="eylem" data-paylas={tam} hidden>{T.paylas}</button>
     </p>
   </div>
 </article>

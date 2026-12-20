@@ -1,7 +1,7 @@
 ---
 title: "RIGGED"
-summary: "A hackathon build: a daily physics game that lives inside a single Reddit post."
-what: "Players build a physics rig, then call each other's frozen rigs WORK or FLOP before they run."
+summary: "A daily physics puzzle that runs inside a Reddit post, where the score depends on what the community predicts."
+what: "One player builds a rig, the others guess whether it will work or not before it runs."
 status: "shipped"
 started: 2026-07-04
 updated: 2026-07-19
@@ -13,59 +13,35 @@ event:
 metrics:
   - label: "Physics pieces"
     value: "11"
-  - label: "Day rotation"
+  - label: "Days in rotation"
     value: "24"
   - label: "Levels cut for drift"
     value: "3"
-order: 5
+order: 8
 ---
 
-A daily physics game inside one Reddit post, built for Reddit's Games with a
-Hook hackathon. Each day a scene rotates in with obstacles and a goal. You
-build a contraption from 11 pieces, simulate it, and publish it. Everyone else
-sees your rig **frozen** — before it runs — and calls it WILL WORK or WILL
-FLOP. Then it runs.
+A daily physics puzzle I made for Reddit's "Games with a Hook" hackathon. The whole game runs inside a single Reddit post.
 
-The scoring is what makes it a game rather than a puzzle. A builder does not
-score by solving cleanly; a builder scores by **surprise rate**, the share of
-predictors the rig caught out. A contraption that looks doomed and works is
-worth more than one that looks inevitable.
+Every day a new scene comes with its obstacles and a target. The player builds a rig from 11 pieces, runs it and shares it, and the others see the rig frozen and guess whether it will work or fall apart. The simulation starts only after the guesses are in.
 
-## Determinism was the whole problem
+![RIGGED's home screen: the daily mission, streak, score and rank, Build a rig and Call it buttons, and below them practice, leaderboard, community and time machine](/projeler/rigged/01-ana.webp "The home screen that opens inside the Reddit post. The daily mission is at the top.") ![The rig building screen: knock down the target pin, ramps on the stage, a strip of pieces at the bottom with plank, spring, conveyor, weight and domino, simulate and submit buttons](/projeler/rigged/02-kur.webp "You build the rig and simulate it yourself first. If it works, you publish it.") ![The guessing screen: another player's frozen rig, the question whether it will reach the target, work and flop buttons](/projeler/rigged/03-tahmin.webp "Someone else's rig, frozen. Will it work or flop?")
 
-Every reveal is a live re-simulation on the viewer's device, not a recorded
-video. So the same rig has to produce the same outcome everywhere, or the game
-is a lie.
+The home screen has two big buttons. One is for building a rig, the other for guessing other people's rigs. While building, you pick pieces from the strip at the bottom and put them on the stage: a plank, a spring, a conveyor, a weight, a domino, a fan that blows a steady wind and a few others. Each piece opens a small card that explains what it does. To submit, the rig has to work in your own hands first. When you guess, you see who built the rig and which level it comes from, but you don't see it run. Streak, score and ranking sit at the top of the home screen. You can play the days you missed later from the time machine, and there is a separate practice mode to try things without worrying about the score.
 
-Two "identical" runs can diverge on something as small as body insertion order.
-The fix was to stop trusting the frame loop: the world is stepped manually at a
-fixed `1000 / 60`, and a Node harness runs Phaser's own bundled Matter build to
-pre-simulate bot rigs and check that every authored level is solvable.
+What makes it more than a puzzle is the scoring. The builder gets points for solving the scene and also for how much they fooled the community. A rig that looks like it won't work but does brings the most points.
 
-It still was not enough for every level. Three of the bell levels are pulled
-from the 24-day rotation because their winning rigs clear the dome by under a
-pixel while the ball is still moving — any drift between the bake and the
-reveal flips WORK into FLOP. The levels that stayed are settle goals, where the
-ball comes to rest and both engines converge on the same answer.
+## The hard part: the same result for everyone
 
-I would rather cut three levels than ship a game that occasionally lies about
-who read it right.
+Scenes are not played back as recorded videos. A live simulation runs on the player's device, so the same rig has to give the same result in every browser and on every device. If it doesn't, the game has no point.
 
-## User content without a text box
+In a physics engine, two simulations that look the same can drift apart because of a small difference like the order in which objects were added to the scene. I didn't leave the simulation to the browser's frame loop and stepped it myself with fixed `1000 / 60` steps. A test tool running on the server also ran bot rigs in advance and checked that every level could really be solved.
 
-Players can publish their own challenges, and none of it is free text. Inputs
-come from presets, the server re-validates every submission, and a challenge
-only goes live after its author has solved it themselves. Moderation problems
-you never create are the cheapest kind to handle.
+That was not enough either. On three levels that needed very precise contact, a millimetre of drift could break a working rig. Instead of a game that sometimes gives inconsistent results, I chose to take those three levels out of the 24-day rotation.
 
-## What I got wrong
+## No free text
 
-The screens were built from the prototype's code and business logic instead of
-from the rendered prototype. That sounds like a detail. It cost animations —
-not a single `@keyframes` block made it across — plus colours, piece detail,
-element positions, and a few whole flows that were only visible when the
-prototype was actually running.
+Players can share their own levels, but they can't type free text anywhere. Everything is picked from ready templates, the server simulates and checks every submission itself, and a level goes live only after its owner solves it. That way the moderation problem was solved before it appeared.
 
-The lesson is dull and I keep relearning it: **reading the source is not the
-same as watching the thing run.** Every screen now gets audited against the
-running prototype, not against its file.
+## What I learned
+
+I designed the screens from the prototype's code and rules instead of looking at the running prototype, and I paid for it: CSS animations came out missing, some elements shifted, and the in-between screens that only appear while the game is running were skipped completely. Reading the code and watching the system run don't show the same thing. Now I put every screen next to the running prototype and check them side by side.
