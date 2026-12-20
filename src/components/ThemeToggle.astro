@@ -1,5 +1,6 @@
 ---
-const label = Astro.currentLocale === 'tr' ? 'Temayı değiştir' : 'Toggle theme';
+const { lang = 'tr' } = Astro.props as { lang?: 'en' | 'tr' };
+const label = lang === 'tr' ? 'Temayı değiştir' : 'Toggle theme';
 ---
 
 <button id="theme-toggle" type="button" aria-label={label} title={label}>

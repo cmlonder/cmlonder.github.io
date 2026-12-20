@@ -58,7 +58,11 @@ const interaktifKitap = /^\/tr\/library\/interactive(?:\/|$)/.test(Astro.url.pat
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {LANG_SWITCH && altLocale && (
-      <link rel="alternate" hreflang={altLocale.lang} href={new URL(altLocale.href, SITE.url).href} />
+      <>
+        <link rel="alternate" hreflang={lang} href={canonical} />
+        <link rel="alternate" hreflang={altLocale.lang} href={new URL(altLocale.href, SITE.url).href} />
+        <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonical : new URL(altLocale.href, SITE.url).href} />
+      </>
     )}
     {(!yayinda || yerelKitapTaslagi || noindex) && <meta name="robots" content="noindex, follow" />}
 

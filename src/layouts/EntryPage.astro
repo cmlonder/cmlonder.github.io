@@ -88,7 +88,7 @@ const t = {
       <p class="standfirst">{d.description}</p>
       <Audience text={d.audience} lang={lang} />
       {/* Çeviri uyarısı okura gösterilmiyor (Cemal, 17 Ara 2026); reviewed alanı yalnız iç takip için. */}
-      {lang === 'tr' && <AjanlaOku href={entryPath(lang, collection, slug)} mdHref={`${entryPath(lang, collection, slug).replace(/\/$/, '')}.md`} baslik={d.title} />}
+      <AjanlaOku lang={lang} href={entryPath(lang, collection, slug)} mdHref={`${entryPath(lang, collection, slug).replace(/\/$/, '')}.md`} baslik={d.title} />
 
       {collection === 'playbooks' && (
         <dl class="facts">

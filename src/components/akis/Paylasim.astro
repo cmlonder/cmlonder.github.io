@@ -41,7 +41,7 @@ const tam = new URL(href, SITE.url).toString();
     {d.title && <h2 class="baslik">{d.title}</h2>}
     <div class="metin" data-vurgu={vurgu ? href : undefined} data-vurgu-api={vurgu ? VURGU.api : undefined}><Content /></div>
 
-    {d.tweet && <Tweet {...d.tweet} />}
+    {d.tweet && <Tweet {...d.tweet} lang={lang} />}
 
     {d.url && (
       <a class="baglanti" href={d.url} rel="noopener">

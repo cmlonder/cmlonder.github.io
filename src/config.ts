@@ -13,18 +13,14 @@ export const SITE = {
   defaultLocale: 'en' as const,
   locales: ['en', 'tr'] as const,
   /**
-   * TEK DİL MODU. İngilizce içerik yeterince dolmadığı için 2026-09-30'da
-   * yayından çekildi: dil anahtarı görünmüyor, kök adres Türkçeye
-   * yönleniyor, İngilizce sayfalar aramaya ve sitemap'e girmiyor ve
-   * `noindex` alıyor.
+   * Yayındaki dil. `null` = iki dil de yayında (20 Ara 2026'dan beri).
+   * 30 Eyl - 20 Ara 2026 arası 'tr' idi: İngilizce gezinmeden, aramadan ve
+   * sitemap'ten çekilmişti, sayfalar noindex alıyordu.
    *
-   * Sayfalar SİLİNMEDİ — adresleri canlıdaydı, hâlâ açılıyorlar. Kapatma
-   * gezinme ve keşif katmanında; içerik yerinde duruyor.
-   *
-   * İki dili geri açmak: burayı `null` yap ve astro.config.mjs'deki
-   * TEK_DIL'i `false` çevir. Başka yere dokunmak gerekmiyor.
+   * Tek dile dönmek: burayı 'tr' yap ve astro.config.mjs'deki TEK_DIL'i
+   * `true` çevir. İkisi birlikte çevrilir.
    */
-  liveLocale: 'tr' as 'en' | 'tr' | null,
+  liveLocale: null as 'en' | 'tr' | null,
 } as const;
 
 export type Locale = (typeof SITE.locales)[number];
@@ -231,7 +227,7 @@ export const PROJECT_UI: Record<Locale, Record<string, string>> = {
  * Araç adı (NotebookLM vb.) künyeden çıktı — /ai sayfası anlatıyor.
  */
 export const AI_UI: Record<Locale, { label: string; mini: string; title: string; anchor: string }> = {
-  en: { label: 'ai-written', mini: 'ai', anchor: '#the-label',
+  en: { label: 'ai-written', mini: 'ai', anchor: '#where-the-label-shows',
         title: 'An agent wrote this text; I edited it.' },
   tr: { label: 'ai üretimi', mini: 'ai', anchor: '#etiket',
         title: 'Bu metni bir yapay zekâ ajanı yazdı, ben gözden geçirdim.' },
@@ -607,9 +603,9 @@ export const LOCALE_TAG: Record<Locale, string> = { en: 'en-GB', tr: 'tr-TR' };
 export const HERO: Record<Locale, { name: string; rest: string; role: string; now: string }> = {
   en: {
     name: 'Cemal Önder',
-    rest: '. I build software with agents, and this is where I work out what I think about it.',
-    role: 'Solution architect and software engineer',
-    now: 'Working end to end with agents, and building something of my own',
+    rest: '. Where I write about my own projects, what I read and what keeps me thinking.',
+    role: 'Solution architect',
+    now: 'Building my own projects with agents',
   },
   tr: {
     name: 'Cemal Önder',
@@ -631,11 +627,14 @@ export type NavItem = {
 };
 export const NAV: Record<Locale, NavItem[]> = {
   en: [
-    { label: 'Writing', href: '/workbench' },
-    { label: 'Books', href: '/library' },
-    { label: 'Radar', href: '/radar', global: true },
-    { label: 'Projects', href: '/projects' },
-    { label: 'About', href: '/about' },
+    { label: 'Writing', href: '/workbench', isaret: 'kalem' },
+    { label: 'Books', href: '/library', isaret: 'kitap' },
+    { label: 'Shelves', href: '/shelves', isaret: 'disk' },
+    { label: 'Now', href: '/now', isaret: 'saat' },
+    /* Radar 2. aşamaya kadar yalnız Türkçe; etiket bunu söylüyor. */
+    { label: 'Radar (TR)', href: '/radar', global: true, isaret: 'radar' },
+    { label: 'Projects', href: '/projects', isaret: 'proje' },
+    { label: 'About', href: '/about', isaret: 'konum' },
   ],
   tr: [
     { label: 'Yazılar', href: '/workbench', isaret: 'kalem' },
@@ -651,6 +650,8 @@ export const NAV: Record<Locale, NavItem[]> = {
 /** Altbilgideki ikincil bağlantılar. */
 export const FOOTER_LINKS: Record<Locale, NavItem[]> = {
   en: [
+    { label: 'Uses', href: '/uses' },
+    { label: 'Site in numbers', href: '/stats' },
     { label: 'Archive', href: '/archive' },
     { label: 'Subscribe', href: '/subscribe' },
     { label: 'AI usage', href: '/ai' },

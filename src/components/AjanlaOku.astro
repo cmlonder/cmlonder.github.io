@@ -8,22 +8,34 @@
  * ayna yoksa sayfanın metnini alıyor.
  */
 import { SITE } from '../config';
-interface Props { href: string; mdHref?: string; baslik: string }
-const { href, mdHref, baslik } = Astro.props as Props;
+interface Props { href: string; mdHref?: string; baslik: string; lang?: 'en' | 'tr' }
+const { href, mdHref, baslik, lang = 'tr' } = Astro.props as Props;
 const tam = new URL(href, SITE.url).toString();
-const komut = `Şu yazıyı oku: ${tam}\n\n"${baslik}". Önce bana kısaca ne anlattığını söyle, sonra sorularımı bu yazıya dayanarak cevapla.`;
+const T = {
+  tr: {
+    komut: `Şu yazıyı oku: ${tam}\n\n"${baslik}". Önce bana kısaca ne anlattığını söyle, sonra sorularımı bu yazıya dayanarak cevapla.`,
+    oku: 'Ajanla oku', kopyala: 'Metni kopyala', kopyalaNot: "ChatGPT ya da Claude'a yapıştırmak için",
+    claude: "Claude'da aç", chatgpt: "ChatGPT'de aç", hazir: 'hazır komutla yeni sohbet', md: 'Düz metin (Markdown)', mdNot: 'ajanlar için ham hali',
+  },
+  en: {
+    komut: `Read this post: ${tam}\n\n"${baslik}". First tell me briefly what it says, then answer my questions based on this post.`,
+    oku: 'Read with an agent', kopyala: 'Copy the text', kopyalaNot: 'to paste into ChatGPT or Claude',
+    claude: 'Open in Claude', chatgpt: 'Open in ChatGPT', hazir: 'new chat with a ready prompt', md: 'Plain text (Markdown)', mdNot: 'raw version for agents',
+  },
+}[lang];
+const komut = T.komut;
 const q = encodeURIComponent(komut);
 ---
 <details class="ajan">
   <summary>
     <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
-    Ajanla oku
+    {T.oku}
   </summary>
   <div class="menu">
-    <button type="button" data-kopyala-md={mdHref ?? ''}>Metni kopyala <small>ChatGPT ya da Claude'a yapıştırmak için</small></button>
-    <a href={`https://claude.ai/new?q=${q}`} rel="noopener" target="_blank">Claude'da aç <small>hazır komutla yeni sohbet</small></a>
-    <a href={`https://chatgpt.com/?q=${q}`} rel="noopener" target="_blank">ChatGPT'de aç <small>hazır komutla yeni sohbet</small></a>
-    {mdHref && <a href={mdHref}>Düz metin (Markdown) <small>ajanlar için ham hali</small></a>}
+    <button type="button" data-kopyala-md={mdHref ?? ''}>{T.kopyala} <small>{T.kopyalaNot}</small></button>
+    <a href={`https://claude.ai/new?q=${q}`} rel="noopener" target="_blank">{T.claude} <small>{T.hazir}</small></a>
+    <a href={`https://chatgpt.com/?q=${q}`} rel="noopener" target="_blank">{T.chatgpt} <small>{T.hazir}</small></a>
+    {mdHref && <a href={mdHref}>{T.md} <small>{T.mdNot}</small></a>}
   </div>
 </details>
 
@@ -35,7 +47,7 @@ const q = encodeURIComponent(komut);
       if (!metin) metin = document.querySelector('article')?.innerText ?? '';
       try { await navigator.clipboard.writeText(metin); } catch { return; }
       const ilk = b.firstChild!; const eski = ilk.textContent;
-      ilk.textContent = 'Kopyalandı ';
+      ilk.textContent = document.documentElement.lang === 'tr' ? 'Kopyalandı ' : 'Copied ';
       setTimeout(() => { ilk.textContent = eski; }, 1600);
     });
   });

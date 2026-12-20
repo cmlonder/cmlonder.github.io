@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Kapak from '../../components/Kapak.astro';
 import ProjeOyuncak from '../../components/ProjeOyuncak.astro';
@@ -8,7 +8,7 @@ import { localePath, formatDate } from '../../lib/content';
 import { oyuncakVar } from '../../data/oyuncaklar';
 import ProjeEkranlar from '../../components/ProjeEkranlar.astro';
 
-const { entry, lang } = Astro.props as { entry: any; lang: Locale };
+const { entry, lang } = Astro.props as { entry: CollectionEntry<'projects'>; lang: Locale };
 const other: Locale = lang === 'tr' ? 'en' : 'tr';
 const t = PROJECT_UI[lang];
 const d = entry.data;

@@ -8,8 +8,9 @@ const okulFoto = await getImage({ src: okul, width: 900, format: 'webp', quality
  * "Kep at" düğmesi kepleri havaya fırlatıyor; yüksek lisans satırında tez
  * ilerlemesini gösteren bir çubuk var.
  */
-interface Props { baslik: string; egitim: { ad: string; yer: string; ne_zaman: string }[] }
-const { baslik, egitim } = Astro.props;
+interface Props { baslik: string; egitim: { ad: string; yer: string; ne_zaman: string }[]; lang?: 'en' | 'tr' }
+const { baslik, egitim, lang = 'tr' } = Astro.props;
+const en = lang === 'en';
 ---
 
 <section class="egitim" data-reveal>
@@ -30,10 +31,10 @@ const { baslik, egitim } = Astro.props;
         <li>
           <b>{e.ad}</b>
           <span>{e.yer}{e.ne_zaman && <> · <em>{e.ne_zaman}</em></>}</span>
-          {/tez/i.test(e.ad) && <span class="tez" role="img" aria-label="Tez aşamasında"><i></i></span>}
+          {/tez|thesis/i.test(e.ad) && <span class="tez" role="img" aria-label={en ? 'At the thesis stage' : 'Tez aşamasında'}><i></i></span>}
         </li>
       ))}
-      <li class="kep-at-li"><button type="button" class="kep-at" data-kep-at>🎓 Kep at</button></li>
+      <li class="kep-at-li"><button type="button" class="kep-at" data-kep-at>🎓 {en ? 'Throw caps' : 'Kep at'}</button></li>
     </ul>
   </div>
 </section>

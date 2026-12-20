@@ -17,6 +17,7 @@ import { kitapHaritasi } from '../../lib/kitap-harita';
 import { BOOKS, DOMAINS, DOMAIN_UI, SHELVES, LOCALE_TAG, type Locale } from '../../config';
 import { localePath, getDomains, getChapters } from '../../lib/content';
 import { books, bookHref } from '../../lib/interactive-books';
+import { KITAP_EN } from '../../data/kitap-en';
 
 const { lang } = Astro.props as { lang: Locale };
 const other: Locale = lang === 'tr' ? 'en' : 'tr';
@@ -24,15 +25,7 @@ const T = {
   tr: { tur: 'İnteraktif kitap', bolum: 'bölüm', soru: 'soru', kart: 'bilgi kartı', slayt: 'slayt', basla: 'İlk bölümden başla', icindekiler: 'İçindekiler', harita: 'Bölüm haritası', dil: '' },
   en: { tur: 'Interactive book', bolum: 'chapters', soru: 'questions', kart: 'flashcards', slayt: 'slides', basla: 'Start from chapter one', icindekiler: 'Contents', harita: 'Chapter map', dil: 'The book is in Turkish for now: text, slides, quizzes and cards.' },
 }[lang];
-/** Kitapların İngilizce künyesi; kitabın kendisi henüz yalnızca Türkçe. */
-const EN_KUNYE: Record<string, { title: string; subtitle: string; description: string }> = {
-  'airline-offers-orders': {
-    title: 'Airline Retailing',
-    subtitle: 'Revenue, offers and orders in aviation',
-    description: 'How airline revenue management moved into the era of offers and orders, told in 256 chapters. Every chapter has slides, a quiz and flashcards.',
-  },
-};
-const kunye = (b: any) => (lang === 'en' && EN_KUNYE[b.id]) || b;
+const kunye = (b: any) => (lang === 'en' && KITAP_EN[b.id]) || b;
 
 const domains = await getDomains(lang);
 const chapters = await getChapters(lang);

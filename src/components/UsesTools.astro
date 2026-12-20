@@ -36,7 +36,7 @@ const kimlik = (name: string) => 'arac-' + name.toLowerCase().replace(/[^a-z0-9]
         <li class:list={[i === 0 && 'asil']}>
           <span class="ad">{r.name}</span>
           <span class="cubuk" aria-hidden="true"><i style={`--w:${Math.max(r.toplam / enCok * 100, 0.6)}%`}></i></span>
-          <span class="n">{fmt(r.toplam)}{r.not && <small>{r.not}</small>}</span>
+          <span class="n">{fmt(r.toplam)}{r.not && <small>{lang === 'en' ? (r as any).notEn : r.not}</small>}</span>
         </li>
       ))}
     </ol>
@@ -49,14 +49,14 @@ const kimlik = (name: string) => 'arac-' + name.toLowerCase().replace(/[^a-z0-9]
         {yol(a.icon)
           ? <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={yol(a.icon)!} fill="currentColor" /></svg>
           : <span class="mono" aria-hidden="true">{mono(a.name)}</span>}
-        <span class="sr-only">{a.name}</span>
+        <span class="sr-only">{lang === 'en' && a.nameEn ? a.nameEn : a.name}</span>
       </a>
     ))}
   </nav>
 
   {USES.map((g) => (
     <section class="grup" id={`arac-${g.id}`} data-reveal>
-      <h3>{g.label}</h3>
+      <h3>{lang === 'en' ? g.labelEn : g.label}</h3>
       <ul>
         {g.items.map((a) => {
           const Etiket = a.url ? 'a' : 'div';
@@ -69,8 +69,8 @@ const kimlik = (name: string) => 'arac-' + name.toLowerCase().replace(/[^a-z0-9]
                     : <span class="mono">{mono(a.name)}</span>}
                 </span>
                 <span class="metin">
-                  <b>{a.name}{a.primary && <em>{t.primary}</em>}</b>
-                  <p>{a.why}</p>
+                  <b>{lang === 'en' && a.nameEn ? a.nameEn : a.name}{a.primary && <em>{t.primary}</em>}</b>
+                  <p>{lang === 'en' ? a.en : a.why}</p>
                 </span>
                 {a.url && <span class="ok" aria-hidden="true">&#8599;</span>}
               </Etiket>

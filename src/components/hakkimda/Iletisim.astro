@@ -6,8 +6,9 @@
  */
 import { CONTACT } from '../../config';
 import { siGithub } from 'simple-icons';
-interface Props { baslik: string; metin: string }
-const { baslik, metin } = Astro.props;
+interface Props { baslik: string; metin: string; lang?: 'en' | 'tr' }
+const { baslik, metin, lang = 'tr' } = Astro.props;
+const en = lang === 'en';
 ---
 
 <section class="iletisim" data-reveal>
@@ -24,8 +25,8 @@ const { baslik, metin } = Astro.props;
       <svg class="ucak" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 30 L62 4 L44 58 L30 38 Z" /><path d="M30 38 L62 4 L24 34 Z" class="ucak-ic" /></svg>
     </div>
     <div class="eylemler">
-      <a class="yaz" href={`mailto:${CONTACT.email}`} data-yaz data-adres={CONTACT.email}><svg class="zarf-ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3 6.5l9 6.5 9-6.5" /></svg>E-posta gönder <span aria-hidden="true">✈</span></a>
-      <button type="button" class="kopyala" data-kopyala-adres={CONTACT.email}>Adresi kopyala</button>
+      <a class="yaz" href={`mailto:${CONTACT.email}`} data-yaz data-adres={CONTACT.email}><svg class="zarf-ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3 6.5l9 6.5 9-6.5" /></svg>{en ? 'Send an email' : 'E-posta gönder'} <span aria-hidden="true">✈</span></a>
+      <button type="button" class="kopyala" data-kopyala-adres={CONTACT.email}>{en ? 'Copy the address' : 'Adresi kopyala'}</button>
       <p class="pullar">
         <a class="pul p1" href={CONTACT.linkedin} rel="me">
           <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" class="zemin" /><rect x="5" y="9.5" width="3" height="9" class="harf" /><circle cx="6.5" cy="6.3" r="1.8" class="harf" /><path class="harf" d="M10.5 9.5h2.9v1.3c.5-.9 1.7-1.6 3.2-1.6 2.6 0 3.4 1.7 3.4 4.2v5.1h-3v-4.6c0-1.2-.3-2.1-1.5-2.1s-2 .9-2 2.2v4.5h-3z" /></svg>
@@ -50,7 +51,7 @@ const { baslik, metin } = Astro.props;
     const k = kok.querySelector<HTMLButtonElement>('[data-kopyala-adres]');
     k?.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(k.dataset.kopyalaAdres!); } catch { return; }
-      const eski = k.textContent; k.textContent = 'Kopyalandı'; uc();
+      const eski = k.textContent; k.textContent = document.documentElement.lang === 'tr' ? 'Kopyalandı' : 'Copied'; uc();
       setTimeout(() => { k.textContent = eski; }, 1800);
     });
   }

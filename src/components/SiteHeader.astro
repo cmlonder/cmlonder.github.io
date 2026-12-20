@@ -9,7 +9,9 @@ interface Props {
   lang: Locale;
   altLocale?: { lang: Locale; href: string } | null;
 }
-const { lang, altLocale = null } = Astro.props;
+const { lang, altLocale: verilen = null } = Astro.props;
+/** Karşılığı olmayan sayfada dil anahtarı öbür dilin anasayfasına gider. */
+const altLocale = verilen ?? { lang: (lang === 'tr' ? 'en' : 'tr') as Locale, href: localePath(lang === 'tr' ? 'en' : 'tr', '') };
 const menuLabel = lang === 'tr' ? 'Bölümler' : 'Sections';
 const current = Astro.url.pathname;
 const t = lang === 'tr'
@@ -51,8 +53,7 @@ const ikincil = FOOTER_LINKS[lang].map((item) => ({ label: item.label, href: nav
 
     <div class="controls">
       <Search lang={lang} />
-      {/* Dil anahtarı tek dil modunda hiç basılmıyor — bkz. SITE.liveLocale.
-          Çağıran sayfalar altLocale'i yine veriyor; kapı burada. */}
+      {/* Dil anahtarı yalnız sayfanın öbür dilde karşılığı varken basılıyor (LANG_SWITCH, SITE.liveLocale). */}
       {LANG_SWITCH && altLocale && (
         <a class="lang" href={altLocale.href} lang={altLocale.lang}
            title={altLocale.lang === 'tr' ? 'Türkçe' : 'English'}
@@ -65,7 +66,7 @@ const ikincil = FOOTER_LINKS[lang].map((item) => ({ label: item.label, href: nav
           <span class="kod">{altLocale.lang.toUpperCase()}</span>
         </a>
       )}
-      <ThemeToggle />
+      <ThemeToggle lang={lang} />
       {/* Dar ekranda menü bir kâğıt gibi açılıyor. Popover API: JS yok,
           dışarı dokununca ve Esc ile kapanıyor, aria-expanded'ı tarayıcı tutuyor. */}
       <button class="menu-ac" type="button" popovertarget="site-menu" aria-label={t.menu}>

@@ -6,10 +6,11 @@
  * çevirir (data-dnt: X kişiselleştirme için kullanmasın). JS yoksa ya da
  * X engelliyse alıntı olduğu gibi kalır.
  */
-interface Props { url: string; author: string; handle: string; text: string; date: Date }
-const { url, author, handle, text, date } = Astro.props;
+import { LOCALE_TAG, type Locale } from '../../config';
+interface Props { url: string; author: string; handle: string; text: string; date: Date; lang?: Locale }
+const { url, author, handle, text, date, lang = 'tr' } = Astro.props;
 const h = handle.replace(/^@/, '');
-const gun = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' }).format(date);
+const gun = new Intl.DateTimeFormat(LOCALE_TAG[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' }).format(date);
 ---
 
 <figure class="tweet" data-tweet>

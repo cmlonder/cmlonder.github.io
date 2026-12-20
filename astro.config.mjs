@@ -22,15 +22,14 @@ const IS_CUTOVER = SITE_URL === 'https://cmlonder.com';
 /**
  * TEK DİL MODU — src/config.ts → SITE.liveLocale ile birlikte çevrilir.
  *
- * İngilizce yayından çekildi: kök adres Türkçe anasayfaya yönleniyor ve
- * sitemap yalnızca Türkçeyi artı dil bağımsız /radar bölgesini duyuruyor.
- * İngilizce sayfalar SİLİNMİYOR, adresleri açık kalıyor — sadece hiçbir
- * yerden bağlanmıyor ve noindex alıyor (bkz. Base.astro).
+ * 20 Ara 2026'dan beri kapalı (iki dil yayında). Açılırsa kök adres Türkçe
+ * anasayfayı basar ve sitemap yalnızca Türkçeyi artı dil bağımsız /radar
+ * bölgesini duyurur; İngilizce sayfalar noindex alır (bkz. Base.astro).
  *
  * Bayrak burada ayrıca duruyor çünkü astro.config bir .mjs ve src/config.ts'i
  * import etmiyor. İkisini birlikte çevir.
  */
-const TEK_DIL = true;
+const TEK_DIL = false;
 
 /**
  * Sitemap'e girenler: Türkçe kabuk + dil bağımsız radar bölgesi.

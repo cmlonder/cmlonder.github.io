@@ -111,7 +111,7 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
 
     <section class="block">
       <h2>{p.rolBaslik}</h2>
-      {p.eglenceli ? <Yolculuk /> : (
+      {p.eglenceli ? <Yolculuk lang={p.lang} /> : (
       <div class="serit" data-reveal aria-hidden="true">
         <div class="serit-bant">
           {dilim.map((d, k) => (
@@ -198,8 +198,8 @@ const other = p.lang === 'tr' ? 'en' : 'tr';
 
     {p.eglenceli ? (
       <>
-        <Egitim baslik={p.egitimBaslik} egitim={p.egitim} />
-        <Iletisim baslik={p.iletisimBaslik} metin={p.iletisim} />
+        <Egitim baslik={p.egitimBaslik} egitim={p.egitim} lang={p.lang} />
+        <Iletisim baslik={p.iletisimBaslik} metin={p.iletisim} lang={p.lang} />
       </>
     ) : (
       <>

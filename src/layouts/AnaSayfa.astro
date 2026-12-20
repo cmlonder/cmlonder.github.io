@@ -1,12 +1,12 @@
 ---
 /**
- * Türkçe anasayfa (6 Ara 2026). Her bölüm kendi sayfasındaki oynanabilir
+ * Anasayfa, iki dil (6 Ara 2026; İngilizce 20 Ara 2026). Her bölüm kendi sayfasındaki oynanabilir
  * parçayı vitrine taşıyor: rafta dönen disk ve kitap, projelerin
  * oyuncakları, Radar'ın mini oyunu, yazıların kapak sahneleri, kitabın
  * bölüm haritası ve Hakkımda'nın durakları. Masaüstünde üç sütunlu bir pano;
  * her parça kendi sayfasındakinden küçük. Kaynağı boş olan kart basılmıyor.
  *
- * İngilizce anasayfa (HomePage.astro) tek dil modunda ölü; ona dokunulmadı.
+ * Eski İngilizce anasayfa HomePage.astro artık kullanılmıyor.
  */
 import { getCollection } from 'astro:content';
 import Base from './Base.astro';
@@ -19,7 +19,7 @@ import YaziGorsel from '../components/YaziGorsel.astro';
 import Kitap3B from '../components/Kitap3B.astro';
 import {
   SITE, HERO, HUB, BOOKS, PROJECTS, PROJECT_STATUS, RADAR_SERIES, SHELVES, SHELF_NAMES,
-  COLLECTION_LABELS,
+  COLLECTION_LABELS, LOCALE_TAG, type Locale,
 } from '../config';
 import { getAllEntries, localePath, entryPath, parseId } from '../lib/content';
 import { books, bookHref } from '../lib/interactive-books';
@@ -28,25 +28,41 @@ import { seriOf, seriRenk, konu } from '../lib/radar';
 import { logolar } from '../lib/logolar';
 import { DURAKLAR } from '../data/duraklar';
 import { projeSirasi } from '../lib/projeler';
+import { KITAP_EN } from '../data/kitap-en';
 
-const lang = 'tr' as const;
-/** Kök adreste basılınca canonical /tr/'yi göstersin diye. */
-const { canonicalPath } = Astro.props as { canonicalPath?: string };
+/** Kök adreste basılınca canonical /tr/'yi göstersin diye (tek dil modu). */
+const { canonicalPath, lang = 'tr' } = Astro.props as { canonicalPath?: string; lang?: Locale };
+const other: Locale = lang === 'tr' ? 'en' : 'tr';
+const tag = LOCALE_TAG[lang];
+const T = {
+  tr: {
+    simdi: 'Şu Sıralar', elimde: 'Elimde', raflar: 'Raflar', hakkimda: 'Hakkımda', projeler: 'Projeler', hikaye: 'Hikâyesi →',
+    bulten: 'bülten', ilk: 'İlk bölüm', rastgele: 'Rastgele bölüm', bolumBilgi: (b: number, k: number) => `${b} bölüm, ${k} kısım`,
+    bolum: 'Bölüm', durakEt: "Nerelerde çalıştım, 2015'ten bugüne", kitapDil: '',
+  },
+  en: {
+    simdi: 'Now', elimde: 'On hand', raflar: 'Shelves', hakkimda: 'About', projeler: 'Projects', hikaye: 'The story →',
+    bulten: 'issues', ilk: 'First chapter', rastgele: 'Random chapter', bolumBilgi: (b: number, k: number) => `${b} chapters, ${k} parts`,
+    bolum: 'Chapter', durakEt: 'Where I have worked, from 2015 until today', kitapDil: 'In Turkish for now',
+  },
+}[lang];
+/** Radar henüz yalnız Türkçe; İngilizce anasayfada 2. aşamaya kadar basılmıyor. */
+const radarGoster = lang === 'tr';
 const hero = HERO[lang];
-const tarih = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' });
+const tarih = new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' });
 const kisalt = (t: string, n: number) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
 
 // Şu an: akıştaki son üç paylaşım ve raflarda elde olanlar.
 const paylasimlar = (await getCollection('now'))
-  .filter((e) => e.id.startsWith('tr/') && !e.data.draft)
+  .filter((e) => e.id.startsWith(`${lang}/`) && !e.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
-const saat = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+const saat = new Intl.DateTimeFormat(tag, { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
 
 const TUR = { library: 'kitap', films: 'film', games: 'oyun' } as const;
 const raflar = await Promise.all(SHELF_NAMES.map(async (raf) => {
   const meta = SHELVES[raf];
-  const hepsi = (await getCollection(raf)).filter((e: any) => e.id.startsWith('tr/'))
+  const hepsi = (await getCollection(raf)).filter((e: any) => e.id.startsWith(`${lang}/`))
     .sort((a: any, b: any) => a.data.order - b.data.order);
   const oge = (e: any): VitrinOge => ({
     slug: e.id.split('/').pop(), href: localePath(lang, meta.path, e.id.split('/').pop()!),
@@ -65,12 +81,12 @@ const rafta = raflar.filter((r) => r.bitti.length > 0);
 
 // Projeler, oyuncaklarıyla.
 const projeler = (await getCollection('projects'))
-  .filter((e) => e.id.startsWith('tr/'))
+  .filter((e) => e.id.startsWith(`${lang}/`))
   .sort(projeSirasi)
   .filter((e) => oyuncakVar(e.id.split('/').pop()!));
 
 // Radar: Indie Oyun Bülteni'nin son sayısı mini oyunuyla, yanında öteki serilerin son sayıları.
-const radar = (await getCollection('radar')).filter((e) => !e.data.draft)
+const radar = (await getCollection('radar')).filter((e) => radarGoster && !e.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const oyunlu = radar.find((e) => seriOf(e) === 'indie-postmortem');
 const serininSonu = (Object.keys(RADAR_SERIES) as string[])
@@ -83,11 +99,12 @@ const serininSonu = (Object.keys(RADAR_SERIES) as string[])
 // Yazılar, kapak sahneleriyle.
 const yazilar = (await getAllEntries(lang)).slice(0, 2).map(({ collection, entry }) => ({
   entry, href: entryPath(lang, collection, parseId(entry.id).slug), slug: parseId(entry.id).slug,
-  tur: COLLECTION_LABELS[collection][lang].replace(/lar$|ler$/, ''),
+  tur: lang === 'en' ? ({ essays: 'Essay', notes: 'Note', playbooks: 'Playbook', signals: 'Link' } as Record<string, string>)[collection] : COLLECTION_LABELS[collection][lang].replace(/lar$|ler$/, ''),
 }));
 
 // İnteraktif kitap ve bölüm haritası.
 const kitap = books[0];
+const kitapAd = kitap ? ((lang === 'en' && KITAP_EN[kitap.id]) || kitap) : null;
 const harita = kitap ? kitapHaritasi(kitap) : null;
 const oran = (k: number) => (harita && harita.kisimlar.length > 1 ? k / (harita.kisimlar.length - 1) : 0);
 const haritaVeri = kitap && harita
@@ -100,19 +117,19 @@ const B = {
   radar: bolumBaslik('Radar', '/radar', 'radar'),
   yazilar: bolumBaslik(HUB.name[lang], localePath(lang, HUB.path), 'kalem'),
   kitaplar: bolumBaslik(BOOKS.name[lang], localePath(lang, 'library'), 'kitap'),
-  raflar: bolumBaslik('Raflar', localePath(lang, 'shelves'), 'disk'),
-  hakkimda: bolumBaslik('Hakkımda', localePath(lang, 'about'), 'konum'),
+  raflar: bolumBaslik(T.raflar, localePath(lang, 'shelves'), 'disk'),
+  hakkimda: bolumBaslik(T.hakkimda, localePath(lang, 'about'), 'konum'),
 };
 ---
 
 <Base title={`${SITE.author} — ${hero.role}`} description={hero.rest.replace(/^\.\s*/, '').trim()} lang={lang}
-      altLocale={{ lang: 'en', href: localePath('en', '') }} canonicalPath={canonicalPath}>
+      altLocale={{ lang: other, href: localePath(other, '') }} canonicalPath={canonicalPath}>
   <h1 class="sr-only">{hero.name}</h1>
 
   <div class="wrap pano">
     {paylasimlar.length > 0 && (
       <section class="kart paylasim" aria-labelledby="h-simdi">
-        <h2 class="etiket" id="h-simdi"><a href={localePath(lang, 'now')}><Isaret tur="saat" boy="1.1em" />Şu Sıralar</a></h2>
+        <h2 class="etiket" id="h-simdi"><a href={localePath(lang, 'now')}><Isaret tur="saat" boy="1.1em" />{T.simdi}</a></h2>
         <ol class="akis">
           {paylasimlar.map((p) => (
             <li>
@@ -131,7 +148,7 @@ const B = {
 
     {elimde.length > 0 && (
       <section class="kart elimde" aria-labelledby="h-elimde">
-        <h2 class="etiket" id="h-elimde"><a href={B.raflar.href}><Isaret tur="disk" boy="1.1em" />Elimde</a></h2>
+        <h2 class="etiket" id="h-elimde"><a href={B.raflar.href}><Isaret tur="disk" boy="1.1em" />{T.elimde}</a></h2>
         <div class="raf-sira kucuk">
           {elimde.map((r) => <RafVitrin tur={r.tur} ogeler={r.simdi} simdiEtiket={r.etiket} />)}
         </div>
@@ -141,7 +158,7 @@ const B = {
     {projeler.length > 0 && (
       <section class="kart proje" aria-labelledby="h-proje" data-proje-sekme>
         <h2 class="etiket" id="h-proje"><a href={B.projeler.href}><Isaret tur="proje" boy="1.1em" />{B.projeler.ad}</a></h2>
-        <div class="sekmeler" role="tablist" aria-label="Projeler">
+        <div class="sekmeler" role="tablist" aria-label={T.projeler}>
           {projeler.map((p, n) => {
             const slug = p.id.split('/').pop()!;
             return (
@@ -158,9 +175,9 @@ const B = {
             <div class="panel" role="tabpanel" id={`p-proje-${slug}`} aria-labelledby={`t-proje-${slug}`} hidden={n !== 0}>
               <p class="soluk panel-ust">
                 <span>{PROJECT_STATUS[p.data.status][lang]} · {p.data.what}</span>
-                <a href={localePath(lang, PROJECTS.path, slug)}>Hikâyesi →</a>
+                <a href={localePath(lang, PROJECTS.path, slug)}>{T.hikaye}</a>
               </p>
-              <ProjeOyuncak slug={slug} />
+              <ProjeOyuncak slug={slug} lang={lang} />
             </div>
           );
         })}
@@ -169,7 +186,7 @@ const B = {
 
     {radar.length > 0 && (
       <section class="kart radar" aria-labelledby="h-radar">
-        <h2 class="etiket" id="h-radar"><a href={B.radar.href}><Isaret tur="radar" boy="1.1em" />Radar</a><span class="soluk">{radar.length.toLocaleString('tr-TR')} bülten</span></h2>
+        <h2 class="etiket" id="h-radar"><a href={B.radar.href}><Isaret tur="radar" boy="1.1em" />Radar</a><span class="soluk">{radar.length.toLocaleString(tag)} {T.bulten}</span></h2>
         {oyunlu && <RadarKart entry={oyunlu} boy="kart" oyun />}
         <ul class="radar-liste">
           {serininSonu.map((e) => (
@@ -188,7 +205,7 @@ const B = {
           {yazilar.map((y) => (
             <li>
               <a href={y.href} class="yazi">
-                <span class="poster"><YaziGorsel slug={y.slug} body={y.entry.body ?? ''} /></span>
+                <span class="poster"><YaziGorsel slug={y.slug} body={y.entry.body ?? ''} lang={lang} /></span>
                 <span class="yazi-metin">
                   <span class="soluk">{y.tur} · {y.entry.data.pubDate.getFullYear()}</span>
                   <h3>{y.entry.data.title}</h3>
@@ -200,14 +217,14 @@ const B = {
       </section>
     )}
 
-    {kitap && harita && (
+    {kitap && kitapAd && harita && (
       <section class="kart kitap" aria-labelledby="h-kitaplar" data-mini-harita>
         <h2 class="etiket" id="h-kitaplar"><a href={B.kitaplar.href}><Isaret tur="kitap" boy="1.1em" />{B.kitaplar.ad}</a></h2>
         <div class="kitap-ust">
-          <div class="kitap-3b"><Kitap3B href={bookHref(kitap.id)} title={kitap.title} cover={kitap.cover} bolum={kitap.chapters.length} /></div>
+          <div class="kitap-3b"><Kitap3B href={bookHref(kitap.id)} title={kitapAd.title} cover={kitap.cover} bolum={kitap.chapters.length} /></div>
           <div>
-            <h3><a href={bookHref(kitap.id)}>{kitap.title}</a></h3>
-            <p class="soluk">{kitap.subtitle}</p>
+            <h3><a href={bookHref(kitap.id)} hreflang={lang === 'tr' ? undefined : 'tr'}>{kitapAd.title}</a></h3>
+            <p class="soluk">{kitapAd.subtitle}{T.kitapDil && ` · ${T.kitapDil}`}</p>
           </div>
         </div>
         <div class="mini" aria-hidden="true" data-mini-izgara>
@@ -215,12 +232,12 @@ const B = {
             <i style={`--p:${(oran(b.k) * 100).toFixed(1)}%`} data-i={b.i - 1}></i>
           ))}
         </div>
-        <p class="mini-bilgi soluk" aria-live="polite"><span data-mini-yazi>{harita.bolumler.length} bölüm, {harita.kisimlar.length} kısım</span></p>
+        <p class="mini-bilgi soluk" aria-live="polite"><span data-mini-yazi data-bolum={T.bolum}>{T.bolumBilgi(harita.bolumler.length, harita.kisimlar.length)}</span></p>
         <p class="kitap-dugmeler">
-          <a class="birinci" href={bookHref(kitap.id, harita.bolumler[0].id)}>İlk bölüm</a>
+          <a class="birinci" href={bookHref(kitap.id, harita.bolumler[0].id)}>{T.ilk}</a>
           <button type="button" class="zar" data-mini-zar hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><circle cx="8" cy="8" r="1.6" /><circle cx="16" cy="16" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="16" cy="8" r="1.6" /><circle cx="8" cy="16" r="1.6" /></svg>
-            Rastgele bölüm
+            {T.rastgele}
           </button>
         </p>
         <script type="application/json" data-mini-veri set:html={haritaVeri} />
@@ -238,14 +255,14 @@ const B = {
 
     <section class="kart hakkimda" aria-labelledby="h-hakkimda">
       <h2 class="etiket" id="h-hakkimda"><a href={B.hakkimda.href}><Isaret tur="konum" boy="1.1em" />{B.hakkimda.ad}</a></h2>
-      <a class="duraklar" href={B.hakkimda.href} aria-label="Nerelerde çalıştım, 2015'ten bugüne">
+      <a class="duraklar" href={B.hakkimda.href} aria-label={T.durakEt}>
         <ol data-duraklar>
           {DURAKLAR.map((d, i) => (
             <li style={`--i:${i}`}>
               <span class="plakalar">{logolar(d.yer).map((l) => <span class="plaka"><img src={l.src} alt="" loading="lazy" decoding="async" /></span>)}</span>
               <span class="nokta" aria-hidden="true"></span>
               <b>{d.yer}</b>
-              <span>{d.sehir} · {d.yil.split(' · ')[0]}</span>
+              <span>{lang === 'en' ? d.en.sehir : d.sehir} · {d.yil.split(' · ')[0]}</span>
             </li>
           ))}
         </ol>
@@ -296,7 +313,7 @@ const B = {
       secili?.classList.remove('secili');
       secili = i == null ? null : kareler[i];
       secili?.classList.add('secili');
-      yazi.textContent = i == null ? ilk : `Bölüm ${i + 1} · ${veri[i][0]}`;
+      yazi.textContent = i == null ? ilk : `${yazi.dataset.bolum} ${i + 1} · ${veri[i][0]}`;
     };
     izgara.addEventListener('pointerover', (e) => {
       const k = (e.target as HTMLElement).closest<HTMLElement>('i');
