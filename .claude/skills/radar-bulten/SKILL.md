@@ -132,6 +132,7 @@ düşürür. Eşleşen takma adlar: `solo-founder`/`solo-dev`/`bootstrapped` →
 | `category: github-radar` / `applied-research` | seri adının tekrarı | ürün türü değilse kategori yazma |
 | Her sayıda aynı `tags` | konu sayfaları anlamsız | konuya özgü, değişen konular |
 | `title: "Github Radar — : TigerBeetle"` | başlıkta " — :" | `<Seri> — <Ad>` |
+| Kaynak başlığında köşeli parantez: `[Roadmap] …`, `[DEMO]` | bağlantı kırıldı, build durdu, bütün kuyruk günlerce bekledi | kaynak başlığında `[` `]` yok; Claude görürse yalnız bu iki karakteri siler (Cemal, 21 Ara) |
 | `Haftalik-…-PARSE` dosya adı, seri adı değişti | eşleşmedi, kuyrukta kaldı | dosya adı = güncel seri adı |
 | "profilden çekildi" diyen 404 adres, Google arama linki | yanlış kaynak | URL uydurma; arama linki yasak |
 | `BuiltWith'in` tek tırnaklı YAML | frontmatter bozuldu | çift tırnak |
