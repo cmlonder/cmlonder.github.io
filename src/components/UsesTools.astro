@@ -45,7 +45,7 @@ const kimlik = (name: string) => 'arac-' + name.toLowerCase().replace(/[^a-z0-9]
 
   <nav class="yigin" aria-label={t.stack}>
     {hepsi.map((a) => (
-      <a href={`#${kimlik(a.name)}`} title={a.name} class:list={[a.primary && 'asil']}>
+      <a href={`#${kimlik(a.name)}`} title={lang === 'en' && a.nameEn ? a.nameEn : a.name} class:list={[a.primary && 'asil']}>
         {yol(a.icon)
           ? <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={yol(a.icon)!} fill="currentColor" /></svg>
           : <span class="mono" aria-hidden="true">{mono(a.name)}</span>}

@@ -466,7 +466,7 @@ const R = (n: number, f: (i: number) => any) => Array.from({ length: n }, (_, i)
         <li data-i={i} class:list={[i === 0 && 'aktif']}>
           <span class="yil">{d.yil}</span>
           <span class="baslik">
-            {logolar(d.yer).map((l) => <span class="plaka"><img src={l.src} alt={l.ad} loading="lazy" decoding="async" /></span>)}
+            {logolar(d.yer).map((l) => <span class="plaka"><img src={l.src} alt={(en && d.en.yer) || l.ad} loading="lazy" decoding="async" /></span>)}
             <b>{(en && d.en.yer) || d.yer}</b>
           </span>
           <span class="not">{en ? d.en.not : d.not}</span>
