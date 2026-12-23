@@ -228,9 +228,9 @@ export const PROJECT_UI: Record<Locale, Record<string, string>> = {
  */
 export const AI_UI: Record<Locale, { label: string; mini: string; title: string; anchor: string }> = {
   en: { label: 'ai-written', mini: 'ai', anchor: '#where-the-label-shows',
-        title: 'An agent wrote this text; I edited it.' },
+        title: 'An agent wrote this text.' },
   tr: { label: 'ai üretimi', mini: 'ai', anchor: '#etiket',
-        title: 'Bu metni bir yapay zekâ ajanı yazdı, ben gözden geçirdim.' },
+        title: 'Bu metni bir yapay zekâ ajanı yazdı.' },
 };
 
 export const DOMAINS = {
@@ -463,7 +463,7 @@ export const NEWSLETTER = {
 export type NewsletterList = keyof typeof NEWSLETTER.lists;
 
 export const NEWSLETTER_UI: Record<Locale, Record<string, string>> = {
-  en: { title: 'Subscribe', blurb: 'Pick what lands in your inbox. Each bulletin has its own feed; you can also read everything by RSS.',
+  en: { title: 'Subscribe', blurb: 'You can follow my posts and the Radar issues by RSS.',
         email: 'Email', go: 'Subscribe', note: 'Double opt-in, unsubscribe in every email, no tracking pixels.',
         rss: 'RSS', feeds: 'Feeds', compact: 'Get this series by email', all: 'All options', allRadar: 'All radar series' },
   tr: { title: 'Abone ol', blurb: 'Yazılarımı ve Radar bültenlerini RSS ile takip edebilirsiniz.',

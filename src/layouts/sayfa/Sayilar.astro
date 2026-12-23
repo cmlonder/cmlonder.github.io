@@ -47,7 +47,7 @@ const rakamlar = [
   { n: soru, e: T.soru, h: L('library') },
   { n: kart, e: T.kart, h: L('library') },
   { n: yazilar.length, e: T.yazi, h: L('workbench') },
-  { n: paylasim.length, e: T.paylasim, h: L('now') },
+  { n: paylasim.length, e: lang === 'en' && paylasim.length === 1 ? 'short post' : T.paylasim, h: L('now') },
   { n: projeler.length, e: T.proje, h: L('projects') },
   { n: (KULLANIM.satirlar[0] as any).son30 ?? 0, e: T.oturum, h: L('uses') },
 ];

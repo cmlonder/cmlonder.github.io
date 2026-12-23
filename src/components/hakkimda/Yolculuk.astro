@@ -90,7 +90,7 @@ const R = (n: number, f: (i: number) => any) => Array.from({ length: n }, (_, i)
         <!-- pano -->
         <rect class="direk" x="880" y="690" width="12" height="120" /><rect class="direk" x="1028" y="690" width="12" height="120" />
         <rect class="pano0" x={K(0)[0] - 18} y={K(0)[1] - 18} width="236" height="161" rx="6" />
-        <rect class="pano-baslik" x={K(0)[0] + 20} y={K(0)[1] - 52} width="160" height="30" rx="4" />
+        <rect class="pano-baslik" x={K(0)[0]} y={K(0)[1] - 52} width="200" height="30" rx="4" />
         <text class="pano-yazi" x={K(0)[0] + 100} y={K(0)[1] - 31} text-anchor="middle">{en ? 'CAREER DAYS' : 'KARİYER GÜNLERİ'}</text>
         <!-- öğrenciler -->
         {[[620, 0], [700, 1], [1290, 2]].map(([x, n]) => (
@@ -467,7 +467,7 @@ const R = (n: number, f: (i: number) => any) => Array.from({ length: n }, (_, i)
           <span class="yil">{d.yil}</span>
           <span class="baslik">
             {logolar(d.yer).map((l) => <span class="plaka"><img src={l.src} alt={l.ad} loading="lazy" decoding="async" /></span>)}
-            <b>{d.yer}</b>
+            <b>{(en && d.en.yer) || d.yer}</b>
           </span>
           <span class="not">{en ? d.en.not : d.not}</span>
         </li>
@@ -475,7 +475,7 @@ const R = (n: number, f: (i: number) => any) => Array.from({ length: n }, (_, i)
     </ol>
 
     <nav class="duraklar" aria-label={en ? 'Stops' : 'Duraklar'}>
-      {DURAKLAR.map((d, i) => <button type="button" data-git={i} aria-label={`${d.yil}, ${d.yer}`}><span></span></button>)}
+      {DURAKLAR.map((d, i) => <button type="button" data-git={i} aria-label={`${d.yil}, ${(en && d.en.yer) || d.yer}`}><span></span></button>)}
     </nav>
   </div>
 </section>

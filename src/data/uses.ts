@@ -46,11 +46,11 @@ export const USES: Grup[] = [
   {
     id: 'ajanin-eli', label: 'Ajanın elindekiler', labelEn: 'What the agent has at hand',
     items: [
-      { name: 'Kendi skill\'lerim',
+      { name: 'Kendi skill\'lerim', nameEn: 'My own skills',
         why: 'Tekrar eden her işi bir skill\'e çeviriyorum: kendi yazım sesim, Türkçe yazım denetimi, karar verirken kullandığım bir masa, araştırma, kâtiplik. Ajan bir kere öğreniyor, ben bir daha anlatmıyorum.', en: "I turn every repeated job into a skill: my own writing voice, Turkish writing checks, a desk I use when making decisions, research, note taking. The agent learns it once and I don't explain it again." },
       { name: 'Astro MCP', icon: 'siAstro', url: 'https://docs.astro.build',
         why: 'Bu site Astro ile yapılı; ajan sürüm notlarını tahmin etmesin, belgeden okusun diye.', en: "This site is built with Astro, so the agent reads the release notes from the docs instead of guessing them." },
-      { name: 'ElevenLabs ve Suno', icon: 'siElevenlabs',
+      { name: 'ElevenLabs ve Suno', nameEn: 'ElevenLabs and Suno', icon: 'siElevenlabs',
         why: 'Ses ve müzik üretimi için MCP olarak bağlı, daha çok deneme aşamasında.', en: "Connected as MCP for voice and music generation, mostly at the trial stage." },
       { name: 'Hindsight',
         why: 'Ajanlara kalıcı hafıza veriyor; makinede yerel koşuyor, her projenin kendi bankası var.', en: "Gives agents a lasting memory. It runs locally on the machine and every project has its own bank." },
@@ -60,7 +60,7 @@ export const USES: Grup[] = [
     id: 'terminal', label: 'Terminal', labelEn: 'Terminal',
     items: [
       { name: 'iTerm2', icon: 'siIterm2', url: 'https://iterm2.com', why: 'Her şeyin içinde döndüğü pencere.', en: "The window where everything happens." },
-      { name: 'zsh ve oh-my-zsh', icon: 'siZsh', url: 'https://ohmyz.sh',
+      { name: 'zsh ve oh-my-zsh', nameEn: 'zsh and oh-my-zsh', icon: 'siZsh', url: 'https://ohmyz.sh',
         why: 'Varsayılan tema; eklenti olarak fzf-tab, otomatik öneri, sözdizimi renklendirme, git ve asdf.', en: "Default theme; plugins are fzf-tab, autosuggestions, syntax highlighting, git and asdf." },
       { name: 'fzf', url: 'https://github.com/junegunn/fzf', why: 'Liste olan her şey için: geçmiş, dosya, dal.', en: "For anything that is a list: history, files, branches." },
       { name: 'ripgrep', url: 'https://github.com/BurntSushi/ripgrep', why: 'Arama için, ajanlar da bunu kullanıyor.', en: "For search. The agents use it too." },
@@ -81,8 +81,8 @@ export const USES: Grup[] = [
   {
     id: 'ortam', label: 'Diller ve ortam', labelEn: 'Languages and environment',
     items: [
-      { name: 'Node ve pnpm', icon: 'siPnpm', url: 'https://pnpm.io', why: 'Web tarafı ve bu site.', en: "The web side and this site." },
-      { name: 'Python ve uv', icon: 'siPython', url: 'https://docs.astral.sh/uv/', why: 'Betikler ve veri işleri için, ortamı uv kuruyor.', en: "For scripts and data work; uv sets up the environment." },
+      { name: 'Node ve pnpm', nameEn: 'Node and pnpm', icon: 'siPnpm', url: 'https://pnpm.io', why: 'Web tarafı ve bu site.', en: "The web side and this site." },
+      { name: 'Python ve uv', nameEn: 'Python and uv', icon: 'siPython', url: 'https://docs.astral.sh/uv/', why: 'Betikler ve veri işleri için, ortamı uv kuruyor.', en: "For scripts and data work; uv sets up the environment." },
       { name: 'Java', icon: 'siOpenjdk', url: 'https://openjdk.org', why: 'İşte kullandığımız dil; Spring, Kafka ve mikroservisler.', en: "The language we use at work: Spring, Kafka and microservices." },
       { name: 'Go', icon: 'siGo', url: 'https://go.dev', why: 'Kurulu, ara sıra açıyorum.', en: "Installed, I open it now and then." },
       { name: 'asdf', url: 'https://asdf-vm.com', why: 'Hangi projede hangi sürüm, o hatırlıyor.', en: "It remembers which version goes with which project." },
@@ -99,7 +99,7 @@ export const USES: Grup[] = [
       { name: 'Notion', icon: 'siNotion', url: 'https://notion.so', why: 'Başkalarıyla paylaşılan notlar.', en: "Notes shared with other people." },
       { name: 'Zotero', icon: 'siZotero', url: 'https://www.zotero.org', why: 'Makaleler ve kaynaklar.', en: "Papers and sources." },
       { name: 'Bitwarden', icon: 'siBitwarden', url: 'https://bitwarden.com', why: 'Şifreler.', en: "Passwords." },
-      { name: 'Chrome ve Firefox', icon: 'siFirefox', why: 'İkisi de Dock\'ta, ikisi de açık.', en: "Both are in the Dock, both are open." },
+      { name: 'Chrome ve Firefox', nameEn: 'Chrome and Firefox', icon: 'siFirefox', why: 'İkisi de Dock\'ta, ikisi de açık.', en: "Both are in the Dock, both are open." },
     ],
   },
 ];

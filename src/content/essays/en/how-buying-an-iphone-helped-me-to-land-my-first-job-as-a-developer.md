@@ -8,7 +8,7 @@ draft: false
 placeholder: false
 ---
 
-> Originally published on Hashnode in 2022. Migrated here unchanged; images are now self-hosted.
+> Originally published on Hashnode in 2022.
 
 Just buying an iPhone (I have never been a fan of any brand, it is not related to the iPhone itself) helped me to get my first job in an interesting way back in the 2016 summer. This situation helped me throughout my career to have a different perspective.
 

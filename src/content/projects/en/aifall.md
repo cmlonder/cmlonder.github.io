@@ -29,7 +29,7 @@ In the file you first meet the people at the table. In Şafak Arabası there is 
 
 In the first versions an LLM wrote the lines and I accepted them as long as they sounded "believable". Then I noticed something: if the player can't tell whether a sentence is true or false, they don't deduce anything, they just trust the tone. When the spy said something wrong, there was no record to show it, and the game was solved only by gut feeling.
 
-So I changed the rule. Every line has to be tied to a fact on one of the board cards, and a line that can't be tied doesn't get through the pipeline. The facts come from sources like Wikidata. The spy doesn't talk nonsense either; they only make believable mistakes using the cards on the table. In the demo above, Ferda saying "it gets boiled" is an example: that step belongs to beygıl, not simit. When the game ends you can see what every sentence was based on, so even if you lose you learn something.
+So I changed the rule. Every line has to be tied to a fact on one of the board cards, and a line that can't be tied doesn't get through the pipeline. The facts come from sources like Wikidata. The spy doesn't talk nonsense either; they only make believable mistakes using the cards on the table. In the demo above, Ferda saying "it gets boiled" is an example: that step belongs to the bagel, not simit. When the game ends you can see what every sentence was based on, so even if you lose you learn something.
 
 ## Who writes the cases
 

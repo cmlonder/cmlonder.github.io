@@ -40,7 +40,7 @@ Seçtiğin alan ana sayfan oluyor, diğerlerine istediğin zaman geçiyorsun. Ha
 
 OKUR'u tek dosyalık HTML prototipler olarak büyüttüm. Her prototip bir tur demekti: bir planla başlıyor, ajanlar içeriği ve ekranları yazıyor, ayrı bir inceleme ajanı kontrol ediyor, ben bakıyorum ve sonraki tura geçiyoruz. Yirmi altıncı prototipte yol haritasında bekleyen madde kalmamıştı. Sunucu, ödeme ya da kamera gerektiren yerler prototipte benzetimle yapılmıştı ve öyle etiketliydi; gerçek koda geçişin büyük kısmı bu yüzden taşıma oldu.
 
-Şimdi gerçek kodla bir web betası var, Cloudflare Workers ve D1 üzerinde, davet koduyla açılıyor. İçeriği yine ajanlar yazıyor: bir yazar ajan kursu yazıyor, Codex fark denetimi yapıyor, hassas kurslarda bir ajan da kaynakları tek tek kontrol ediyor. Günde en fazla dört kurs çıkıyor.
+Şimdi gerçek kodla bir web betası var, Cloudflare Workers ve D1 üzerinde, davet koduyla açılıyor. İçeriği yine ajanlar yazıyor: bir yazar ajan kursu yazıyor, Codex değişiklikleri kontrol ediyor, hassas kurslarda bir ajan da kaynakları tek tek kontrol ediyor. Günde en fazla dört kurs çıkıyor.
 
 ## Nerede
 

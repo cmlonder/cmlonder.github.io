@@ -259,6 +259,12 @@
 .ks-fbc-p[data-on] { background: var(--c-accent); color: var(--c-bg); border-color: var(--c-accent); transform: translateY(-3px); }
 .ks-teklifler { display: grid; gap: .3rem; }
 .ks-teklif { display: grid; grid-template-columns: 1fr auto; gap: .1rem .5rem; padding: .45rem .6rem; border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); font-size: var(--t-xs); animation: ko-gir .4s cubic-bezier(.3, .7, .2, 1) backwards; }
+/* Dar ekranda üç raf yan yana kalıyor; fiyat adın yanına sığmadığı için altına iner. */
+@media (max-width: 40rem) {
+  .ks-kolon > .ks-teklifler { display: grid; }
+  .ks-kolon .ks-teklif { grid-template-columns: minmax(0, 1fr); padding: .4rem; }
+  .ks-kolon .ks-teklif .ks-fiyat { text-align: start; }
+}
 .ks-teklif small { color: var(--c-muted); font-family: var(--f-mono); }
 .ks-fiyat { font: 600 var(--t-sm)/1.2 var(--f-sans); font-variant-numeric: tabular-nums; text-align: end; }
 .ks-ozellik { display: flex; gap: .3rem; color: var(--c-mark-ink); }
@@ -341,6 +347,8 @@
 
 /* F28 koltuk haritası */
 .kk-kabin { overflow: visible; }
+/* Kabin geniş; bu olmadan ızgara hücresi telefonda sayfayı yana taşırıyor. */
+.kk-degisim { min-inline-size: 0; }
 .kk-koltuk { transform-box: fill-box; transform-origin: center; transition: opacity .3s; }
 .kk-koltuk rect { fill: var(--c-bg); stroke: var(--c-border); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
 .kk-koltuk .kk-sirt { fill: var(--c-border); stroke: none; }

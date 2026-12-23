@@ -1,7 +1,7 @@
 ---
 title: "RewindBPF"
 summary: "Ajanı tek kullanımlık bir dosya sistemi katmanında çalıştırıyor; iş bitince değişiklikleri ya çöpe atıyorsun ya da onaylıyorsun."
-what: "Ajan rahatça çalışıyor, sen sonunda neyi değiştirdiğini fark olarak görüp karar veriyorsun."
+what: "Ajan rahatça çalışıyor, sen sonunda neyi değiştirdiğini diff olarak görüp karar veriyorsun."
 status: "shipped"
 started: 2026-07-17
 updated: 2026-07-22

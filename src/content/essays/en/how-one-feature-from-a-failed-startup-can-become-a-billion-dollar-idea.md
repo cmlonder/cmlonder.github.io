@@ -8,7 +8,7 @@ draft: false
 placeholder: false
 ---
 
-> Originally published on Hashnode in 2022. Migrated here unchanged; images are now self-hosted.
+> Originally published on Hashnode in 2022.
 
 I will go through a summarized story of a well-known startup and share my notes from this lesson.
 

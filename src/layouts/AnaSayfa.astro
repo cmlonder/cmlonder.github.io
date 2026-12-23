@@ -261,7 +261,7 @@ const B = {
             <li style={`--i:${i}`}>
               <span class="plakalar">{logolar(d.yer).map((l) => <span class="plaka"><img src={l.src} alt="" loading="lazy" decoding="async" /></span>)}</span>
               <span class="nokta" aria-hidden="true"></span>
-              <b>{d.yer}</b>
+              <b>{(lang === 'en' && d.en.yer) || d.yer}</b>
               <span>{lang === 'en' ? d.en.sehir : d.sehir} · {d.yil.split(' · ')[0]}</span>
             </li>
           ))}
