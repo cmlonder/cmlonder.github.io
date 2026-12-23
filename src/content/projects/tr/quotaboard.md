@@ -30,7 +30,7 @@ Hız tahmini son sıfırlamadan beri alınan okumalardan hesaplanıyor ve sayfad
 
 ## Yedekler
 
-Bu işin asıl sebebi aslında ajanlar. Benim tarafımda Multica üzerinde çalışan geliştirici, içerik üreticisi, inceleyici gibi rollerde ajanlar var ve gece de çalışıyorlar. Birinin modelinin kotası bitince iş durmasın diye her ajanın bir yedek zinciri var.
+Bu işin asıl sebebi aslında ajanlar. Bunu yaptığımda Multica üzerinde çalışan geliştirici, içerik üreticisi, inceleyici gibi rollerde ajanlarım vardı ve gece de çalışıyorlardı. Birinin modelinin kotası bitince iş durmasın diye her ajanın bir yedek zinciri var.
 
 ![Yedekler ekranı: Geliştirici ajanı kendi modeli Claude'da, zincirde sırayla Codex ve iki Antigravity hesabı, her birinde kalan yüzde](/projeler/quotaboard/03-yedek.webp "Her ajanın zinciri ve şu an nerede çalıştığı. Kırmızı satır, kendi kotası sıfırlanmadan bitecek ajan için öneri.")
 

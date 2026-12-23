@@ -22,7 +22,7 @@ const fmt = (n: number) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
 
 const yol = (icon?: string) => (icon && (si as any)[icon]?.path) || null;
 const mono = (name: string) => name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '·';
-const hepsi = USES.flatMap((g) => g.items.map((a) => ({ ...a, grup: g.id })));
+const hepsi = USES.filter((g) => !g.birakilan).flatMap((g) => g.items.map((a) => ({ ...a, grup: g.id })));
 const kimlik = (name: string) => 'arac-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 

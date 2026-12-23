@@ -30,7 +30,7 @@ The pace is estimated from readings taken since the last reset, and the page lab
 
 ## Fallbacks
 
-The real reason for all this is the agents. On my side there are agents running on Multica in roles like developer, content producer and reviewer, and they work at night too. So that work doesn't stop when one model's quota runs out, every agent has a fallback chain.
+The real reason for all this is the agents. When I built this I had agents running on Multica in roles like developer, content producer and reviewer, and they worked at night too. So that work doesn't stop when one model's quota runs out, every agent has a fallback chain.
 
 ![The fallbacks screen: the Developer agent on its own model Claude, in its chain Codex and two Antigravity accounts in order, each with the percentage left](/projeler/quotaboard/03-yedek.webp "Every agent's chain and where it runs right now. The red row is a suggestion for an agent whose own quota will run out before it resets.")
 

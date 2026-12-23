@@ -10,7 +10,7 @@
  */
 /** icon: simple-icons dışa aktarma adı (siClaude gibi). Yoksa monogram. primary: çalışma şeklini değiştiren araç. */
 export interface Arac { name: string; nameEn?: string; why: string; en: string; url?: string; icon?: string; primary?: boolean }
-export interface Grup { id: string; label: string; labelEn: string; items: Arac[] }
+export interface Grup { id: string; label: string; labelEn: string; items: Arac[]; /** Artık kullanılmayan araçlar; üstteki yığın şeridine girmez. */ birakilan?: boolean }
 
 /** Ajan oturum sayıları — yerel oturum kayıtlarından sayıldı. */
 export const KULLANIM = {
@@ -31,8 +31,6 @@ export const USES: Grup[] = [
     items: [
       { name: 'Claude Code', icon: 'siClaude', primary: true, url: 'https://claude.com/claude-code',
         why: 'İşin neredeyse tamamını terminalde bununla yapıyorum, bu site de kendi projelerim de dahil.', en: "I do almost all of my work with this in the terminal, including this site and my own projects." },
-      { name: 'Multica',
-        why: 'Birden fazla ajanı aynı anda koşturmak için; her işe ayrı bir worktree açıyor, makinedeki yüzlerce proje klasörünün çoğu da ondan.', en: "For running several agents at the same time. It opens a separate worktree for every job, and most of the hundreds of project folders on the machine come from it." },
       { name: 'Codex CLI', url: 'https://github.com/openai/codex',
         why: 'Kurulu ve ara sıra açıyorum ama sayıya bakınca "kullanıyorum" demek biraz iddialı olur.', en: "Installed and I open it now and then, but looking at the numbers, saying \"I use it\" would be a stretch." },
       { name: 'Gemini CLI', icon: 'siGooglegemini', url: 'https://github.com/google-gemini/gemini-cli',
@@ -100,6 +98,13 @@ export const USES: Grup[] = [
       { name: 'Zotero', icon: 'siZotero', url: 'https://www.zotero.org', why: 'Makaleler ve kaynaklar.', en: "Papers and sources." },
       { name: 'Bitwarden', icon: 'siBitwarden', url: 'https://bitwarden.com', why: 'Şifreler.', en: "Passwords." },
       { name: 'Chrome ve Firefox', nameEn: 'Chrome and Firefox', icon: 'siFirefox', why: 'İkisi de Dock\'ta, ikisi de açık.', en: "Both are in the Dock, both are open." },
+    ],
+  },
+  {
+    id: 'biraktiklarim', label: 'Kullanmayı bıraktıklarım', labelEn: 'What I stopped using', birakilan: true,
+    items: [
+      { name: 'Multica',
+        why: 'Birden fazla ajanı aynı anda koşturmak için kullanıyordum, her işe ayrı bir worktree açıyordu.', en: "I used it to run several agents at the same time. It opened a separate worktree for every job." },
     ],
   },
 ];
