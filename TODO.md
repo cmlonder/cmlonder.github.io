@@ -38,14 +38,8 @@ Site `https://cmlonder.com` adresinde yayında (15 Eyl 2026). Doğrulama:
 **1. Hashnode'u kapat.** Blog Dashboard -> Domain -> custom domain'i kaldır.
    Trafik zaten GitHub'a geçti; bu sadece temizlik.
 
-**2. Çift SPF kaydını düzelt** (cutover'la ilgisi yok, mevcut bir hata).
-   Porkbun'da iki `v=spf1` TXT kaydı var; RFC 7208 bunu `permerror` sayar,
-   yani Zoho'dan gönderdiğin maillerin SPF doğrulaması şu an başarısız.
-   İkisini sil, tek kayıt bırak:
-
-   ```
-   v=spf1 include:zoho.com include:_spf.porkbun.com ~all
-   ```
+**2. SPF kaydı tamam** (23 Ara 2026'da bakıldı): tek kayıt var,
+   `v=spf1 include:zoho.com ~all`. MX yalnız Zoho olduğu için bu yeterli.
 
 ### Search Console
 
@@ -113,7 +107,7 @@ durumları (açık dropdown, hover, tema değişimi) doğrudan doğrulayabilir.
 Ajanın onaysız dokunmadığı her şey burada; ayrıntı ilgili bölümde.
 
 - 128 yer tutucu: onayla ya da sil (bölüm 2)
-- Hashnode'u kapat; çift SPF kaydını düzelt; Search Console'a sitemap bildir (bölüm 4) — ölçüm için şart (bölüm 11)
+- Hashnode'u kapat; Search Console'a sitemap bildir (bölüm 4) — ölçüm için şart (bölüm 11)
 - `/uses` donanım ve uygulama listesi (bölüm 5)
 - Radar'daki geriye dönük üretim kasıtlı mı (bölüm 7)
 - RIGGED `shipped` mı `archived` mı (bölüm 8)
