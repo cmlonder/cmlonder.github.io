@@ -421,6 +421,9 @@ metin katmanı yok, ekran okuyucu ve pagefind yalnızca alt metnini görüyor.
 altına iner (dikey 750 + @360, yatay 1200 + @640). Yazıda aynı paragrafa konan
 1-3 görsel yan yana bir satır olur, yatay ekran sütunu taşar; ölçü dosyadan
 okunur, alt metni boşsa build durur. Proje sayfasında dokununca büyüyor.
+Video da aynı yazımla giriyor: `![alt](/projeler/<slug>/x.mp4 "…")` kendi dosyamız (afişi aynı adlı
+`.webp`), `![alt](/projeler/<slug>/youtube:<id> "…")` YouTube (afişi `yt-<id>.webp`, oynatıcı
+dokununca yüklenir). Projelerin sırası `src/lib/projeler.ts` → `SABIT`.
 
 Bölümü sıfırdan kurmak için `new-chapter` skill'i var: domain, başlık, PDF ve
 brifing verildiğinde slaytları üretip yazıya yerleştiriyor.

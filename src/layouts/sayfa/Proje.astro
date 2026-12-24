@@ -66,6 +66,23 @@ const altVar = (await getCollection('projects')).some((e) => e.id === `${other}/
 </Base>
 
 <script>
+  // YouTube videosu dokununca, kapağının yerinde oynar.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-yt]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const kapak = a.querySelector('img')!;
+    const f = document.createElement('iframe');
+    f.className = 'yt-cerceve';
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+    f.title = kapak.alt;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.style.aspectRatio = `${kapak.width} / ${kapak.height}`;
+    a.replaceWith(f);
+    f.focus();
+  });
+
   // Yazının içindeki ekran görüntüsüne dokununca büyük hali. JS yoksa bağlantı görsele gider.
   const dlg = document.querySelector<HTMLDialogElement>('[data-ekran-dlg]');
   if (dlg?.showModal) {

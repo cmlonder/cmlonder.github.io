@@ -1,11 +1,17 @@
 /**
- * Projelerin sırası her yerde aynı: Esma her zaman en başta (Cemal, 6 ve 8
- * Ara 2026), gerisi frontmatter'daki `order`'a göre. Projeler sayfası,
- * İngilizce karşılığı ve anasayfadaki sekmeler buradan sıralıyor.
+ * Projelerin sırası her yerde aynı: önce sabitlenenler (Huhu, sonra Esma;
+ * Cemal, 24 Ara 2026), gerisi frontmatter'daki `order`'a göre. Projeler
+ * sayfası, İngilizce karşılığı ve anasayfadaki sekmeler buradan sıralıyor.
  */
-const EN_BASTA = 'esma';
+const SABIT = ['huhu', 'esma'];
 
-export function projeSirasi(a: { id: string; data: { order: number } }, b: { id: string; data: { order: number } }) {
-  const ilk = (e: { id: string }) => Number(e.id.split('/').pop() === EN_BASTA);
-  return ilk(b) - ilk(a) || a.data.order - b.data.order;
+type Proje = { id: string; data: { order: number } };
+
+const yer = (e: Proje) => {
+  const i = SABIT.indexOf(e.id.split('/').pop()!);
+  return i < 0 ? SABIT.length : i;
+};
+
+export function projeSirasi(a: Proje, b: Proje) {
+  return yer(a) - yer(b) || a.data.order - b.data.order;
 }

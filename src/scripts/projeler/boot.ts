@@ -4,6 +4,7 @@
  * olayı gelince iner.
  */
 const YUKLE: Record<string, () => Promise<unknown>> = {
+  'c-huhu': () => import('./huhu'),
   'c-rigged': () => import('./rigged'),
   'c-rewind': () => import('./rewind'),
   'c-aifall': () => import('./aifall'),
