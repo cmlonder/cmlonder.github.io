@@ -59,8 +59,10 @@ Kurallar:
 - İngilizce metinler Cemal'in İngilizce sesiyle yazılır:
   `/mnt/project-files/ses-hafizasi/cemal-english-voice.md`. Sayfada "çeviri gözden
   geçirilmedi" uyarısı **gösterilmez** (Cemal, 17 Ara); `reviewed` alanı yalnız iç takip.
-- Şimdilik yalnız Türkçe olanlar: Radar (İngilizce menüde "Radar (TR)", EN anasayfada
-  yok; 2. aşamada İngilizceye açılacak), etkileşimli kitap (slaytların metni görüntünün
+- Radar 2. aşamada İngilizceye açıldı (24 Ara 2026): `/radar` yalnız çevrilmiş sayıları
+  gösteriyor, çevrilmemiş sayının eski adresi `/tr/radar/...`'ya yönleniyor (ayrıntı Radar
+  bölümünde).
+- Şimdilik yalnız Türkçe olanlar: etkileşimli kitap (slaytların metni görüntünün
   içinde; EN sayfalarda İngilizce başlık + "In Turkish for now", `src/data/kitap-en.ts`),
   vurgu yorumları (worker yalnız `/tr/` anahtarı kabul ediyor), Esma'daki isimlerin
   anlamları (dinî metin, modelle çevrilmez).
@@ -157,17 +159,46 @@ Radar bir bölüm değil, **bölge**. İçinde adlandırılmış seriler var; he
 ayrı bir ajan görevine ve Drive'da ayrı bir klasöre karşılık gelir.
 
 ```
-src/content/radar/<seri>/<YYYY-MM-DD>.md
-     -> /radar               (seriler)
-     -> /radar/<seri>        (o serinin bültenleri)
-     -> /radar/<seri>/<tarih>
+src/content/radar/<seri>/<YYYY-MM-DD>.md      koleksiyon 'radar'   (Spark'ın Türkçe aslı)
+     -> /tr/radar               (seriler)
+     -> /tr/radar/<seri>        (o serinin bültenleri)
+     -> /tr/radar/<seri>/<tarih>
+src/content/radar-en/<seri>/<YYYY-MM-DD>.md   koleksiyon 'radarEn' (İngilizce çeviri)
+     -> /radar, /radar/<seri>, /radar/<seri>/<tarih>
 ```
+
+**İki dil (2. aşama, 24 Ara 2026).** Türkçe asıl `/tr/radar` altında, İngilizce kök
+`/radar` yalnız çevrilmiş sayıları listeliyor. Kimlik (`<seri>/<tarih>`) iki koleksiyonda
+aynı; fotoğraflar (`radar-foto.json`) ve OG görseli kimlikten bulunuyor. Sayfa mantığı
+`src/layouts/radar/` altında (`RadarAna`, `RadarSeri`, `RadarSayi`, `RadarListe`, hepsi
+`lang` alıyor); `src/pages/radar/` ve `src/pages/tr/radar/` ince sarmalayıcı. Bileşenler
+(`RadarKart`, `RadarMeta`, `RadarGorsel`, `RadarFoto`, `RadarPano`, `Kivilcim`, `RadarOyun`)
+`lang` prop'u alıyor; seri adları `RADAR_SERIES_EN`'de (RADAR_SERIES'e alan eklenmedi,
+`scripts/lib/series.mjs` o bloğu regex'le okuyor), `radarSeriAdi(seri, lang)` ile okunur.
+Adres için `radarYol(lang, ...)` (lib/radar.ts) kullan, `/radar/...` elle yazma.
+
+- **Eski adresler kırılmıyor:** çevirisi olmayan her Türkçe sayı için `/radar/<seri>/<tarih>`
+  yine üretiliyor ama `Yonlendir.astro` ile `/tr/radar/...`'ya yönleniyor (meta refresh +
+  canonical + noindex). İngilizce sayısı olmayan seri, kategori ve konu sayfaları da aynı.
+- **Makine uçları yerinde ve Türkçe:** `/radar/series.json`, `/radar/kullanilmis.txt`,
+  `/radar/rss.xml`, `/radar/<seri>/rss.xml` (aboneler ve `NEWSLETTER.lists` bunları okuyor).
+  Aynı Türkçe beslemeler `/tr/radar/rss.xml` ve `/tr/radar/<seri>/rss.xml`'de de var;
+  İngilizce besleme `/radar/en.xml`. Türkçe beslemelerde bağlantı `/tr/radar/...`, guid eski
+  `/radar/.../` adresi (değişirse okuyucular her sayıyı yeni sanar). Hepsi `lib/radar-rss.ts`.
+- **Çeviri kapısı:** `node scripts/check-radar-ceviri.mjs [seri/tarih]` İngilizce dosyanın
+  aslına sadık olduğunu makinece denetler (kimlik alanları, `translationOf` = Türkçe dosyanın
+  sha256'sının ilk 16 hanesi, bağlantılar, dipnotlar, alıntılar birebir, sayılar, başlık
+  sayısı ve son başlık `## Sources`). Türkçe bülten değişirse çeviri bayat sayılır.
+- **Çeviri yardımcısı:** `node scripts/radar-cevir.mjs eksik | istem <seri/tarih> | yaz
+  <seri/tarih> <dosya>`. Çeviriyi kendisi yapmaz: eksikleri listeler, çevirmen modelin
+  istemini basar, çıktıyı `src/content/radar-en/`'e yazıp kapıdan geçirir (geçmezse siler).
+  Talimat `scripts/radar-ceviri-ajan.md`. Türkçe bültenlere dokunulmaz.
 
 Yeni seri açmak: `pnpm radar:seri <slug> "<Seri Adı>" "<açıklama>"` — `src/config.ts` ->
 `RADAR_SERIES` içine tek girdi yazar, başka bir şey değişmez. Bilerek elle: Spark'ın dosya
 adındaki bir yazım hatası sessizce yeni seri açmasın; bilinmeyen ad Drive'da kuyrukta kalır.
 Seri `series.json` yayına çıkmadan (push + deploy) Apps Script eşleştiremez. Anasayfa ve
-`/radar` listesi seriyi ilk bülten gelene kadar göstermez; `/radar/<slug>` sayfası hemen vardır.
+`/tr/radar` listesi seriyi ilk bülten gelene kadar göstermez; `/tr/radar/<slug>` sayfası hemen vardır.
 Drive klasörünü Apps Script ilk bültende kendisi açıyor, `src/content/radar/<seri>/`
 klasörünü de `check-radar.mjs` oluşturuyor.
 
@@ -179,7 +210,9 @@ olarak yayınlıyor, Drive'daki Apps Script oradan okuyor. Seri listesi
 hafızası yok, prompt'taki "yayımlananı seçme" kuralı listeyi görmeden çalışmıyordu. Site
 her serinin kimlik alanlarını (arxiv, repo, game, subjects) bu dosyada yayınlıyor; Apps
 Script `listeyiGuncelle()` her sabah 05:00'te onu Drive ana dizinine
-`Radar-Kullanilmis-Konular.md` olarak yazıyor, beş prompt seçimden önce onu okuyor.
+`Radar-Kullanilmis-Konular.md` olarak yazıyor. 24 Ara 2026'dan beri ayrıca seri başına kısa dosyalar
+yazıyor (`Radar-Kullanilmis-Solo-SaaS.md`, `-GitHub.md`, `-Indie.md`, `-Makale.md`); her prompt
+yalnız kendi dosyasını okuyor, çünkü 31 KB'lık tek dosyada Spark Indie bölümüne inmeden yayımlanmış bir oyunu yeniden seçti.
 Prompt'lar ayrıca yalnız 2026 ve sonrası konu istiyor. Spark işleri 07:00-08:00 arasında
 koştuğu için `bultenleriIsle` 09:00'da.
 
@@ -432,7 +465,7 @@ brifing verildiğinde slaytları üretip yazıya yerleştiriyor.
 
 Buttondown, `src/config.ts` → `NEWSLETTER`. `username` boşken sayfaya **hiçbir
 şey** düşmez. Form düz HTML POST (`Subscribe.astro`), JS yok; seri seçimi
-`tag` alanıyla. Seri beslemeleri `/radar/<seri>/rss.xml`, hepsi `/radar/rss.xml`;
+`tag` alanıyla. Seri beslemeleri `/radar/<seri>/rss.xml`, hepsi `/radar/rss.xml` (Türkçe, eski adreste kalıyor);
 yeni seri açınca `NEWSLETTER.lists`'e de bir satır ekle. Açma adımları TODO.md 10.
 
 ## Yorumlar

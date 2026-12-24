@@ -9,15 +9,16 @@
  * Bülten başlığı ("SaaS Bülteni — 5 Aralık 2026") gösterilmiyor: seri ve
  * tarih zaten üst satırda.
  */
-import type { CollectionEntry } from 'astro:content';
 import RadarGorsel from './RadarGorsel.astro';
 import RadarOyun from './RadarOyun.astro';
 import RadarFoto from './RadarFoto.astro';
-import { RADAR_SERIES } from '../config';
-import { konu, seriOf, seriRenk, kisa, uzun, dakika, fotolar } from '../lib/radar';
+import { radarSeriAdi, type Locale } from '../config';
+import { konu, seriOf, seriRenk, kisa, uzun, dakika, fotolar, ondalik, radarYol, type Radar } from '../lib/radar';
 
 interface Props {
-  entry: CollectionEntry<'radar'>;
+  entry: Radar;
+  /** Kartın dili: metinler, tarih biçimi ve bağlantı (/radar ya da /tr/radar). */
+  lang?: Locale;
   boy?: 'manset' | 'kart' | 'satir';
   seriGoster?: boolean;
   seviye?: 2 | 3;
@@ -25,56 +26,60 @@ interface Props {
       bülten ve seri sayfasında oyun yazıya aitmiş gibi okunuyordu (Cemal, 6 Ara 2026). */
   oyun?: boolean;
 }
-const { entry: e, boy = 'satir', seriGoster = true, seviye = 3, oyun = false } = Astro.props as Props;
+const { entry: e, boy = 'satir', seriGoster = true, seviye = 3, oyun = false, lang = 'tr' } = Astro.props as Props;
+const T = {
+  tr: { saglik: 'proje sağlığı', hazirlik: 'üretime hazırlık', dk: 'dk okuma', tahmin: 'Ajanın tahmini, 10 üzerinden' },
+  en: { saglik: 'project health', hazirlik: 'production readiness', dk: 'min read', tahmin: "The agent's estimate, out of 10" },
+}[lang];
 const seri = seriOf(e);
-const ad = RADAR_SERIES[seri]?.name ?? seri;
+const ad = radarSeriAdi(seri, lang);
+const href = radarYol(lang, e.id);
 const baslik = konu(e) || ad;
 const H = seviye === 2 ? 'h2' : 'h3';
 const puan = e.data.health_score != null
-  ? { ad: 'proje sağlığı', v: e.data.health_score }
-  : e.data.readiness_score != null ? { ad: 'üretime hazırlık', v: e.data.readiness_score } : null;
+  ? { ad: T.saglik, v: e.data.health_score }
+  : e.data.readiness_score != null ? { ad: T.hazirlik, v: e.data.readiness_score } : null;
 // Manşet çizilmiş sahneyi (Indie'de mini oyunu) taşıyor; orta kart ve satır
 // bültenin fotoğrafını. Fotoğraf yoksa ikisi de eskisi gibi.
 const foto = fotolar(e.id)[0];
 const oyunla = oyun && seri === 'indie-postmortem' && boy !== 'satir';
-const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
 ---
 
 <article class:list={['rk', boy]} style={`--seri:${seriRenk(seri)}`}>
   {boy === 'kart' && foto && !oyunla && (
-    <a class="gorsel" href={`/radar/${e.id}`} tabindex="-1" aria-hidden="true">
-      <RadarFoto foto={foto} boy="kart" />
+    <a class="gorsel" href={href} tabindex="-1" aria-hidden="true">
+      <RadarFoto foto={foto} boy="kart" lang={lang} />
     </a>
   )}
   {oyunla && (
-    <RadarOyun entry={e} etiket={boy === 'manset' ? ad : undefined} />
+    <RadarOyun entry={e} lang={lang} etiket={boy === 'manset' ? ad : undefined} />
   )}
   {boy !== 'satir' && !(boy === 'kart' && foto) && !oyunla && (
-    <a class="gorsel" href={`/radar/${e.id}`} tabindex="-1" aria-hidden="true">
-      <RadarGorsel entry={e} etiket={boy === 'manset' ? ad : undefined} />
+    <a class="gorsel" href={href} tabindex="-1" aria-hidden="true">
+      <RadarGorsel entry={e} lang={lang} etiket={boy === 'manset' ? ad : undefined} />
     </a>
   )}
   {boy === 'satir' && !seriGoster && (
-    <time class="gun" datetime={e.data.date.toISOString()}>{kisa(e.data.date)}</time>
+    <time class="gun" datetime={e.data.date.toISOString()}>{kisa(e.data.date, lang)}</time>
   )}
   <div class="metin">
     {(boy !== 'satir' || seriGoster) && <p class="ust">
       {seriGoster && <span class="seri"><span class="nokta" aria-hidden="true"></span>{ad}</span>}
-      <time datetime={e.data.date.toISOString()}>{boy === 'manset' ? uzun(e.data.date) : kisa(e.data.date)}</time>
-      <span>{dakika(e)} dk okuma</span>
+      <time datetime={e.data.date.toISOString()}>{boy === 'manset' ? uzun(e.data.date, lang) : kisa(e.data.date, lang)}</time>
+      <span>{dakika(e)} {T.dk}</span>
     </p>}
-    <H class="baslik"><a href={`/radar/${e.id}`}>{baslik}</a></H>
+    <H class="baslik"><a href={href}>{baslik}</a></H>
     <p class="ozet">{e.data.summary}</p>
     {puan && boy !== 'satir' && (
-      <p class="puan" title="Ajanın tahmini, 10 üzerinden">
+      <p class="puan" title={T.tahmin}>
         <span>{puan.ad}</span>
         <span class="cubuk" aria-hidden="true"><span style={`inline-size:${puan.v * 10}%`}></span></span>
-        <b>{virgul(puan.v)}/10</b>
+        <b>{ondalik(puan.v, lang)}/10</b>
       </p>
     )}
   </div>
   {boy === 'satir' && foto && (
-    <span class="kucukfoto" aria-hidden="true"><RadarFoto foto={foto} boy="kucuk" /></span>
+    <span class="kucukfoto" aria-hidden="true"><RadarFoto foto={foto} boy="kucuk" lang={lang} /></span>
   )}
 </article>
 

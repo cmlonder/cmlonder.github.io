@@ -10,10 +10,18 @@
  * üstüne gelince ay + seri + sayı çıkıyor, altta da aynı veri tablo olarak var.
  */
 import { seriRenk } from '../lib/radar';
+import { LOCALE_TAG, type Locale } from '../config';
 
 interface Seri { id: string; ad: string; tarihler: Date[] }
-interface Props { seriler: Seri[] }
-const { seriler } = Astro.props as Props;
+interface Props { seriler: Seri[]; lang?: Locale }
+const { seriler, lang = 'tr' } = Astro.props as Props;
+const T = {
+  tr: { baslik: 'Rakamlarla Radar', bulten: 'bülten', seri: 'seri', ilk: 'ilk sayı', son: 'son sayı',
+        aylik: 'Her ay hangi seriden kaç bülten çıktı', tablo: 'Tablo olarak gör', ay: 'Ay', toplam: 'Toplam' },
+  en: { baslik: 'Radar in numbers', bulten: 'issues', seri: 'series', ilk: 'first issue', son: 'latest issue',
+        aylik: 'Issues per series, month by month', tablo: 'Show as a table', ay: 'Month', toplam: 'Total' },
+}[lang];
+const etiket = LOCALE_TAG[lang];
 
 const tum = seriler.flatMap((s) => s.tarihler.map((d) => d.valueOf()));
 const ilk = new Date(Math.min(...tum));
@@ -28,24 +36,24 @@ const tablo = aylar.map((ay) => ({
 const ayToplam = tablo.map((t) => t.parca.reduce((a, p) => a + p.n, 0));
 const ayMax = Math.max(...ayToplam);
 
-const uzunAy = new Intl.DateTimeFormat('tr-TR', { month: 'long', timeZone: 'UTC' });
-const kisaAy = new Intl.DateTimeFormat('tr-TR', { month: 'short', timeZone: 'UTC' });
-const kisa = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const uzunAy = new Intl.DateTimeFormat(etiket, { month: 'long', timeZone: 'UTC' });
+const kisaAy = new Intl.DateTimeFormat(etiket, { month: 'short', timeZone: 'UTC' });
+const kisa = new Intl.DateTimeFormat(etiket, { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const ayAdi = (k: string) => uzunAy.format(new Date(k + '-01T00:00:00Z'));
-const toplam = tum.length.toLocaleString('tr-TR');
+const toplam = tum.length.toLocaleString(etiket);
 ---
 
 <section class="pano" aria-labelledby="pano-baslik">
-  <h2 id="pano-baslik" class="bolum-adi">Rakamlarla Radar</h2>
+  <h2 id="pano-baslik" class="bolum-adi">{T.baslik}</h2>
   <dl class="rakam">
-    <div><dt>bülten</dt><dd>{toplam}</dd></div>
-    <div><dt>seri</dt><dd>{seriler.length}</dd></div>
-    <div><dt>ilk sayı</dt><dd>{kisa.format(ilk)}</dd></div>
-    <div><dt>son sayı</dt><dd>{kisa.format(son)}</dd></div>
+    <div><dt>{T.bulten}</dt><dd>{toplam}</dd></div>
+    <div><dt>{T.seri}</dt><dd>{seriler.length}</dd></div>
+    <div><dt>{T.ilk}</dt><dd>{kisa.format(ilk)}</dd></div>
+    <div><dt>{T.son}</dt><dd>{kisa.format(son)}</dd></div>
   </dl>
 
   <figure class="aylik">
-    <figcaption>Her ay hangi seriden kaç bülten çıktı</figcaption>
+    <figcaption>{T.aylik}</figcaption>
     <ul class="lejant">
       {seriler.map((s) => (
         <li style={`--seri:${seriRenk(s.id)}`}><span class="kare" aria-hidden="true"></span>{s.ad} <b>{s.tarihler.length}</b></li>
@@ -65,9 +73,9 @@ const toplam = tum.length.toLocaleString('tr-TR');
       ))}
     </ol>
     <details class="tablo">
-      <summary>Tablo olarak gör</summary>
+      <summary>{T.tablo}</summary>
       <table>
-        <thead><tr><th scope="col">Ay</th>{seriler.map((s) => <th scope="col">{s.ad}</th>)}<th scope="col">Toplam</th></tr></thead>
+        <thead><tr><th scope="col">{T.ay}</th>{seriler.map((s) => <th scope="col">{s.ad}</th>)}<th scope="col">{T.toplam}</th></tr></thead>
         <tbody>
           {tablo.map((t, i) => (
             <tr><th scope="row">{ayAdi(t.ay)}</th>{t.parca.map((p) => <td>{p.n}</td>)}<td>{ayToplam[i]}</td></tr>

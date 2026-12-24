@@ -7,43 +7,40 @@
  * üretimi ve günlük, bahçedeki yazılar el yazımı ve zamanla olgunlaşıyor.
  * Bu yüzden akışa karışmıyor, kendi bloğunda duruyor.
  */
-import { getCollection } from 'astro:content';
-import { RADAR, RADAR_CATEGORY, type Locale } from '../config';
+import { RADAR, radarKategori, type Locale } from '../config';
 import { formatDate } from '../lib/content';
-import { konu, fotolar } from '../lib/radar';
+import { konu, fotolar, radarGirdileri, radarYol } from '../lib/radar';
 import RadarFoto from './RadarFoto.astro';
 
 interface Props { lang: Locale; limit?: number }
 const { lang, limit = 3 } = Astro.props as Props;
 
-const all = (await getCollection('radar'))
-  .filter((e) => !e.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const all = (await radarGirdileri(lang)).filter((e) => !e.data.draft);
 const son = all.slice(0, limit);
 ---
 
 {son.length > 0 && (
   <section class="strip">
     <h2 class="section-title">
-      <a href="/radar">{RADAR.name[lang]}{' '}<span class="arrow" aria-hidden="true">&#8594;</span></a>
+      <a href={radarYol(lang)}>{RADAR.name[lang]}{' '}<span class="arrow" aria-hidden="true">&#8594;</span></a>
     </h2>
     <p class="blurb">
       {lang === 'tr'
         ? 'Yapay zekâ ajanları tarafından derlenen ve düzenli güncellenen bültenler.'
-        : 'Written by an agent, not by me. Kept apart from the garden.'}
+        : 'Briefings compiled by AI agents, translated from Turkish. Kept apart from the garden.'}
       <span class="n">{all.length}</span>
     </p>
     <ul>
       {son.map((e) => (
         <li>
-          <a href={`/radar/${e.id}`}>
+          <a href={radarYol(lang, e.id)}>
             <time datetime={e.data.date.toISOString()}>{formatDate(e.data.date, lang)}</time>
             <span class="sum">{konu(e) && <b>{konu(e)}: </b>}{e.data.summary}</span>
-            {fotolar(e.id)[0] && <span class="foto" aria-hidden="true"><RadarFoto foto={fotolar(e.id)[0]} boy="kucuk" /></span>}
+            {fotolar(e.id)[0] && <span class="foto" aria-hidden="true"><RadarFoto foto={fotolar(e.id)[0]} boy="kucuk" lang={lang} /></span>}
           </a>
           {e.data.category && (
             <span class="chips">
-              {e.data.category && <span class="chip">{RADAR_CATEGORY[e.data.category] ?? e.data.category}</span>}
+              {e.data.category && <span class="chip">{radarKategori(e.data.category, lang)}</span>}
                           </span>
           )}
         </li>

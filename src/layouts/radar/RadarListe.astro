@@ -1,0 +1,79 @@
+---
+/**
+ * Radar kategori ve konu listeleri, iki dil (2. aşama, 24 Ara 2026).
+ * İngilizce sürümde yalnız çevrilmiş sayılar; hiç yoksa sarmalayıcı
+ * Türkçe listeye yönlendiriyor.
+ */
+import Base from '../Base.astro';
+import { RADAR, radarKategori, topicLabel, type Locale } from '../../config';
+import { formatDate } from '../../lib/content';
+import { radarYol, type Radar } from '../../lib/radar';
+
+interface Props {
+  lang: Locale;
+  tur: 'category' | 'topic';
+  anahtar: string;
+  entries: Radar[];
+  /** Öbür dilde de bu liste varsa onun adresi. */
+  altHref: string | null;
+}
+const { lang, tur, anahtar, entries, altHref } = Astro.props;
+const ad = tur === 'category' ? radarKategori(anahtar, lang) : topicLabel(anahtar, lang);
+const T = {
+  tr: {
+    aciklama: tur === 'category' ? `${ad} kategorisindeki bültenler.` : `${anahtar} konulu bültenler.`,
+    bulten: 'bülten',
+  },
+  en: {
+    aciklama: tur === 'category' ? `Radar issues in the ${ad} category.` : `Radar issues tagged ${ad}.`,
+    bulten: entries.length === 1 ? 'issue' : 'issues',
+  },
+}[lang];
+---
+
+<Base title={`${ad} — ${RADAR.name[lang]}`} description={T.aciklama}
+      lang={lang} altLocale={altHref ? { lang: lang === 'tr' ? 'en' : 'tr', href: altHref } : null}
+      ogImage="/og/radar.png">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker"><a href={radarYol(lang)}>{RADAR.name[lang]}</a></p>
+      <h1>{ad}</h1>
+      <p class="blurb">{entries.length} {T.bulten}</p>
+    </header>
+
+    <ul class="list">
+      {entries.map((e) => (
+        <li>
+          <a class="row" href={radarYol(lang, e.id)}>
+            <h2><time datetime={e.data.date.toISOString()}>{formatDate(e.data.date, lang)}</time></h2>
+            <p class="dek">{e.data.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .wrap { max-inline-size: var(--w-narrow); margin-inline: auto; }
+  .head { margin-block-end: var(--s-xl); }
+  .kicker {
+    font-family: var(--f-sans); font-size: var(--t-xs);
+    text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted);
+  }
+  .kicker a { color: var(--c-accent); text-decoration: none; }
+  h1 { font-family: var(--f-serif); font-variation-settings: var(--axis-display); }
+  .blurb { font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted); }
+  .list { list-style: none; padding: 0; }
+  .list li + li { border-block-start: 1px solid var(--c-border); }
+  .list a.row { display: block; text-decoration: none; padding-block: var(--s-s); }
+  .list a.row h2 {
+    margin: 0 0 var(--s-3xs);
+    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
+    font-weight: 400; font-size: var(--t-md);
+  }
+  .list a.row:hover h2 { color: var(--c-accent); }
+  .list a.row .dek {
+    margin: 0; font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted);
+  }
+</style>

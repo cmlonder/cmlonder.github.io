@@ -1,0 +1,10 @@
+---
+import RadarSeri from '../../../../layouts/radar/RadarSeri.astro';
+import { RADAR_SERIES } from '../../../../config';
+
+export function getStaticPaths() {
+  return Object.keys(RADAR_SERIES).map((series) => ({ params: { series } }));
+}
+const { series } = Astro.params as { series: string };
+---
+<RadarSeri lang="tr" series={series} />

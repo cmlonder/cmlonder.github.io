@@ -1,70 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../../../layouts/Base.astro';
-import { RADAR, topicLabel, type Locale } from '../../../config';
-import { formatDate } from '../../../lib/content';
+/* İngilizce liste. Türkçede var olup çevrilmiş sayısı olmayan liste Türkçe sayfaya yönleniyor. */
+import RadarListe from '../../../layouts/radar/RadarListe.astro';
+import Yonlendir from '../../../components/Yonlendir.astro';
+import { radarGirdileri, radarYol, radarAnahtarlar } from '../../../lib/radar';
+
 
 export async function getStaticPaths() {
-  const all = (await getCollection('radar')).filter((e) => !e.data.draft);
-  const topics = new Set(all.flatMap((e) => e.data.topics ?? []));
-  return [...topics].map((topic) => ({
-    params: { topic },
-    props: {
-      topic,
-      entries: all
-        .filter((e) => (e.data.topics ?? []).includes(topic))
-        .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()),
-    },
-  }));
+  const anahtarlar = (e: Parameters<typeof radarAnahtarlar>[0]) => radarAnahtarlar(e, 'topic');
+  const tr = (await radarGirdileri('tr')).filter((e) => !e.data.draft);
+  const en = (await radarGirdileri('en')).filter((e) => !e.data.draft);
+  const trVar = new Set(tr.flatMap(anahtarlar));
+  return [...new Set([...tr, ...en].flatMap(anahtarlar))].map((topic) => {
+    const entries = en.filter((e) => anahtarlar(e).includes(topic));
+    return {
+      params: { topic },
+      props: {
+        anahtar: topic,
+        entries,
+        altHref: trVar.has(topic) ? radarYol('tr', 'topic', topic) : null,
+        yonlendir: entries.length ? null : radarYol('tr', 'topic', topic),
+      },
+    };
+  });
 }
-
-const lang: Locale = 'tr';
-const { topic, entries } = Astro.props;
-const ad = topicLabel(topic, 'tr');
+const { anahtar, entries, altHref, yonlendir } = Astro.props;
 ---
-
-<Base title={`${ad} — ${RADAR.name.tr}`} description={`${topic} konulu bültenler.`}
-      lang={lang} ogImage="/og/radar.png">
-  <div class="wrap">
-    <header class="head">
-      <p class="kicker"><a href="/radar">{RADAR.name.tr}</a></p>
-      <h1>{ad}</h1>
-      <p class="blurb">{entries.length} bülten</p>
-    </header>
-
-    <ul class="list">
-      {entries.map((e) => (
-        <li>
-          <a class="row" href={`/radar/${e.id}`}>
-            <h2><time datetime={e.data.date.toISOString()}>{formatDate(e.data.date, lang)}</time></h2>
-            <p class="dek">{e.data.summary}</p>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</Base>
-
-<style>
-  .wrap { max-inline-size: var(--w-narrow); margin-inline: auto; }
-  .head { margin-block-end: var(--s-xl); }
-  .kicker {
-    font-family: var(--f-sans); font-size: var(--t-xs);
-    text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted);
-  }
-  .kicker a { color: var(--c-accent); text-decoration: none; }
-  h1 { font-family: var(--f-serif); font-variation-settings: var(--axis-display); }
-  .blurb { font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted); }
-  .list { list-style: none; padding: 0; }
-  .list li + li { border-block-start: 1px solid var(--c-border); }
-  .list a.row { display: block; text-decoration: none; padding-block: var(--s-s); }
-  .list a.row h2 {
-    margin: 0 0 var(--s-3xs);
-    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-    font-weight: 400; font-size: var(--t-md);
-  }
-  .list a.row:hover h2 { color: var(--c-accent); }
-  .list a.row .dek {
-    margin: 0; font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted);
-  }
-</style>
+{yonlendir ? <Yonlendir to={yonlendir} /> : <RadarListe lang="en" tur="topic" anahtar={anahtar} entries={entries} altHref={altHref} />}

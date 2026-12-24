@@ -1,0 +1,235 @@
+---
+/**
+ * Radar ön sayfası, iki dil (2. aşama, 24 Ara 2026).
+ *   tr: /tr/radar, koleksiyon 'radar' (Spark'ın Türkçe asılları)
+ *   en: /radar,    koleksiyon 'radarEn' (yalnız çevrilmiş sayılar)
+ *
+ * Düzen bir haber sitesinin ön sayfası gibi (2026-12-05): en yeni bülten
+ * manşette, yanında diğer serilerin son sayıları, altta rakamlar ve her
+ * seri için ayrı bir bölüm. Başlık olarak bültenin konusu kullanılıyor,
+ * bkz. lib/radar.ts.
+ */
+import Isaret from '../../components/Isaret.astro';
+import Base from '../Base.astro';
+import { RADAR, RADAR_SERIES, radarSeriAdi, radarSeriBlurb, type Locale } from '../../config';
+import { localePath } from '../../lib/content';
+import { seriRenk, uzun, radarGirdileri, radarYol } from '../../lib/radar';
+import AiMark from '../../components/AiMark.astro';
+import RadarPano from '../../components/RadarPano.astro';
+import RadarKart from '../../components/RadarKart.astro';
+import Kivilcim from '../../components/Kivilcim.astro';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const other: Locale = lang === 'tr' ? 'en' : 'tr';
+
+const T = {
+  tr: {
+    anasayfa: 'Ana sayfa', son: 'Son sayı', bulten: 'bülten', seri: 'seri', seriler: 'Seriler',
+    enYeni: 'En yeni sayı', oteki: 'Öteki serilerin son sayıları', tumu: 'Tüm sayılar',
+    nasil: 'Bu bültenler nasıl hazırlanıyor', aiSayfa: 'yapay zeka kullanımı',
+  },
+  en: {
+    anasayfa: 'Home', son: 'Latest issue', bulten: 'issues', seri: 'series', seriler: 'Series',
+    enYeni: 'Latest issue', oteki: 'Latest from the other series', tumu: 'All issues',
+    nasil: 'How these briefings are made', aiSayfa: 'how I use AI',
+  },
+}[lang];
+
+const all = await radarGirdileri(lang);
+
+const series = Object.keys(RADAR_SERIES)
+  .map((id) => ({ id, ad: radarSeriAdi(id, lang), blurb: radarSeriBlurb(id, lang), entries: all.filter((e) => e.id.startsWith(`${id}/`)) }))
+  .filter((s) => s.entries.length > 0);
+
+const manset = all[0];
+const digerleri = series
+  .map((s) => s.entries[0])
+  .filter((e) => e && e.id !== manset?.id)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+
+<Base title={`${RADAR.name[lang]} — Cemal Önder`} description={RADAR.blurb[lang]} lang={lang}
+      altLocale={{ lang: other, href: radarYol(other) }} ogImage="/og/radar.png">
+  <div class="wrap">
+    <header class="mast">
+      <div class="ad">
+        <p class="kicker"><a href={localePath(lang, '')}>{T.anasayfa}</a></p>
+        <h1><Isaret tur="radar" boy=".8em" />{RADAR.name[lang]}</h1>
+        {manset && (
+          <p class="dateline">
+            {T.son} <time datetime={manset.data.date.toISOString()}>{uzun(manset.data.date, lang)}</time>{' '}
+            <span aria-hidden="true">·</span> {all.length} {T.bulten} <span aria-hidden="true">·</span> {series.length} {T.seri}
+          </p>
+        )}
+      </div>
+      {lang === 'tr' ? (
+        <p class="lead">
+          Kurduğum veri akışlarından yapay zekâ ajanlarının derlediği bültenler.
+          Hepsi <AiMark level="generated" lang={lang} /> etiketini taşır, nasıl
+          hazırlandıklarını <a href="#hakkinda">sayfanın sonunda</a> anlattım.
+        </p>
+      ) : (
+        <p class="lead">
+          Briefings compiled by AI agents from data pipelines I set up.
+          Every one carries the <AiMark level="generated" lang={lang} /> label, and I explain
+          how they are made <a href="#hakkinda">at the end of the page</a>. They are written
+          in Turkish; this page lists the issues translated so far, the rest are in
+          the <a href={radarYol('tr')} lang="tr">Turkish edition</a>.
+        </p>
+      )}
+    </header>
+
+    <nav class="seriler" aria-label={T.seriler}>
+      {series.map((s) => (
+        <a href={`#${s.id}`} style={`--seri:${seriRenk(s.id)}`}>
+          <span class="nokta" aria-hidden="true"></span>{s.ad}<span class="n">{s.entries.length}</span>
+        </a>
+      ))}
+    </nav>
+
+    {manset && (
+      <section class="on" aria-labelledby="on-baslik">
+        <div class="manset">
+          <h2 id="on-baslik" class="bolum-adi">{T.enYeni}</h2>
+          <RadarKart entry={manset} boy="manset" oyun lang={lang} />
+        </div>
+        {digerleri.length > 0 && (
+          <aside class="yan" aria-labelledby="yan-baslik">
+            <h2 id="yan-baslik" class="bolum-adi">{T.oteki}</h2>
+            {digerleri.map((e) => <RadarKart entry={e} lang={lang} />)}
+          </aside>
+        )}
+      </section>
+    )}
+
+    {series.length > 0 && <RadarPano lang={lang} seriler={series.map((s) => ({ id: s.id, ad: s.ad, tarihler: s.entries.map((e) => e.data.date) }))} />}
+
+    {series.map((s) => (
+      <section class="bolum" id={s.id} style={`--seri:${seriRenk(s.id)}`} aria-labelledby={`b-${s.id}`}>
+        <header class="bas">
+          <div>
+            <h2 id={`b-${s.id}`}><a href={radarYol(lang, s.id)}>{s.ad}</a></h2>
+            <p class="sblurb">{s.blurb}</p>
+          </div>
+          <p class="sayi">
+            <span class="kiv"><Kivilcim lang={lang} tarihler={s.entries.map((e) => e.data.date)} /></span>
+            <a href={radarYol(lang, s.id)}>{T.tumu} ({s.entries.length}) →</a>
+          </p>
+        </header>
+        <div class="icerik">
+          <RadarKart entry={s.entries[0]} boy="kart" seriGoster={false} oyun lang={lang} />
+          <div class="liste">
+            {s.entries.slice(1, 5).map((e) => <RadarKart entry={e} seriGoster={false} lang={lang} />)}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="hakkinda" id="hakkinda" aria-labelledby="hakkinda-baslik">
+      <h2 id="hakkinda-baslik" class="bolum-adi">{T.nasil}</h2>
+      {lang === 'tr' ? (
+      <p class="aciklama">
+        Farklı sektör ve alanlardaki gelişmeleri, kurduğum veri akışları ve özel
+        editoryal kurallarla düzenli bültenlere dönüştürüyorum. Bu sayfada yer alan
+        tüm içerikler, çeşitli güvenilir kaynaklardan toplanarak yapay zekâ ajanları
+        aracılığıyla derlenmiş özetlerden oluşur. Sitedeki yapay zekâ üretimi içeriklerin tamamı
+        her zaman <AiMark level="generated" lang={lang} />{' '}
+        etiketini taşır. Bu çalışma yöntemini ve benimsediğim ilkeleri{' '}
+        <a href={localePath(lang, 'ai')}>{T.aiSayfa}</a> sayfasında detaylarıyla anlattım.
+      </p>
+      ) : (
+      <p class="aciklama">
+        I turn developments in different fields into regular briefings, using data
+        pipelines I set up and editorial rules of my own. Everything on this page is a
+        summary that AI agents compiled from a range of sources. All AI-generated
+        content on the site always carries the <AiMark level="generated" lang={lang} />{' '}
+        label. The English issues are model translations of the Turkish originals:
+        claims, figures, quotes and source links are kept exactly as they are. I explain
+        this way of working and the principles behind it on the{' '}
+        <a href={localePath(lang, 'ai')}>{T.aiSayfa}</a> page.
+      </p>
+      )}
+    </section>
+  </div>
+</Base>
+
+<style>
+  /* — Künye — */
+  .mast {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: var(--s-m) var(--s-xl);
+    align-items: end; padding-block-end: var(--s-s); border-block-end: 3px solid var(--c-text);
+  }
+  .kicker { font-family: var(--f-sans); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
+  .kicker a { text-decoration: none; }
+  h1 {
+    margin-block-start: var(--s-3xs);
+    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
+    font-weight: 400; font-size: clamp(3rem, 10vw, 6.5rem);
+    line-height: .9; letter-spacing: -0.04em;
+  }
+  .dateline { margin-block-start: var(--s-xs); font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted); }
+  .dateline time { color: var(--c-text); font-weight: 600; }
+  .lead { max-inline-size: 40ch; font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.55; color: var(--c-muted); }
+  .lead a, .aciklama a { color: var(--c-accent); }
+  .hakkinda { margin-block: var(--s-3xl) var(--s-l); padding-block-start: var(--s-s); border-block-start: 3px solid var(--c-text); }
+  .aciklama { max-inline-size: 62ch; font-family: var(--f-sans); font-size: var(--t-sm); line-height: 1.6; }
+
+  /* — Seri gezinmesi — */
+  .seriler {
+    display: flex; gap: var(--s-2xs); overflow-x: auto; scrollbar-width: none;
+    padding-block: var(--s-xs); border-block-end: 1px solid var(--c-border);
+    font-family: var(--f-sans); font-size: var(--t-xs);
+  }
+  .seriler a {
+    flex: none; display: inline-flex; align-items: center; gap: .45em;
+    padding: .35em .8em; border: 1px solid var(--c-border); border-radius: 999px;
+    background: var(--c-surface); color: var(--c-text); text-decoration: none; font-weight: 600;
+  }
+  .seriler a:hover { border-color: var(--seri); }
+  .seriler .n { color: var(--c-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .nokta { inline-size: .6em; block-size: .6em; border-radius: 50%; background: var(--seri); }
+
+  .bolum-adi {
+    margin: 0 0 var(--s-xs); font-family: var(--f-sans); font-size: var(--t-xs); font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--c-muted);
+  }
+
+  /* — Ön sayfa: manşet + yan sütun — */
+  .on {
+    display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--s-xl);
+    padding-block: var(--s-l) var(--s-xl); border-block-end: 1px solid var(--c-border);
+  }
+  .yan { border-inline-start: 1px solid var(--c-border); padding-inline-start: var(--s-l); }
+  .yan :global(.satir:first-of-type) { border-block-start: 0; padding-block-start: 0; }
+  .yan :global(.satir) { grid-template-columns: 1fr; gap: var(--s-3xs); }
+  .yan :global(.satir .gun) { display: none; }
+
+  /* — Seri bölümleri — */
+  .bolum { margin-block-start: var(--s-2xl); }
+  .bas {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-2xs) var(--s-m);
+    padding-block: var(--s-xs) var(--s-s); border-block-start: 4px solid var(--seri);
+  }
+  .bas h2 {
+    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
+    font-weight: 400; font-size: var(--t-xl); line-height: var(--lh-snug);
+  }
+  .bas h2 a { text-decoration: none; }
+  .bas h2 a:hover { color: var(--c-accent); }
+  .sblurb { margin-block-start: var(--s-3xs); max-inline-size: 60ch; font-family: var(--f-sans); font-size: var(--t-sm); color: var(--c-muted); }
+  .sayi { display: flex; align-items: center; gap: var(--s-2xs); font-family: var(--f-sans); font-size: var(--t-xs); white-space: nowrap; }
+  .sayi a { color: var(--c-accent); text-decoration: none; font-weight: 600; }
+  .kiv { --c-accent: var(--seri); }
+  .icerik { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s-l); }
+  .liste :global(.satir:first-child) { border-block-start: 0; padding-block-start: 0; }
+
+  @media (max-width: 56rem) {
+    .mast { grid-template-columns: 1fr; }
+    .on { grid-template-columns: 1fr; gap: var(--s-l); }
+    .yan { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--c-border); padding-block-start: var(--s-s); }
+    .icerik { grid-template-columns: 1fr; }
+    .liste :global(.satir:first-child) { border-block-start: 1px solid var(--c-border); padding-block-start: var(--s-xs); }
+  }
+</style>

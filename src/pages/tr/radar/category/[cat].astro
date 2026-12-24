@@ -1,0 +1,21 @@
+---
+import RadarListe from '../../../../layouts/radar/RadarListe.astro';
+import { radarGirdileri, radarYol, radarAnahtarlar } from '../../../../lib/radar';
+
+
+export async function getStaticPaths() {
+  const anahtarlar = (e: Parameters<typeof radarAnahtarlar>[0]) => radarAnahtarlar(e, 'category');
+  const tr = (await radarGirdileri('tr')).filter((e) => !e.data.draft);
+  const en = new Set((await radarGirdileri('en')).flatMap(anahtarlar));
+  return [...new Set(tr.flatMap(anahtarlar))].map((cat) => ({
+    params: { cat },
+    props: {
+      anahtar: cat,
+      entries: tr.filter((e) => anahtarlar(e).includes(cat)),
+      altHref: en.has(cat) ? radarYol('en', 'category', cat) : null,
+    },
+  }));
+}
+const { anahtar, entries, altHref } = Astro.props;
+---
+<RadarListe lang="tr" tur="category" anahtar={anahtar} entries={entries} altHref={altHref} />

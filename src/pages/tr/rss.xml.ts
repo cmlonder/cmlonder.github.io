@@ -19,14 +19,18 @@ export async function GET(context: APIContext) {
     categories: ['Domain', c.data.domain],
   })));
 
-  // Radar bültenleri ayrı beslemedeydi; tek beslemede toplandı.
+  // Radar bültenleri ayrı beslemedeydi; tek beslemede toplandı. Sayılar
+  // 24 Ara 2026'dan beri /tr/radar altında; guid eski adres kalıyor ki
+  // okuyucular bütün sayıları yeni sanmasın.
+  const site = context.site ?? SITE.url;
   const radar = (await getCollection('radar'))
     .filter((e) => !e.data.draft)
     .map((e) => ({
       title: e.data.title,
       description: e.data.summary,
       pubDate: e.data.date,
-      link: `/radar/${e.id}`,
+      link: `/tr/radar/${e.id}`,
+      customData: `<guid isPermaLink="true">${new URL(`/radar/${e.id}/`, site).href}</guid>`,
       categories: ['Radar'],
     }));
 

@@ -465,7 +465,7 @@ export type NewsletterList = keyof typeof NEWSLETTER.lists;
 export const NEWSLETTER_UI: Record<Locale, Record<string, string>> = {
   en: { title: 'Subscribe', blurb: 'You can follow my posts and the Radar issues by RSS.',
         email: 'Email', go: 'Subscribe', note: 'Double opt-in, unsubscribe in every email, no tracking pixels.',
-        rss: 'RSS', feeds: 'Feeds', compact: 'Get this series by email', all: 'All options', allRadar: 'All radar series' },
+        rss: 'RSS', feeds: 'Feeds', compact: 'Get this series by email', all: 'All options', allRadar: 'All Radar series (English translations)' },
   tr: { title: 'Abone ol', blurb: 'Yazılarımı ve Radar bültenlerini RSS ile takip edebilirsiniz.',
         email: 'E-posta', go: 'Abone ol', note: 'Onay e-postası gelir, her iletide çıkış linki var, takip pikseli yok.',
         rss: 'RSS', feeds: 'Beslemeler', compact: 'Bu seriyi e-postayla al', all: 'Bütün seçenekler', allRadar: 'Bütün radar serileri' },
@@ -527,6 +527,25 @@ export const RADAR_CATEGORY: Record<string, string> = {
   'e-ticaret': 'E-ticaret',
 };
 
+/** İngilizce Radar sayfalarının kategori etiketleri; slug'lar aynı. */
+export const RADAR_CATEGORY_EN: Record<string, string> = {
+  saas: 'SaaS',
+  eklenti: 'Plugin',
+  'gelistirici-araci': 'Developer tool',
+  oyun: 'Game',
+  icerik: 'Content',
+  'dijital-varlik': 'Digital asset',
+  'dizin-veri': 'Directory & data',
+  otomasyon: 'Automation',
+  donanim: 'Hardware',
+  'hizmet-urunu': 'Productized service',
+  'pazar-yeri': 'Marketplace',
+  'e-ticaret': 'E-commerce',
+};
+
+export const radarKategori = (cat: string, lang: Locale): string =>
+  (lang === 'en' ? RADAR_CATEGORY_EN : RADAR_CATEGORY)[cat] ?? cat;
+
 
 
 export const RADAR_REVENUE_SOURCE: Record<string, string> = {
@@ -538,11 +557,20 @@ export const RADAR_REVENUE_SOURCE: Record<string, string> = {
   unknown: 'Kaynağı belirsiz',
 };
 
+export const RADAR_REVENUE_SOURCE_EN: Record<string, string> = {
+  platform: 'Platform data',
+  interview: 'Founder interview',
+  self_reported: 'Self-reported by the founder',
+  developer_blog: 'Developer blog post',
+  estimated: 'Estimate (method in the text)',
+  unknown: 'Source unclear',
+};
+
 export const RADAR = {
   path: 'radar',
   name:  { en: 'Radar', tr: 'Radar' } as Record<Locale, string>,
   blurb: {
-    en: 'A daily briefing written by an agent, not by me, and not edited by me either. Written in Turkish.',
+    en: 'Daily briefings written by AI agents from data pipelines I set up, published without my edits. Written in Turkish, translated by a model.',
     tr: 'Yapay zekâ ajanları tarafından derlenen ve otomatik veri akışlarıyla doğrudan yayına alınan günlük bültenler.',
   } as Record<Locale, string>,
 };
@@ -581,6 +609,44 @@ export const RADAR_SERIES = {
 } as const;
 
 export type RadarSeries = keyof typeof RADAR_SERIES;
+
+/**
+ * Serilerin İngilizce adı ve açıklaması. RADAR_SERIES'e alan olarak
+ * eklenmedi: scripts/lib/series.mjs o bloğu regex'le okuyor ve
+ * series.json Apps Script'in sözleşmesi, ona dokunmuyoruz.
+ */
+export const RADAR_SERIES_EN: Record<RadarSeries, { name: string; blurb: string }> = {
+  'solo-founder': {
+    name: 'Solo Founder Bulletin',
+    blurb: 'A daily look at one-person software businesses, with revenue figures checked against their sources.',
+  },
+  'saas': {
+    name: 'SaaS Bulletin',
+    blurb: 'A daily case study of a growing SaaS company: business model, revenue metrics and turning points.',
+  },
+  'github-radar': {
+    name: 'GitHub Radar',
+    blurb: 'Notable open source projects: their architecture decisions, community health and production risks.',
+  },
+  'indie-postmortem': {
+    name: 'Indie Game Bulletin',
+    blurb: 'A daily review of indie game launches: wishlists, distribution choices and open revenue numbers.',
+  },
+  'paper-to-prod': {
+    name: 'Paper Bulletin',
+    blurb: 'AI and computer science papers read for one question: can this run in production, and what does it cost?',
+  },
+};
+
+/** Seri adı, sayfanın diline göre. Bilinmeyen seri slug olarak döner. */
+export function radarSeriAdi(seri: string, lang: Locale): string {
+  if (lang === 'en') return RADAR_SERIES_EN[seri as RadarSeries]?.name ?? seri;
+  return (RADAR_SERIES as Record<string, { name: string }>)[seri]?.name ?? seri;
+}
+export function radarSeriBlurb(seri: string, lang: Locale): string {
+  if (lang === 'en') return RADAR_SERIES_EN[seri as RadarSeries]?.blurb ?? '';
+  return (RADAR_SERIES as Record<string, { blurb: string }>)[seri]?.blurb ?? '';
+}
 
 export const HUB = {
   path: 'workbench',
@@ -631,8 +697,8 @@ export const NAV: Record<Locale, NavItem[]> = {
     { label: 'Books', href: '/library', isaret: 'kitap' },
     { label: 'Shelves', href: '/shelves', isaret: 'disk' },
     { label: 'Now', href: '/now', isaret: 'saat' },
-    /* Radar 2. aşamaya kadar yalnız Türkçe; etiket bunu söylüyor. */
-    { label: 'Radar (TR)', href: '/radar', global: true, isaret: 'radar' },
+    /* 2. aşama: İngilizce Radar çevrilmiş sayıları gösteriyor, kalanı /tr/radar'a yönleniyor. */
+    { label: 'Radar', href: '/radar', isaret: 'radar' },
     { label: 'Projects', href: '/projects', isaret: 'proje' },
     { label: 'About', href: '/about', isaret: 'konum' },
   ],
@@ -641,7 +707,7 @@ export const NAV: Record<Locale, NavItem[]> = {
     { label: 'Kitaplar', href: '/library', isaret: 'kitap' },
     { label: 'Raflar', href: '/shelves', isaret: 'disk' },
     { label: 'Şu Sıralar', href: '/now', isaret: 'saat' },
-    { label: 'Radar', href: '/radar', global: true, isaret: 'radar' },
+    { label: 'Radar', href: '/radar', isaret: 'radar' },
     { label: 'Projeler', href: '/projects', isaret: 'proje' },
     { label: 'Hakkımda', href: '/about', isaret: 'konum' },
   ],

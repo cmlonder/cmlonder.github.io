@@ -13,11 +13,15 @@
  * görsel de değişiyor; terminal ve piksel ekran iki temada da koyu.
  * Görsel süs: aria-hidden, başlık ve özet zaten metin olarak yanında.
  */
-import type { CollectionEntry } from 'astro:content';
-import { konu, seriOf, rastgele, gelir, yaratikCiz } from '../lib/radar';
+import { konu, seriOf, rastgele, gelir, yaratikCiz, ondalik, type Radar } from '../lib/radar';
+import type { Locale } from '../config';
 
-interface Props { entry: CollectionEntry<'radar'>; etiket?: string; alt?: string }
-const { entry: e, etiket, alt } = Astro.props as Props;
+interface Props { entry: Radar; etiket?: string; alt?: string; lang?: Locale }
+const { entry: e, etiket, alt, lang = 'tr' } = Astro.props as Props;
+const T = {
+  tr: { saglik: 'sağlık', hazirlik: 'hazırlık', vaka: 'günün vakası' },
+  en: { saglik: 'health', hazirlik: 'readiness', vaka: 'case of the day' },
+}[lang];
 const seri = seriOf(e);
 const r = rastgele(e.id);
 const u = e.id.replace(/[^a-z0-9]/gi, '');
@@ -26,7 +30,7 @@ const W = 1200, H = 630;
 const sabit = (n: number) => +n.toFixed(1);
 /** Metni genişliğe sığdır: karakter başına ~0.56em varsayımı. */
 const sigdir = (metin: string, genislik: number, enBuyuk: number) => Math.min(enBuyuk, Math.floor(genislik / (metin.length * 0.56)));
-const virgul = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+const virgul = (n: number) => ondalik(n, lang);
 
 // Arka plan lekeleri.
 const lekeler = Array.from({ length: 3 }, (_, i) => ({
@@ -66,7 +70,7 @@ const dag = (taban: number, yuk: number, adim: number) => {
 const daglar = seri === 'indie-postmortem' ? [dag(470, 140, 48), dag(540, 100, 32)] : [];
 
 // — SaaS —
-const para = seri === 'saas' ? gelir(e) : null;
+const para = seri === 'saas' ? gelir(e, lang) : null;
 const egri = (() => {
   let y = 0.85; const p: [number, number][] = [];
   for (let i = 0; i <= 12; i++) { p.push([i / 12, y]); y = Math.max(0.08, y - (0.02 + r() * 0.1) + (r() > 0.8 ? 0.08 : 0)); }
@@ -116,7 +120,7 @@ const konular = e.data.topics.slice(0, 3);
         <text x="140" y="302" class="mono soluk" font-size="20">{konular.map((t) => `#${t}`).join('  ')}</text>
         {saglik != null && (
           <g>
-            <text x="140" y="352" class="mono acik" font-size="20">sağlık</text>
+            <text x="140" y="352" class="mono acik" font-size="20">{T.saglik}</text>
             {Array.from({ length: 10 }, (_, i) => <rect x={240 + i * 24} y="335" width="18" height="22" rx="3" class={i < Math.round(saglik) ? 'f-seri dolan' : 'bos'} style={`--d:${1.2 + i * 0.08}s`} />)}
             <text x="490" y="352" class="mono acik" font-size="20">{virgul(saglik)}/10</text>
           </g>
@@ -142,7 +146,7 @@ const konular = e.data.topics.slice(0, 3);
         {dikkat.map((d) => <rect x={760 + d.b * 28} y={172 + d.a * 26} width="25" height="23" rx="4" class="f-seri dk" style={`opacity:${sabit(0.08 + d.v * 0.92)};--d:${sabit((d.a + d.b) * 0.09)}s`} />)}
         <text x="762" y="466" class="mono soluk-metin" font-size="17">attention</text>
         {e.data.readiness_score != null && (
-          <text x="1038" y="466" class="mono metin" font-size="17" text-anchor="end">hazırlık {virgul(e.data.readiness_score)}/10</text>
+          <text x="1038" y="466" class="mono metin" font-size="17" text-anchor="end">{T.hazirlik} {virgul(e.data.readiness_score)}/10</text>
         )}
       </g>
     )}
@@ -180,7 +184,7 @@ const konular = e.data.topics.slice(0, 3);
           </g>
         ) : (
           <g>
-            <text x="230" y="222" class="sans soluk-metin" font-size="20">günün vakası</text>
+            <text x="230" y="222" class="sans soluk-metin" font-size="20">{T.vaka}</text>
             <text x="156" y="352" class="serif metin" font-size={sigdir(ad, 520, 64)}>{ad}</text>
           </g>
         )}

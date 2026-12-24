@@ -1,218 +1,26 @@
 ---
-import { getCollection, render } from 'astro:content';
-import Base from '../../../layouts/Base.astro';
-import AiMark from '../../../components/AiMark.astro';
-import { Image } from 'astro:assets';
-import RadarMeta from '../../../components/RadarMeta.astro';
-import RadarSahne from '../../../components/RadarSahne.astro';
-import RadarFoto from '../../../components/RadarFoto.astro';
-import AjanlaOku from '../../../components/AjanlaOku.astro';
-import Subscribe from '../../../components/Subscribe.astro';
-import { RADAR, RADAR_SERIES, RADAR_REVENUE_SOURCE, SITE, type Locale } from '../../../config';
-import { formatDate } from '../../../lib/content';
-import { konu, seriRenk, fotolar } from '../../../lib/radar';
+/* İngilizce bülten sayfası. Eski adres (/radar/<seri>/<tarih>) her Türkçe
+   sayı için üretiliyor: çevirisi varsa İngilizce sayfa, yoksa
+   /tr/radar/<seri>/<tarih> adresine yönlendirme. Eski bağlantılar kırılmasın. */
+import RadarSayi from '../../../layouts/radar/RadarSayi.astro';
+import Yonlendir from '../../../components/Yonlendir.astro';
+import { radarGirdileri, radarYol, komsular } from '../../../lib/radar';
 
 export async function getStaticPaths() {
-  const all = (await getCollection('radar'))
-    .filter((e) => !e.data.draft || import.meta.env.DEV);
-
-  return all.map((entry) => {
-    const [series, date] = entry.id.split('/');
-    // Aynı serinin bültenleri tarih sırasında; komşuları burada bul,
-    // sayfada gezinme bağlantısı olarak kullan.
-    const sibs = all
-      .filter((e) => e.id.startsWith(`${series}/`))
-      .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
-    const i = sibs.findIndex((e) => e.id === entry.id);
-    return {
-      params: { series, date },
-      props: { entry, series, prev: sibs[i - 1] ?? null, next: sibs[i + 1] ?? null },
-    };
-  });
+  const tr = await radarGirdileri('tr');
+  const en = await radarGirdileri('en');
+  const trId = new Set(tr.map((e) => e.id));
+  const ceviriler = en.map((entry) => ({
+    params: { series: entry.id.split('/')[0], date: entry.id.split('/')[1] },
+    props: { entry, ...komsular(en, entry), altHref: trId.has(entry.id) ? radarYol('tr', entry.id) : null, yonlendir: null },
+  }));
+  const enId = new Set(en.map((e) => e.id));
+  const yonlendirmeler = tr.filter((e) => !enId.has(e.id)).map((e) => ({
+    params: { series: e.id.split('/')[0], date: e.id.split('/')[1] },
+    props: { entry: null, prev: null, next: null, altHref: null, yonlendir: radarYol('tr', e.id) },
+  }));
+  return [...ceviriler, ...yonlendirmeler];
 }
-
-// Kapak konvansiyonla bulunuyor: src/assets/radar/<seri>-<tarih>.png
-// Frontmatter'a "image:" yazdırmıyoruz — Spark'ın dosyasına dokunmamak
-// için. Dosya varsa kapak var, yoksa yok.
-const kapaklar = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/radar/*.{png,jpg,jpeg,webp}', { eager: true });
-
-const lang: Locale = 'tr';
-const { entry, series, prev, next } = Astro.props;
-const kapakYolu = Object.keys(kapaklar).find((k) =>
-  k.includes(`/${series}-${entry.id.split('/')[1]}.`));
-const kapak = kapakYolu ? kapaklar[kapakYolu].default : null;
-const meta = RADAR_SERIES[series as keyof typeof RADAR_SERIES];
-const { Content } = await render(entry);
-
-// Fotoğraflar: ilki kapak, kalanlar gövdeye. Gövde, işlenmiş HTML'in
-// <h2> sınırlarından bölünüyor; çizilmiş sahne (ya da Indie'de mini oyun)
-// ilk bölüm başlığının önüne, fotoğraflar sonraki bölümlerin önüne düşüyor.
-// "Kaynaklar" bölümüne görsel girmiyor. Kayıt yoksa sayfa eskisi gibi.
-const [kapakFoto, ...govdeFotolar] = fotolar(entry.id);
-// Indie bültenlerinde fotoğraf varken çizilmiş sahne araya girmiyor: piksel ekran
-// oyun gibi duruyor, yazıyla karışıyor. Fotoğraf yoksa kapakta sahne kalıyor.
-const sahneAraya = series !== 'indie-postmortem';
-const html = entry.rendered?.html ?? '';
-const bolumler = kapakFoto && html ? html.split(/(?=<h2[\s>])/) : [];
-const araya = new Map<number, number>(); // bölüm sırası -> govdeFotolar indeksi
-if (bolumler.length) {
-  const uygun = bolumler.map((b, i) => i).filter((i) => i >= 2 && !/^<h2[^>]*>\s*Kaynaklar/i.test(bolumler[i]));
-  govdeFotolar.forEach((_, k) => {
-    // Kalan bölümlere eşit aralıkla yay.
-    const yer = uygun[Math.min(uygun.length - 1, Math.round(((k + 1) * uygun.length) / (govdeFotolar.length + 1)))];
-    if (yer != null && !araya.has(yer)) araya.set(yer, k);
-  });
-}
-// Başlık bültenin konusu; "SaaS Bülteni — 5 Aralık 2026" seri ve tarihi tekrar ediyordu.
-const baslik = konu(entry) || entry.data.title;
-
+const { entry, prev, next, altHref, yonlendir } = Astro.props;
 ---
-
-<Base title={`${baslik} — ${meta?.name ?? RADAR.name.tr}`} description={entry.data.summary}
-      lang={lang} ogImage={`/og/radar/${entry.id}.png`} ai="generated">
-  <article class="narrow" ai-disclosure="ai-generated" style={`--seri:${seriRenk(series)}`}>
-    <header>
-      <p class="kicker meta">
-        <a href="/radar">{RADAR.name.tr}</a>
-        <span aria-hidden="true">/</span>
-        <a class="seri" href={`/radar/${series}`}>{meta?.name ?? series}</a>
-        <span aria-hidden="true">·</span>
-        <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date, lang)}</time>
-        <span aria-hidden="true">·</span>
-        <AiMark level="generated" lang={lang} />
-      </p>
-      <h1>{baslik}</h1>
-      <p class="standfirst">{entry.data.summary}</p>
-      <RadarMeta data={entry.data} />
-      <AjanlaOku href={`/radar/${entry.id}`} baslik={entry.data.title} />
-    </header>
-
-    {kapak ? (
-      <Image class="cover" src={kapak} alt="" widths={[640, 960, 1280]}
-             sizes="(max-width: 46rem) 100vw, 46rem" loading="eager" />
-    ) : kapakFoto ? (
-      <RadarFoto foto={kapakFoto} boy="kapak" />
-    ) : (
-      <div class="cover"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>
-    )}
-
-    {bolumler.length ? (
-      <div class="prose">
-        {bolumler.map((b, i) => (
-          <>
-            {i === 1 && sahneAraya && <div class="cover sahne"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>}
-            {araya.has(i) && <RadarFoto foto={govdeFotolar[araya.get(i)!]} boy="govde" />}
-            <Fragment set:html={b} />
-          </>
-        ))}
-        {bolumler.length === 1 && sahneAraya && <div class="cover sahne"><RadarSahne entry={entry} etiket={meta?.name ?? series} alt={formatDate(entry.data.date, lang)} /></div>}
-      </div>
-    ) : (
-      <div class="prose"><Content /></div>
-    )}
-    {entry.data.revenue_source && (
-      <p class="kaynak-notu">
-        Ciro rakamlarının kaynağı:{' '}
-        <strong>{RADAR_REVENUE_SOURCE[entry.data.revenue_source] ?? entry.data.revenue_source}</strong>.
-      </p>
-    )}
-
-    <nav class="daynav" aria-label="Diğer bültenler">
-      {prev ? (
-        <a class="prev" href={`/radar/${prev.id}`}>
-          <span class="dir">← Önceki</span>
-          <span class="day">{formatDate(prev.data.date, lang)}{konu(prev) && ` · ${konu(prev)}`}</span>
-        </a>
-      ) : <span />}
-      {next && (
-        <a class="next" href={`/radar/${next.id}`}>
-          <span class="dir">Sonraki →</span>
-          <span class="day">{formatDate(next.data.date, lang)}{konu(next) && ` · ${konu(next)}`}</span>
-        </a>
-      )}
-    </nav>
-    <Subscribe lang={lang} variant="compact" preset={[series as any]} />
-  </article>
-</Base>
-
-<script type="application/ld+json" set:html={JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: entry.data.title,
-  description: entry.data.summary,
-  datePublished: entry.data.date.toISOString(),
-  inLanguage: 'tr',
-  isPartOf: { '@type': 'CreativeWorkSeries', name: meta?.name ?? series },
-  url: new URL(`/radar/${entry.id}`, SITE.url).href,
-  digitalSourceType: 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia',
-  creativeWorkStatus: 'Machine-generated, machine-audited',
-  creator: { '@type': 'SoftwareApplication', name: entry.data.generator },
-  editor: { '@type': 'Person', name: SITE.author, url: SITE.url },
-})} is:inline />
-
-<style>
-  .seri::before { content: ''; display: inline-block; inline-size: .6em; block-size: .6em; margin-inline-end: .4em; border-radius: 50%; background: var(--seri); }
-  /* Bülten gövdesi essay'lerle aynı 736px sütunda ama 17px punto ile
-     diziliyordu: satırda ~87 karakter. Okunur aralık 65-75.
-     Sütun daralıyor, punto değil — bülten yoğun bir metin. */
-  .prose { max-inline-size: var(--w-prose); }
-
-  .kaynak-notu {
-    margin-block-start: var(--s-s);
-    font-family: var(--f-sans);
-    font-size: var(--t-xs);
-    color: var(--c-muted);
-  }
-  .kaynak-notu strong { font-weight: 600; color: var(--c-text); }
-
-  .daynav {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--s-s);
-    margin-block-start: var(--s-2xl);
-    padding-block-start: var(--s-s);
-    border-block-start: 1px solid var(--c-border);
-    font-family: var(--f-sans);
-  }
-  .daynav a {
-    display: grid;
-    gap: .15em;
-    text-decoration: none;
-    min-block-size: 44px;
-  }
-  .daynav .next { text-align: end; }
-  .daynav .dir { font-size: var(--t-sm); color: var(--c-accent); }
-  .daynav .day { font-size: var(--t-xs); color: var(--c-muted); }
-  .daynav a:hover .day { color: var(--c-text); }
-
-  .cover {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-    margin-block: var(--s-l) var(--s-xl);
-    border-radius: var(--radius);
-    background: var(--c-tinted);
-  }
-
-  .kicker {
-    display: flex; flex-wrap: wrap; gap: var(--s-3xs);
-    text-transform: uppercase; letter-spacing: .08em;
-    margin-block-end: var(--s-2xs);
-  }
-  .kicker a { text-decoration: none; color: var(--c-accent); font-weight: 700; }
-  h1 {
-    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
-    font-weight: 400; font-size: var(--t-2xl);
-    line-height: var(--lh-tight); text-wrap: balance;
-  }
-  .standfirst {
-    margin-block: var(--s-2xs) var(--s-s);
-    color: var(--c-muted); font-style: italic;
-    font-size: 1.0625rem; text-wrap: pretty;
-  }
-  .note { margin-block-start: var(--s-3xs); max-inline-size: 60ch; }
-  .audit { margin-block-start: var(--s-xl); padding-block-start: var(--s-s); border-block-start: 1px solid var(--c-border); }
-  .prompt { margin-block-start: var(--s-m); }
-  .prompt code { font-family: var(--f-mono); }
-</style>
+{entry ? <RadarSayi lang="en" entry={entry} prev={prev} next={next} altHref={altHref} /> : <Yonlendir to={yonlendir!} />}

@@ -1,4 +1,4 @@
-# Solo Girişimci Bülteni — Spark prompt (v14.3, onaylı 12 Ara 2026)
+# Solo Girişimci Bülteni — Spark prompt (v14.4, onaylı 24 Ara 2026)
 
 Canlı prompt Spark'ta; bu dosya birebir kopyası. Ortak sözleşme
 `.claude/skills/radar-bulten/SKILL.md`; çelişirse skill kazanır.
@@ -10,7 +10,7 @@ Spark'taki canlı metinle birebir eşitlendi (12 Ara 2026).
 
 ## Önce bunu yap: tazelik ve tekrar
 
-1. Google Drive'ın ana dizinindeki `Radar-Kullanilmis-Konular.md` dosyasını bul ve baştan sona oku. Her sabah yenileniyor; bu siteye daha önce giren bütün konular orada. Bu seride `subjects` alanındaki ürün adlarına bak; Solo Girişimci ve SaaS aynı listeyi paylaşır, SaaS Bülteni bölümündeki şirketleri de seçme. Listede olan bir şeyi seçme, benzer adla ya da başka yazımla da seçme. Dosyayı bulamazsan yazıyı yine yaz, ama ilk arama sonuçlarındaki bilinen vakalardan uzak dur.
+1. Google Drive'ın ana dizinindeki `Radar-Kullanilmis-Solo-SaaS.md` dosyasını bul ve baştan sona oku. Her sabah yenileniyor; bu seriye daha önce giren bütün konular orada. Bölüm başlığı kaç sayı olduğunu söylüyor; okuduğun satır sayısı tutmuyorsa dosyayı yeniden ve tamamen aç. Bu dosyayı bulamazsan aynı yerdeki `Radar-Kullanilmis-Konular.md` dosyasında kendi serinin bölümünü oku. Bu seride `subjects` alanındaki ürün adlarına bak; Solo Girişimci ve SaaS aynı listeyi paylaşır, SaaS Bülteni bölümündeki şirketleri de seçme. Listede olan bir şeyi seçme, benzer adla ya da başka yazımla da seçme. Dosyayı bulamazsan yazıyı yine yaz, ama ilk arama sonuçlarındaki bilinen vakalardan uzak dur. Konuyu seçtikten sonra, yazmaya başlamadan önce seçtiğin `subjects` değerini dosyada bir kez daha ara; bulursan o vakayı bırak ve başkasını seç.
 2. Bütün vakalar 2026 ve sonrasından olmalı. Yapay zeka öncesi vakada ürün eskiden kurulmuş olabilir, ama yazdığın güncel durum (ciro, kullanıcı, satış, kurucu açıklaması) 2026 tarihli bir kaynaktan gelmeli. Diğer iki vakada ürün ya da anlatılan olay 2026 veya sonrasına ait olmalı. 2026 tarihli kaynağı olmayan vakayı seçme; rakamın tarihini cümlede yaz.
 3. Seçmeden önce bu iki koşulu kontrol et. Biri tutmuyorsa vakayı at ve başkasını bul; uygun konu bulmak için daha fazla arama yapmak, bayat ya da tekrar bir konu yazmaktan iyidir.
 
@@ -115,7 +115,7 @@ topics: ["<konuya özgü 2-4 konu, kategoriyle aynı kelime olmadan>"]
 revenue_source: "<platform | interview | self_reported | unknown>"
 summary: "<tek cümle, yüklemli, en fazla 25 kelime>"
 generator: "Gemini Spark"
-promptVersion: "v14.3"
+promptVersion: "v14.4"
 ---
 ```
 

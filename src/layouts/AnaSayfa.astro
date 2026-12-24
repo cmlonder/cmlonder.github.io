@@ -18,13 +18,13 @@ import RadarKart from '../components/RadarKart.astro';
 import YaziGorsel from '../components/YaziGorsel.astro';
 import Kitap3B from '../components/Kitap3B.astro';
 import {
-  SITE, HERO, HUB, BOOKS, PROJECTS, PROJECT_STATUS, RADAR_SERIES, SHELVES, SHELF_NAMES,
+  SITE, HERO, HUB, BOOKS, PROJECTS, PROJECT_STATUS, RADAR_SERIES, radarSeriAdi, SHELVES, SHELF_NAMES,
   COLLECTION_LABELS, LOCALE_TAG, type Locale,
 } from '../config';
 import { getAllEntries, localePath, entryPath, parseId } from '../lib/content';
 import { books, bookHref } from '../lib/interactive-books';
 import { kitapHaritasi } from '../lib/kitap-harita';
-import { seriOf, seriRenk, konu } from '../lib/radar';
+import { seriOf, seriRenk, konu, radarGirdileri, radarYol } from '../lib/radar';
 import { logolar } from '../lib/logolar';
 import { DURAKLAR } from '../data/duraklar';
 import { projeSirasi } from '../lib/projeler';
@@ -46,8 +46,8 @@ const T = {
     bolum: 'Chapter', durakEt: 'Where I have worked, from 2015 until today', kitapDil: 'In Turkish for now',
   },
 }[lang];
-/** Radar henüz yalnız Türkçe; İngilizce anasayfada 2. aşamaya kadar basılmıyor. */
-const radarGoster = lang === 'tr';
+/** 2. aşama (24 Ara 2026): İngilizce anasayfa çevrilmiş sayıları gösteriyor. */
+const radarGoster = true;
 const hero = HERO[lang];
 const tarih = new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' });
 const kisalt = (t: string, n: number) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
@@ -86,8 +86,7 @@ const projeler = (await getCollection('projects'))
   .filter((e) => oyuncakVar(e.id.split('/').pop()!));
 
 // Radar: Indie Oyun Bülteni'nin son sayısı mini oyunuyla, yanında öteki serilerin son sayıları.
-const radar = (await getCollection('radar')).filter((e) => radarGoster && !e.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const radar = (await radarGirdileri(lang)).filter((e) => radarGoster && !e.data.draft);
 const oyunlu = radar.find((e) => seriOf(e) === 'indie-postmortem');
 const serininSonu = (Object.keys(RADAR_SERIES) as string[])
   .filter((s) => s !== 'indie-postmortem')
@@ -114,7 +113,7 @@ const haritaVeri = kitap && harita
 const bolumBaslik = (ad: string, href: string, isaret: string) => ({ ad, href, isaret });
 const B = {
   projeler: bolumBaslik(PROJECTS.name[lang], localePath(lang, PROJECTS.path), 'proje'),
-  radar: bolumBaslik('Radar', '/radar', 'radar'),
+  radar: bolumBaslik('Radar', radarYol(lang), 'radar'),
   yazilar: bolumBaslik(HUB.name[lang], localePath(lang, HUB.path), 'kalem'),
   kitaplar: bolumBaslik(BOOKS.name[lang], localePath(lang, 'library'), 'kitap'),
   raflar: bolumBaslik(T.raflar, localePath(lang, 'shelves'), 'disk'),
@@ -187,11 +186,11 @@ const B = {
     {radar.length > 0 && (
       <section class="kart radar" aria-labelledby="h-radar">
         <h2 class="etiket" id="h-radar"><a href={B.radar.href}><Isaret tur="radar" boy="1.1em" />Radar</a><span class="soluk">{radar.length.toLocaleString(tag)} {T.bulten}</span></h2>
-        {oyunlu && <RadarKart entry={oyunlu} boy="kart" oyun />}
+        {oyunlu && <RadarKart entry={oyunlu} boy="kart" oyun lang={lang} />}
         <ul class="radar-liste">
           {serininSonu.map((e) => (
             <li style={`--seri:${seriRenk(seriOf(e))}`}>
-              <a href={`/radar/${e.id}`}><i aria-hidden="true"></i><span>{RADAR_SERIES[seriOf(e)]?.name}</span><b>{konu(e) || e.data.title}</b></a>
+              <a href={radarYol(lang, e.id)}><i aria-hidden="true"></i><span>{radarSeriAdi(seriOf(e), lang)}</span><b>{konu(e) || e.data.title}</b></a>
             </li>
           ))}
         </ul>

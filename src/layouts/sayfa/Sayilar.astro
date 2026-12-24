@@ -42,7 +42,7 @@ const kart = books.reduce((n, b) => n + b.chapters.reduce((m: number, c: any) =>
 const sayi = (n: number) => n.toLocaleString(LOCALE_TAG[lang]);
 
 const rakamlar = [
-  { n: radar.length, e: T.radar, h: '/radar' },
+  { n: radar.length, e: T.radar, h: L('radar') },
   { n: bolum, e: T.bolum, h: L('library') },
   { n: soru, e: T.soru, h: L('library') },
   { n: kart, e: T.kart, h: L('library') },

@@ -1,4 +1,4 @@
-# Makale Bülteni (Paper-to-Prod) — Spark prompt (v1.5-daily-deterministic, onaylı 12 Ara 2026)
+# Makale Bülteni (Paper-to-Prod) — Spark prompt (v1.6-daily-deterministic, onaylı 24 Ara 2026)
 
 Canlı prompt Spark'ta; bu dosya kanonik kopya — **Spark'a buradan kopyala**.
 Ortak sözleşme `.claude/skills/radar-bulten/SKILL.md`; çelişirse skill kazanır.
@@ -9,7 +9,7 @@ Spark'taki canlı metinle birebir eşitlendi (12 Ara 2026).
 
 ## Önce bunu yap: tazelik ve tekrar
 
-1. Google Drive'ın ana dizinindeki `Radar-Kullanilmis-Konular.md` dosyasını bul ve baştan sona oku. Her sabah yenileniyor; bu siteye daha önce giren bütün konular orada. Bu seride `arxiv` alanındaki numaralara bak. Listede olan bir şeyi seçme, benzer adla ya da başka yazımla da seçme. Dosyayı bulamazsan yazıyı yine yaz, ama ilk arama sonuçlarındaki bilinen vakalardan uzak dur.
+1. Google Drive'ın ana dizinindeki `Radar-Kullanilmis-Makale.md` dosyasını bul ve baştan sona oku. Her sabah yenileniyor; bu seriye daha önce giren bütün konular orada. Bölüm başlığı kaç sayı olduğunu söylüyor; okuduğun satır sayısı tutmuyorsa dosyayı yeniden ve tamamen aç. Bu dosyayı bulamazsan aynı yerdeki `Radar-Kullanilmis-Konular.md` dosyasında kendi serinin bölümünü oku. Bu seride `arxiv` alanındaki numaralara bak. Listede olan bir şeyi seçme, benzer adla ya da başka yazımla da seçme. Dosyayı bulamazsan yazıyı yine yaz, ama ilk arama sonuçlarındaki bilinen vakalardan uzak dur. Konuyu seçtikten sonra, yazmaya başlamadan önce seçtiğin `arxiv` değerini dosyada bir kez daha ara; bulursan o vakayı bırak ve başkasını seç.
 2. Makale 2026 veya sonrasında arXiv'e girmiş olmalı: arXiv numarası 26 ile başlamalı (örneğin 2603.01234). Daha eski numaralı makale seçme.
 3. Seçmeden önce bu iki koşulu kontrol et. Biri tutmuyorsa vakayı at ve başkasını bul; uygun konu bulmak için daha fazla arama yapmak, bayat ya da tekrar bir konu yazmaktan iyidir.
 
@@ -42,7 +42,7 @@ Bu bültenin amacı makaleyi övmek değildir. Makaleyi mühendislik süzgecinde
 2. Referans Kod: Makalenin yazarları çalışan bir kod yayınlamış mı? Kod bir "çöplük" mü yoksa kullanılabilir durumda mı?
 3. Sektör Adaptasyonu: Makalenin çıkışının üzerinden geçen zamanda büyük açık kaynak projelere (örneğin vLLM, PyTorch, llama.cpp, Linux kernel) bu algoritmayı eklemek için PR (Pull Request) açılmış mı?
 4. Pratik Sınırlar: Benchmark'lar hangi donanımda yapılmış? Sadece 8x H100 GPU'su olanların kullanabileceği bir şey mi, yoksa edge cihazlarda çalışır mı?
-5. Mükerrer seçim: her sayının frontmatter'ında `arxiv` alanı zorunludur. Aynı arXiv numarası bu seride daha önce yayınlandıysa dosya yayına alınmaz; bu yüzden makaleyi seçmeden önce Drive'daki Radar-Kullanilmis-Konular.md dosyasının Makale Bülteni bölümüne bak, listedekini seçme.
+5. Mükerrer seçim: her sayının frontmatter'ında `arxiv` alanı zorunludur. Aynı arXiv numarası bu seride daha önce yayınlandıysa dosya yayına alınmaz; bu yüzden makaleyi seçmeden önce Drive'daki Radar-Kullanilmis-Makale.md dosyasına bak, listedekini seçme.
 
 Makaleyi sadece soyut metin üzerinden okuma. GitHub reposunu, repodaki issue'ları ve Hacker News, Reddit (r/MachineLearning, r/LocalLLaMA vb.) tartışmalarını analiz et. Her gün taze makale bulmak adına var olmayan PR veya kod uydurma.
 
@@ -138,7 +138,7 @@ topics: ["<sabit havuzdan 2-3 konu>"]
 readiness_score: 6.5
 summary: "<tek cümle, mühendislik açısından önemi>"
 generator: "Gemini Spark"
-promptVersion: "v1.5-daily-deterministic"
+promptVersion: "v1.6-daily-deterministic"
 ---
 ```
 
@@ -166,7 +166,7 @@ Dosyayı oluşturmadan önce kontrol et:
 - readiness_score tırnaksız sayı olarak (örn: 6.5) yazıldı mı?
 - Giriş başlıksız, üç H2 tam bu adlarla, dördüncü H2 "Kaynaklar" mı?
 - Her <sup> içinde bir <a href> var mı; Kaynaklar'daki her satırda URL var mı?
-- Seçilen makalenin arXiv numarası Radar-Kullanilmis-Konular.md listesinde yok ve 26 ile mi başlıyor?
+- Seçilen makalenin arXiv numarası Radar-Kullanilmis-Makale.md listesinde yok ve 26 ile mi başlıyor?
 - Dosya adı belirtilen PARSE formatında mı (Makale-Bulteni-PARSE-YYYY-MM-DD.md)?
 - İçerik matematik teorisinde boğulmak yerine mühendislik entegrasyonuna odaklanmış mı?
 - Makalenin kodu incelendi mi, yoksa sadece özeti mi okundu?
