@@ -4,19 +4,19 @@ summary: "An app that teaches the \"superhuman\" skills from TV shows, from memo
 what: "You pick a field, every day you do a short lesson, a practice and a review, and you see your progress with your own measurement."
 status: "building"
 started: 2026-11-08
-updated: 2026-12-06
+updated: 2026-12-24
 stack: ["JavaScript", "PWA", "Cloudflare Workers", "D1", "Python"]
 metrics:
   - label: "Skill fields"
-    value: "19"
+    value: "23"
   - label: "Lessons"
-    value: "911"
+    value: "1096"
   - label: "Prototypes"
     value: "26"
 order: 2
 ---
 
-The starting point for OKUR is Patrick Jane from The Mentalist. Most of what he does are things you can actually learn, like looking at a room and noticing what moved, or remembering a list in order. The app splits these skills into nineteen fields and teaches each one as a five-minute lesson, a practice and a review every day.
+The starting point for OKUR is Patrick Jane from The Mentalist. Most of what he does are things you can actually learn, like looking at a room and noticing what moved, or remembering a list in order. The app splits these skills into twenty-three fields and teaches each one as a five-minute lesson, a practice and a review every day.
 
 ## You see your own score first
 

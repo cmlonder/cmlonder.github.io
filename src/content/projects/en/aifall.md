@@ -4,14 +4,14 @@ summary: "A mobile game where I turned Spyfall into a single-player detective ga
 what: "You read the transcript of five people talking among themselves, catch the one who doesn't know the word and say what the word is."
 status: "building"
 started: 2026-07-12
-updated: 2026-12-05
+updated: 2026-12-24
 stack: ["React 19", "TypeScript", "Vite", "Capacitor", "Web Audio", "Cloudflare Workers"]
 url: "https://aifall.cemalonder1.workers.dev"
 metrics:
   - label: "Cases live"
-    value: "154"
+    value: "172"
   - label: "Commits"
-    value: "1276"
+    value: "1334"
   - label: "Stops in kids mode"
     value: "16"
 order: 1
@@ -33,7 +33,7 @@ So I changed the rule. Every line has to be tied to a fact on one of the board c
 
 ## Who writes the cases
 
-I don't write the cases by hand. There is a command line tool called `forge` and an agent skill: it picks the word and the board, writes the lines tied to facts and then runs them through a gate. The gate rejects a line that gives away the word on its own in an early round, because a case that tells the answer in the first round isn't fun to play. 154 cases are live now, each in Turkish and English.
+I don't write the cases by hand. There is a command line tool called `forge` and an agent skill: it picks the word and the board, writes the lines tied to facts and then runs them through a gate. The gate rejects a line that gives away the word on its own in an early round, because a case that tells the answer in the first round isn't fun to play. 172 cases are live now, each in Turkish and English.
 
 Agents run most of the rest of the work too. There are agents in developer, content producer and product manager roles. They take work from a board, and three times a week one of them plays both apps live and gives notes. I am more on the deciding side: things like the store name, the age band and in-app purchases wait for me.
 

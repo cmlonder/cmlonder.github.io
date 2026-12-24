@@ -4,14 +4,14 @@ summary: "Spyfall'u tek kişilik bir dedektif oyununa çevirdiğim, masadaki kon
 what: "Beş kişinin kendi aralarında konuştuğu kaydı okuyorsun, kelimeyi bilmeyeni yakalayıp kelimenin ne olduğunu söylüyorsun."
 status: "building"
 started: 2026-07-12
-updated: 2026-12-05
+updated: 2026-12-24
 stack: ["React 19", "TypeScript", "Vite", "Capacitor", "Web Audio", "Cloudflare Workers"]
 url: "https://aifall.cemalonder1.workers.dev"
 metrics:
   - label: "Yayındaki vaka"
-    value: "154"
+    value: "172"
   - label: "Commit"
-    value: "1276"
+    value: "1334"
   - label: "Çocuk modunda durak"
     value: "16"
 order: 1
@@ -33,7 +33,7 @@ O yüzden kuralı değiştirdim: her replik panodaki bir kartın künyesindeki b
 
 ## Vakaları kim yazıyor
 
-Vakaları elle yazmıyorum. `forge` diye bir komut satırı aracı ve bir ajan skill'i var: kelimeyi ve panoyu seçiyor, replikleri olgulara bağlayarak yazıyor, sonra kapıdan geçiriyor. Kapı erken turda tek başına kelimeyi ele veren repliği reddediyor, çünkü ilk turda cevabı söyleyen bir vaka oynanmıyor. Şu an 154 vaka yayında, her biri Türkçe ve İngilizce.
+Vakaları elle yazmıyorum. `forge` diye bir komut satırı aracı ve bir ajan skill'i var: kelimeyi ve panoyu seçiyor, replikleri olgulara bağlayarak yazıyor, sonra kapıdan geçiriyor. Kapı erken turda tek başına kelimeyi ele veren repliği reddediyor, çünkü ilk turda cevabı söyleyen bir vaka oynanmıyor. Şu an 172 vaka yayında, her biri Türkçe ve İngilizce.
 
 İşin geri kalanını da büyük ölçüde ajanlar yürütüyor. Geliştirici, içerik üreticisi ve ürün yöneticisi rolünde ajanlar var, işleri bir panodan alıyorlar, haftada üç kez biri iki uygulamayı canlıda oynayıp not veriyor. Ben daha çok karar veren taraftayım: mağaza adı, yaş bandı, satın alma gibi şeyler bende bekliyor.
 
