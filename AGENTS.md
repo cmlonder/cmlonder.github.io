@@ -210,7 +210,9 @@ olarak yayınlıyor, Drive'daki Apps Script oradan okuyor. Seri listesi
 hafızası yok, prompt'taki "yayımlananı seçme" kuralı listeyi görmeden çalışmıyordu. Site
 her serinin kimlik alanlarını (arxiv, repo, game, subjects) bu dosyada yayınlıyor; Apps
 Script `listeyiGuncelle()` her sabah 05:00'te onu Drive ana dizinine
-`Radar-Kullanilmis-Konular.md` olarak yazıyor, beş prompt seçimden önce onu okuyor.
+`Radar-Kullanilmis-Konular.md` olarak yazıyor. 24 Ara 2026'dan beri ayrıca seri başına kısa dosyalar
+yazıyor (`Radar-Kullanilmis-Solo-SaaS.md`, `-GitHub.md`, `-Indie.md`, `-Makale.md`); her prompt
+yalnız kendi dosyasını okuyor, çünkü 31 KB'lık tek dosyada Spark Indie bölümüne inmeden yayımlanmış bir oyunu yeniden seçti.
 Prompt'lar ayrıca yalnız 2026 ve sonrası konu istiyor. Spark işleri 07:00-08:00 arasında
 koştuğu için `bultenleriIsle` 09:00'da.
 

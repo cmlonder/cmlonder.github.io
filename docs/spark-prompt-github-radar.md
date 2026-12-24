@@ -1,4 +1,4 @@
-# GitHub Radar — Spark prompt (v2.2-daily-deterministic, onaylı 12 Ara 2026)
+# GitHub Radar — Spark prompt (v2.3-daily-deterministic, onaylı 24 Ara 2026)
 
 Canlı prompt Spark'ta; bu dosya kanonik kopya — **Spark'a buradan kopyala**,
 ajana yeniden yazdırma (işlenmiş görünümden kopya `##`, `[ad](url)` ve kod
@@ -10,7 +10,7 @@ Spark'taki canlı metinle birebir eşitlendi (12 Ara 2026).
 
 ## Önce bunu yap: tazelik ve tekrar
 
-1. Google Drive'ın ana dizinindeki `Radar-Kullanilmis-Konular.md` dosyasını bul ve baştan sona oku. Her sabah yenileniyor; bu siteye daha önce giren bütün konular orada. Bu seride `repo` alanındaki owner/name değerlerine bak. Listede olan bir şeyi seçme, benzer adla ya da başka yazımla da seçme. Dosyayı bulamazsan yazıyı yine yaz, ama ilk arama sonuçlarındaki bilinen vakalardan uzak dur.
+1. Google Drive'ın ana dizinindeki `Radar-Kullanilmis-GitHub.md` dosyasını bul ve baştan sona oku. Her sabah yenileniyor; bu seriye daha önce giren bütün konular orada. Bölüm başlığı kaç sayı olduğunu söylüyor; okuduğun satır sayısı tutmuyorsa dosyayı yeniden ve tamamen aç. Bu dosyayı bulamazsan aynı yerdeki `Radar-Kullanilmis-Konular.md` dosyasında kendi serinin bölümünü oku. Bu seride `repo` alanındaki owner/name değerlerine bak. Listede olan bir şeyi seçme, benzer adla ya da başka yazımla da seçme. Dosyayı bulamazsan yazıyı yine yaz, ama ilk arama sonuçlarındaki bilinen vakalardan uzak dur. Konuyu seçtikten sonra, yazmaya başlamadan önce seçtiğin `repo` değerini dosyada bir kez daha ara; bulursan o vakayı bırak ve başkasını seç.
 2. Repo 2026 veya sonrasında yükselmiş olmalı: 2026'da oluşturulmuş ya da 2026'da önemli bir sürüm (major/minor release) çıkarmış ve son 30 günde commit almış bir proje seç. Yıllardır bilinen ve 2026'da kayda değer bir değişiklik yaşamamış projeleri seçme.
 3. Seçmeden önce bu iki koşulu kontrol et. Biri tutmuyorsa vakayı at ve başkasını bul; uygun konu bulmak için daha fazla arama yapmak, bayat ya da tekrar bir konu yazmaktan iyidir.
 
@@ -149,7 +149,7 @@ topics: ["<sabit havuzdan 2-3 konu>"]
 health_score: 7.5
 summary: "<tek cümle, projenin temel mimari farkı, en fazla 25 kelime>"
 generator: "Gemini Spark"
-promptVersion: "v2.2-daily-deterministic"
+promptVersion: "v2.3-daily-deterministic"
 ---
 ```
 

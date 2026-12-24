@@ -48,6 +48,20 @@ const SERIES_URL = 'https://cmlonder.com/radar/series.json';
 const KULLANILMIS_URL = 'https://cmlonder.com/radar/kullanilmis.txt';
 const KULLANILMIS_AD  = 'Radar-Kullanilmis-Konular.md';
 
+/**
+ * Seri başına kısa liste (24 Ara 2026). Tek dosya beş seriyi taşıyınca 31 KB'ı
+ * geçti ve Spark, dördüncü sıradaki Indie bölümünü okumadan yayımlanmış bir
+ * oyunu yeniden seçti. Her prompt artık yalnız kendi dosyasını okuyor; Solo ve
+ * SaaS aynı listeyi paylaştığı için tek dosyada. Anahtar = sitedeki bölüm
+ * başlığındaki seri kısa adı: "## <Seri Adı> (<slug>) — ...".
+ */
+const SERI_DOSYALARI = {
+  'Radar-Kullanilmis-Solo-SaaS.md': ['solo-founder', 'saas'],
+  'Radar-Kullanilmis-GitHub.md':    ['github-radar'],
+  'Radar-Kullanilmis-Indie.md':     ['indie-postmortem'],
+  'Radar-Kullanilmis-Makale.md':    ['paper-to-prod'],
+};
+
 /** <Seri Adı>-PARSE-YYYY-MM-DD.md — ana dizinde SADECE buna uyanlara dokunulur. */
 const AD_KALIBI = /^(.+)-PARSE-(\d{4}-\d{2}-\d{2})\.(?:md|markdown)$/i;
 
@@ -73,16 +87,35 @@ function listeyiGuncelle() {
     return;
   }
   var metin = res.getContentText('UTF-8');
+  driveyaYaz(KULLANILMIS_AD, metin);
+
+  // Bölümleri seri kısa adına göre ayır; başlık bloğu (ilk ## öncesi) her dosyaya girer.
+  var parcalar = metin.split(/\n(?=## )/);
+  var bas = parcalar.shift();
+  var bolum = {};
+  parcalar.forEach(function (p) {
+    var m = p.match(/^## .*?\(([a-z0-9-]+)\)/);
+    if (m) bolum[m[1]] = p.replace(/\s+$/, '');
+  });
+  Object.keys(SERI_DOSYALARI).forEach(function (ad) {
+    var seriler = SERI_DOSYALARI[ad];
+    var govde = seriler.map(function (s) { return bolum[s] || ('## ' + s + ' — liste boş'); });
+    driveyaYaz(ad, bas.replace(/\s+$/, '') + '\n\n' + govde.join('\n\n') + '\n');
+  });
+}
+
+/** Drive ana dizinine yazar; varsa üzerine yazar, fazla kopyaları çöpe atar. */
+function driveyaYaz(ad, metin) {
   var kok = DriveApp.getRootFolder();
-  var mevcut = kok.getFilesByName(KULLANILMIS_AD);
+  var mevcut = kok.getFilesByName(ad);
   if (mevcut.hasNext()) {
     var dosya = mevcut.next();
     dosya.setContent(metin);
     while (mevcut.hasNext()) mevcut.next().setTrashed(true);   // eski kopyalar
   } else {
-    kok.createFile(KULLANILMIS_AD, metin, 'text/markdown');
+    kok.createFile(ad, metin, 'text/markdown');
   }
-  Logger.log('Liste yazıldı: ' + KULLANILMIS_AD + ' (' + metin.split('\n').length + ' satır)');
+  Logger.log('Liste yazıldı: ' + ad + ' (' + metin.split('\n').length + ' satır)');
 }
 
 /**
