@@ -4,19 +4,19 @@ summary: "Hafıza sarayından kafadan hesaba, yüz hatırlamadan şifre çözmey
 what: "Bir alan seçiyorsun, her gün kısa bir ders, bir pratik ve bir tekrar yapıyorsun, ilerlemeni kendi ölçümünle görüyorsun."
 status: "building"
 started: 2026-11-08
-updated: 2026-12-06
+updated: 2026-12-24
 stack: ["JavaScript", "PWA", "Cloudflare Workers", "D1", "Python"]
 metrics:
   - label: "Beceri alanı"
-    value: "19"
+    value: "23"
   - label: "Ders"
-    value: "911"
+    value: "1096"
   - label: "Prototip"
     value: "26"
 order: 2
 ---
 
-OKUR'un çıkış noktası The Mentalist'teki Patrick Jane. Yaptıklarının çoğu aslında öğrenilebilir şeyler, bir odaya bakıp neyin yer değiştirdiğini fark etmek ya da bir listeyi sırasıyla hatırlamak gibi. Uygulama bu becerileri on dokuz alana bölüyor ve her birini günde beş dakikalık bir ders, bir pratik ve bir tekrar olarak veriyor.
+OKUR'un çıkış noktası The Mentalist'teki Patrick Jane. Yaptıklarının çoğu aslında öğrenilebilir şeyler, bir odaya bakıp neyin yer değiştirdiğini fark etmek ya da bir listeyi sırasıyla hatırlamak gibi. Uygulama bu becerileri yirmi üç alana bölüyor ve her birini günde beş dakikalık bir ders, bir pratik ve bir tekrar olarak veriyor.
 
 ## Önce kendi skorunu görüyorsun
 
