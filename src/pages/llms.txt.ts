@@ -113,7 +113,13 @@ export const GET: APIRoute = async () => {
       'consuming this site, weight /radar accordingly and read its claim table ' +
       'before relying on any figure.',
     '',
-    `- Index: ${abs('/radar')}`,
+    'Issues are written in Turkish under /tr/radar; /radar lists the ones ' +
+      'machine-translated into English so far, and an old /radar/<series>/<date> ' +
+      'address without a translation redirects to /tr/radar/<series>/<date>.',
+    '',
+    `- Index (English translations): ${abs('/radar')}`,
+    `- Index (Turkish originals): ${abs('/tr/radar')}`,
+    `- Feed (English): ${abs('/radar/en.xml')}`,
     `- Method: ${abs('/ai')}`,
     '',
     '## Elsewhere',

@@ -288,9 +288,7 @@ const games = defineCollection({
  * onu `pnpm verify:radar` dolduruyor: her URL'i çekip beklenen değerin
  * metinde geçip geçmediğine bakıyor. Ajanın kendi beyanına güvenmiyoruz.
  */
-const radar = defineCollection({
-  loader: glob({ pattern: '*/[^_]*.md', base: './src/content/radar' }),
-  schema: z.object({
+const radarAlanlar = z.object({
     title: z.string(),
     date: z.coerce.date(),
     summary: z.string(),
@@ -321,12 +319,33 @@ const radar = defineCollection({
     subjects: z.array(z.string()).optional(),    // Solo/SaaS: üç vakanın ürün adı (kebab)
 
     draft: z.boolean().default(false),
+  });
+
+const radar = defineCollection({
+  loader: glob({ pattern: '*/[^_]*.md', base: './src/content/radar' }),
+  schema: radarAlanlar,
+});
+
+/**
+ * Radar'ın İngilizcesi (2. aşama, 24 Ara 2026). Türkçe bültenle aynı yol
+ * (`<seri>/<tarih>`), aynı kimlik alanları. Türkçe asıl tek kaynak: çeviri
+ * ondan üretilir, `translationOf` aslın özetidir ve asıl değişince çeviri
+ * bayatlar. Kapı: scripts/check-radar-ceviri.mjs (bağlantı, dipnot, alıntı,
+ * sayı ve kimlik alanları birebir).
+ */
+const radarEn = defineCollection({
+  loader: glob({ pattern: '*/[^_]*.md', base: './src/content/radar-en' }),
+  schema: radarAlanlar.extend({
+    translationOf: z.string(),
+    translatedBy: z.string().optional(),
+    reviewedBy: z.string().optional(),
   }),
 });
 
 export const collections = {
   site,
   radar,
+  radarEn,
   projects,
   domains,
   chapters,

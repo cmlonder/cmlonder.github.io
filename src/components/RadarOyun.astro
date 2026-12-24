@@ -4,20 +4,24 @@
  * Önce sahne görseli (RadarGorsel) görünür; "Oyna" düğmesi canvas'ı açar.
  * Oyun kodu: src/scripts/radar-oyun.ts. JS yoksa görsel olduğu gibi kalır.
  */
-import type { CollectionEntry } from 'astro:content';
 import RadarGorsel from './RadarGorsel.astro';
-import { konu, yaratikCiz } from '../lib/radar';
+import { konu, yaratikCiz, type Radar } from '../lib/radar';
+import type { Locale } from '../config';
 
-interface Props { entry: CollectionEntry<'radar'>; etiket?: string; alt?: string }
-const { entry, etiket, alt } = Astro.props as Props;
+interface Props { entry: Radar; etiket?: string; alt?: string; lang?: Locale }
+const { entry, etiket, alt, lang = 'tr' } = Astro.props as Props;
 const ad = konu(entry) || entry.data.title;
+const T = {
+  tr: { canvas: `${ad} mini oyunu: boşluk ya da dokunarak zıpla, wishlist kalplerini topla, bug'lardan kaç.`, oyna: '▶ Oyna', kapat: 'Oyunu kapat' },
+  en: { canvas: `${ad} mini game: press space or tap to jump, collect wishlist hearts, dodge the bugs.`, oyna: '▶ Play', kapat: 'Close the game' },
+}[lang];
 ---
 
 <radar-oyun class="ro" data-sprite={JSON.stringify(yaratikCiz(entry.id))} data-ad={ad}>
-  <RadarGorsel entry={entry} etiket={etiket} alt={alt} />
-  <canvas tabindex="0" aria-label={`${ad} mini oyunu: boşluk ya da dokunarak zıpla, wishlist kalplerini topla, bug'lardan kaç.`}></canvas>
-  <button class="oyna" type="button" hidden>▶ Oyna</button>
-  <button class="kapat" type="button" aria-label="Oyunu kapat">✕</button>
+  <RadarGorsel entry={entry} etiket={etiket} alt={alt} lang={lang} />
+  <canvas tabindex="0" aria-label={T.canvas}></canvas>
+  <button class="oyna" type="button" hidden>{T.oyna}</button>
+  <button class="kapat" type="button" aria-label={T.kapat}>✕</button>
 </radar-oyun>
 
 <script>

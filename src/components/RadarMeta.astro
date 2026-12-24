@@ -7,32 +7,45 @@
  * Artık yalnızca GEZİNME var; ciro kaynağı kaynak listesinin yanına taşındı,
  * çünkü o bir künye değil, kaynak bilgisi.
  */
-import { RADAR_CATEGORY, topicLabel } from '../config';
+import { radarKategori, topicLabel, type Locale } from '../config';
+import { radarYol } from '../lib/radar';
 
-interface Props { data: any }
-const { data } = Astro.props as Props;
+interface Props { data: any; lang?: Locale }
+const { data, lang = 'tr' } = Astro.props as Props;
+const T = {
+  tr: {
+    saglik: 'Sağlık', saglikT: 'Ajanın tahmini: issue kapanma hızı, sürüm düzeni, bakımcı ekibi',
+    hazirlik: 'Hazırlık', hazirlikT: 'Ajanın tahmini: production için ne kadar hazır — kod, bağımlılıklar, entegrasyon',
+    aria: 'Kategori ve etiketler',
+  },
+  en: {
+    saglik: 'Health', saglikT: "The agent's estimate: issue close rate, release cadence, maintainer team",
+    hazirlik: 'Readiness', hazirlikT: "The agent's estimate: how ready it is for production (code, dependencies, integration)",
+    aria: 'Category and tags',
+  },
+}[lang];
 
 // Slug URL'de yaşıyor, etiket ekranda. Sözlükte yoksa slug ham gösteriliyor.
-const etiket = (t: string) => topicLabel(t, 'tr');
+const etiket = (t: string) => topicLabel(t, lang);
 
 const cat: string | null = data.category ?? null;
 const tags: string[] = data.topics ?? [];
 // Ölçüm çipleri: alan -> etiket. Ajanın tahmini; title bunu söylüyor.
 const olcumler = [
-  { v: data.health_score ?? null, lbl: 'Sağlık', t: 'Ajanın tahmini: issue kapanma hızı, sürüm düzeni, bakımcı ekibi' },
-  { v: data.readiness_score ?? null, lbl: 'Hazırlık', t: 'Ajanın tahmini: production için ne kadar hazır — kod, bağımlılıklar, entegrasyon' },
+  { v: data.health_score ?? null, lbl: T.saglik, t: T.saglikT },
+  { v: data.readiness_score ?? null, lbl: T.hazirlik, t: T.hazirlikT },
 ].filter((o) => o.v !== null) as { v: number; lbl: string; t: string }[];
 ---
 
 {(cat || tags.length > 0 || olcumler.length > 0 || data.arxiv || data.game_genre) && (
-  <nav class="chips" aria-label="Kategori ve etiketler">
+  <nav class="chips" aria-label={T.aria}>
     {cat && (
-      <a class="chip cat" href={`/radar/category/${cat}`}>
-        {RADAR_CATEGORY[cat] ?? cat}
+      <a class="chip cat" href={radarYol(lang, 'category', cat)}>
+        {radarKategori(cat, lang)}
       </a>
     )}
     {tags.map((t) => (
-      <a class="chip tag" href={`/radar/topic/${t}`}>{etiket(t)}</a>
+      <a class="chip tag" href={radarYol(lang, 'topic', t)}>{etiket(t)}</a>
     ))}
     {data.game_genre && <span class="chip tur">{data.game_genre}</span>}
     {data.arxiv && (
@@ -42,7 +55,7 @@ const olcumler = [
       <span class="chip saglik" title={o.t}>
         <span class="lbl">{o.lbl}</span>
         <span class="bar" aria-hidden="true"><span style={`--p:${o.v * 10}%`} /></span>
-        {String(o.v).replace('.', ',')}/10
+        {lang === 'tr' ? String(o.v).replace('.', ',') : String(o.v)}/10
       </span>
     ))}
   </nav>

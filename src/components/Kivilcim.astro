@@ -3,8 +3,10 @@
  * Küçük çizgi grafik (sparkline): son 12 haftanın haftalık bülten sayısı.
  * Seri kartında rakamın yanında duruyor; ekran okuyucuya özet cümle.
  */
-interface Props { tarihler: Date[]; hafta?: number }
-const { tarihler, hafta = 12 } = Astro.props as Props;
+import type { Locale } from '../config';
+
+interface Props { tarihler: Date[]; hafta?: number; lang?: Locale }
+const { tarihler, hafta = 12, lang = 'tr' } = Astro.props as Props;
 const son = Math.max(...tarihler.map((d) => d.valueOf()));
 const H = 7 * 864e5;
 const kova = Array.from({ length: hafta }, () => 0);
@@ -16,7 +18,11 @@ const max = Math.max(1, ...kova);
 const w = 96, h = 20;
 const nokta = kova.map((n, i) => `${(i / (hafta - 1) * w).toFixed(1)},${(h - 2 - n / max * (h - 4)).toFixed(1)}`);
 const alan = `0,${h} ${nokta.join(' ')} ${w},${h}`;
-const ozet = `Son ${hafta} haftada ${kova.reduce((a, b) => a + b, 0)} bülten`;
+const n = kova.reduce((a, b) => a + b, 0);
+const ozet = {
+  tr: `Son ${hafta} haftada ${n} bülten`,
+  en: `${n} ${n === 1 ? 'issue' : 'issues'} in the last ${hafta} weeks`,
+}[lang];
 ---
 <svg class="kiv" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={ozet}>
   <title>{ozet}</title>

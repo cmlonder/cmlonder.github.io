@@ -19,8 +19,9 @@ export async function GET(context: APIContext) {
     categories: ['Domain', c.data.domain],
   })));
 
-  // Radar bültenleri ayrı beslemedeydi; tek beslemede toplandı.
-  const radar = (await getCollection('radar'))
+  // Radar bültenleri ayrı beslemedeydi; tek beslemede toplandı. İngilizce
+  // beslemede yalnız çevrilmiş sayılar (2. aşama, 24 Ara 2026).
+  const radar = (await getCollection('radarEn'))
     .filter((e) => !e.data.draft)
     .map((e) => ({
       title: e.data.title,

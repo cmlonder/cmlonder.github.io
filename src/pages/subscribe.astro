@@ -25,7 +25,7 @@ const listeler = Object.entries(NEWSLETTER.lists) as [NewsletterList, (typeof NE
           <a href={l.feed(lang)} class="rss">{t.rss}</a>
         </li>
       ))}
-      <li><span>{t.allRadar}</span><a href="/radar/rss.xml" class="rss">{t.rss}</a></li>
+      <li><span>{t.allRadar}</span><a href="/radar/en.xml" class="rss">{t.rss}</a></li>
     </ul>
     <p class="meta">{PAGE[lang].back && <a href={localePath(lang, '')}>&#8592; {PAGE[lang].home}</a>}</p>
   </article>

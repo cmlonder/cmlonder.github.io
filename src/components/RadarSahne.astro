@@ -1,10 +1,11 @@
 ---
 /** Bültenin çizilmiş sahnesi. Mini oyun yalnızca /radar anasayfasında (RadarKart oyun),
     bülten sayfasında oyun yazıya aitmiş gibi okunuyordu (Cemal, 6 Ara 2026). */
-import type { CollectionEntry } from 'astro:content';
 import RadarGorsel from './RadarGorsel.astro';
+import type { Radar } from '../lib/radar';
+import type { Locale } from '../config';
 
-interface Props { entry: CollectionEntry<'radar'>; etiket?: string; alt?: string }
-const { entry, etiket, alt } = Astro.props as Props;
+interface Props { entry: Radar; etiket?: string; alt?: string; lang?: Locale }
+const { entry, etiket, alt, lang = 'tr' } = Astro.props as Props;
 ---
-<RadarGorsel entry={entry} etiket={etiket} alt={alt} />
+<RadarGorsel entry={entry} etiket={etiket} alt={alt} lang={lang} />

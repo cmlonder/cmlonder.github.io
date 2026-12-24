@@ -10,16 +10,18 @@
  * Kontrol: boşluk / yukarı ok / dokunma = zıpla (havada bir kez daha).
  */
 
+import { dil, EN } from './projeler/dil';
+
 type Hucre = { x: number; y: number; k: 'govde' | 'golge' | 'goz' };
 type Nesne = { x: number; y: number; w: number; h: number; tur: 'bug' | 'kalp' | 'troll'; faz: number; alindi?: boolean };
 
 const W = 600, H = 210, ZEMIN = 178, PX = 2.8;
 const SEVIYELER = [
-  { ad: 'Prototip', hedef: 8 },
+  { ad: dil('Prototip', 'Prototype'), hedef: 8 },
   { ad: 'Demo', hedef: 12 },
   { ad: 'Next Fest', hedef: 16 },
-  { ad: 'Erken Erişim', hedef: 20 },
-  { ad: 'Lansman', hedef: 25 },
+  { ad: dil('Erken Erişim', 'Early Access'), hedef: 20 },
+  { ad: dil('Lansman', 'Launch'), hedef: 25 },
 ];
 const BUG = ['..x....x..', '...x..x...', '..xxxxxx..', '.xx.xx.xx.', 'xxxxxxxxxx', 'x.xxxxxx.x', '..x....x..', '.x......x.'];
 const KALP = ['.xx.xx.', 'xxxxxxx', 'xxxxxxx', '.xxxxx.', '..xxx..', '...x...'];
@@ -101,7 +103,7 @@ class RadarOyun extends HTMLElement {
     this.y = ZEMIN; this.vy = 0; this.ziplama = 0; this.dokunulmaz = 0;
     this.sonrakiBug = 1.2; this.sonrakiKalp = 0.4;
     this.durum = 'ara'; this.araSure = 1.6;
-    this.mesaj = `SEVİYE ${this.seviye + 1} · ${SEVIYELER[this.seviye].ad.toLocaleUpperCase('tr-TR')}`;
+    this.mesaj = `${dil('SEVİYE', 'LEVEL')} ${this.seviye + 1} · ${SEVIYELER[this.seviye].ad.toLocaleUpperCase(EN ? 'en-GB' : 'tr-TR')}`;
   }
 
   private dokun() {
@@ -179,7 +181,7 @@ class RadarOyun extends HTMLElement {
         n.alindi = true; this.can--; this.dokunulmaz = 1.2;
         if (this.can <= 0) {
           this.durum = 'bitti';
-          this.mesaj = n.tur === 'bug' ? 'BUG! LANSMAN ERTELENDİ' : 'TROLL YORUMLAR KAZANDI';
+          this.mesaj = n.tur === 'bug' ? dil('BUG! LANSMAN ERTELENDİ', 'BUG! LAUNCH DELAYED') : dil('TROLL YORUMLAR KAZANDI', 'THE TROLLS WON');
         }
       }
     }
@@ -189,7 +191,7 @@ class RadarOyun extends HTMLElement {
   private seviyeBitti() {
     if (this.seviye === SEVIYELER.length - 1) {
       this.durum = 'kazandi';
-      this.mesaj = 'OYUN ÇIKTI!';
+      this.mesaj = dil('OYUN ÇIKTI!', 'GAME SHIPPED!');
       return;
     }
     this.seviye++;
@@ -259,8 +261,8 @@ class RadarOyun extends HTMLElement {
     if (this.durum !== 'oynuyor') {
       c.fillStyle = R.koyu; c.globalAlpha = 0.72; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
       this.yazi(this.mesaj, W / 2, H / 2 - 6, 22, R.acik, 'center');
-      const alt = this.durum === 'ara' ? `hedef ${sv.hedef} wishlist`
-        : `${this.toplam} wishlist toplandı`;
+      const alt = this.durum === 'ara' ? dil(`hedef ${sv.hedef} wishlist`, `goal: ${sv.hedef} wishlists`)
+        : dil(`${this.toplam} wishlist toplandı`, `${this.toplam} wishlists collected`);
       this.yazi(alt, W / 2, H / 2 + 20, 12, R.seri, 'center');
     }
   }

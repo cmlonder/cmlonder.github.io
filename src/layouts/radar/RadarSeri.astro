@@ -1,0 +1,94 @@
+---
+/**
+ * Radar seri sayfası, iki dil (2. aşama, 24 Ara 2026). İngilizce sürüm
+ * yalnız çevrilmiş sayıları listeler; çevrilmiş sayı yoksa sarmalayıcı
+ * /tr/radar/<seri> adresine yönlendiriyor.
+ * Bölüm sayfası (2026-12-05): en yeni sayı üstte büyük, gerisi ay ay.
+ */
+import Base from '../Base.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { RADAR, radarSeriAdi, radarSeriBlurb, type Locale } from '../../config';
+import RadarKart from '../../components/RadarKart.astro';
+import Kivilcim from '../../components/Kivilcim.astro';
+import { seriRenk, ayYil, radarGirdileri, radarYol } from '../../lib/radar';
+
+interface Props { lang: Locale; series: string }
+const { lang, series } = Astro.props;
+const other: Locale = lang === 'tr' ? 'en' : 'tr';
+const T = {
+  tr: { bulten: 'bülten', enYeni: 'En yeni sayı' },
+  en: { bulten: 'issues', enYeni: 'Latest issue' },
+}[lang];
+const ad = radarSeriAdi(series, lang);
+const blurb = radarSeriBlurb(series, lang);
+
+const entries = (await radarGirdileri(lang)).filter((e) => e.id.startsWith(`${series}/`));
+const otekiVar = (await radarGirdileri(other)).some((e) => e.id.startsWith(`${series}/`));
+
+const aylar = new Map<string, typeof entries>();
+for (const e of entries.slice(1)) {
+  const k = ayYil(e.data.date, lang);
+  aylar.set(k, [...(aylar.get(k) ?? []), e]);
+}
+// Kendi beslemesi: Türkçe sayfada /tr/radar/<seri>/rss.xml, İngilizcede genel
+// İngilizce besleme (seri başına İngilizce besleme yok).
+const rss = lang === 'tr' ? radarYol('tr', series, 'rss.xml') : '/radar/en.xml';
+---
+<Base title={`${ad} — ${RADAR.name[lang]}`} description={blurb} lang={lang}
+      altLocale={otekiVar ? { lang: other, href: radarYol(other, series) } : null}
+      ogImage="/og/radar.png">
+  <div class="wrap" style={`--seri:${seriRenk(series)}`}>
+    <header class="head">
+      <p class="kicker"><a href={radarYol(lang)}>{RADAR.name[lang]}</a></p>
+      <h1>{ad}</h1>
+      <p class="blurb">{blurb}</p>
+      <p class="sayi">
+        <b>{entries.length}</b> {T.bulten}
+        <span class="kiv"><Kivilcim lang={lang} tarihler={entries.map((e) => e.data.date)} /></span>
+        <a href={rss}>RSS</a>
+      </p>
+    </header>
+
+    {entries[0] && (
+      <section class="ilk" aria-labelledby="ilk-baslik">
+        <h2 id="ilk-baslik" class="bolum-adi">{T.enYeni}</h2>
+        <RadarKart entry={entries[0]} boy="manset" seriGoster={false} lang={lang} />
+      </section>
+    )}
+
+    <Subscribe lang={lang} variant="compact" preset={[series as any]} />
+
+    {[...aylar.entries()].map(([ay, liste]) => (
+      <section class="ay">
+        <h2 class="bolum-adi">{ay} <span>{liste.length}</span></h2>
+        <div class="satirlar">
+          {liste.map((e) => <RadarKart entry={e} seriGoster={false} lang={lang} />)}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .head { padding-block: var(--s-s) var(--s-m); border-block-start: 6px solid var(--seri); }
+  .kicker { font-family: var(--f-sans); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--c-muted); }
+  .kicker a { text-decoration: none; }
+  h1 {
+    margin-block-start: var(--s-3xs);
+    font-family: var(--f-serif); font-variation-settings: var(--axis-display);
+    font-weight: 400; font-size: var(--t-3xl); line-height: var(--lh-tight); letter-spacing: -0.02em;
+  }
+  .blurb { margin-block-start: var(--s-2xs); max-inline-size: 52ch; font-family: var(--f-sans); font-size: var(--t-md); line-height: 1.45; color: var(--c-muted); }
+  .sayi { margin-block-start: var(--s-xs); display: flex; align-items: center; gap: .5em; font-family: var(--f-sans); font-size: var(--t-xs); color: var(--c-muted); }
+  .sayi b { color: var(--c-text); font-variant-numeric: tabular-nums; }
+  .sayi a { margin-inline-start: var(--s-xs); color: var(--c-accent); text-decoration: none; font-weight: 600; }
+  .kiv { --c-accent: var(--seri); }
+  .bolum-adi {
+    margin: 0 0 var(--s-xs); font-family: var(--f-sans); font-size: var(--t-xs); font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--c-muted);
+  }
+  .bolum-adi span { font-weight: 400; margin-inline-start: .4em; }
+  .ilk { padding-block: var(--s-m) var(--s-l); border-block: 1px solid var(--c-border); margin-block-end: var(--s-l); max-inline-size: 52rem; }
+  .ay { margin-block-start: var(--s-xl); max-inline-size: 52rem; }
+  .satirlar { display: grid; }
+</style>

@@ -14,26 +14,33 @@
  * Logo ve uygulama ikonları kırpılmaz, renkli zemin üstünde ortalanır.
  */
 import { kucuk, kaynakAdi, type RadarFoto } from '../lib/radar';
+import type { Locale } from '../config';
 
-interface Props { foto: RadarFoto; boy?: 'kapak' | 'govde' | 'kart' | 'kucuk'; altyazi?: boolean }
-const { foto: f, boy = 'govde', altyazi = boy === 'kapak' || boy === 'govde' } = Astro.props as Props;
+interface Props { foto: RadarFoto; boy?: 'kapak' | 'govde' | 'kart' | 'kucuk'; altyazi?: boolean; lang?: Locale }
+const { foto: f, boy = 'govde', altyazi = boy === 'kapak' || boy === 'govde', lang = 'tr' } = Astro.props as Props;
+const T = {
+  tr: { uretildi: 'Yapay zekâyla üretilmiş görsel', gorsel: 'Görsel:' },
+  en: { uretildi: 'AI-generated image', gorsel: 'Image:' },
+}[lang];
 const logo = f.tur === 'logo' || (f.w <= 520 && Math.abs(f.w - f.h) < 40);
 const sizes = boy === 'kucuk' ? '6rem' : boy === 'kart' ? '(max-width: 46rem) 92vw, 22rem' : '(max-width: 46rem) 92vw, 46rem';
 const srcset = f.w > 560 ? `${kucuk(f.src)} 560w, ${f.src} ${f.w}w` : undefined;
 const ad = kaynakAdi(f.kaynak);
+// radar-foto.json'daki alt metinleri Türkçe; İngilizce sayfada kaynağın adıyla genel bir alt metin.
+const altMetin = lang === 'en' ? (f.uretildi ? 'AI-generated illustration' : `Image from ${ad || 'the source page'}`) : f.alt;
 const Etiket = altyazi ? 'figure' : 'div';
 ---
 
 <Etiket class:list={['rf', boy, { logo }]}>
   <span class="cerceve">
     <img src={boy === 'kucuk' ? kucuk(f.src) : f.src} srcset={boy === 'kucuk' ? undefined : srcset} sizes={sizes}
-         width={f.w} height={f.h} alt={altyazi ? f.alt : ''}
+         width={f.w} height={f.h} alt={altyazi ? altMetin : ''}
          loading={boy === 'kapak' ? 'eager' : 'lazy'} decoding="async"
          fetchpriority={boy === 'kapak' ? 'high' : undefined} />
   </span>
   {altyazi && (
     <figcaption>
-      {f.uretildi ? 'Yapay zekâyla üretilmiş görsel' : <>Görsel: <a href={f.kaynak} rel="noopener">{ad}</a></>}
+      {f.uretildi ? T.uretildi : <>{T.gorsel} <a href={f.kaynak} rel="noopener">{ad}</a></>}
     </figcaption>
   )}
 </Etiket>

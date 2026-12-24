@@ -1,4 +1,5 @@
 ---
+import { radarGirdileri, radarYol } from '../lib/radar';
 /**
  * Arama paleti — ⌘K / Ctrl+K / "/".
  *
@@ -19,11 +20,10 @@ const bos = lang === 'tr' ? { sections: 'Bölümler', recent: 'Son aramalar' } :
 // Kutu boşken: bölüm kısayolları (Spotlight'ın "en üst isabetleri" gibi).
 const bolumler = [...NAV[lang], ...FOOTER_LINKS[lang]].map((n) => ({ l: n.label, h: navHref(lang, n) }));
 // Eylemler: sayfa değil, iş. Kutu boşken bölümlerin altında.
-const sonRadar = (await getCollection('radar')).filter((e: any) => !e.data.draft)
-  .sort((a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf())[0];
+const sonRadar = (await radarGirdileri(lang))[0];
 const eylemBaslik = lang === 'tr' ? 'Eylemler' : 'Actions';
 const eylemler = [
-  ...(sonRadar ? [{ l: lang === 'tr' ? 'En son Radar bülteni' : 'Latest Radar issue', h: `/radar/${sonRadar.id}`, i: '↗' }] : []),
+  ...(sonRadar ? [{ l: lang === 'tr' ? 'En son Radar bülteni' : 'Latest Radar issue', h: radarYol(lang, sonRadar.id), i: '↗' }] : []),
   { l: lang === 'tr' ? 'Temayı değiştir' : 'Toggle theme', h: '#', e: 'tema', i: '☼' },
   { l: lang === 'tr' ? 'Bu sayfanın bağlantısını kopyala' : 'Copy link to this page', h: '#', e: 'link', i: '⧉' },
   { l: lang === 'tr' ? 'RSS adresini kopyala' : 'Copy RSS address', h: '#', e: 'rss', i: '⧉', u: lang === 'tr' ? '/tr/rss.xml' : '/rss.xml' },

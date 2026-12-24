@@ -1,0 +1,15 @@
+---
+/**
+ * Statik yönlendirme sayfası: Astro'nun `redirects` çıktısıyla aynı biçim
+ * (meta refresh + noindex + canonical hedefe). getStaticPaths içinden
+ * koşullu yönlendirme gerektiğinde kullanılıyor; `redirects` haritası
+ * içerikten türeyen adresleri bilemiyor. İlk kullanım: çevrilmemiş Radar
+ * sayıları /radar/... -> /tr/radar/... (24 Ara 2026).
+ */
+import { SITE } from '../config';
+
+interface Props { to: string }
+const { to } = Astro.props;
+const canonical = new URL(to, Astro.site ?? SITE.url).href;
+---
+<!doctype html><title>Redirecting to: {to}</title><meta http-equiv="refresh" content={`0;url=${to}`}><meta name="robots" content="noindex"><link rel="canonical" href={canonical}><body><a href={to}>Redirecting to <code>{to}</code></a></body>

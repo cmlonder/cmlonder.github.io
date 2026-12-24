@@ -1,0 +1,18 @@
+---
+import RadarSayi from '../../../../layouts/radar/RadarSayi.astro';
+import { radarGirdileri, radarYol, komsular } from '../../../../lib/radar';
+
+export async function getStaticPaths() {
+  const tr = await radarGirdileri('tr');
+  const en = new Set((await radarGirdileri('en')).map((e) => e.id));
+  return tr.map((entry) => {
+    const [series, date] = entry.id.split('/');
+    return {
+      params: { series, date },
+      props: { entry, ...komsular(tr, entry), altHref: en.has(entry.id) ? radarYol('en', entry.id) : null },
+    };
+  });
+}
+const { entry, prev, next, altHref } = Astro.props;
+---
+<RadarSayi lang="tr" entry={entry} prev={prev} next={next} altHref={altHref} />
