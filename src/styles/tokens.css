@@ -111,6 +111,10 @@
   --c-s4: #f2a600;  /* sarı */
   --c-s5: #ee7fac;  /* pembe */
 
+  /* Huhu oyuncağı: kartı örten kâğıt çalı, oyundaki renkleriyle. */
+  --huhu-cali:   #93a86f;
+  --huhu-yaprak: #dee8be;
+
   color-scheme: light;
 }
 
@@ -130,6 +134,8 @@
   --c-vurgu:       #40391c;  /* metin 6.3:1 */
   --c-vurgu-etkin: #5a4c1a;  /* metin 4.6:1 */
   --c-vurgu-cizgi: #d9aa2a;
+  --huhu-cali:   #7d9160;
+  --huhu-yaprak: #c3cfa0;
   --c-s1: #338ced;
   --c-s2: #e76624;
   --c-s3: #00a888;
@@ -156,6 +162,8 @@
   --c-vurgu:       #40391c;  /* metin 6.3:1 */
   --c-vurgu-etkin: #5a4c1a;  /* metin 4.6:1 */
   --c-vurgu-cizgi: #d9aa2a;
+  --huhu-cali:   #7d9160;
+  --huhu-yaprak: #c3cfa0;
   --c-s1: #338ced;
   --c-s2: #e76624;
   --c-s3: #00a888;

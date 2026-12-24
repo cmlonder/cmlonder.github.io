@@ -52,10 +52,46 @@ function olculer(slug) {
  * Alt metni boşsa build durur, slaytlardaki gibi.
  */
 const PROJE = '/projeler/';
+/*
+ * Aynı paragrafa video da konabiliyor, görselle aynı yazımla:
+ *
+ *   ![alt](/projeler/huhu/tanitim-tr.mp4 "Altyazı")          kendi dosyamız, kapağı aynı adlı .webp
+ *   ![alt](/projeler/huhu/youtube:nU83WwC79Iw "Altyazı")     YouTube, kapağı yt-<id>.webp
+ *
+ * YouTube oynatıcısı ancak dokununca yükleniyor (projects sayfasındaki script):
+ * sayfa açılırken üçüncü tarafa istek gitmiyor. JS yoksa bağlantı YouTube'a gider.
+ */
+const VIDEO_YOL = /^\/projeler\/([a-z0-9-]+)\/([a-z0-9-]+)\.mp4$/;
+const YT_YOL = /^\/projeler\/([a-z0-9-]+)\/youtube:([\w-]{11})$/;
+
+function projeVideosu(img) {
+  const v = VIDEO_YOL.exec(img.url);
+  const yt = YT_YOL.exec(img.url);
+  if (!v && !yt) return null;
+  if (!img.alt?.trim()) throw new Error(`ekranlar: ${img.url} için alt metni boş`);
+  const kapak = v ? img.url.replace(/\.mp4$/, '.webp') : `/projeler/${yt[1]}/yt-${yt[2]}.webp`;
+  for (const u of v ? [img.url, kapak] : [kapak]) {
+    if (!existsSync(`public${u}`)) throw new Error(`ekranlar: public${u} yok`);
+  }
+  const { w, h } = webpOlcu(`public${kapak}`);
+  const yatay = w > h;
+  const alt = kacir(img.alt.trim());
+  const altyazi = img.title?.trim();
+  const ic = v
+    ? `<video controls playsinline preload="none" poster="${kapak}" width="${w}" height="${h}" aria-label="${alt}"><source src="${img.url}" type="video/mp4"></video>`
+    : `<a class="yt" href="https://www.youtube.com/watch?v=${yt[2]}" data-yt="${yt[2]}" rel="noopener">` +
+      `<img src="${kapak}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${alt}">` +
+      `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a>`;
+  return { yatay, html: `<figure class="ekran video${yatay ? ' yatay' : ''}">${ic}` +
+    (altyazi ? `<figcaption>${kacir(altyazi)}</figcaption>` : '') + `</figure>` };
+}
+
 const PROJE_YOL = /^\/projeler\/([a-z0-9-]+)\/([a-z0-9-]+)\.webp$/;
 
 function projeEkranlari(gorseller) {
   const parcalar = gorseller.map((img) => {
+    const video = projeVideosu(img);
+    if (video) return video;
     const m = PROJE_YOL.exec(img.url);
     if (!m) throw new Error(`ekranlar: beklenmeyen yol "${img.url}"`);
     if (!img.alt?.trim()) throw new Error(`ekranlar: ${img.url} için alt metni boş`);

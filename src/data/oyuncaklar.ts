@@ -5,6 +5,7 @@
  */
 /** `en`: İngilizce figcaption; oyuncağın içi document.documentElement.lang'e bakıyor. */
 export const OYUNCAKLAR: Record<string, { tag: string; baslik: string; en: string }> = {
+  huhu: { tag: 'c-huhu', baslik: 'Kim saklanıyor?', en: 'Who is hiding?' },
   rigged: { tag: 'c-rigged', baslik: 'Tahmin et, sonra izle', en: 'Guess first, then watch' },
   rewindbpf: { tag: 'c-rewind', baslik: 'Ajanı serbest bırak, sonra karar ver', en: 'Let the agent loose, then decide' },
   aifall: { tag: 'c-aifall', baslik: 'Kelimeyi bilmeyen kim?', en: 'Who doesn\'t know the word?' },
