@@ -21,15 +21,17 @@ Spyfall'da masadaki herkes gizli bir yeri biliyor, bir kişi bilmiyor ve onu kon
 
 Her vakada beş kişi gizli bir kelime hakkında birbirine soru soruyor, biri kelimeyi bilmiyor ama biliyormuş gibi konuşuyor. Panoda on iki kart var, kelime içlerinden biri. Sen replikleri tek tek okuyup şüphelileri işaretliyorsun, kartları eliyorsun, sonunda casusu ve kelimeyi söylüyorsun. Üç turda bitiyor, kahve molasına sığsın diye.
 
-![Şafak Arabası vakasının dosyası: beş hayvan şüpheli, aranan geleneksel bir lezzet, masadaki beş kişinin kim olduğu ve panoda 12 kart](/projeler/aifall/02-dosya.webp "Dosya açılınca masada kimin oturduğu ve ne arandığı yazıyor.") ![Masa ekranı: Nurcan, Kerem'e bu işi artık kim yaptığını soruyor, Kerem belediyenin de yaptığını söylüyor](/projeler/aifall/03-masa.webp "Replikler tek tek geliyor. Altta pano, şüpheliler, ipucu ve karar düğmesi.")
+![Şafak Arabası masası: beş hayvan yan yana oturuyor, Nurcan sokakta nasıl bağırdığını anlatıyor, on iki kart kapalı duruyor](/projeler/aifall/04-masa.webp "Kartlar kapalı. Sıradaki soruyu kimin cevaplayacağını sen seçiyorsun.") ![Karar ekranı: ışık Ferda'nın üzerinde, kartlar açık, kelime Simit seçili ve kararın bu mu diye soruyor](/projeler/aifall/05-karar.webp "Kartları açıp kararını veriyorsun, istersen Ferda'nın ne dediğine bir daha bakıyorsun.") ![Sonuç ekranı: Ferda ellerini kaldırmış, casus olduğu yazıyor, üç yıldız ve kendini ele veren cümlesi altı çizili duruyor](/projeler/aifall/06-sonuc.webp "Sonunda kendini hangi cümlede ele verdiği yazıyor.")
 
-Dosyada önce masadakileri tanıyorsun. Şafak Arabası'nda bir kahvaltı kafesinin sahibi, belediyenin gıda denetçisi, tablalı bir satıcı, çay bahçesi garsonu ve bir mahalle fırıncısı var, aranan da geleneksel bir lezzet. Masaya geçince konuşma replik replik akıyor. Bir kişiye dokununca şüpheli ya da temiz diye işaretliyorsun, panodaki kartları da tek tek eliyorsun. Takılırsan üç ipucu hakkın var ama her biri puandan götürüyor. Yukarıdaki demo bu vakanın kısaltılmış hali.
+Şafak Arabası'nda masada beş kişi var ve konu yemekler. Bu masada on iki kart kapalı başlıyor. Dokuz soru hakkın var, her sorunun kime gideceğini sen seçiyorsun, kartları açtıktan sonra da artık soru soramıyorsun. Bir kişiye dokununca önceki sözlerini yeniden okuyup yanına soru işareti koyabiliyorsun, uymayan kartları da ters çeviriyorsun. Takılırsan Otto birkaç yanlış kartı eliyor ama karşılığında bir yıldız gidiyor. Yukarıdaki demo bu vakanın kısaltılmış hali.
+
+Her masanın kuralı aynı değil. İlk masalar düz, yol ilerledikçe kelimenin baştan açık olduğu, kartların kapalı başladığı ya da sözlerin yarısının gürültüden duyulmadığı masalar geliyor.
 
 ## Her cümle bir olguya dayanıyor
 
 İlk sürümlerde replikleri bir LLM yazıyordu ve "inandırıcı" olduğu sürece kabul ediyordum. Sonra şunu fark ettim: oyuncu bir cümlenin doğru mu yanlış mı olduğunu bilemiyorsa tümdengelim yapmıyor, sadece tona güveniyor. Casus yanlış bir şey söylediğinde de bunu gösterecek bir kayıt yoktu, oyunu ancak bizim sezgimiz çözüyordu.
 
-O yüzden kuralı değiştirdim: her replik panodaki bir kartın künyesindeki bir olguya bağlanmak zorunda, bağlanamayan replik üretim hattından geçmiyor. Olgular Wikidata gibi kaynaklardan geliyor. Casus da saçmalamıyor, yalnızca masadaki kartlar üzerinden inandırıcı hatalar yapıyor; yukarıdaki demoda Ferda'nın "haşlanıyor" demesi buna örnek, o adım simidin değil beygılın. Oyun bitince her cümlenin neye dayandığını görebiliyorsun, yani kaybetsen bile bir şey öğrenmiş oluyorsun.
+O yüzden kuralı değiştirdim: her replik panodaki bir kartın künyesindeki bir olguya bağlanmak zorunda, bağlanamayan replik üretim hattından geçmiyor. Olgular Wikidata gibi kaynaklardan geliyor. Casus da saçmalamıyor, yalnızca masadaki kartlar üzerinden inandırıcı hatalar yapıyor; yukarıdaki demoda Ferda'nın "haşlanıyor" demesi buna örnek, o adım simidin değil beygılın. Masa bitince casusun kendini hangi cümlede ele verdiğini ve işin doğrusunu görüyorsun, yani kaybetsen bile bir şey öğrenmiş oluyorsun.
 
 ## Vakaları kim yazıyor
 
@@ -37,11 +39,13 @@ Vakaları elle yazmıyorum. `forge` diye bir komut satırı aracı ve bir ajan s
 
 İşin geri kalanını da büyük ölçüde ajanlar yürütüyor. Geliştirici, içerik üreticisi ve ürün yöneticisi rolünde ajanlar var, işleri bir panodan alıyorlar, haftada üç kez biri iki uygulamayı canlıda oynayıp not veriyor. Ben daha çok karar veren taraftayım: mağaza adı, yaş bandı, satın alma gibi şeyler bende bekliyor.
 
-## Her gün bir vaka
+## Her gün bir masa
 
-![aifall ana ekranı: eğitim dosyası, Yolculuk kartı, herkese aynı günlük vaka ve kart koleksiyonu](/projeler/aifall/01-ana.webp "Ana ekran. Yolculuk tek kişilik ilerleme, günlük vaka herkese aynı.")
+![Bilmino ana ekranı: üstte rütbe, yıldız sayısı ve masaların yolu, ortada ilk masa İlk Nöbet](/projeler/aifall/07-ana.webp "Ana ekranda sıradaki masa duruyor.") ![Günün masası: üstte rakip kulüplerin bayrakları dizili bir merdiven, altında o günün masası ve haftanın günleri](/projeler/aifall/08-bugun.webp "Günün masasında karşında bir rakip kulüp var.")
 
-Ana ekranda üç yol var. İlk açılışta bir eğitim dosyası seni masaya oturtuyor ve casusun nasıl yakalandığını adım adım gösteriyor. Yolculuk durak durak ilerleyen tek kişilik bir yol, her durak bir vaka. Bir de günlük vaka var; o gün herkes aynı vakayı oynuyor ve her gün oynayınca bir seri tutuluyor. Çözdüğün vakaların kartları bir koleksiyonda birikiyor, rütben de stajyerden yukarı doğru çıkıyor.
+Ana ekran sıradaki masayı açıyor. Masalar bir yolun üzerinde diziliyor, çözdükçe yıldız topluyorsun ve rütben stajyerden yukarı doğru çıkıyor. Bugün sekmesinde her gün yeni bir masa var ve karşında bir rakip kulüp oluyor. Kelimeyi onlardan daha az söz dinleyerek bulursan merdivende bir basamak çıkıyorsun.
+
+Üçüncü sekme kulüp. Kelimeyi bilmeyeni bulduğun masadan sonra o üye kulübün odasına bir eşya getiriyor, boş başlayan oda böyle doluyor. Kart koleksiyonu da orada duruyor.
 
 ## Çocuklar için ayrı bir oyun
 
