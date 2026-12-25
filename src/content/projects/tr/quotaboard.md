@@ -2,9 +2,9 @@
 title: "quotaboard"
 summary: "Kullandığım bütün yapay zekâ araçlarının kotasını, harcamasını ve yedek planını tek sayfada gösteren, kendi bilgisayarımda çalışan bir pano."
 what: "Hangi kotanın ne zaman biteceğini ve ne zaman dolacağını, ajanların o sırada nereye geçeceğini tek bakışta görüyorum."
-status: "building"
+status: "archived"
 started: 2026-11-01
-updated: 2026-12-05
+updated: 2026-12-25
 stack: ["Python", "HTML", "launchd", "MCP"]
 metrics:
   - label: "İzlenen sağlayıcı"
@@ -15,6 +15,8 @@ metrics:
     value: "36"
 order: 6
 ---
+
+*Bu yazı quotaboard'un 5 Aralık 2026'daki halini anlatıyor. Bilgisayarımdaki o sayfayı 13 Aralık'ta kapattım. Kotaları okuyan kısım Santral adıyla devam ediyor, panoyu da artık Claude'daki bir sayfadan açıyorum.*
 
 Bir noktadan sonra aynı anda Claude Code, Codex, iki hesapla Antigravity, OpenRouter, NotebookLM, GitHub Copilot ve Higgsfield kullanır hale geldim. Her birinin kotası farklı bir pencerede doluyor: Claude beş saatte bir, Antigravity hem beş saatlik hem haftalık, Codex aylık, OpenRouter günlük. Hangisinin ne zaman biteceğini kafamda tutamıyordum, her seferinde beş ayrı uygulamaya bakıyordum. quotaboard bu soruyu tek sayfada cevaplamak için çıktı.
 
@@ -53,5 +55,3 @@ Kota sıfırlanmadan önce kullanılmadan kalacaksa macOS bildirimi de geliyor. 
 Python'un standart kütüphanesiyle yazılmış küçük bir sunucu ve tek bir HTML sayfasından ibaret. Derleme adımı yok, dışarıdan bir kütüphane ya da CDN çağırmıyor. Yalnızca `127.0.0.1` üzerinde dinliyor, kendine ait bir hesap ya da API anahtarı istemiyor; makinede zaten kurulu olan komut satırı araçlarını ve dosyaları okuyor. Codex'in limitlerini model çağırmadan kendi sunucusundan, Antigravity'ninkileri her hesap için `agy` aracından, Copilot'unkini `gh` üzerinden alıyor; token'ı pano hiç görmüyor.
 
 Ajanlar da aynı bilgiyi okuyabilsin diye yanında küçük bir MCP sunucusu var. Sayfa Türkçe ve İngilizce, açık ve koyu temalı; klavyeden `1` ile `5` arası bölümler arasında geziyor.
-
-Açmadan önce bitirmem gereken şey kurulum. Şu an config'in büyük kısmı benim düzenime göre; başka biri kendi araçlarını bağlayıp hangisinin gerçekten okunabildiğini görebilmeli. O kısım bitince repoyu açık hale getirip burada linkini veririm.

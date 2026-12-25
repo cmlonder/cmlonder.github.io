@@ -2,9 +2,9 @@
 title: "quotaboard"
 summary: "A board that runs on my own computer and shows the quota, spending and fallback plan of every AI tool I use on one page."
 what: "At a glance I see which quota will run out and when it refills, and where the agents will move in the meantime."
-status: "building"
+status: "archived"
 started: 2026-11-01
-updated: 2026-12-05
+updated: 2026-12-25
 stack: ["Python", "HTML", "launchd", "MCP"]
 metrics:
   - label: "Providers tracked"
@@ -15,6 +15,8 @@ metrics:
     value: "36"
 order: 6
 ---
+
+*This post describes quotaboard as it was on 5 December 2026. I shut down that page on my computer on 13 December. The part that reads the quotas lives on under the name Santral, and I now open the board from a page in Claude.*
 
 At some point I was using Claude Code, Codex, Antigravity with two accounts, OpenRouter, NotebookLM, GitHub Copilot and Higgsfield at the same time. Each of their quotas fills in a different window: Claude every five hours, Antigravity both every five hours and weekly, Codex monthly, OpenRouter daily. I couldn't keep in my head which one would run out when, and every time I checked five different apps. quotaboard came out of answering that question on one page.
 
@@ -53,5 +55,3 @@ If a quota will be left unused before it resets, a macOS notification comes too.
 It is just a small server written with Python's standard library and a single HTML page. There is no build step, and it doesn't call any outside library or CDN. It listens only on `127.0.0.1` and doesn't ask for an account or API key of its own; it reads the command line tools and files that are already on the machine. It gets Codex's limits from Codex's own server without calling a model, Antigravity's from the `agy` tool for each account, and Copilot's through `gh`; the board never sees the token.
 
 So agents can read the same information, there is a small MCP server next to it. The page is in Turkish and English, with light and dark themes, and keys `1` to `5` move between sections.
-
-What I need to finish before opening it is the setup. Right now most of the config follows my own setup; someone else should be able to connect their own tools and see which ones can really be read. When that part is done I will make the repo public and put the link here.

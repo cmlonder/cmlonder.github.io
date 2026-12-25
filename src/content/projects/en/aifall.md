@@ -1,10 +1,10 @@
 ---
-title: "aifall"
+title: "Bilmino"
 summary: "A mobile game where I turned Spyfall into a single-player detective game: you try to find the spy and the secret word from what the people at the table say."
 what: "You read the transcript of five people talking among themselves, catch the one who doesn't know the word and say what the word is."
 status: "building"
 started: 2026-07-12
-updated: 2026-12-24
+updated: 2026-12-25
 stack: ["React 19", "TypeScript", "Vite", "Capacitor", "Web Audio", "Cloudflare Workers"]
 url: "https://aifall.cemalonder1.workers.dev"
 metrics:
@@ -17,7 +17,7 @@ metrics:
 order: 1
 ---
 
-In Spyfall everyone at the table knows a secret location except one person, and you try to catch that person from the way they talk. I wanted to turn this into something you play alone, whenever you want. In aifall you are not at the table. The conversation has already happened and its transcript is in front of you.
+In Spyfall everyone at the table knows a secret location except one person, and you try to catch that person from the way they talk. I wanted to turn this into something you play alone, whenever you want. It was called aifall at first, now it is Bilmino. In Bilmino you are not at the table. The conversation has already happened and its transcript is in front of you.
 
 In every case five people ask each other questions about a secret word. One of them doesn't know the word but talks as if they do. There are twelve cards on the board and the word is one of them. You read the lines one by one, mark the suspects, eliminate cards, and at the end you name the spy and the word. It is over in three rounds, so it fits into a coffee break.
 

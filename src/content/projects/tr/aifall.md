@@ -1,10 +1,10 @@
 ---
-title: "aifall"
+title: "Bilmino"
 summary: "Spyfall'u tek kişilik bir dedektif oyununa çevirdiğim, masadaki konuşmalardan casusu ve gizli kelimeyi bulmaya çalıştığın bir mobil oyun."
 what: "Beş kişinin kendi aralarında konuştuğu kaydı okuyorsun, kelimeyi bilmeyeni yakalayıp kelimenin ne olduğunu söylüyorsun."
 status: "building"
 started: 2026-07-12
-updated: 2026-12-24
+updated: 2026-12-25
 stack: ["React 19", "TypeScript", "Vite", "Capacitor", "Web Audio", "Cloudflare Workers"]
 url: "https://aifall.cemalonder1.workers.dev"
 metrics:
@@ -17,7 +17,7 @@ metrics:
 order: 1
 ---
 
-Spyfall'da masadaki herkes gizli bir yeri biliyor, bir kişi bilmiyor ve onu konuşmasından yakalamaya çalışıyorsunuz. Ben bunu tek başına, istediğin zaman oynanan bir hale getirmek istedim. aifall'da masada sen yoksun, konuşma çoktan olmuş ve kaydı önünde duruyor.
+Spyfall'da masadaki herkes gizli bir yeri biliyor, bir kişi bilmiyor ve onu konuşmasından yakalamaya çalışıyorsunuz. Ben bunu tek başına, istediğin zaman oynanan bir hale getirmek istedim. İlk adı aifall'du, artık Bilmino. Bilmino'da masada sen yoksun, konuşma çoktan olmuş ve kaydı önünde duruyor.
 
 Her vakada beş kişi gizli bir kelime hakkında birbirine soru soruyor, biri kelimeyi bilmiyor ama biliyormuş gibi konuşuyor. Panoda on iki kart var, kelime içlerinden biri. Sen replikleri tek tek okuyup şüphelileri işaretliyorsun, kartları eliyorsun, sonunda casusu ve kelimeyi söylüyorsun. Üç turda bitiyor, kahve molasına sığsın diye.
 
