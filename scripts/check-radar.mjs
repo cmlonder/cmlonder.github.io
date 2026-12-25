@@ -18,6 +18,7 @@ import { parse as parseYaml, stringify as yamlYaz } from 'yaml';
 import { radarSerileri } from './lib/series.mjs';
 import { normalizeRadar, SUBJECT_KEY, kimlikler, bayatMakale } from './lib/radar-topics.mjs';
 import { normalizeSources } from './lib/radar-sources.mjs';
+import { radarAlanlar } from '../src/lib/radar-sema.mjs';
 
 const IN  = 'inbox/radar';
 const OUT = 'src/content/radar';
@@ -111,6 +112,15 @@ for (const series of readdirSync(IN, { withFileTypes: true }).filter((d) => d.is
     if (series.name === 'paper-to-prod') {
       const bayat = bayatMakale(fm, date);
       if (bayat) { die(`${src}: ${bayat}`); hatali++; continue; }
+    }
+
+    // Build'in kullandığı şemayla aynı denetim. Geçmeyen alan (örneğin
+    // revenue_source'a serbest metin) yayına girerse build bütün kuyruğu
+    // durduruyor; burada yakalanınca yalnız bu dosya bekliyor.
+    const sema = radarAlanlar.safeParse(fm);
+    if (!sema.success) {
+      const sorunlar = sema.error.issues.map((i) => `  ${i.path.join('.') || '(kök)'}: ${i.message} (gelen: ${JSON.stringify(i.path.reduce((o, k) => o?.[k], fm))})`);
+      die(`${src}: frontmatter şemaya uymuyor\n${sorunlar.join('\n')}`); hatali++; continue;
     }
 
     const kaynak = normalizeSources(body);
