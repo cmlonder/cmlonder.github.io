@@ -1608,6 +1608,62 @@
       "kaynak": "https://slatedb.io/docs/get-started/introduction/"
     }
   ],
+  "github-radar/2026-12-21": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-21/01.webp",
+      "w": 460,
+      "h": 460,
+      "tur": "logo",
+      "alt": "Beyaz zemin üzerinde CloudNativePG projesinin mor fil siluetli logosu",
+      "kaynak": "https://github.com/cloudnative-pg.png?size=460"
+    }
+  ],
+  "github-radar/2026-12-22": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-22/01.webp",
+      "w": 1200,
+      "h": 808,
+      "tur": "readme",
+      "alt": "Agent Substrate'in boşta bekleyen 250 ajanı atenet yönlendiricisiyle 8 hazır worker pod'una paylaştıran mimari şeması",
+      "kaynak": "https://raw.githubusercontent.com/agent-substrate/substrate/HEAD/docs/assets/readme-hero.svg"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-22/02.webp",
+      "w": 1200,
+      "h": 1200,
+      "tur": "readme",
+      "alt": "Agent Substrate projesinin üç küçük robot tutan yeşil ahtapot biçimindeki logosu",
+      "kaynak": "https://raw.githubusercontent.com/agent-substrate/substrate/HEAD/logo/ate-logo.svg"
+    }
+  ],
+  "github-radar/2026-12-23": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-23/01.webp",
+      "w": 1200,
+      "h": 975,
+      "tur": "readme",
+      "alt": "GreptimeDB'nin metrik, log, trace ve geniş olayları ortak protokollerle alıp dağıtık sorgu motoru ve nesne deposunda işleyen mimari özeti",
+      "kaynak": "https://raw.githubusercontent.com/GreptimeTeam/greptimedb/HEAD/docs/overview.png"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-23/02.webp",
+      "w": 1063,
+      "h": 811,
+      "tur": "readme",
+      "alt": "GreptimeDB'nin Metasrv, Frontend, Flownode ve Datanode katmanlarıyla WAL, memtable, SST ve nesne deposu bileşenlerini gösteren sistem mimarisi",
+      "kaynak": "https://cdn.jsdelivr.net/gh/GreptimeTeam/greptimedb@main/docs/architecture.png"
+    }
+  ],
+  "github-radar/2026-12-24": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-24/01.webp",
+      "w": 1012,
+      "h": 454,
+      "tur": "readme",
+      "alt": "Beyaz zemin üzerinde yeşil sedir ağacı simgeli Cedar logosu ve proje adı",
+      "kaynak": "https://raw.githubusercontent.com/cedar-policy/cedar/HEAD/logo.svg"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3469,6 +3525,7 @@
     }
   ],
   "indie-postmortem/2026-12-15": [],
+  "indie-postmortem/2026-12-16": [],
   "indie-postmortem/2026-12-17": [
     {
       "src": "/radar/foto/indie-postmortem/2026-12-17/01.webp",
@@ -3533,6 +3590,43 @@
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4882240/b340e99a436e006272af335bf3da9cb63181822b/ss_b340e99a436e006272af335bf3da9cb63181822b.1920x1080.jpg?t=1796221198"
     }
   ],
+  "indie-postmortem/2026-12-21": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-21/01.webp",
+      "w": 460,
+      "h": 215,
+      "tur": "kapak",
+      "alt": "Roll for Order: Sort Every Set! oyununun renkli zar rafları, retro televizyon ve avuç dolusu RPG zarıyla Steam kapak görseli",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5061290/34bc2794be3b2c7865c208f6c13e07fea0be9579/header.jpg?t=1798046530"
+    }
+  ],
+  "indie-postmortem/2026-12-22": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-22/01.webp",
+      "w": 460,
+      "h": 215,
+      "tur": "kapak",
+      "alt": "Shoot The Barrels oyununun ahşap iskelede varil patlatma sahnesini gösteren Steam kapak görseli",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4332150/2de0bc3652a20fdd064cce3f0b4d19abc7c3ea0a/header.jpg?t=1772646938"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-22/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Shoot The Barrels'ta numaralı varillere ateş ederek altın ve silah yükseltmesi toplanan oyun içi ekran",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4332150/661f1c143f395468546a03e7396957442c9e352f/ss_661f1c143f395468546a03e7396957442c9e352f.1920x1080.jpg?t=1772646938"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-22/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Shoot The Barrels oyununun çift altın ve silah geliştirmelerini içeren yetenek ağacı ekranı",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4332150/6f9356567a274b8b9edbfeef15a5f0bd6001865a/ss_6f9356567a274b8b9edbfeef15a5f0bd6001865a.1920x1080.jpg?t=1772646938"
+    }
+  ],
+  "indie-postmortem/2026-12-23": [],
   "paper-to-prod/2026-09-21": [
     {
       "src": "/radar/foto/paper-to-prod/2026-09-21/01.webp",
@@ -5435,6 +5529,24 @@
       "kaynak": "https://rohitghumare.com/blog/bitcos-below-ternary/"
     }
   ],
+  "paper-to-prod/2026-12-18": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-18/01.webp",
+      "w": 1136,
+      "h": 706,
+      "tur": "figur",
+      "alt": "vLLM açılış sürecinde CPU çekirdeklerinin zamana göre kullanım yüzdesini gösteren ısı haritası",
+      "kaynak": "https://arxiv.org/html/2606.07362v3/cpu-util.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-18/02.webp",
+      "w": 522,
+      "h": 267,
+      "tur": "figur",
+      "alt": "Model yapılandırmasından zamanlama verisi toplayıp vLLM açılış süresini öngören tahmin akış diyagramı",
+      "kaynak": "https://arxiv.org/html/2606.07362v3/predictor-overview.png"
+    }
+  ],
   "paper-to-prod/2026-12-19": [
     {
       "src": "/radar/foto/paper-to-prod/2026-12-19/01.webp",
@@ -5477,6 +5589,53 @@
       "tur": "readme",
       "alt": "AdaFlash projesinin sarı ve siyah renkli logosu",
       "kaynak": "https://raw.githubusercontent.com/ZinYY/AdaFlash/HEAD/asset/imgs/AdaFlash_Logo.jpg"
+    }
+  ],
+  "paper-to-prod/2026-12-21": [],
+  "paper-to-prod/2026-12-22": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-22/01.webp",
+      "w": 389,
+      "h": 255,
+      "tur": "figur",
+      "alt": "Chronos'un dosya sistemi, ilişkisel ve NoSQL veri tabanları üzerinde ortak dallanma mimarisini gösteren şema",
+      "kaynak": "https://arxiv.org/html/2609.14889v2/EnterpriseKnowledgeTree.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-22/02.webp",
+      "w": 1154,
+      "h": 762,
+      "tur": "figur",
+      "alt": "Chronos'ta bir dal üzerinde kayıt güncellendiğinde aralık görünürlüğünün fiziksel kaydı üç parçaya bölüşünü gösteren diyagram",
+      "kaynak": "https://arxiv.org/html/2609.14889v2/IntervalBranchRecordUpdate.png"
+    }
+  ],
+  "paper-to-prod/2026-12-23": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-23/01.webp",
+      "w": 1200,
+      "h": 957,
+      "tur": "figur",
+      "alt": "SAW-INT4 yönteminin SGLang üzerinde farklı toplu iş boyutlarında GPU başına token verimini BF16 ve diğer yöntemlerle karşılaştıran grafik",
+      "kaynak": "https://arxiv.org/html/2604.19157v1/figures/final_all_in_legend.png"
+    }
+  ],
+  "paper-to-prod/2026-12-24": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-24/01.webp",
+      "w": 1176,
+      "h": 528,
+      "tur": "figur",
+      "alt": "YOLO26 sürümlerinin COCO doğruluk ve T4 TensorRT gecikme dengesini önceki YOLO modelleriyle karşılaştıran Pareto grafiği",
+      "kaynak": "https://arxiv.org/html/2606.03748v1/teaser.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-24/02.webp",
+      "w": 1200,
+      "h": 437,
+      "tur": "figur",
+      "alt": "YOLO26 nesne tespit çıktısının bir boz ayı fotoğrafı üzerinde yan yana karşılaştırmalı görünümü",
+      "kaynak": "https://arxiv.org/html/2606.03748v1/fig/large-visuals-1.jpg"
     }
   ],
   "saas/2026-09-20": [
@@ -7500,6 +7659,36 @@
       "kaynak": "https://pricingsaas.com/news/article/fal-raised-its-video-model-prices"
     }
   ],
+  "saas/2026-12-21": [
+    {
+      "src": "/radar/foto/saas/2026-12-21/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Campfire kurucusu John Glasgow, podcast röportajında mikrofon başında konuşuyor",
+      "kaynak": "https://solofounders.com/blog/he-built-b2b-software-without-a-technical-co-founder-and-raised-100m/"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-21/02.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "Koyu yeşil zemin üzerinde Campfire şirketinin açık yeşil çizgilerden oluşan logosu",
+      "kaynak": "https://campfire.ai/apple-icon.png?apple-icon.30fda626.png"
+    }
+  ],
+  "saas/2026-12-22": [
+    {
+      "src": "/radar/foto/saas/2026-12-22/01.webp",
+      "w": 680,
+      "h": 510,
+      "tur": "paylasim",
+      "alt": "Luma AI kurucu ortağı ve CEO'su Amit Jain'in portre fotoğrafı",
+      "kaynak": "https://realscreen.com/2025/11/19/luma-ais-amit-jain-talks-900-million-round-of-funding-ambitions-for-what-a-generative-studio-looks-like/"
+    }
+  ],
+  "saas/2026-12-23": [],
+  "saas/2026-12-24": [],
   "solo-founder/2026-09-01": [
     {
       "src": "/radar/foto/solo-founder/2026-09-01/01.webp",
@@ -9230,6 +9419,86 @@
       "tur": "logo",
       "alt": "Hyperping'in siyah zemin üzerindeki mor dalga biçimli logosu",
       "kaynak": "https://hyperping.com/assets/hyperping/apple-touch-icon.png"
+    }
+  ],
+  "solo-founder/2026-12-21": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-21/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "TablePress logosu ve arama, filtreleme ile dışa aktarma düğmelerini gösteren WordPress tablo arayüzü",
+      "kaynak": "https://tablepress.org/wp-content/uploads/2026/06/tablepress-card.png"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-21/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "TablePress kurucusu Tobias Bäthge'nin portresini içeren WPBeginner söyleşi kartı",
+      "kaynak": "https://www.wpbeginner.com/tr/opinion/interview-tobias-bathge-founder-tablepress/"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-21/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Beyaz zemin üzerinde Zigpoll'un siyah daire simgeli logosu",
+      "kaynak": "https://www.zigpoll.com/img/zigpoll-fb-share.jpg"
+    }
+  ],
+  "solo-founder/2026-12-22": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-22/01.webp",
+      "w": 1000,
+      "h": 721,
+      "tur": "readme",
+      "alt": "Mockoon'un sahte API uç noktalarını, JSON yanıt şablonunu ve komut satırı arayüzünü gösteren ekran görüntüsü",
+      "kaynak": "https://mockoon.com/images/repos/main-hero.png"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-22/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "MobileAPI.dev kullanım paneli ile cihaz verisi döndüren örnek API isteği ve JSON yanıtı",
+      "kaynak": "https://mobileapi.dev/static/images/og-image.png"
+    }
+  ],
+  "solo-founder/2026-12-23": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-23/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Defilade gerçek zamanlı strateji oyununda nehir kenarındaki çöl kasabasında geçen çatışma ekran görüntüsü",
+      "kaynak": "https://www.windowscentral.com/gaming/pc-gaming/defilade-steam-top-seller-ai-disclosure"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-23/02.webp",
+      "w": 460,
+      "h": 215,
+      "tur": "paylasim",
+      "alt": "iZBOT oyununun şehir silueti önünde sıçrayan tek gözlü robot karakteri ve metalik logosu",
+      "kaynak": "https://ruxar.com/blog/posts/izbot-indie-game-postmortem.html"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-23/03.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Brotato'nun Steam kapak görselini ve Markan'ın satış ile net gelir tahminini gösteren kart",
+      "kaynak": "https://markan.games/games/1942280-brotato/"
+    }
+  ],
+  "solo-founder/2026-12-24": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-24/01.webp",
+      "w": 400,
+      "h": 400,
+      "tur": "paylasim",
+      "alt": "The Product Compass bülteninin beyaz zemin üzerindeki siyah pusula simgeli logosu",
+      "kaynak": "https://substackcdn.com/image/fetch/$s_!Isz9!,w_400,h_400,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F761d3970-dad7-483b-8fcf-9fada16e0d33_1080x1080.png"
     }
   ]
 }

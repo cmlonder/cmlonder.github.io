@@ -2843,5 +2843,405 @@
     "url": "https://hyperping.com/static/2021ff1c13cf584f05d3d787a01ab686/10e03/pingdom-pricing.png",
     "id": "solo-founder/2026-12-20",
     "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/cncf/artwork/main/other/cncf/horizontal/color/cncf-color.svg?raw=true",
+    "id": "github-radar/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/cloudnative-pg/.github/main/logo/edb_landscape_color_grey.svg",
+    "id": "github-radar/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/cncf/artwork/main/other/cncf/horizontal/white/cncf-white.svg?raw=true",
+    "id": "github-radar/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/cloudnative-pg/.github/main/logo/edb_landscape_color_white.svg",
+    "id": "github-radar/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://wise-hustlers.com/images/blog-cloudnativepg-vs-crunchy-pgo-kubernetes-postgresql-benchmarks-cover.svg",
+    "id": "github-radar/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.jusdb.com/og/blog/cloudnativepg-postgresql-on-kubernetes/16x9",
+    "id": "github-radar/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://img.youtube.com/vi/ZEzkCFJkzjY/hq1.jpg",
+    "id": "github-radar/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/agent-substrate/substrate/HEAD/logo/ate-logo-with-border.svg",
+    "id": "github-radar/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.cncf.io/wp-content/uploads/2026/12/Inside-Agent-Substrate-on-K8s.jpg",
+    "id": "github-radar/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://github.com/agent-substrate.png?size=460",
+    "id": "github-radar/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/GreptimeTeam/greptimedb@main/docs/logo-text-padding-dark.png",
+    "id": "github-radar/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://github.com/GreptimeTeam.png?size=460",
+    "id": "github-radar/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.permit.io/blog/policy-engine-showdown-opa-vs-openfga-vs-cedar/cover.webp",
+    "id": "github-radar/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://prd-mktg-konghq-com.imgix.net/images/2026/12/6b2ab631-kong-table-cedar-integration.png?auto=format",
+    "id": "github-radar/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://github.com/cedar-policy.png?size=460",
+    "id": "github-radar/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4124920/fc335123a5cc3b063575fa7226d0b5fa69b948b8/ss_fc335123a5cc3b063575fa7226d0b5fa69b948b8.1920x1080.jpg?t=1787151222",
+    "id": "indie-postmortem/2026-12-16",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4124920/716d7ed9817ec6d65aff5bf63bf5ecb576b4f0a2/ss_716d7ed9817ec6d65aff5bf63bf5ecb576b4f0a2.1920x1080.jpg?t=1787151222",
+    "id": "indie-postmortem/2026-12-16",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4124920/a2e2f7390bc1089896f757d30406175b3273fac7/ss_a2e2f7390bc1089896f757d30406175b3273fac7.1920x1080.jpg?t=1787151222",
+    "id": "indie-postmortem/2026-12-16",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4124920/1201199ee6aef37b641081a861f80f8ca5f05de5/ss_1201199ee6aef37b641081a861f80f8ca5f05de5.1920x1080.jpg?t=1787151222",
+    "id": "indie-postmortem/2026-12-16",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4124920/8a76ea9c9a200a5bb9d6081312659c742701658a/ss_8a76ea9c9a200a5bb9d6081312659c742701658a.1920x1080.jpg?t=1787151222",
+    "id": "indie-postmortem/2026-12-16",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4124920/870edc163b6b6734318ca054ce7abe3f83a76bea/header.jpg?t=1787151222",
+    "id": "indie-postmortem/2026-12-16",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://i.ytimg.com/vi/vI7vkgNMbiE/maxresdefault.jpg",
+    "id": "indie-postmortem/2026-12-16",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5061290/09c89e3f58bf85488618c916b507ae6ebe70a361/ss_09c89e3f58bf85488618c916b507ae6ebe70a361.1920x1080.jpg?t=1798046530",
+    "id": "indie-postmortem/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5061290/7d7cb72074cee0041e3fa7402cd07a6114eacb5e/ss_7d7cb72074cee0041e3fa7402cd07a6114eacb5e.1920x1080.jpg?t=1798046530",
+    "id": "indie-postmortem/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5061290/6cec80dfa2c907ecf9bf692fbdc63a64e5d670b5/ss_6cec80dfa2c907ecf9bf692fbdc63a64e5d670b5.1920x1080.jpg?t=1798046530",
+    "id": "indie-postmortem/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5061290/48fbd58fbfbdb44a898551c86fddd9962d713550/ss_48fbd58fbfbdb44a898551c86fddd9962d713550.1920x1080.jpg?t=1798046530",
+    "id": "indie-postmortem/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5061290/936530e11b53f7b7c70c488d2d548fdbcfbd81e2/ss_936530e11b53f7b7c70c488d2d548fdbcfbd81e2.1920x1080.jpg?t=1798046530",
+    "id": "indie-postmortem/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://i.ytimg.com/vi/lts8wcydmsI/hqdefault.jpg",
+    "id": "indie-postmortem/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://i.ytimg.com/vi/JbDXPdrtoPM/maxresdefault.jpg",
+    "id": "indie-postmortem/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3390280/96e5b7b87ee1b980e620c1b2dfcf0057b02d9aab/ss_96e5b7b87ee1b980e620c1b2dfcf0057b02d9aab.1920x1080.jpg?t=1797876502",
+    "id": "indie-postmortem/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3390280/5aaa6dcb62d77557e1a98afd77a0c12c12ab37e6/ss_5aaa6dcb62d77557e1a98afd77a0c12c12ab37e6.1920x1080.jpg?t=1797876502",
+    "id": "indie-postmortem/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3390280/5b93cdb9fdc09c273b21a6028f480ecd535ba14f/ss_5b93cdb9fdc09c273b21a6028f480ecd535ba14f.1920x1080.jpg?t=1797876502",
+    "id": "indie-postmortem/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3390280/977565439eeb261e028556962a2a70f77f6c7a74/ss_977565439eeb261e028556962a2a70f77f6c7a74.1920x1080.jpg?t=1797876502",
+    "id": "indie-postmortem/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3390280/9c372c218b906423fcabcd9a9c76578a26c5fcd8/ss_9c372c218b906423fcabcd9a9c76578a26c5fcd8.1920x1080.jpg?t=1797876502",
+    "id": "indie-postmortem/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3390280/76e74c73bde1dad3ec7399803fc581d056305182/header.jpg?t=1797876502",
+    "id": "indie-postmortem/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://framerusercontent.com/images/e5e1kY1o2WRVc3bqUoygvMXuo50.png?width=1920&height=1080",
+    "id": "indie-postmortem/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://mlsys.org/2026/card.jpg",
+    "id": "paper-to-prod/2026-12-18",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.scholar-inbox.com/android-chrome-512x512.png",
+    "id": "paper-to-prod/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://global.discourse-cdn.com/nvidia/optimized/4X/1/6/3/16340c2425bb62fd82e199d171fa6f62601045e4_2_1024x512.png",
+    "id": "paper-to-prod/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://foundationflow.ai/opengraph-image",
+    "id": "paper-to-prod/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://github.com/liranringel.png?size=460",
+    "id": "paper-to-prod/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/2604.19157v1/figures/Gemini_arch.png",
+    "id": "paper-to-prod/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/2604.19157v1/figures/Gemini_rotate.png",
+    "id": "paper-to-prod/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/2606.03748v1/fig/large-visuals-2.jpg",
+    "id": "paper-to-prod/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/2606.03748v1/fig/large-visuals-4.jpg",
+    "id": "paper-to-prod/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/2606.03748v1/fig/large-visuals-5.jpg",
+    "id": "paper-to-prod/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/2606.03748v1/fig/small-visuals-1.jpg",
+    "id": "paper-to-prod/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://arxiv.org/html/2606.03748v1/fig/small-visuals-2.jpg",
+    "id": "paper-to-prod/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://cdn.sanity.io/images/zu7n19wi/production/1125a01cdfd35604c980dbddce3ab5ee25c6a69e-1200x630.jpg?rect=0,2,1200,627&w=1200&h=627&fit=crop&auto=format",
+    "id": "saas/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://cdn.sanity.io/images/4z248v15/production/5921c7765bd871cb99a68ed138cd6e399f921bc4-1200x1200.png",
+    "id": "saas/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/db/7d/e5/db7de574-f62f-613b-132c-2a5d267a36cb/mza_16425619322521284340.jpg/1200x1200ECA.PESS01-60.jpg?imgShow=Podcasts211/v4/4d/44/14/4d441468-eccf-ad5b-3e4d-31032df579df/mza_11689805015461154858.jpg",
+    "id": "saas/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6706731cc8bb101d53bf2c2e/6a4d2cbd21284aa34adb5729_campfire-erp-alternatives.webp",
+    "id": "saas/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://hokai.io/og.png",
+    "id": "saas/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://pricingsaas.com/news/article/lumaai-raised-prices-for-its-gpt-image-flare-and-sunburst-models/card.png",
+    "id": "saas/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://pricingsaas.com/news/article/lumaai-restructured-its-gpt-image-credit-pricing/card.png",
+    "id": "saas/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://morphed.app/og?t=Luma+AI+%2F+Dream+Machine+Statistics%3A+Users%2C+Funding+%26+Scale&e=Stats&p=%2Fstats%2Fluma-dream-machine-statistics&v=2",
+    "id": "saas/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,width=1200,onerror=redirect/uploads/asset/file/d2b17b59-7ff8-46d2-973c-f82da2b4ced1/Luma_AI_funding.png?t=1790891623",
+    "id": "saas/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://assets.wireflow.ai/blog/luma-ai-pricing/hero-v3-20261206-025306.png",
+    "id": "saas/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://pricingsaas.com/news/article/canva-swapped-enterprise-s-dedicated-success-manager-for-professional-services/card.png",
+    "id": "saas/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://femfounded.org/og-cover.png",
+    "id": "saas/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.poster.ly/images/guides/canva/hero.jpg",
+    "id": "saas/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://pricingsaas.com/news/article/shopify-cut-its-annual-grow-and-advanced-plan-prices/card.png",
+    "id": "saas/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://taylorsicard.com/og-shopify-q3-2026-earnings.png?v=20261106",
+    "id": "saas/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6a989f319b12a20382726b8f/6af2a8901c67ab16fc2492f7_og-blog-shopify-statistics.png",
+    "id": "saas/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://i0.wp.com/britecode.io/wp-content/uploads/2026/10/How-Much-Is-Shopify-a-Month-2026-Plans-and-Costs-Explained-Hero-Image.jpg?fit=1376%2C768&#038;quality=89&#038;ssl=1",
+    "id": "saas/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://taylorsicard.com/og-shopify-plans-pricing-2026.png?v=20261106",
+    "id": "saas/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://extensionbill.com/og.jpeg",
+    "id": "solo-founder/2026-12-21",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://mockoon.com/images/twitter-image.png",
+    "id": "solo-founder/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://mockoon.com/images/pro-btn.png",
+    "id": "solo-founder/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://trustmrr.com/startup/mobileapi/opengraph-image?034a9e04a0b0b83d",
+    "id": "solo-founder/2026-12-22",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.trapster.gg/blog-covers/how-many-copies-do-indie-games-sell-v1.jpg",
+    "id": "solo-founder/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.steampageanalyzer.com/blog/indie-game-development-costs/opengraph-image/card?9c1648b18730b834",
+    "id": "solo-founder/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://ziva.sh/assets/blogs/godot-vs-gamemaker-ctr2-20261009.png",
+    "id": "solo-founder/2026-12-23",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.revenuerulebreaker.com/content/images/size/w1200/2026/04/Blogger-publishing-the-rulebreaking-revenue-stories-of-solopreneurs--11--2.png",
+    "id": "solo-founder/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://www.revenuerulebreaker.com/content/images/size/w1200/2026/04/Blogger-publishing-the-rulebreaking-revenue-stories-of-solopreneurs--11--1.png",
+    "id": "solo-founder/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://substackcdn.com/image/fetch/$s_!sRgl!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd6f5119f-2915-4077-b218-1bd7ceb4ba2b%2Fapple-touch-icon-72x72.png",
+    "id": "solo-founder/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://substackcdn.com/image/fetch/$s_!aG6b!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd6f5119f-2915-4077-b218-1bd7ceb4ba2b%2Fapple-touch-icon-76x76.png",
+    "id": "solo-founder/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://substackcdn.com/image/fetch/$s_!4mKl!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd6f5119f-2915-4077-b218-1bd7ceb4ba2b%2Fapple-touch-icon-114x114.png",
+    "id": "solo-founder/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://substackcdn.com/image/fetch/$s_!uZMT!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd6f5119f-2915-4077-b218-1bd7ceb4ba2b%2Fapple-touch-icon-120x120.png",
+    "id": "solo-founder/2026-12-24",
+    "neden": "kontrolde elendi"
+  },
+  {
+    "url": "https://substackcdn.com/image/fetch/$s_!S_mh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd6f5119f-2915-4077-b218-1bd7ceb4ba2b%2Fapple-touch-icon-144x144.png",
+    "id": "solo-founder/2026-12-24",
+    "neden": "kontrolde elendi"
   }
 ]
