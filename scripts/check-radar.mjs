@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync
 import { join } from 'node:path';
 import { parse as parseYaml, stringify as yamlYaz } from 'yaml';
 import { radarSerileri } from './lib/series.mjs';
-import { normalizeRadar, SUBJECT_KEY, kimlikler } from './lib/radar-topics.mjs';
+import { normalizeRadar, SUBJECT_KEY, kimlikler, bayatMakale } from './lib/radar-topics.mjs';
 import { normalizeSources } from './lib/radar-sources.mjs';
 
 const IN  = 'inbox/radar';
@@ -106,6 +106,11 @@ for (const series of readdirSync(IN, { withFileTypes: true }).filter((d) => d.is
         }
         if (cakisan) { die(`${src}: ${tanim.key} zaten yayında (${cakisan}) — aynı konu ikinci kez seçilmiş`); hatali++; continue; }
       }
+    }
+
+    if (series.name === 'paper-to-prod') {
+      const bayat = bayatMakale(fm, date);
+      if (bayat) { die(`${src}: ${bayat}`); hatali++; continue; }
     }
 
     const kaynak = normalizeSources(body);
