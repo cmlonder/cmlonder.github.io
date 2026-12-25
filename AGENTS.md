@@ -259,8 +259,9 @@ sahnesinde kalır.
 
 Günlük iş Cemal'in Mac'inde yerel bir Claude Code zamanlanmış işi (12 Ara'dan beri; Multica
 kapatıldı): her gün 11:00 (İstanbul) o güne kadar gelen bültenler için aday toplar, öneriyi CLI ile
-Antigravity'deki Gemini'ye yaptırır (`agy-hesap2 -p`), seçilenleri Claude yukarıdaki kurallarla
-denetler, yerleştirir, build edip `main`'e iter (deploy push'la başlar). Talimatı
+`santral oner`'in seçtiği Claude dışı modele yaptırır (Antigravity, Codex ya da başkası), seçilenleri Claude yukarıdaki kurallarla
+denetler, yerleştirir, build edip `main`'e iter (deploy push'la başlar), ardından
+Radar çevirisini yapar (`scripts/radar-ceviri-ajan.md`). Talimatı
 [`scripts/radar-foto-ajan.md`](./scripts/radar-foto-ajan.md). GitHub Actions'ta değil, çünkü
 Cemal işin kendi makinesindeki ajanında koşmasını istiyor. Uygun görsel çıkmayan bülten
 manifest'e boş liste olarak yazılır, ertesi gün yeniden denenmez; tekrar denemek için o satırı sil.

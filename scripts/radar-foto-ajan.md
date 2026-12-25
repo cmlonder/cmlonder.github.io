@@ -2,7 +2,7 @@
 
 Bu dosya Mac'teki yerel Claude Code zamanlanmış işinin talimatı. Zamanlamayı ve
 son kontrolü Claude yapar; görsellere bakıp öneri çıkarma işi CLI ile
-Antigravity'deki Gemini'ye verilir (ajan-secimi: yazan ile denetleyen farklı
+`santral`'ın önerdiği Claude dışı bir modele verilir (ajan-secimi: yazan ile denetleyen farklı
 aileden). Antigravity'nin kendi otomasyonu kullanılmaz.
 
 Repo: `/Users/cemalonder/Dev/cmlonder-radar-foto` (yalnızca bu işe ayrılmış temiz kopya;
@@ -14,28 +14,33 @@ PR açma.
 1. `git switch main && git pull --rebase origin main`. Çalışma ağacı kirliyse
    dokunma, dur ve bunu rapor et.
 2. `pnpm install --frozen-lockfile`
-3. `node scripts/radar-foto.mjs hazirla --eksik`. "0 bülten" yazıyorsa iş
-   bitti, "bugün yeni bülten yok" diye rapor et.
+3. `node scripts/radar-foto.mjs hazirla --eksik`. "0 bülten" yazıyorsa
+   görsel kısmı bitti, 11. adıma (çeviri) geç.
 4. `node scripts/radar-foto.mjs topla`
 5. `node scripts/radar-foto.mjs kontakt`
-6. Öneriyi Gemini'ye yaptır. Önce kotaya bak:
-   `curl -s --max-time 20 http://127.0.0.1:9998/api/durum`. Gemini havuzunda
-   kotası rahat olan Antigravity hesabını seç (önce `agy-hesap2`), modeli o
-   hesabın `models` listesindeki en güçlü Gemini olarak al. Komut biçimi
-   (prompt `-p=` ile bitişik, `--model` ondan önce):
+6. Öneriyi Claude dışı bir modele yaptır. Kaynağı sabit yazma, Mac'teki
+   `santral`'a sor (bulamazsan `~/.local/bin/santral`):
 
    ```bash
-   agy-hesap2 --model <en güçlü gemini> -p="<aşağıdaki iş>"
+   santral oner gorsel-inceleme   # iş adı yoksa: santral isler; görsel okuyabilen, Claude olmayan ilk uygun kaynak
+   santral kaynak <ad>            # o kaynağın çağırma satırı ve sınırları
    ```
 
-   Gemini'ye verilecek iş: repo klasörü; `.radar-foto/kontakt/` sayfalarını ve
+   Listedeki ilk uygun kaynağı, `santral`'ın verdiği çağırma satırıyla kullan
+   (Antigravity hesapları, Codex ya da başkası). Kaynak iş ortasında kotaya
+   takılırsa beklemeden `santral oner` ile yeniden sor ve sıradakine geç;
+   Gemini kotası biten bir Google hesabından öbürüne geçişte `santral`'ın
+   gösterdiği 2 saatlik beklemeye uy (model-secimi). Claude ailesinden bir
+   kaynak seçme: denetimi 7. adımda Claude yapıyor, yazan ile denetleyen
+   farklı aileden olmalı. Hiçbir Claude dışı kaynak uygun değilse öneriyi
+   de kendin yap ve raporda söyle.
+
+   Modele verilecek iş: repo klasörü; `.radar-foto/kontakt/` sayfalarını ve
    gerektiğinde `.radar-foto/aday/<seri>/<tarih>/` içindeki asıl dosyaları
    aç; bültenin konusu için `src/content/radar/<seri>/<tarih>.md` başına bak;
    bu dosyanın "Seçim kuralları" bölümünü aynen uygula; sonucu
    `.radar-foto/oneri.json`'a karar.json biçiminde yaz; başka hiçbir dosyaya
-   dokunma, commit atma. İki Antigravity hesabında da Gemini kotası yoksa
-   aynı işi `codex exec -m <en güçlü model> -i <dosya> ... -- "<iş>" < /dev/null`
-   ile ver.
+   dokunma, commit atma.
 7. Denetim senin işin (Claude). `oneri.json`'daki her seçilen numaranın asıl
    dosyasını kendin büyük aç ve "Seçim kuralları"na göre bak. Kurala uymayanı
    `sec`'ten çıkar, `red`'e ekle; emin değilsen çıkar. Kalanların sırasını ve
@@ -57,8 +62,13 @@ PR açma.
    Türkçe commit mesajı ("Radar görselleri: N bülten"), `git push origin main`.
    Push reddedilirse `git pull --rebase origin main` ve tekrar dene. Deploy
    push'la kendiliğinden başlıyor.
-11. Kısa rapor: kaç bülten, kaçına görsel kondu, kaçında uygun görsel yok,
-   öneriyi hangi hesap ve model yaptı, denetimde kaç görsel elendi.
+11. Çeviri adımı: [`scripts/radar-ceviri-ajan.md`](./radar-ceviri-ajan.md)
+   talimatını uygula (Türkçe bültenin İngilizcesi). Görsel adımında yeni
+   bülten çıkmasa da bu adım çalışır. Çeviri modeli de `santral oner` ile
+   seçilir, denetim yine Claude'da.
+12. Kısa rapor: kaç bülten, kaçına görsel kondu, kaçında uygun görsel yok,
+   öneriyi hangi kaynak ve model yaptı, denetimde kaç görsel elendi, kaç
+   bülten çevrildi.
 
 ## Seçim kuralları (Cemal'in)
 
