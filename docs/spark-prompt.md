@@ -5,7 +5,7 @@ Canlı prompt Spark'ta; bu dosya birebir kopyası. Ortak sözleşme
 Prompt'u Spark'a **ham metin** olarak yapıştır — işlenmiş görünümden
 kopyalayınca `---`, `##` ve kod çitleri kayboluyor (iki kez yaşandı).
 
-90 günlük pencere 25 Ara 2026'da eklendi; Spark'taki metin Cemal bu sürümü yapıştırınca eşitlenir.
+90 günlük pencere 25 Ara 2026'da eklendi; Spark'taki canlı metinle aynı gün eşitlendi.
 ---
 
 ## Önce bunu yap: tazelik ve tekrar
