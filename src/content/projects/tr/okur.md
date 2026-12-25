@@ -4,7 +4,7 @@ summary: "Hafıza sarayından kafadan hesaba, yüz hatırlamadan şifre çözmey
 what: "Bir alan seçiyorsun, her gün kısa bir ders, bir pratik ve bir tekrar yapıyorsun, ilerlemeni kendi ölçümünle görüyorsun."
 status: "building"
 started: 2026-11-08
-updated: 2026-12-24
+updated: 2026-12-25
 stack: ["JavaScript", "PWA", "Cloudflare Workers", "D1", "Python"]
 metrics:
   - label: "Beceri alanı"
@@ -40,8 +40,8 @@ Seçtiğin alan ana sayfan oluyor, diğerlerine istediğin zaman geçiyorsun. Ha
 
 OKUR'u tek dosyalık HTML prototipler olarak büyüttüm. Her prototip bir tur demekti: bir planla başlıyor, ajanlar içeriği ve ekranları yazıyor, ayrı bir inceleme ajanı kontrol ediyor, ben bakıyorum ve sonraki tura geçiyoruz. Yirmi altıncı prototipte yol haritasında bekleyen madde kalmamıştı. Sunucu, ödeme ya da kamera gerektiren yerler prototipte benzetimle yapılmıştı ve öyle etiketliydi; gerçek koda geçişin büyük kısmı bu yüzden taşıma oldu.
 
-Şimdi gerçek kodla bir web betası var, Cloudflare Workers ve D1 üzerinde, davet koduyla açılıyor. İçeriği yine ajanlar yazıyor: bir yazar ajan kursu yazıyor, Codex değişiklikleri kontrol ediyor, hassas kurslarda bir ajan da kaynakları tek tek kontrol ediyor. Günde en fazla dört kurs çıkıyor.
+Şimdi gerçek kodla bir web betası var, Cloudflare Workers ve D1 üzerinde. İçeriği yine ajanlar yazıyor: bir yazar ajan kursu yazıyor, Codex değişiklikleri kontrol ediyor, hassas kurslarda bir ajan da kaynakları tek tek kontrol ediyor. Günde en fazla dört kurs çıkıyor.
 
 ## Nerede
 
-Beta kapalı, adı da kesin değil. OKUR çalışma adı; Türkçe kökenli ve İngilizcede de akılda kalan bir ad arıyorum. Hukuk metinleri ve ad oturunca açacağım.
+Beta davet kodu istemiyor ama adresini henüz duyurmadım, adı da kesin değil. OKUR çalışma adı; Türkçe kökenli ve İngilizcede de akılda kalan bir ad arıyorum. Hukuk metinleri ve ad oturunca bağlantısını buraya koyacağım.

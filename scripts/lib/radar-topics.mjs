@@ -57,6 +57,23 @@ export function kimlikler(fm, seri) {
   return liste.map((x) => t.key === 'arxiv' ? String(x) : kebabKimlik(x)).filter(Boolean);
 }
 
+/**
+ * Makale tazeliği (Cemal, 24 Ara 2026): makale son 90 günde arXiv'e girmiş olmalı.
+ * arXiv numarası yalnız yıl ve ayı taşıdığı için ayın son gününe bakılır.
+ * Kural promptVersion v1.7'den itibaren geçerli: Spark'taki eski prompt
+ * değişene kadar gelen bültenler bu yüzden kuyrukta kalmaz.
+ * Sorun varsa açıklama, yoksa null döner.
+ */
+export function bayatMakale(fm, date) {
+  const s = /^v(\d+)\.(\d+)/.exec(String(fm.promptVersion ?? ''));
+  if (!s || Number(s[1]) < 1 || (Number(s[1]) === 1 && Number(s[2]) < 7)) return null;
+  const a = /^(\d{2})(0[1-9]|1[0-2])\.\d{4,5}$/.exec(String(fm.arxiv ?? ''));
+  if (!a) return `arxiv "${fm.arxiv}" YYMM.NNNNN biçiminde değil`;
+  const aySonu = Date.UTC(2000 + Number(a[1]), Number(a[2]), 0);
+  const sinir = Date.parse(`${date}T00:00:00Z`) - 90 * 864e5;
+  return aySonu < sinir ? `arXiv ${fm.arxiv} 90 günden eski` : null;
+}
+
 /** Seri sabiti olarak yazılan kategoriler: ürün türü değil, bilgi taşımıyor. */
 export const CATEGORY_DROP = new Set(['applied-research', 'research', 'paper']);
 

@@ -4,7 +4,7 @@ summary: "An app that teaches the \"superhuman\" skills from TV shows, from memo
 what: "You pick a field, every day you do a short lesson, a practice and a review, and you see your progress with your own measurement."
 status: "building"
 started: 2026-11-08
-updated: 2026-12-24
+updated: 2026-12-25
 stack: ["JavaScript", "PWA", "Cloudflare Workers", "D1", "Python"]
 metrics:
   - label: "Skill fields"
@@ -40,8 +40,8 @@ Persuasion, scams, cold reading and social engineering are in the app too, but a
 
 I grew OKUR as single-file HTML prototypes. Each prototype was one round: it starts with a plan, agents write the content and screens, a separate review agent checks them, I look at it and we move to the next round. By the twenty-sixth prototype there was nothing left waiting on the roadmap. The parts that needed a server, payments or the camera were simulated in the prototype and labelled that way, so most of the move to real code was porting.
 
-Now there is a web beta with real code, on Cloudflare Workers and D1, and it opens with an invite code. Agents still write the content: a writer agent writes a course, Codex reviews the diff, and for sensitive courses another agent checks the sources one by one. At most four courses come out a day.
+Now there is a web beta with real code, on Cloudflare Workers and D1. Agents still write the content: a writer agent writes a course, Codex reviews the diff, and for sensitive courses another agent checks the sources one by one. At most four courses come out a day.
 
 ## Where it is
 
-The beta is closed and the name isn't final. OKUR is a working name; I am looking for a name with Turkish roots that also sticks in English. I will open it once the legal texts and the name are settled.
+The beta doesn't ask for an invite code, but I haven't announced its address yet and the name isn't final. OKUR is a working name; I am looking for a name with Turkish roots that also sticks in English. I will put the link here once the legal texts and the name are settled.
