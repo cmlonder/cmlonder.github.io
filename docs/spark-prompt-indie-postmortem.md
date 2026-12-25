@@ -5,7 +5,7 @@ buradan kopyala** (ajanın kopyasında son kontroldeki `<sup>`/`<a href>` yutulm
 son iki bölümün ayracı farklı). Ortak sözleşme `.claude/skills/radar-bulten/SKILL.md`;
 çelişirse skill kazanır. Kimlik alanı `game` (zorunlu); kategori yazılmaz;
 `game_genre` künyede tür çipi olarak çıkar.
-90 günlük pencere 25 Ara 2026'da eklendi; Spark'taki metin Cemal bu sürümü yapıştırınca eşitlenir.
+90 günlük pencere 25 Ara 2026'da eklendi; Spark'taki canlı metinle aynı gün eşitlendi.
 
 ---
 

@@ -3,7 +3,7 @@
 Canlı prompt Spark'ta; bu dosya kanonik kopya — **Spark'a buradan kopyala**.
 Ortak sözleşme `.claude/skills/radar-bulten/SKILL.md`; çelişirse skill kazanır.
 Kimlik alanı `arxiv` (zorunlu; `v2` eki gelirse kapı kırpar); kategori yazılmaz (seri sabiti).
-90 günlük pencere 25 Ara 2026'da eklendi; Spark'taki metin Cemal bu sürümü yapıştırınca eşitlenir.
+90 günlük pencere 25 Ara 2026'da eklendi; Spark'taki canlı metinle aynı gün eşitlendi.
 
 ---
 

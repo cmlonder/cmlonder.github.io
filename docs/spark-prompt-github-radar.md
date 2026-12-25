@@ -5,7 +5,7 @@ ajana yeniden yazdırma (işlenmiş görünümden kopya `##`, `[ad](url)` ve kod
 çitlerini düşürüyor). Ortak sözleşme `.claude/skills/radar-bulten/SKILL.md`;
 çelişirse skill kazanır. Kimlik alanı `repo` (zorunlu); kategori yazılmaz.
 
-90 günlük pencere 25 Ara 2026'da eklendi; Spark'taki metin Cemal bu sürümü yapıştırınca eşitlenir.
+90 günlük pencere 25 Ara 2026'da eklendi; Spark'taki canlı metinle aynı gün eşitlendi.
 ---
 
 ## Önce bunu yap: tazelik ve tekrar
