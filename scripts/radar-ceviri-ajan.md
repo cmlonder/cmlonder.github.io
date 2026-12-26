@@ -39,17 +39,18 @@ dosyasına yazılır, `/radar/<seri>/<tarih>` adresinde yayına girer. Çevirisi
    ~/.local/bin/codex exec -s read-only -m <model> -c model_reasoning_effort=<derinlik> -o /tmp/ceviri.md - < /tmp/radar-istem.md
    ```
 
-   Model ya da derinlik boş geldiyse o seçeneği yazma. `hesap` boşsa komutun adı `secim.cagri` satırındadır. Kaynak kotaya takılırsa ya da EVREN
-   cevap vermezse (istenenden başka model cevapladığında çıkış kodu 8 olur, o cevap
-   kullanılmaz) sıradakini iste ve kalan bültenlere onunla devam et:
+   Model ya da derinlik boş geldiyse o seçeneği yazma. `hesap` boşsa komutun adı `secim.cagri` satırındadır. Kaynak kotaya
+   takılırsa sıradakini iste ve kalan bültenlere onunla devam et:
 
    ```bash
    python3 ~/Dev/santral/kural/kural.py takildi --proje blog-cemal --is "Radar çevirisi" --veri acik \
      --kaynak <takılan kaynak> --kimlik <kimlik> --asgari ~/.claude/scheduled-tasks/radar-gorselleri/asgari-ceviri.json
    ```
 
-   EVREN kota dışı bir nedenle cevap vermediyse sonuna `--acilis <bir saat sonrası, ISO>` ekle ki
-   öbür işler için boş yere uzun süre dolu sayılmasın.
+   EVREN kota dışı bir nedenle cevap vermezse (istenenden başka model cevapladığında çıkış
+   kodu 8 olur, o cevap kullanılmaz) `takildi` çalıştırma, yoksa EVREN bütün projelere dolu
+   görünür. Son cevaptaki `yedekler` listesinde sıradaki kaynağa geç ve bunu rapora yaz;
+   liste boşsa kalan bültenleri sonraki koşuya bırak.
 
    Çeviriler bitince bir kez: `python3 ~/Dev/santral/kural/kural.py bitir <kimlik> --sonuc basarili`
    (bir kısmı kaldıysa `yarim`, kota yüzünden hiç çeviri çıkmadıysa `kota`).
