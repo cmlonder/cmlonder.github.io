@@ -2,8 +2,8 @@
 
 Bu dosya Mac'teki yerel Claude Code zamanlanmış işinin talimatı. Zamanlamayı ve
 son kontrolü Claude yapar; görsellere bakıp öneri çıkarma işi CLI ile
-`santral`'ın önerdiği Claude dışı bir modele verilir (ajan-secimi: yazan ile denetleyen farklı
-aileden). Antigravity'nin kendi otomasyonu kullanılmaz.
+Claude dışı bir modele verilir. Hangi model olduğunu Santral'deki kural söyler
+(model-secimi B12); model sırası bu dosyada yazmaz. Antigravity'nin kendi otomasyonu kullanılmaz.
 
 Repo: `/Users/cemalonder/Dev/cmlonder-radar-foto` (yalnızca bu işe ayrılmış temiz kopya;
 Cemal'in kendi çalışma klasörüne dokunma). `main` dalında çalış,
@@ -18,22 +18,32 @@ PR açma.
    görsel kısmı bitti, 11. adıma (çeviri) geç.
 4. `node scripts/radar-foto.mjs topla`
 5. `node scripts/radar-foto.mjs kontakt`
-6. Öneriyi Claude dışı bir modele yaptır. Kaynağı sabit yazma, Mac'teki
-   `santral`'a sor (bulamazsan `~/.local/bin/santral`):
+6. Öneriyi kimin yapacağını Santral'den sor, modeli kendin seçme:
 
    ```bash
-   santral oner gorsel-inceleme   # iş adı yoksa: santral isler; görsel okuyabilen, Claude olmayan ilk uygun kaynak
-   santral kaynak <ad>            # o kaynağın çağırma satırı ve sınırları
+   python3 ~/Dev/santral/kural/kural.py sec --proje blog-cemal --is "Radar görsel seçimi" --veri acik --basla \
+     --asgari ~/.claude/scheduled-tasks/radar-gorselleri/asgari-gorsel.json
    ```
 
-   Listedeki ilk uygun kaynağı, `santral`'ın verdiği çağırma satırıyla kullan
-   (Antigravity hesapları, Codex ya da başkası). Kaynak iş ortasında kotaya
-   takılırsa beklemeden `santral oner` ile yeniden sor ve sıradakine geç;
-   Gemini kotası biten bir Google hesabından öbürüne geçişte `santral`'ın
-   gösterdiği 2 saatlik beklemeye uy (model-secimi). Claude ailesinden bir
-   kaynak seçme: denetimi 7. adımda Claude yapıyor, yazan ile denetleyen
-   farklı aileden olmalı. Hiçbir Claude dışı kaynak uygun değilse öneriyi
-   de kendin yap ve raporda söyle.
+   Cevap JSON'dur, çıkış kodu ne yapılacağını söyler:
+
+   - 0: `secim` içindeki hesap, model ve derinlikle çalış, `kimlik` değerini sakla.
+     Antigravity için `<secim.hesap> -p "<iş>" --model <model> --effort <derinlik>
+     --print-timeout 50m`, Codex için `~/.local/bin/codex exec -m <model>
+     -c model_reasoning_effort=<derinlik> "<iş>"`. Model ya da derinlik boş geldiyse
+     o seçeneği yazma.
+     `hesap` boşsa komutun adı `secim.cagri` satırındadır.
+   - 3: Claude dışı kaynakların hepsi dolu. Görsel seçimini bugün yapma, 11. adıma geç.
+     Bülten görselsiz yayında kalır, görseli sonraki günlerin koşusu ekler. Öneriyi
+     Claude yapmaz. `bekle` içindeki nedeni rapora yaz.
+   - Başka kod: soru ya da kural hatalı. Hatayı rapora yaz, 11. adıma geç.
+
+   Kaynak çalışırken kotaya takılırsa sıradakini yine Santral'den iste, çıkış kodları aynıdır:
+
+   ```bash
+   python3 ~/Dev/santral/kural/kural.py takildi --proje blog-cemal --is "Radar görsel seçimi" --veri acik \
+     --kaynak <takılan kaynak> --kimlik <kimlik> --asgari ~/.claude/scheduled-tasks/radar-gorselleri/asgari-gorsel.json
+   ```
 
    Modele verilecek iş: repo klasörü; `.radar-foto/kontakt/` sayfalarını ve
    gerektiğinde `.radar-foto/aday/<seri>/<tarih>/` içindeki asıl dosyaları
@@ -41,6 +51,9 @@ PR açma.
    bu dosyanın "Seçim kuralları" bölümünü aynen uygula; sonucu
    `.radar-foto/oneri.json`'a karar.json biçiminde yaz; başka hiçbir dosyaya
    dokunma, commit atma.
+
+   Öneri işi kapanınca bir kez yaz: `python3 ~/Dev/santral/kural/kural.py bitir <kimlik> --sonuc basarili`
+   (öneri eksik kaldıysa `yarim`, kota yüzünden hiç öneri çıkmadıysa `kota`).
 7. Denetim senin işin (Claude). `oneri.json`'daki her seçilen numaranın asıl
    dosyasını kendin büyük aç ve "Seçim kuralları"na göre bak. Kurala uymayanı
    `sec`'ten çıkar, `red`'e ekle; emin değilsen çıkar. Kalanların sırasını ve
@@ -51,7 +64,7 @@ PR açma.
    { "<seri>/<tarih>": { "sec": [3, 1], "red": [2, 4, 5], "alt": ["kapak alt metni", "ikinci görselin alt metni"] } }
    ```
 
-   `sec` 1 ile 3 arası numara, ilki kapak. Gemini'nin önermediği bir adayı
+   `sec` 1 ile 3 arası numara, ilki kapak. Modelin önermediği bir adayı
    ancak kendin açıp kurala uyduğunu gördüysen ekle. Uygun görsel yoksa
    `"sec": []` yaz; o bülten bir daha denenmez. Denetlenmemiş öneri
    commit'lenmez.
@@ -64,10 +77,10 @@ PR açma.
    push'la kendiliğinden başlıyor.
 11. Çeviri adımı: [`scripts/radar-ceviri-ajan.md`](./radar-ceviri-ajan.md)
    talimatını uygula (Türkçe bültenin İngilizcesi). Görsel adımında yeni
-   bülten çıkmasa da bu adım çalışır. Çeviri modeli de `santral oner` ile
-   seçilir, denetim yine Claude'da.
+   bülten çıkmasa da bu adım çalışır. Çeviriyi kimin yapacağı da
+   Santral'den sorulur, denetim yine Claude'da.
 12. Kısa rapor: kaç bülten, kaçına görsel kondu, kaçında uygun görsel yok,
-   öneriyi hangi kaynak ve model yaptı, denetimde kaç görsel elendi, kaç
+   öneriyi hangi kaynak ve model yaptı, neden o seçildi (cevaptaki `gerekce`), denetimde kaç görsel elendi, kaç
    bülten çevrildi.
 
 ## Seçim kuralları (Cemal'in)

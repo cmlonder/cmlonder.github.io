@@ -1,7 +1,7 @@
 # Radar çeviri adımı (Mac'teki günlük Radar işine eklenecek)
 
 Cemal'in kararı (17 Ara 2026, Karar Masası `blog-ingilizce-radar`, A): Türkçe bülten aynı gün
-İngilizceye çevrilir, Gemini CLI çevirir, Claude denetler. Bu adım Mac'teki günlük Radar
+İngilizceye çevrilir, Claude denetler ve düzeltir ama çevirmez. Bu adım Mac'teki günlük Radar
 işinin (görsel işi, `scripts/radar-foto-ajan.md`) sonuna eklenir; ayrı bir zamanlanmış iş
 açılmaz. Görseller id'ye bağlı olduğu için İngilizce sayfa aynı görselleri kullanır.
 
@@ -17,13 +17,42 @@ dosyasına yazılır, `/radar/<seri>/<tarih>` adresinde yayına girer. Çevirisi
    node scripts/radar-cevir.mjs eksik --gun 2
    ```
 
-2. Her id için istemi Gemini'ye ver ve çıktıyı geçici dosyaya al. Hesap sırası
-   model-secimi skill'indeki gibi (önce `agy-co55`, kota doluysa `agy-co1`, sonra `agy-turkcell`;
-   üçü de doluysa çeviriyi Claude kendisi yapar):
+2. Liste boş değilse çeviriyi kimin yapacağını Santral'den bir kez sor. Model sırası bu
+   dosyada yazmaz (model-secimi B12):
 
    ```bash
-   node scripts/radar-cevir.mjs istem saas/2026-12-25 | agy-co55 -p > /tmp/ceviri.md
+   python3 ~/Dev/santral/kural/kural.py sec --proje blog-cemal --is "Radar çevirisi" --veri acik --basla \
+     --asgari ~/.claude/scheduled-tasks/radar-gorselleri/asgari-ceviri.json
    ```
+
+   Çıkış kodu 3 ise bugün çeviri yapma, `bekle` içindeki nedeni rapora yaz; bülten Türkçe
+   yayında kalır, sonraki koşu yeniden dener. 0 ve 3 dışındaki kodda hatayı rapora yaz ve çeviriyi
+   atla. 0 ise `kimlik` değerini sakla ve her id'nin istemini seçilen kaynağa ver:
+
+   ```bash
+   node scripts/radar-cevir.mjs istem <id> > /tmp/radar-istem.md
+   # secim.kaynak agy-... ise (secim.hesap: agy-co55 gibi)
+   <secim.hesap> -p "$(cat /tmp/radar-istem.md)" --model <model> --effort <derinlik> --print-timeout 50m > /tmp/ceviri.md
+   # secim.kaynak evren ise
+   python3 ~/Dev/santral/evren/evren.py sor /tmp/radar-istem.md --model <model> --derinlik <derinlik> --is blog --cikti /tmp/ceviri.md
+   # secim.kaynak codex ise
+   ~/.local/bin/codex exec -s read-only -m <model> -c model_reasoning_effort=<derinlik> -o /tmp/ceviri.md - < /tmp/radar-istem.md
+   ```
+
+   Model ya da derinlik boş geldiyse o seçeneği yazma. `hesap` boşsa komutun adı `secim.cagri` satırındadır. Kaynak kotaya takılırsa ya da EVREN
+   cevap vermezse (istenenden başka model cevapladığında çıkış kodu 8 olur, o cevap
+   kullanılmaz) sıradakini iste ve kalan bültenlere onunla devam et:
+
+   ```bash
+   python3 ~/Dev/santral/kural/kural.py takildi --proje blog-cemal --is "Radar çevirisi" --veri acik \
+     --kaynak <takılan kaynak> --kimlik <kimlik> --asgari ~/.claude/scheduled-tasks/radar-gorselleri/asgari-ceviri.json
+   ```
+
+   EVREN kota dışı bir nedenle cevap vermediyse sonuna `--acilis <bir saat sonrası, ISO>` ekle ki
+   öbür işler için boş yere uzun süre dolu sayılmasın.
+
+   Çeviriler bitince bir kez: `python3 ~/Dev/santral/kural/kural.py bitir <kimlik> --sonuc basarili`
+   (bir kısmı kaldıysa `yarim`, kota yüzünden hiç çeviri çıkmadıysa `kota`).
 
 3. Kapıdan geçir. `yaz` çıktıyı temizler, `translationOf` alanını yazar, dosyayı yerine koyar
    ve `scripts/check-radar-ceviri.mjs` kapısını çalıştırır. Kapı bağlantıların, dipnotların,
@@ -34,7 +63,7 @@ dosyasına yazılır, `/radar/<seri>/<tarih>` adresinde yayına girer. Çevirisi
    node scripts/radar-cevir.mjs yaz saas/2026-12-25 /tmp/ceviri.md
    ```
 
-   Geçmezse hata satırını Gemini'ye geri ver ve bir kez daha dene; ikinci denemede de
+   Geçmezse hata satırını çeviren modele geri ver ve bir kez daha dene; ikinci denemede de
    geçmezse Claude çeviriyi kendisi düzeltir.
 
 4. Claude anlamı denetler: Türkçe asılla İngilizceyi yan yana okur. Bakılacaklar: iddia
