@@ -53,9 +53,9 @@ dosyasına yazılır, `/radar/<seri>/<tarih>` adresinde yayına girer. Çevirisi
    ```
 
    EVREN kota dışı bir nedenle cevap vermezse (istenenden başka model cevapladığında çıkış
-   kodu 8 olur, o cevap kullanılmaz) `takildi` çalıştırma, yoksa EVREN bütün projelere dolu
-   görünür. Son cevaptaki `yedekler` listesinde sıradaki kaynağa geç ve bunu rapora yaz;
-   liste boşsa kalan bültenleri sonraki koşuya bırak.
+   kodu 8 olur, o cevap kullanılmaz) aynı komutun sonuna `--neden "<kısa neden>"` ekle, örneğin
+   `--neden "başka model cevapladı"`. O zaman EVREN yalnız bu işte atlanır, öbür projelere dolu
+   görünmez. `--kimlik` mutlaka yazılır.
 
    Çeviriler bitince bir kez: `python3 ~/Dev/santral/kural/kural.py bitir <kimlik> --sonuc basarili`
    (bir kısmı kaldıysa `yarim`, kota yüzünden hiç çeviri çıkmadıysa `kota`).
