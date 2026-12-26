@@ -17,6 +17,11 @@ dosyasına yazılır, `/radar/<seri>/<tarih>` adresinde yayına girer. Çevirisi
    node scripts/radar-cevir.mjs eksik --gun 2
    ```
 
+   Bir koşuda en fazla 5 çeviri yapılır. Liste 5'ten uzunsa tarihi en eski 5 bülteni al,
+   kalanları rapora "sonraki koşuya kaldı" diye adıyla yaz; sonraki koşunun `eksik` listesinde
+   yine çıkarlar. Sınırın nedeni 4. adım: 26 Aralık'taki ilk koşu 10 çevirinin yalnız 3'ünü
+   Türkçe asılla yan yana okuyabildi.
+
 2. Liste boş değilse çeviriyi kimin yapacağını Santral'den bir kez sor. Model sırası bu
    dosyada yazmaz (model-secimi B12):
 
@@ -70,8 +75,15 @@ dosyasına yazılır, `/radar/<seri>/<tarih>` adresinde yayına girer. Çevirisi
 4. Claude anlamı denetler: Türkçe asılla İngilizceyi yan yana okur. Bakılacaklar: iddia
    değişmiş mi, olumsuz cümle olumluya dönmüş mü, kim neyi söylemiş karışmış mı, uydurma
    ya da düşmüş bir cümle var mı. Düzeltmeyi dosyada yapar ve `node scripts/check-radar-ceviri.mjs
-   <id>` ile kapıyı yeniden çalıştırır. Denetleyen model frontmatter'a `reviewedBy` olarak
-   yazılabilir (isteğe bağlı), çeviren `translatedBy`.
+   <id>` ile kapıyı yeniden çalıştırır. Bu adım her çeviri için yapılır, hiçbiri atlanmaz.
+
+   Okuma kaydı frontmatter'dadır: Claude bir dosyayı baştan sona okuyup bitirince o dosyaya
+   `reviewedBy: <denetleyen model>` yazar (örnek `reviewedBy: Claude Sonnet 5.5`). Alan yalnız
+   gerçekten okunan dosyaya yazılır; okunmadan yazılan alan kaydı anlamsız kılar. Çeviren
+   model `translatedBy` alanına yazılabilir. Commit'ten önce bu koşunun çevirilerinde
+   `grep -L '^reviewedBy:'` ile alanı boş kalan dosyalara bak; varsa her birini raporda adıyla
+   "okunmadı" diye yaz ki sonraki koşu ya da Radar thread'i okusun. Kapı bu alana bakmaz, çünkü
+   `yaz` kapıdan geçemeyen dosyayı siler ve okuma kapıdan sonra gelir.
 
 5. Görsel adımıyla birlikte `pnpm build`, sonra commit ve `main`'e push. Commit mesajı:
    `Radar: İngilizce çeviri (<id>, ...)`.
