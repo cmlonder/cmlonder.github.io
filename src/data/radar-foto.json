@@ -1664,6 +1664,34 @@
       "kaynak": "https://raw.githubusercontent.com/cedar-policy/cedar/HEAD/logo.svg"
     }
   ],
+  "github-radar/2026-12-25": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-25/01.webp",
+      "w": 1200,
+      "h": 1412,
+      "tur": "readme",
+      "alt": "SpiceDB'nin uygulamalar, mikroservisler ve veri ambarlarından gelen istekleri şema, ilişki verisi ve graf motoruyla işlediğini gösteren mimari şema.",
+      "kaynak": "https://github.com/user-attachments/assets/97342fce-d94b-42b6-b02f-fe3958d13981"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-25/02.webp",
+      "w": 1200,
+      "h": 238,
+      "tur": "readme",
+      "alt": "Açık kaynak yetkilendirme veritabanı SpiceDB'nin resmî logosu.",
+      "kaynak": "https://github.com/user-attachments/assets/577a72f9-4fdd-49f8-b1d6-e53025d219b8"
+    }
+  ],
+  "github-radar/2026-12-26": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-26/01.webp",
+      "w": 460,
+      "h": 460,
+      "tur": "logo",
+      "alt": "PostgreSQL bağlantı havuzu ve sharding katmanı PgDog'un mavi pati simgeli logosu.",
+      "kaynak": "https://github.com/pgdogdev.png?size=460"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3627,6 +3655,34 @@
     }
   ],
   "indie-postmortem/2026-12-23": [],
+  "indie-postmortem/2026-12-25": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-25/01.webp",
+      "w": 1200,
+      "h": 688,
+      "tur": "paylasim",
+      "alt": "Black Cat Book Club oyununun koltukta kırmızı kitap okuyan kara kedi çizimli tanıtım görseli.",
+      "kaynak": "https://news.denfaminicogamer.jp/news/2509262o"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-25/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Black Cat Book Club oyununun masaüstü kenarında çalışan kütüphane kulesini gösteren ekran görüntüsü.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3972410/cb50d0999f75af92c56ed616b931614b57440c05/ss_cb50d0999f75af92c56ed616b931614b57440c05.1920x1080.jpg?t=1796915801"
+    }
+  ],
+  "indie-postmortem/2026-12-26": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-26/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Redhowl oyununda gece orman yolunda köprüdeki kurt, görev listesi ve harita arayüzünü gösteren ekran görüntüsü.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3873330/5f834695b03cf679d4c111a800c7a6d910cbf529/ss_5f834695b03cf679d4c111a800c7a6d910cbf529.1920x1080.jpg?t=1791551695"
+    }
+  ],
   "paper-to-prod/2026-09-21": [
     {
       "src": "/radar/foto/paper-to-prod/2026-09-21/01.webp",
@@ -5638,6 +5694,17 @@
       "kaynak": "https://arxiv.org/html/2606.03748v1/fig/large-visuals-1.jpg"
     }
   ],
+  "paper-to-prod/2026-12-25": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-25/01.webp",
+      "w": 958,
+      "h": 523,
+      "tur": "figur",
+      "alt": "KeyMemRT derleyicisi ve çalışma zamanının HEIR CKKS diyalekti ile RAM ve disk arasındaki anahtar yönetimini gösteren sistem şeması.",
+      "kaynak": "https://arxiv.org/html/2601.18445v1/systemdiagram.png"
+    }
+  ],
+  "paper-to-prod/2026-12-26": [],
   "saas/2026-09-20": [
     {
       "src": "/radar/foto/saas/2026-09-20/01.webp",
@@ -7689,6 +7756,34 @@
   ],
   "saas/2026-12-23": [],
   "saas/2026-12-24": [],
+  "saas/2026-12-25": [
+    {
+      "src": "/radar/foto/saas/2026-12-25/01.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "Mistral'ın fiyat sayfasında Enterprise sütununun kaldırılıp aylık 74,99 dolarlık Max planının eklendiğini gösteren önce ve sonra karşılaştırması.",
+      "kaynak": "https://pricingsaas.com/news/article/mistral-launched-a-new-max-plan"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-25/02.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "Mistral CEO'su Arthur Mensch'in konuşma fotoğrafı ve şirket logosuyla Samsung liderliğindeki yatırım turunu gösteren görsel.",
+      "kaynak": "https://dev.to/axrisi/mistral-ai-raises-eu3b-led-by-samsung-how-sovereign-is-it-3dc"
+    }
+  ],
+  "saas/2026-12-26": [
+    {
+      "src": "/radar/foto/saas/2026-12-26/01.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "monday.com'un fiyat sayfasında on koltuklu yıllık toplam tutarın 90 dolardan 100 dolara yükseldiğini gösteren önce ve sonra karşılaştırması.",
+      "kaynak": "https://pricingsaas.com/news/article/monday-com-tied-ai-credit-allotments-to-seat-count"
+    }
+  ],
   "solo-founder/2026-09-01": [
     {
       "src": "/radar/foto/solo-founder/2026-09-01/01.webp",
@@ -9499,6 +9594,42 @@
       "tur": "paylasim",
       "alt": "The Product Compass bülteninin beyaz zemin üzerindeki siyah pusula simgeli logosu",
       "kaynak": "https://substackcdn.com/image/fetch/$s_!Isz9!,w_400,h_400,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F761d3970-dad7-483b-8fcf-9fada16e0d33_1080x1080.png"
+    }
+  ],
+  "solo-founder/2026-12-25": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-25/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Easlo'nun minimalist iOS uygulamalarını ve marka logosunu gösteren tanıtım görseli.",
+      "kaynak": "https://www.easlo.co/apps"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-25/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Templifica'nın kurucusu Anatolii Dmitrienko'nun portresiyle yıllık 360 bin dolar gelirini özetleyen kart.",
+      "kaynak": "https://thesolobillion.com/founders/anatolii-dmitrienko"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-25/03.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "Easlo kurucusu Jason Chin'in fotoğrafı ve Notion şablonlarına ait yardım merkezi arayüzü.",
+      "kaynak": "https://www.helpkit.so/blog/easlo-notion-template-business-case-study"
+    }
+  ],
+  "solo-founder/2026-12-26": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-26/01.webp",
+      "w": 1200,
+      "h": 721,
+      "tur": "paylasim",
+      "alt": "Scrape.do'nun merkezini Ankara'dan ABD'ye taşıdığını dünya haritası ve şirket logosuyla gösteren duyuru görseli.",
+      "kaynak": "https://scrape.do/blog/scrape-do-moves-to-the-us/"
     }
   ]
 }
