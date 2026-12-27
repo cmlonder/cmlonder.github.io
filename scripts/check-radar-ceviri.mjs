@@ -16,7 +16,7 @@
  *  3. Bütün bağlantılar (href ve markdown link URL'leri) aynı sırayla aynı.
  *  4. Dipnot numaraları (<sup><a ...>N</a></sup>) aynı sırayla aynı.
  *  5. Alıntı satırları (> ile başlayan) birebir aynı. Alıntı çevrilmez.
- *  6. Türkçedeki her sayı İngilizcede de var (ondalık virgül/nokta ve binlik
+ *  6. Türkçedeki her sayı İngilizcede de var ("59 bin" = "59,000" = "59 thousand" = "59k"; ondalık virgül/nokta ve binlik
  *     ayırıcı normalleştirilir). İngilizcede fazladan sayı yalnızca uyarı.
  *  7. Başlık (##) sayısı aynı; son başlık "## Sources".
  *  8. Gövdede Türkçe harf kalmamış (ş, ğ, ı, İ...) — özel adlar hariç
@@ -55,7 +55,7 @@ const alintilar = (g) => g.split('\n').filter((s) => /^>\s?/.test(s)).map((s) =>
 const basliklar = (g) => g.split('\n').filter((s) => /^##\s/.test(s));
 
 /** Sayıları karşılaştırılabilir hale getir: bağlantı, dipnot ve HTML dışarıda; ayırıcılar atılır. */
-function sayilar(g) {
+function sayilar(g, dil) {
   const temiz = g
     .replace(/<sup>[\s\S]*?<\/sup>/g, ' ')
     .replace(/\]\([^)]*\)/g, ']')
@@ -63,7 +63,20 @@ function sayilar(g) {
     .replace(/https?:\S+/g, ' ');
   // "1 bin 760" (Türkçe) = "1,760" (İngilizce); saat "23.00" = "23:00". Düz boşluk ayırıcı değil:
   // "Q1 2026" iki ayrı sayıdır.
-  const birlesik = temiz.replace(/(\d+) bin (\d{3})(?!\d)/g, '$1$2');
+  // "59 bin" = "59 thousand" = "59,000" = "59k"; "24,0 bin" = "24.0 thousand" = "24,000". Kat sözcüklü sayı
+  // tam değerine açılır, böylece hangi yazım seçilirse seçilsin aynı sayı eşleşir, farklı sayı yine
+  // yakalanır. Milyon ve milyar açılmaz: "$2.1B" gibi kısaltmalar bugün "21" olarak eşleşiyor.
+  // Ondalık ayırıcı iki dilde de virgül ya da nokta olabilir: Türkçe metindeki İngilizce kaynak
+  // başlığı "4.7k" yazıyor.
+  const katli = (s, sozcuk) =>
+    s.replace(new RegExp(`(\\d+(?:[.,]\\d+)?)(?:[\\s\u00a0-]+${sozcuk}|\\s?[kK](?![\\p{L}\\d]))`, 'gu'), (_, n) => {
+      const deger = Math.round(Number(n.replace(',', '.')) * 1000);
+      return Number.isFinite(deger) ? String(deger) : n;
+    });
+  const birlesik = katli(
+    temiz.replace(/(\d+) bin (\d{3})(?!\d)/g, '$1$2'),
+    dil === 'tr' ? '[bB]in(?:den|de|e|i|in|le|lik|ler|lerce|dir)?(?!\\p{L})' : '[tT]housand(?!\\p{L})',
+  );
   return [...birlesik.matchAll(/\d+(?:[.,:\u202f\u00a0]\d+)*/g)]
     .map((m) => m[0].replace(/[.,:\u202f\u00a0]/g, '').replace(/^0+(?=\d)/, ''));
 }
@@ -103,8 +116,8 @@ export function denetle(id) {
   if (ht.length !== he.length) hata.push(`başlık sayısı farklı (${ht.length} ≠ ${he.length})`);
   if (ht.at(-1) === '## Kaynaklar' && he.at(-1) !== '## Sources') hata.push('son başlık "## Sources" olmalı');
 
-  const st = say(sayilar(`${tr.fm.title}\n${tr.fm.summary}\n${tr.govde}`));
-  const se = say(sayilar(`${en.fm.title}\n${en.fm.summary}\n${en.govde}`));
+  const st = say(sayilar(`${tr.fm.title}\n${tr.fm.summary}\n${tr.govde}`, 'tr'));
+  const se = say(sayilar(`${en.fm.title}\n${en.fm.summary}\n${en.govde}`, 'en'));
   const eksikSayi = [...st].filter(([n, c]) => (se.get(n) ?? 0) < c).map(([n]) => n);
   const fazlaSayi = [...se].filter(([n, c]) => (st.get(n) ?? 0) < c).map(([n]) => n);
   if (eksikSayi.length) hata.push(`İngilizcede eksik sayı: ${eksikSayi.slice(0, 8).join(', ')}`);
