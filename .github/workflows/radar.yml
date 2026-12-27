@@ -60,6 +60,10 @@ jobs:
 
           Spark -> Drive -> inbox -> check-radar -> site.
           Otomatik; elle dokunulmadı."
+          # Apps Script beş bülteni saniyeler arayla ayrı commit'lerle itiyor; ilk koşu
+          # push'a geldiğinde main ilerlemiş oluyor ve push reddediliyordu (26-27 Ara).
+          # Koşular sırayla çalıştığı için rebase çakışmaz; çakışırsa adım kırmızı biter.
+          git pull --rebase origin main
           git push
 
   # GITHUB_TOKEN ile atılan push başka workflow tetiklemez (döngü koruması),
