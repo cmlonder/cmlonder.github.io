@@ -1692,6 +1692,24 @@
       "kaynak": "https://github.com/pgdogdev.png?size=460"
     }
   ],
+  "github-radar/2026-12-27": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-27/01.webp",
+      "w": 400,
+      "h": 400,
+      "tur": "logo",
+      "alt": "Koyu zemin üzerinde beyaz parantezler içinde turkuaz ve yeşil tonlu Oxc logosu.",
+      "kaynak": "https://github.com/oxc-project.png?size=460"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-27/02.webp",
+      "w": 164,
+      "h": 30,
+      "tur": "readme",
+      "alt": "Beyaz zemin üzerinde OXC yazısı ve renkli simgesinden oluşan Oxc proje logosu.",
+      "kaynak": "https://oxc.rs/oxc-dark.svg"
+    }
+  ],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3683,6 +3701,7 @@
       "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3873330/5f834695b03cf679d4c111a800c7a6d910cbf529/ss_5f834695b03cf679d4c111a800c7a6d910cbf529.1920x1080.jpg?t=1791551695"
     }
   ],
+  "indie-postmortem/2026-12-27": [],
   "paper-to-prod/2026-09-21": [
     {
       "src": "/radar/foto/paper-to-prod/2026-09-21/01.webp",
@@ -5705,6 +5724,32 @@
     }
   ],
   "paper-to-prod/2026-12-26": [],
+  "paper-to-prod/2026-12-27": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-27/01.webp",
+      "w": 825,
+      "h": 274,
+      "tur": "figur",
+      "alt": "VG3R makalesinin video üretim modelinden tek geçişte 3B sahne yeniden yapılandırma fikrini ve VGGT ile görsel karşılaştırmasını özetleyen giriş figürü.",
+      "kaynak": "https://arxiv.org/html/2611.28520v2/vg3r_teaser.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-27/02.webp",
+      "w": 825,
+      "h": 250,
+      "tur": "figur",
+      "alt": "Wan2.1 DiT omurgası üzerine eklenen ClipShift derinlik ve LayerTap kamera başlıklarıyla VG3R mimarisini gösteren sistem şeması.",
+      "kaynak": "https://arxiv.org/html/2611.28520v2/vg3r_method.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-27/03.webp",
+      "w": 825,
+      "h": 278,
+      "tur": "figur",
+      "alt": "7-Scenes, NRGBD ve ScanNet sahnelerinde VG3R'nin 3B yeniden yapılandırma sonuçlarını VGGT, MapAnything ve DA3 modelleriyle karşılaştıran figür.",
+      "kaynak": "https://arxiv.org/html/2611.28520v2/vg3r_qual.png"
+    }
+  ],
   "saas/2026-09-20": [
     {
       "src": "/radar/foto/saas/2026-09-20/01.webp",
@@ -7784,6 +7829,24 @@
       "kaynak": "https://pricingsaas.com/news/article/monday-com-tied-ai-credit-allotments-to-seat-count"
     }
   ],
+  "saas/2026-12-27": [
+    {
+      "src": "/radar/foto/saas/2026-12-27/01.webp",
+      "w": 1200,
+      "h": 850,
+      "tur": "paylasim",
+      "alt": "Synthesia'nın kurucu ortakları Victor Riparbelli ve Steffen Tjerrild ofis ortamında yan yana duruyor.",
+      "kaynak": "https://aimagazine.com/news/synthesia-ai-video-avatars-us-4bn-value-the-fortune-100"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-27/02.webp",
+      "w": 256,
+      "h": 256,
+      "tur": "logo",
+      "alt": "Mavi kare zemin üzerinde beyaz geometrik çerçeveden oluşan Synthesia logosu.",
+      "kaynak": "https://cdn.prod.website-files.com/65e89895c5a4b8d764c0d710/6618fd69d436784c0bba5e9e_webclip.png"
+    }
+  ],
   "solo-founder/2026-09-01": [
     {
       "src": "/radar/foto/solo-founder/2026-09-01/01.webp",
@@ -9630,6 +9693,32 @@
       "tur": "paylasim",
       "alt": "Scrape.do'nun merkezini Ankara'dan ABD'ye taşıdığını dünya haritası ve şirket logosuyla gösteren duyuru görseli.",
       "kaynak": "https://scrape.do/blog/scrape-do-moves-to-the-us/"
+    }
+  ],
+  "solo-founder/2026-12-27": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-27/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "blogr.ai'nin konu haritası grafiğini ve otomatik makale üretim akışını gösteren ürün tanıtım ekranı.",
+      "kaynak": "https://blogr.ai/blogr-og-image-latest.png?v=1798359205"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-27/02.webp",
+      "w": 1200,
+      "h": 600,
+      "tur": "paylasim",
+      "alt": "APITemplate.io ve CraftMyPDF kurucusu Jacky Tan'ın Starter Story röportajı için hazırlanan fotoğraf ve 15 bin dolar MRR başlık kartı.",
+      "kaynak": "https://www.starterstory.com/stories/craftmypdf"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-27/03.webp",
+      "w": 300,
+      "h": 300,
+      "tur": "logo",
+      "alt": "Turuncu-kırmızı kare zemin üzerinde beyaz geometrik simgeden oluşan Zernio logosu.",
+      "kaynak": "https://68542fc3d7938151b52824f3.featurebase-attachments.com/c/static/019d06c7-82e5-739d-920a-98fd0c313e98/r6g76vjw3l.png"
     }
   ]
 }
