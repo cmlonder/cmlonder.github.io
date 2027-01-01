@@ -1710,6 +1710,63 @@
       "kaynak": "https://oxc.rs/oxc-dark.svg"
     }
   ],
+  "github-radar/2026-12-28": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-28/01.webp",
+      "w": 460,
+      "h": 460,
+      "tur": "logo",
+      "alt": "Koyu lacivert zemin üzerinde açık mavi şimşek kesimli altıgen Hatchet logosu.",
+      "kaynak": "https://github.com/hatchet-dev.png?size=460"
+    }
+  ],
+  "github-radar/2026-12-29": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-29/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "readme",
+      "alt": "Pangolin web panelinde halka açık ters proxy kaynaklarının sağlık durumunu ve çalışma süresini gösteren yönetim ekranı.",
+      "kaynak": "https://raw.githubusercontent.com/fosrl/pangolin/HEAD/public/screenshots/hero.png"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-29/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "readme",
+      "alt": "Pangolin arayüzünde uzak ağ bağlantı noktalarının çevrimiçi durumunu ve veri trafiğini listeleyen Siteler ekranı.",
+      "kaynak": "https://raw.githubusercontent.com/fosrl/pangolin/HEAD/public/screenshots/sites.png"
+    },
+    {
+      "src": "/radar/foto/github-radar/2026-12-29/03.webp",
+      "w": 1200,
+      "h": 674,
+      "tur": "readme",
+      "alt": "Pangolin panelinde sıfır güven erişimiyle korunan özel ağ kaynaklarını ve CIDR hedeflerini gösteren ekran.",
+      "kaynak": "https://raw.githubusercontent.com/fosrl/pangolin/HEAD/public/screenshots/private-resources.png"
+    }
+  ],
+  "github-radar/2026-12-30": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-30/01.webp",
+      "w": 430,
+      "h": 452,
+      "tur": "readme",
+      "alt": "Beyaz zemin üzerinde siyah çizgilerle çizilmiş aşçı şapkalı mise proje logosu.",
+      "kaynak": "https://raw.githubusercontent.com/jdx/mise/HEAD/docs/public/logo-light.svg"
+    }
+  ],
+  "github-radar/2026-12-31": [
+    {
+      "src": "/radar/foto/github-radar/2026-12-31/01.webp",
+      "w": 1200,
+      "h": 201,
+      "tur": "readme",
+      "alt": "Beyaz zemin üzerinde siyah kare simge ve microsandbox yazısından oluşan proje logosu.",
+      "kaynak": "https://raw.githubusercontent.com/superradcompany/microsandbox/HEAD/assets/microsandbox-gh-banner-light.png"
+    }
+  ],
+  "github-radar/2027-01-01": [],
   "indie-postmortem/2026-09-20": [
     {
       "src": "/radar/foto/indie-postmortem/2026-09-20/01.webp",
@@ -3702,6 +3759,120 @@
     }
   ],
   "indie-postmortem/2026-12-27": [],
+  "indie-postmortem/2026-12-28": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-28/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Pave The Universe oyununda birinci şahıs bakış açısıyla mor çimenli gezegen yüzeyine karo döşeyen alet ekranı.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5551820/3817f465a719d186755449e75bcf51be82d05f04/ss_3817f465a719d186755449e75bcf51be82d05f04.1920x1080.jpg?t=1798053658"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-28/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Pave The Universe oyununda mor ve mavi bitki örtüsü üzerinde birinci şahıs el aracıyla kaynak toplama sahnesi.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5551820/63e68d8687302cd4df6a33d906e06ec845c621c3/ss_63e68d8687302cd4df6a33d906e06ec845c621c3.1920x1080.jpg?t=1798053658"
+    }
+  ],
+  "indie-postmortem/2026-12-29": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-29/01.webp",
+      "w": 460,
+      "h": 215,
+      "tur": "kapak",
+      "alt": "Deforest a Planet oyununun ağaç kütükleri, kulübeler ve ormanlık arazisiyle hazırlanmış Steam kapak görseli.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5326060/3fc5a52c19baed55051cadef453feeeab348763f/header.jpg?t=1797357337"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-29/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Deforest a Planet oyununda kısmen ağaçları kesilmiş yeşil bir gezegeni ve alt yükseltme çubuğunu gösteren üstten görünüm ekranı.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5326060/feefa05a72f26dd63185c997b5615a222483a618/ss_feefa05a72f26dd63185c997b5615a222483a618.1920x1080.jpg?t=1797357337"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-29/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "Deforest a Planet oyununda sonbahar renkli sık ormanla kaplı ikinci gezegenin oynanış ekranı.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5326060/7dd99765c3497ae202c6dc27c325c854ecba5a86/ss_7dd99765c3497ae202c6dc27c325c854ecba5a86.1920x1080.jpg?t=1797357337"
+    }
+  ],
+  "indie-postmortem/2026-12-30": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-30/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "The Maze: In Dark oyununda yeşil yazılı komut kodları ekranına sahip paslı endüstriyel kontrol konsolu.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2847290/a4bf254326f55c9cd8961f65087bbd1ed3d2e8ee/ss_a4bf254326f55c9cd8961f65087bbd1ed3d2e8ee.1920x1080.jpg?t=1794979745"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-30/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "The Maze: In Dark oyununda odaları, giriş, çıkış ve hedef konumunu yeşil çizgilerle gösteren labirent haritası terminali.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2847290/544c402b75505901374a8349900b7284a2779768/ss_544c402b75505901374a8349900b7284a2779768.1920x1080.jpg?t=1794979745"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-30/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "The Maze: In Dark oyununda tepeden tek ışıkla aydınlatılan karanlık yer altı türbin odası.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2847290/d720e9b264601052643fb41da5281b0318403338/ss_d720e9b264601052643fb41da5281b0318403338.1920x1080.jpg?t=1794979745"
+    }
+  ],
+  "indie-postmortem/2026-12-31": [
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-31/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "All Rats on Deck oyununda sonbahar ağaçları arasındaki bataklık suyunda ilerleyen çarklı ve duman çıkaran ahşap tekne.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4536480/40adb7f860f18f9fa4b8a5fb8d4a50cb280ae5b2/ss_40adb7f860f18f9fa4b8a5fb8d4a50cb280ae5b2.1920x1080.jpg?t=1797426551"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2026-12-31/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "All Rats on Deck oyununda turuncu tulumlu çizgi farenin ahşap sal üzerinden yeşil bataklıkta zıpkın fırlatıcı kullandığı sahne.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4536480/3a4d7e1302162caed616807360ce479a1b3e724a/ss_3a4d7e1302162caed616807360ce479a1b3e724a.1920x1080.jpg?t=1797426551"
+    }
+  ],
+  "indie-postmortem/2027-01-01": [
+    {
+      "src": "/radar/foto/indie-postmortem/2027-01-01/01.webp",
+      "w": 460,
+      "h": 215,
+      "tur": "kapak",
+      "alt": "IT THINKS! - Build Your Own GPU oyununun çift fanlı ekran kartı ve açık yonga kesitiyle hazırlanmış Steam kapak görseli.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5196330/792d0e1bcce8bc8a03f6419bfaf00f388ff83b08/header.jpg?t=1797499726"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2027-01-01/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "IT THINKS! oyununda GPU montaj aşamalarını ve mantık bileşenlerini listeleyen Your GPU ekranı.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5196330/98f66b99aae8633add7cf6d34ba07a20c6facfd6/ss_98f66b99aae8633add7cf6d34ba07a20c6facfd6.1920x1080.jpg?t=1797499726"
+    },
+    {
+      "src": "/radar/foto/indie-postmortem/2027-01-01/03.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "ekran",
+      "alt": "IT THINKS! oyununda tasarlanan işlemci çekirdeğinin silikon yonga yerleşimini gösteren Die view penceresi.",
+      "kaynak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5196330/30944671e75ff82d584f6cb8c6e1c41b3629858a/ss_30944671e75ff82d584f6cb8c6e1c41b3629858a.1920x1080.jpg?t=1797499726"
+    }
+  ],
   "paper-to-prod/2026-09-21": [
     {
       "src": "/radar/foto/paper-to-prod/2026-09-21/01.webp",
@@ -5748,6 +5919,104 @@
       "tur": "figur",
       "alt": "7-Scenes, NRGBD ve ScanNet sahnelerinde VG3R'nin 3B yeniden yapılandırma sonuçlarını VGGT, MapAnything ve DA3 modelleriyle karşılaştıran figür.",
       "kaynak": "https://arxiv.org/html/2611.28520v2/vg3r_qual.png"
+    }
+  ],
+  "paper-to-prod/2026-12-28": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-28/01.webp",
+      "w": 1200,
+      "h": 375,
+      "tur": "readme",
+      "alt": "QDA'nın mevcut en iyi açık reçetelere göre doğruluk artışını, GLM-5.3-Flash NVFP4 skorunu ve 2x H100 üzerinde GPTQ derleme hızlanmasını gösteren sütun grafikleri.",
+      "kaynak": "https://raw.githubusercontent.com/humanfia/qda/HEAD/docs/assets/teaser.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-28/02.webp",
+      "w": 1200,
+      "h": 440,
+      "tur": "readme",
+      "alt": "QDA'nın kodlama ajanıyla reçete önerme, derleme, KL puanlama ve üretim kontrolünden oluşan kapalı döngü kuantizasyon şeması.",
+      "kaynak": "https://raw.githubusercontent.com/humanfia/qda/HEAD/docs/assets/loop.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-28/03.webp",
+      "w": 1064,
+      "h": 408,
+      "tur": "readme",
+      "alt": "Beyaz zemin üzerinde bordo basamak simgesi ve QDA harflerinden oluşan proje logosu.",
+      "kaynak": "https://raw.githubusercontent.com/humanfia/qda/HEAD/docs/assets/logo.png"
+    }
+  ],
+  "paper-to-prod/2026-12-29": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-29/01.webp",
+      "w": 1200,
+      "h": 454,
+      "tur": "readme",
+      "alt": "LightningMoBA'nın dinamik eşik yönlendirmesi, KV odaklı yürütme ve çalışma zamanı boru hattı aşamalarını gösteren mimari şema.",
+      "kaynak": "https://raw.githubusercontent.com/Tencent/LightningMoBA/HEAD/assets/lightning_moba_overview.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-29/02.webp",
+      "w": 200,
+      "h": 200,
+      "tur": "logo",
+      "alt": "Mavi zemin üzerinde beyaz Tencent yazısından oluşan şirket logosu.",
+      "kaynak": "https://github.com/Tencent.png?size=460"
+    }
+  ],
+  "paper-to-prod/2026-12-30": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-30/01.webp",
+      "w": 700,
+      "h": 900,
+      "tur": "paylasim",
+      "alt": "PQC-Corpus makalesinin yazarlarından Moshood A. Fakorede'nin açık renk duvar önündeki portre fotoğrafı.",
+      "kaynak": "https://fakorede.github.io/"
+    }
+  ],
+  "paper-to-prod/2026-12-31": [
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-31/01.webp",
+      "w": 460,
+      "h": 460,
+      "tur": "logo",
+      "alt": "Koyu zemin üzerinde beyaz ve yeşil yuvarlatılmış karelerden oluşan TensorLean logosu.",
+      "kaynak": "https://github.com/TensorLean.png?size=460"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2026-12-31/02.webp",
+      "w": 1200,
+      "h": 200,
+      "tur": "readme",
+      "alt": "Beyaz zemin üzerinde TensorLean logosu ve Formal Verification of Production GPU Kernels alt başlığını taşıyan proje afişi.",
+      "kaynak": "https://raw.githubusercontent.com/TensorLean/TensorLean/HEAD/assets/tensorlean-banner.png#gh-light-mode-only"
+    }
+  ],
+  "paper-to-prod/2027-01-01": [
+    {
+      "src": "/radar/foto/paper-to-prod/2027-01-01/01.webp",
+      "w": 1200,
+      "h": 402,
+      "tur": "readme",
+      "alt": "SealKV'nin önbellek sıkıştırma akışını ve BF16 taban çizgisine kıyasla doğruluk ile verim kazanımlarını özetleyen giriş figürü.",
+      "kaynak": "https://raw.githubusercontent.com/Dao-AILab/sealkv-kv-quant-inference/HEAD/assets/intro_win.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2027-01-01/02.webp",
+      "w": 1200,
+      "h": 671,
+      "tur": "readme",
+      "alt": "SealKV'nin bağlam uzunluğu ve yığın boyutuna göre dikkat hızlanmasını ve tepe çıktı verimini BF16 ile karşılaştıran grafikler.",
+      "kaynak": "https://raw.githubusercontent.com/Dao-AILab/sealkv-kv-quant-inference/HEAD/assets/results_efficiency.png"
+    },
+    {
+      "src": "/radar/foto/paper-to-prod/2027-01-01/03.webp",
+      "w": 1200,
+      "h": 415,
+      "tur": "readme",
+      "alt": "Qwen3-4B, Qwen3-8B ve Qwen3-14B modellerinde SealKV'nin bit başına doğruluk Pareto eğrilerini gösteren karşılaştırma grafiği.",
+      "kaynak": "https://raw.githubusercontent.com/Dao-AILab/sealkv-kv-quant-inference/HEAD/assets/results_pareto.png"
     }
   ],
   "saas/2026-09-20": [
@@ -7847,6 +8116,120 @@
       "kaynak": "https://cdn.prod.website-files.com/65e89895c5a4b8d764c0d710/6618fd69d436784c0bba5e9e_webclip.png"
     }
   ],
+  "saas/2026-12-28": [
+    {
+      "src": "/radar/foto/saas/2026-12-28/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Koyu zemin üzerinde Manus ve Meta logolarını yan yana gösteren duyuru görseli.",
+      "kaynak": "https://manus.im/blog/manus-joins-meta-for-next-era-of-innovation"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-28/02.webp",
+      "w": 1200,
+      "h": 633,
+      "tur": "paylasim",
+      "alt": "Açık gri zemin üzerinde Manus el simgesi ve The general AI agent alt başlığından oluşan marka görseli.",
+      "kaynak": "https://files.manuscdn.com/webapp/media/ogBanner.png"
+    }
+  ],
+  "saas/2026-12-29": [
+    {
+      "src": "/radar/foto/saas/2026-12-29/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "StartupSauce kurucusu Ryan Wardell, üzerinde StartupSauce tişörtüyle koltukta oturuyor.",
+      "kaynak": "https://www.startup.eu/blog/post/saas-group-acquires-startupsauce"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-29/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "saas.group kurucu ortakları Tim Schumacher, Ulrich Essmann, David Khalil ve Tobias Schlottke beyaz arka planda yan yana görünüyor.",
+      "kaynak": "https://www.eu-startups.com/2026/12/saas-group-acquires-london-based-saas-founder-community-startupsauce-its-sixth-acquisition-of-2026/"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-29/03.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Siyah zemin üzerinde sarı-turuncu damla simgesi ve mavi-sarı STARTUPSAUCE yazısından oluşan topluluk logosu.",
+      "kaynak": "https://www.startupsauce.com/og-default.png"
+    }
+  ],
+  "saas/2026-12-30": [
+    {
+      "src": "/radar/foto/saas/2026-12-30/01.webp",
+      "w": 1200,
+      "h": 800,
+      "tur": "paylasim",
+      "alt": "Framer kurucu ortakları Koen Bok ve Jorn van Dijk beyaz arka plan önünde yan yana duruyor.",
+      "kaynak": "https://techcrunch.com/2025/08/28/no-code-website-builder-framer-reaches-2b-valuation/"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-30/02.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "PricingSaaS tarafından kaydedilen Framer bant genişliği ek paketi fiyat değişikliğinin 100 GB için 50 dolardan 10 GB için 4 dolara düşüşünü gösteren karşılaştırma ekranı.",
+      "kaynak": "https://pricingsaas.com/news/article/framer-cut-its-bandwidth-overage-rate"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-30/03.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "Koyu zemin üzerinde beyaz geometrik F biçimindeki Framer logosu.",
+      "kaynak": "https://framerusercontent.com/images/aXvo6HfUhqvR7oFjFL8b4AcyGfg.png"
+    }
+  ],
+  "saas/2026-12-31": [
+    {
+      "src": "/radar/foto/saas/2026-12-31/01.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "PricingSaaS'ın Pinecone hibrit arama okuma birimi fiyatlandırma metnindeki önce ve sonra değişikliğini gösteren karşılaştırma ekranı.",
+      "kaynak": "https://pricingsaas.com/news/article/pinecone-clarified-how-hybrid-search-counts-read-units"
+    },
+    {
+      "src": "/radar/foto/saas/2026-12-31/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "GetLatka üzerinde Pinecone'un 14 milyon dolarlık tahmini yıllık geliri, 750 milyon dolarlık değerlemesi ve yıllara göre gelir grafiğini gösteren şirket özeti.",
+      "kaynak": "https://getlatka.com/companies/pinecone.io"
+    }
+  ],
+  "saas/2027-01-01": [
+    {
+      "src": "/radar/foto/saas/2027-01-01/01.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Warp kurucusu ve CEO'su Zach Lloyd'un Software factories başlıklı Lightning Pod yayını kapak görseli.",
+      "kaynak": "https://www.youtube.com/watch?v=LL0YmIyBKSU"
+    },
+    {
+      "src": "/radar/foto/saas/2027-01-01/02.webp",
+      "w": 1200,
+      "h": 675,
+      "tur": "paylasim",
+      "alt": "Warp Terminal ana sayfasının ajan çağı için yeniden tasarlanan terminal başlığını gösteren ürün ekranı.",
+      "kaynak": "https://better-design.com/blog/warp-terminal"
+    },
+    {
+      "src": "/radar/foto/saas/2027-01-01/03.webp",
+      "w": 1200,
+      "h": 627,
+      "tur": "paylasim",
+      "alt": "PricingSaaS'ın Warp Factories plan tablosuna eklenen eşzamanlı işlem limiti satırını gösteren önce ve sonra karşılaştırması.",
+      "kaynak": "https://pricingsaas.com/news/article/warp-disclosed-factories-compute-limits-by-plan"
+    }
+  ],
   "solo-founder/2026-09-01": [
     {
       "src": "/radar/foto/solo-founder/2026-09-01/01.webp",
@@ -9720,5 +10103,86 @@
       "alt": "Turuncu-kırmızı kare zemin üzerinde beyaz geometrik simgeden oluşan Zernio logosu.",
       "kaynak": "https://68542fc3d7938151b52824f3.featurebase-attachments.com/c/static/019d06c7-82e5-739d-920a-98fd0c313e98/r6g76vjw3l.png"
     }
-  ]
+  ],
+  "solo-founder/2026-12-28": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-28/01.webp",
+      "w": 1200,
+      "h": 696,
+      "tur": "paylasim",
+      "alt": "Avuç içine sığan mavi-beyaz gövdeli Petoi Quaddle dört ayaklı mini robotun yakından fotoğrafı.",
+      "kaynak": "https://www.open-electronics.org/quaddle-a-mini-quadruped-robot-for-physical-ai/"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-28/02.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Beyaz zemin üzerinde Petoi Quaddle ve diğer dört ayaklı açık kaynak Petoi robot modellerini bir arada gösteren ürün fotoğrafı.",
+      "kaynak": "https://www.petoi.com/cdn/shop/files/petoi.com_social_sharing_image.jpg?v=1796086099"
+    }
+  ],
+  "solo-founder/2026-12-29": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-29/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "Puzzle Inbox ve Glasa kurucusu Cem Hasoglu'nun fotoğrafı ile özet bilgilerini gösteren IndieMakerList profil kartı.",
+      "kaynak": "https://indiemakerlist.com/p/cem-hasoglu/"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-29/02.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "Krem zemin üzerinde üç beyaz ok içeren kırmızı alev biçimindeki SEO Roast logosu.",
+      "kaynak": "https://seoroast.com/_static/favicons/apple-touch-icon.png"
+    }
+  ],
+  "solo-founder/2026-12-30": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-30/01.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "ClimbX'in X büyüme aracı tanıtım sayfasını ve içerik fikirleri arayüzünü gösteren ürün ekranı.",
+      "kaynak": "https://climbx.so/opengraph-image.png"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-30/02.webp",
+      "w": 400,
+      "h": 400,
+      "tur": "paylasim",
+      "alt": "Bazzly kurucu ortağı Filip Panoski'nin sade gri duvar önündeki portre fotoğrafı.",
+      "kaynak": "https://www.mrrstory.com/stories/how-filip-panoski-quit-his-7kmo-job-and-built-bazzlyai-to-1757-mrr-in-15-months"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-30/03.webp",
+      "w": 1200,
+      "h": 630,
+      "tur": "paylasim",
+      "alt": "GetLatka üzerinde Oh Dear izleme aracının 126,5 bin dolarlık tahmini yıllık gelirini ve 2018-2024 büyüme grafiğini gösteren şirket kartı.",
+      "kaynak": "https://getlatka.com/companies/oh-dear"
+    }
+  ],
+  "solo-founder/2026-12-31": [
+    {
+      "src": "/radar/foto/solo-founder/2026-12-31/01.webp",
+      "w": 400,
+      "h": 400,
+      "tur": "paylasim",
+      "alt": "Voicy kurucusu Kourosh Ghaffari'nin gri kedisinin yanında durduğu fotoğraf.",
+      "kaynak": "https://www.mrrstory.com/stories/he-built-a-18kmonth-ai-app-in-2-weeks-with-chatgpt"
+    },
+    {
+      "src": "/radar/foto/solo-founder/2026-12-31/02.webp",
+      "w": 180,
+      "h": 180,
+      "tur": "logo",
+      "alt": "Mor-turuncu geçişli kare zemin üzerinde beyaz asma kilit simgesinden oluşan Locksmith uygulama logosu.",
+      "kaynak": "https://locksmith.dev/assets/img/apple-touch-icon.png"
+    }
+  ],
+  "solo-founder/2027-01-01": []
 }
