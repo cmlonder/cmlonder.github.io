@@ -2,7 +2,7 @@
 
 Bu dosya Mac'teki yerel Claude Code zamanlanmış işinin talimatı. Zamanlamayı ve
 son kontrolü Claude yapar; görsellere bakıp öneri çıkarma işi CLI ile
-Claude dışı bir modele verilir. Hangi model olduğunu Santral'deki kural söyler
+Claude dışı bir modele verilir. Hangi model olduğunu Nizam'daki kural söyler
 (model-secimi B12); model sırası bu dosyada yazmaz. Antigravity'nin kendi otomasyonu kullanılmaz.
 
 Repo: `/Users/cemalonder/Dev/cmlonder-radar-foto` (yalnızca bu işe ayrılmış temiz kopya;
@@ -18,7 +18,7 @@ PR açma.
    görsel kısmı bitti, 11. adıma (çeviri) geç.
 4. `node scripts/radar-foto.mjs topla`
 5. `node scripts/radar-foto.mjs kontakt`
-6. Öneriyi kimin yapacağını Santral'den sor, modeli kendin seçme:
+6. Öneriyi kimin yapacağını Nizam'dan sor, modeli kendin seçme:
 
    ```bash
    python3 ~/Dev/santral/kural/kural.py sec --proje blog-cemal --is "Radar görsel seçimi" --veri acik --basla \
@@ -38,7 +38,7 @@ PR açma.
      Claude yapmaz. `bekle` içindeki nedeni rapora yaz.
    - Başka kod: soru ya da kural hatalı. Hatayı rapora yaz, 11. adıma geç.
 
-   Kaynak çalışırken kotaya takılırsa sıradakini yine Santral'den iste, çıkış kodları aynıdır:
+   Kaynak çalışırken kotaya takılırsa sıradakini yine Nizam'dan iste, çıkış kodları aynıdır:
 
    ```bash
    python3 ~/Dev/santral/kural/kural.py takildi --proje blog-cemal --is "Radar görsel seçimi" --veri acik \
@@ -78,7 +78,7 @@ PR açma.
 11. Çeviri adımı: [`scripts/radar-ceviri-ajan.md`](./radar-ceviri-ajan.md)
    talimatını uygula (Türkçe bültenin İngilizcesi). Görsel adımında yeni
    bülten çıkmasa da bu adım çalışır. Çeviriyi kimin yapacağı da
-   Santral'den sorulur, denetim yine Claude'da.
+   Nizam'dan sorulur, denetim yine Claude'da.
 12. Kısa rapor: kaç bülten, kaçına görsel kondu, kaçında uygun görsel yok,
    öneriyi hangi kaynak ve model yaptı, neden o seçildi (cevaptaki `gerekce`), denetimde kaç görsel elendi, kaç
    bülten çevrildi.

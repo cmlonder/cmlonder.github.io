@@ -1,6 +1,6 @@
 # Radar çeviri adımı (Mac'teki günlük Radar işine eklenecek)
 
-Cemal'in kararı (17 Ara 2026, Karar Masası `blog-ingilizce-radar`, A): Türkçe bülten aynı gün
+Cemal'in kararı (17 Ara 2026, Divan `blog-ingilizce-radar`, A): Türkçe bülten aynı gün
 İngilizceye çevrilir, Claude denetler ve düzeltir ama çevirmez. Bu adım Mac'teki günlük Radar
 işinin (görsel işi, `scripts/radar-foto-ajan.md`) sonuna eklenir; ayrı bir zamanlanmış iş
 açılmaz. Görseller id'ye bağlı olduğu için İngilizce sayfa aynı görselleri kullanır.
@@ -22,7 +22,7 @@ dosyasına yazılır, `/radar/<seri>/<tarih>` adresinde yayına girer. Çevirisi
    yine çıkarlar. Sınırın nedeni 4. adım: 26 Aralık'taki ilk koşu 10 çevirinin yalnız 3'ünü
    Türkçe asılla yan yana okuyabildi.
 
-2. Liste boş değilse çeviriyi kimin yapacağını Santral'den bir kez sor. Model sırası bu
+2. Liste boş değilse çeviriyi kimin yapacağını Nizam'dan bir kez sor. Model sırası bu
    dosyada yazmaz (model-secimi B12):
 
    ```bash
